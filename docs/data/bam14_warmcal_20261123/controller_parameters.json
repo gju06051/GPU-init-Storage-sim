@@ -1,0 +1,30 @@
+{
+  "source": "Prior independent physical GPU2 repetitions from bam14_accuracy_20261123, 4KiB/1SSD only. Shared coefficients applied unchanged to 1 & 4 SSD. No current hold-out records read.",
+  "programs": [
+    "array",
+    "cache",
+    "readwrite",
+    "reduction",
+    "block"
+  ],
+  "quantization_ns": 100,
+  "inputs": 19,
+  "baseline": {
+    "fetch_ns": 900,
+    "post_ns": 1700
+  },
+  "turnaround_only": {
+    "fetch_ns": 900,
+    "post_ns": 2000
+  },
+  "emulator_workers": {
+    "fetch_ns": 900,
+    "post_ns": 1300,
+    "warps": 16,
+    "batch": 32,
+    "fetch_busy_ns_per_cmd": 900,
+    "cq_busy_ns_per_cmd": 800
+  },
+  "intrinsic_post_reference": "Independent single-issuer A100 GPU2 cold read command-boundary calibration, docs/data/gpu2_bfs_calibration_20261123/REPORT.ko.md",
+  "validation": "New warm protocol. Primary controller comparison: median absolute error of mean due-to-post lag over the five training apps each SSD count, independent of program total. Require valid outputs and no systematic regression in held-out whole-kernel times to promote. Check test programs, reserved repetitions and both SSD counts separately. Keep other candidates diagnostic if conflicting."
+}

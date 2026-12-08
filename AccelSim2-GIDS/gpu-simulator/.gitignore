@@ -1,0 +1,5 @@
+bin/
+build/
+build*
+# Vendored by the GIDS-sim superproject because this directory contains the
+# active cycle-level GIDS implementation.

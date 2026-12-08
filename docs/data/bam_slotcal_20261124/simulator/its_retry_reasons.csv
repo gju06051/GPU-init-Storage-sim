@@ -1,0 +1,11 @@
+variant,ssds,slots,slot_attempts,initial_slot_locked,free_slot_cas_failed,unlocked_slot_cas_failed,victim_initial_busy_or_referenced,victim_became_busy_before_claim,victim_gained_reference_before_claim,success_free_slot,success_replaced_victim
+normal,1,64,13402,4634,192,873,7447,0,0,64,192
+yield_load,1,64,12806,4152,192,619,7587,0,0,64,192
+head_yield,1,64,11999,3919,192,675,6957,0,0,64,192
+keep_outer,1,64,12462,3940,192,666,7408,0,0,64,192
+rem32,1,64,13701,4310,192,837,8106,0,0,64,192
+normal,4,64,15018,6697,192,1082,6791,0,0,64,192
+yield_load,4,64,16258,7198,192,1317,7295,0,0,64,192
+head_yield,4,64,17557,8067,192,1401,7641,0,0,64,192
+keep_outer,4,64,17747,8449,192,1243,7607,0,0,64,192
+rem32,4,64,15741,7183,192,1219,6891,0,0,64,192

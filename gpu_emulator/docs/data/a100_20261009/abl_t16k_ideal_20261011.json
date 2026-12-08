@@ -1,0 +1,47 @@
+{
+ "source": "gpu_emulator/results/sim_calib_20261011/abl_t16k_ideal.sh (run_bam_block_future_sweep.py --threads 16384 --only blk_ideal512_t16k_n16_pcieoff --config-overrides ...)",
+ "row": "blk_ideal512_t16k_n16_pcieoff",
+ "note": "the final build of 2026-10-11 on a100_hbm2e_full_40ch with one group of the A100 config lines set back each; 16,384 reads of 512 B, 16 ideal SSDs, no link",
+ "rows": {
+  "final": {
+   "cycles": 207866.0,
+   "miops": 111.13621275244628,
+   "overrides": ""
+  },
+  "2026-10-09 configs": {
+   "cycles": 129366.0,
+   "miops": 178.57427763090766,
+   "overrides": "(the run of 2026-10-09)"
+  },
+  "nohalves": {
+   "cycles": 130652.0,
+   "miops": 176.81658145302023,
+   "overrides": "-gpgpu_l2_far_latency 0;-gpgpu_l2_numa_copies 0"
+  },
+  "nolaunch": {
+   "cycles": 203166.0,
+   "miops": 113.70721478987626,
+   "overrides": "-gpgpu_kernel_start_latency 0;-gpgpu_cta_issue_rate 0"
+  },
+  "nofencekind": {
+   "cycles": 207866.0,
+   "miops": 111.13621275244628,
+   "overrides": "-gpgpu_fence_latency_gpu_store 0;-gpgpu_fence_latency_gpu_atomic 0"
+  },
+  "mo3090": {
+   "cycles": 207866.0,
+   "miops": 111.13621275244628,
+   "overrides": "-gpgpu_fence_latency_gpu 320;-gpgpu_fence_latency_gpu_idle 198;-gpgpu_fence_latency_sys 2210;-gpgpu_cctl_ivall_latency 6;-gpgpu_fence_latency_gpu_store 0;-gpgpu_fence_latency_gpu_atomic 0"
+  },
+  "l1l2path": {
+   "cycles": 206738.0,
+   "miops": 111.74259207305866,
+   "overrides": "-gpgpu_l2_rop_latency 200;-gpgpu_l1_bypass_latency 0;-gpgpu_l1_latency 34"
+  },
+  "placefill": {
+   "cycles": 206659.0,
+   "miops": 111.78530816465772,
+   "overrides": "-gpgpu_cta_issue_restart 0;-gpgpu_cta_issue_stride 1;-gpgpu_l2_dram_fill_bytes 0"
+  }
+ }
+}

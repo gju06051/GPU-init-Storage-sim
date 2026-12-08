@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "kmeans_assign": {
+      "storage_bytes": {
+        "features": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "kmeans_assign",
+        "n_rows": 4096,
+        "dim": 64,
+        "n_clusters": 32,
+        "variant": "kmeans_assign",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40"
+    }
+  },
+  "generate_s": 0.23,
+  "generate_wall_s": 0.23
+}

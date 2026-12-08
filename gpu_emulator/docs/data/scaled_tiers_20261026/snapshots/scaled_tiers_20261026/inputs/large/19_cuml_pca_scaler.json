@@ -1,0 +1,88 @@
+{
+  "parameters": {
+    "rows": 33554432,
+    "pca_rows": 33554432,
+    "storage_bytes": {
+      "scaler": 8589934592,
+      "pca": 8589934592
+    },
+    "note": null
+  },
+  "files": {
+    "derived/19_cuml_pca_scaler/X.npy": {
+      "bytes": 8589934720,
+      "sha256": "54f201f4d05967c4f382bda514ff737ddf5b36d19b333a3b6097348673bf5c4a"
+    },
+    "derived/19_cuml_pca_scaler/expected_scaled_scaler.npy": {
+      "bytes": 8589934720,
+      "sha256": "57cfbef437278b3f59277e6827dd8bae63cba0d3b9c8fccf76c42728be415cbf"
+    },
+    "derived/19_cuml_pca_scaler/expected_mean_scaler.npy": {
+      "bytes": 640,
+      "sha256": "939a1463dc2d09ee92c1f92b28c98efbd4effdda4c3ffa2a627390b185459ab8"
+    },
+    "derived/19_cuml_pca_scaler/expected_scale_scaler.npy": {
+      "bytes": 640,
+      "sha256": "7d2e49eef99f79630af87aa8db84ff4b22c9a3f6670120b97d4ee0950564f0d3"
+    },
+    "derived/19_cuml_pca_scaler/expected_mean_pca.npy": {
+      "bytes": 640,
+      "sha256": "939a1463dc2d09ee92c1f92b28c98efbd4effdda4c3ffa2a627390b185459ab8"
+    },
+    "derived/19_cuml_pca_scaler/expected_covariance_pca.npy": {
+      "bytes": 32896,
+      "sha256": "4593b5a0f47b7bad94ed67c5ef78699479498f4952b6fc715aee1773394bc3be"
+    },
+    "config/19_cuml_pca_scaler.json": {
+      "bytes": 27,
+      "sha256": "8d0e8ac0119656cb07798f221899ba3749297315f84226e7d56d8ea5f0cbda77"
+    },
+    "derived/19_cuml_pca_scaler/export.lock.json": {
+      "bytes": 546,
+      "sha256": "d570ce2deeb50421f1edc58803a02356f6bce05f0c87f4a51278e434a8df677d"
+    }
+  },
+  "variants": {
+    "scaler": {
+      "storage_bytes": {
+        "x": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 33554432,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "scaler",
+        "variant": "scaler",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "6c05a3987c43de18c3ac9591f00d57ea5c17aba5e6f528cf9ca2eb503613adba",
+      "build_s": 17.6
+    },
+    "pca": {
+      "storage_bytes": {
+        "x": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 33554432,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "pca",
+        "variant": "pca",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "6c05a3987c43de18c3ac9591f00d57ea5c17aba5e6f528cf9ca2eb503613adba",
+      "image_linked_to": "scaler",
+      "build_s": 19.03
+    }
+  },
+  "generate_s": 89.47,
+  "generate_wall_s": 132.4
+}

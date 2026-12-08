@@ -1,0 +1,2395 @@
+[
+  {
+    "case": "01_cuvs_refine",
+    "variant": "refine",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/01_cuvs_refine/ubench/20261014T055040Z_memory_resident_20261014_port_r1/bundle_refine",
+    "meta": {
+      "params": {
+        "workload": "refine",
+        "n_rows": 4096,
+        "dim": 64,
+        "n_queries": 32,
+        "n_cand": 64,
+        "k": 10,
+        "variant": "refine",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        },
+        "candidates": {
+          "dtype": "int64",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "aa1d2c9033f3cb2ea703db5a1f8c536a573a39a406fd660133aa1212d24dcdb5",
+      "expected.npz": "8d3af587bbb861b123363e6f0e102301458502e2fc4802bba0c0fc56bc8853c4",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "in_candidates.bin": "dea4010c39c99ecbe6208c2f3c4fa3519fa53e991b511ad6cc3b0c38498125f4",
+      "in_queries.bin": "0e4de1758df3ca3e6322433592cab99321adaa3a8a54f4cfe9424a42e4e93188",
+      "params.txt": "d1926712539f6d1e2de038511bb3f58eee28cf8b3b1626cf33b81d351e7a73ff"
+    }
+  },
+  {
+    "case": "02_cuvs_ivf_flat",
+    "variant": "ivf_flat",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/02_cuvs_ivf_flat/ubench/20261014T055046Z_memory_resident_20261014_port_r1/bundle_ivf_flat",
+    "meta": {
+      "params": {
+        "workload": "ivf_flat",
+        "n_lists": 32,
+        "n_probes": 8,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "veclen": 4,
+        "padded_rows": 4608,
+        "buffer_stride": 1280,
+        "variant": "ivf_flat",
+        "storage.list_data.offset": 0,
+        "storage.list_data.count": 294912,
+        "storage.list_indices.offset": 1179648,
+        "storage.list_indices.count": 4608,
+        "image_bytes": 1245184
+      },
+      "layout": {
+        "list_data": {
+          "offset": 0,
+          "count": 294912,
+          "dtype": "float32",
+          "bytes": 1179648
+        },
+        "list_indices": {
+          "offset": 1179648,
+          "count": 4608,
+          "dtype": "int64",
+          "bytes": 36864
+        }
+      },
+      "image_sha256": "fc5396a5b161c5dbe9867f96ce14f57eaf91d68bea1fa626a52f413d8f94b5fc",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        },
+        "centers": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        },
+        "list_offsets": {
+          "dtype": "int64",
+          "shape": [
+            33
+          ]
+        },
+        "list_sizes": {
+          "dtype": "uint32",
+          "shape": [
+            32
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "3429b5db49c0975feec9846e9a8139e2a148770e25398422b52947e2a1d5b144",
+      "expected.npz": "8d473b59aae631e8d3801dd0f01fc458414eb59fb2779dd376bb9d78e112029b",
+      "image.bin": "fc5396a5b161c5dbe9867f96ce14f57eaf91d68bea1fa626a52f413d8f94b5fc",
+      "in_centers.bin": "6c773727f07b871b136a51afbf4aaa5bacb69be6b87040421d24cff522f58764",
+      "in_list_offsets.bin": "fd42de564b8366bdac4cd5230669dd2a39f77f4d4bc45ad2a9e8f114f7625120",
+      "in_list_sizes.bin": "a66b5c595cf00ec71c6a0ea0147569e153406abff3c0913c345a09e0056a54fe",
+      "in_queries.bin": "0e4de1758df3ca3e6322433592cab99321adaa3a8a54f4cfe9424a42e4e93188",
+      "params.txt": "11c9052faee63b0d97757cf055c15b1992986cad340bc71afb83a7dcfe9e00ec"
+    }
+  },
+  {
+    "case": "03_cuvs_cagra",
+    "variant": "graph_search",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/03_cuvs_cagra/ubench/20261014T055052Z_memory_resident_20261014_port_r1/bundle_graph_search",
+    "meta": {
+      "params": {
+        "workload": "graph_search",
+        "n_rows": 4096,
+        "dim": 64,
+        "degree": 32,
+        "n_queries": 32,
+        "k": 10,
+        "itopk": 64,
+        "n_seeds": 32,
+        "max_iterations": 256,
+        "salt": 20261001,
+        "variant": "graph_search",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "storage.graph.offset": 1048576,
+        "storage.graph.count": 131072,
+        "image_bytes": 1572864
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        },
+        "graph": {
+          "offset": 1048576,
+          "count": 131072,
+          "dtype": "uint32",
+          "bytes": 524288
+        }
+      },
+      "image_sha256": "1236593fed56456ff62ae5e02329a9689a7975e99bafec63483fbb0b89948b83",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "a3e65b438350eca7565196729e1fa104e5bb125d41d7a25858508dbcfa5509e2",
+      "expected.npz": "759ae8832b53afa01f329b4bb828ade751239c145388b4e5714571c8d9d7af97",
+      "image.bin": "1236593fed56456ff62ae5e02329a9689a7975e99bafec63483fbb0b89948b83",
+      "in_queries.bin": "0e4de1758df3ca3e6322433592cab99321adaa3a8a54f4cfe9424a42e4e93188",
+      "params.txt": "f2f0dfefad34d855ef642a42939f9a19f64dc626a7dd40ede0aca77279f1b3a4"
+    }
+  },
+  {
+    "case": "04_cudf_filter_gather",
+    "variant": "filter_gather",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/04_cudf_filter_gather/ubench/20261014T055059Z_memory_resident_20261014_port_r1/bundle_filter_gather",
+    "meta": {
+      "params": {
+        "workload": "filter_gather",
+        "n_rows": 65536,
+        "n_cols": 4,
+        "threshold": 10,
+        "variant": "filter_gather",
+        "storage.payload.offset": 0,
+        "storage.payload.count": 262144,
+        "image_bytes": 2097152
+      },
+      "layout": {
+        "payload": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "int64",
+          "bytes": 2097152
+        }
+      },
+      "image_sha256": "4c31619e0f88ee9d386c5448ac8d3cd253714390ae948990c1e4db0cbb388eac",
+      "inputs": {
+        "predicate": {
+          "dtype": "int32",
+          "shape": [
+            65536
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "78f06a7d522cdd0d536d2fd94e81643500d32b768b3f4924ace2e22056b4f001",
+      "expected.npz": "6e7a440f5822e1bde97c1086d477e1313381ed0f506cabfb1f565b08f7af6c13",
+      "image.bin": "4c31619e0f88ee9d386c5448ac8d3cd253714390ae948990c1e4db0cbb388eac",
+      "in_predicate.bin": "d097515cbfcee27dfbdb288dd2fdd1e86d2bc66715dcc8428bdc5201d4685608",
+      "params.txt": "aabe5dbadf20c2d701f77b706b23873a824040f2b0a293c1b9bb913a00c6e90a"
+    }
+  },
+  {
+    "case": "05_cudf_join_gather",
+    "variant": "join_gather",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/05_cudf_join_gather/ubench/20261014T055105Z_memory_resident_20261014_port_r1/bundle_join_gather",
+    "meta": {
+      "params": {
+        "workload": "join_gather",
+        "n_fact": 65536,
+        "n_dim": 4096,
+        "n_cols": 4,
+        "variant": "join_gather",
+        "storage.fact_keys.offset": 0,
+        "storage.fact_keys.count": 65536,
+        "storage.payload.offset": 524288,
+        "storage.payload.count": 262144,
+        "image_bytes": 2621440
+      },
+      "layout": {
+        "fact_keys": {
+          "offset": 0,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        },
+        "payload": {
+          "offset": 524288,
+          "count": 262144,
+          "dtype": "int64",
+          "bytes": 2097152
+        }
+      },
+      "image_sha256": "0db9c13cb378138274884efc00199d6397e3fbbce6d44d69306e381c339adc09",
+      "inputs": {
+        "dim_keys": {
+          "dtype": "int64",
+          "shape": [
+            4096
+          ]
+        },
+        "dim_values": {
+          "dtype": "int64",
+          "shape": [
+            4096
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "4cadd03ced501cdf8c23b722cee8dabb223b2420cc33dce44bf85d40e47c4eb9",
+      "expected.npz": "d819179636760e7f54d9d9b667958ed425bfc65563ad3245d9377a1d8c1c119c",
+      "image.bin": "0db9c13cb378138274884efc00199d6397e3fbbce6d44d69306e381c339adc09",
+      "in_dim_keys.bin": "b83e23eb1db808bf694ae4894d62b50c9840bcd869ba7ac2456f40ddf0530bf3",
+      "in_dim_values.bin": "f307b0b8198ce7d8c4660d657bbf8c9d702fa7ce73a2be0fe9389f65150e9e3d",
+      "params.txt": "86f2efa08c9e24970b2f37bedba6b56785e27532e512b4b865d6e459a75e1629"
+    }
+  },
+  {
+    "case": "06_cugraph_sample_gather",
+    "variant": "online",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/06_cugraph_sample_gather/ubench/20261014T055112Z_memory_resident_20261014_port_r1/bundle_online",
+    "meta": {
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 34,
+        "n_edges": 156,
+        "feat_dim": 64,
+        "n_seeds": 4,
+        "fanouts": "4,2",
+        "salt": 20261001,
+        "sample_mode": "online",
+        "variant": "online",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 156,
+        "storage.features.offset": 65536,
+        "storage.features.count": 2176,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 156,
+          "dtype": "int64",
+          "bytes": 1248
+        },
+        "features": {
+          "offset": 65536,
+          "count": 2176,
+          "dtype": "float32",
+          "bytes": 8704
+        }
+      },
+      "image_sha256": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            35
+          ]
+        },
+        "seeds": {
+          "dtype": "int64",
+          "shape": [
+            4
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "b0cfa0691a5e74df35d7370d06302198bcb25ad854d151f32751ccec63a0ff90",
+      "expected.npz": "e0c0d70af833d8f93f2725ef97e10d792bce0249a69020d3cae897b337b5538e",
+      "image.bin": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501",
+      "in_offsets.bin": "e6cbe5c770330c3d7b80a3953233f5f26e2e91fe7ce9a6482aa4085d9e69011a",
+      "in_seeds.bin": "a1e03200f1f82ad2c1cec8795c271aaecf98f5aa2d151d2229ec5fa0c177cf77",
+      "params.txt": "942aa4caca0e6db5b2c423241a63f75b9fba25f1f82ace89a8e3632cd59dda7c"
+    }
+  },
+  {
+    "case": "06_cugraph_sample_gather",
+    "variant": "replay",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/06_cugraph_sample_gather/ubench/20261014T055112Z_memory_resident_20261014_port_r1/bundle_replay",
+    "meta": {
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 34,
+        "n_edges": 156,
+        "feat_dim": 64,
+        "n_seeds": 4,
+        "fanouts": "4,2",
+        "salt": 20261001,
+        "sample_mode": "replay",
+        "n_replay": 22,
+        "variant": "replay",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 156,
+        "storage.features.offset": 65536,
+        "storage.features.count": 2176,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 156,
+          "dtype": "int64",
+          "bytes": 1248
+        },
+        "features": {
+          "offset": 65536,
+          "count": 2176,
+          "dtype": "float32",
+          "bytes": 8704
+        }
+      },
+      "image_sha256": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            35
+          ]
+        },
+        "seeds": {
+          "dtype": "int64",
+          "shape": [
+            4
+          ]
+        },
+        "replay_nodes": {
+          "dtype": "int64",
+          "shape": [
+            22
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "ef39ceaef568dcc9233945819a9e3449c73c339966b06a5c12e58d3b2e8dd3fa",
+      "expected.npz": "61cb6dd1a2af4c95f42c94f4850cdc294a789d77272a7aa9dc9e61828007101d",
+      "image.bin": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501",
+      "in_offsets.bin": "e6cbe5c770330c3d7b80a3953233f5f26e2e91fe7ce9a6482aa4085d9e69011a",
+      "in_replay_nodes.bin": "243004445ebbf98b9efcfc764b48c14bcd70952be30f66947f595aa44d8f9855",
+      "in_seeds.bin": "a1e03200f1f82ad2c1cec8795c271aaecf98f5aa2d151d2229ec5fa0c177cf77",
+      "params.txt": "da16d6615bbaff14367a0c112ce9197981e4b1d558b44163edfa233906e5ffa1"
+    }
+  },
+  {
+    "case": "07_nvcomp_decompress",
+    "variant": "fixture",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/07_nvcomp_decompress/ubench/20261014T055122Z_memory_resident_20261014_port_r1/bundle_fixture",
+    "meta": {
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 16,
+        "variant": "fixture",
+        "storage.blob.offset": 0,
+        "storage.blob.count": 1056,
+        "image_bytes": 65536
+      },
+      "layout": {
+        "blob": {
+          "offset": 0,
+          "count": 1056,
+          "dtype": "uint64",
+          "bytes": 8448
+        }
+      },
+      "image_sha256": "6879c44bea3a3115c5563c9461e86ed4f0458599011cd86d70dcb2f133c48149",
+      "inputs": {
+        "comp_offsets": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "comp_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "raw_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "ccbed6f68f6f8921271a77a47d3be2bc1e6653d20b3aee0da819266a6eec4bc2",
+      "expected.npz": "f59d2c42fc27d51fb2d5b1bbce588b8b4238590d35b5f5fe2f2e8af5fa6f8fcb",
+      "image.bin": "6879c44bea3a3115c5563c9461e86ed4f0458599011cd86d70dcb2f133c48149",
+      "in_comp_offsets.bin": "f29be5d398a41cdbd79ae772a2312621df7a30190622c040ade4acaf46f64ab4",
+      "in_comp_sizes.bin": "4fe2a645fbc89a3c77294773c402143e9205e3ff9c2e6fe1962e594743b2c631",
+      "in_raw_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "params.txt": "7bf7a3c6e19600b1256da3845614590320675fa69901aa253be0b6ed2962a354"
+    }
+  },
+  {
+    "case": "07_nvcomp_decompress",
+    "variant": "text",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/07_nvcomp_decompress/ubench/20261014T055122Z_memory_resident_20261014_port_r1/bundle_text",
+    "meta": {
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 16,
+        "variant": "text",
+        "storage.blob.offset": 0,
+        "storage.blob.count": 45886,
+        "image_bytes": 393216
+      },
+      "layout": {
+        "blob": {
+          "offset": 0,
+          "count": 45886,
+          "dtype": "uint64",
+          "bytes": 367088
+        }
+      },
+      "image_sha256": "a11591ce8f272a39e8d428d20e8db03a4b5fafbf10af8c497bf9b4ec0e5ca6f0",
+      "inputs": {
+        "comp_offsets": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "comp_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "raw_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "e730b5770f2c652dd566117776a57398a1e47cf15912f4c3ef6b87d952f582f7",
+      "expected.npz": "988f7526fad78aae4ebdbb6defc54ca268f6a459019e955771d946d60da6a6c6",
+      "image.bin": "a11591ce8f272a39e8d428d20e8db03a4b5fafbf10af8c497bf9b4ec0e5ca6f0",
+      "in_comp_offsets.bin": "6bec7d3f164ba959a1ba7c380c6dc2228a118703c5bf9de2f2ccd71e11cd5c12",
+      "in_comp_sizes.bin": "b24c01e5fcc10fa9d4a0d6b159398f86d0e86231b4bd175fa040eefc1a80f00b",
+      "in_raw_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "params.txt": "6550aaf0bf9a2b303831449376422ce0f3a36c1b61b8bfceb93f582939959064"
+    }
+  },
+  {
+    "case": "08_cuvs_bruteforce_knn",
+    "variant": "knn",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/08_cuvs_bruteforce_knn/ubench/20261014T055134Z_memory_resident_20261014_port_r1/bundle_knn",
+    "meta": {
+      "params": {
+        "workload": "knn",
+        "n_rows": 4096,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "variant": "knn",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "ce43cc8e3574cb4b445679ed43c96ad2da28f1cb776ef0826676351d3e3bc4d6",
+      "expected.npz": "5378c2bd7dacfe94dd456547c60f2ea460f0190822b066963585f52713ef160c",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "in_queries.bin": "0e4de1758df3ca3e6322433592cab99321adaa3a8a54f4cfe9424a42e4e93188",
+      "params.txt": "6648102275f03339c1eaf1e1ee9baf7f07be0f9c5269c93a1c93562cd3e28f8a"
+    }
+  },
+  {
+    "case": "09_cudf_groupby_agg",
+    "variant": "groupby",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/09_cudf_groupby_agg/ubench/20261014T055141Z_memory_resident_20261014_port_r1/bundle_groupby",
+    "meta": {
+      "params": {
+        "workload": "groupby",
+        "n_rows": 65536,
+        "variant": "groupby",
+        "storage.keys.offset": 0,
+        "storage.keys.count": 65536,
+        "storage.values.offset": 524288,
+        "storage.values.count": 65536,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "keys": {
+          "offset": 0,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        },
+        "values": {
+          "offset": 524288,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        }
+      },
+      "image_sha256": "3641a4b79a676da1dd93bedf53ac6f6da126a093ff4c4c0f9c6bfdfc27a7e9cc",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "ed2e9631561ab11ecf2e91cdbe1cc3b1c7c01c874f7dcdef5b2bb6e9567e10b5",
+      "expected.npz": "984ed67800be5c2db03feb96755679c3986a1af1d58edf6224edd99f5c4d6b07",
+      "image.bin": "3641a4b79a676da1dd93bedf53ac6f6da126a093ff4c4c0f9c6bfdfc27a7e9cc",
+      "params.txt": "01b7bfd8be8ae6786f64aca1229cc363f343b76800ae150c74da1f87edb9478a"
+    }
+  },
+  {
+    "case": "10_cuml_kmeans_assign",
+    "variant": "kmeans_assign",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/10_cuml_kmeans_assign/ubench/20261014T055147Z_memory_resident_20261014_port_r1/bundle_kmeans_assign",
+    "meta": {
+      "params": {
+        "workload": "kmeans_assign",
+        "n_rows": 4096,
+        "dim": 64,
+        "n_clusters": 32,
+        "variant": "kmeans_assign",
+        "storage.features.offset": 0,
+        "storage.features.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "features": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {
+        "centroids": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "9c48ed9ff1c56bd9b9205d4f102491ea145d5f6199b33d8916243668ae9bb358",
+      "expected.npz": "a0c6b48646614cae73e5bf41ae19048fc32aea23272708bc0471e98a753aadcf",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "in_centroids.bin": "d1af2fadba04a1e68fc38bf6dd6641195e0eb7c629b1117be3e4eb3ddf42bc28",
+      "params.txt": "c5fe7515189c520ca28f3f6b2d8e08920746d39af24edc6cd637f45654e5b038"
+    }
+  },
+  {
+    "case": "11_faiss_ivfpq",
+    "variant": "ivf_pq",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/11_faiss_ivfpq/ubench/20261014T055156Z_memory_resident_20261014_port_r1/bundle_ivf_pq",
+    "meta": {
+      "params": {
+        "workload": "ivf_pq",
+        "n_lists": 64,
+        "n_probes": 8,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "m": 8,
+        "buffer_stride": 790,
+        "variant": "ivf_pq",
+        "storage.codes.offset": 0,
+        "storage.codes.count": 4096,
+        "storage.ids.offset": 65536,
+        "storage.ids.count": 4096,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "codes": {
+          "offset": 0,
+          "count": 4096,
+          "dtype": "uint64",
+          "bytes": 32768
+        },
+        "ids": {
+          "offset": 65536,
+          "count": 4096,
+          "dtype": "int64",
+          "bytes": 32768
+        }
+      },
+      "image_sha256": "e49a6d17c0c0edbcc512116d670cd601fed92c2fa9f958089cf6288d26fe65cb",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            32,
+            64
+          ]
+        },
+        "centroids": {
+          "dtype": "float32",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "pq_centroids": {
+          "dtype": "float32",
+          "shape": [
+            8,
+            256,
+            8
+          ]
+        },
+        "list_offsets": {
+          "dtype": "int64",
+          "shape": [
+            65
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "06e64fb0a0ffe912442ec9708edde7b2684b1d39060001c2ec78f3e624528179",
+      "expected.npz": "1d5adb549c1d38aa3bac0244914dcd389f10d55ce2a494448b2fa7b51d783f3a",
+      "image.bin": "e49a6d17c0c0edbcc512116d670cd601fed92c2fa9f958089cf6288d26fe65cb",
+      "in_centroids.bin": "1c9fa9d37e84fe2d042c09c81f7d3e6a42ce545cfebe9025732b487234ec9107",
+      "in_list_offsets.bin": "efe0e231429fa94abb97e81701997151651f5380fbccfcbf4cc4b304a9f26e36",
+      "in_pq_centroids.bin": "121b31f346cf0bae838a86f6fccc5cc392437dc058b14edfa90f9f35911a832d",
+      "in_queries.bin": "0e4de1758df3ca3e6322433592cab99321adaa3a8a54f4cfe9424a42e4e93188",
+      "params.txt": "41f703fed4a26a62d7d327741d4862ce5f5d3f20dd2a51f1205f42b4e38f6ef9"
+    }
+  },
+  {
+    "case": "12_cudf_sort",
+    "variant": "sort_gather",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/12_cudf_sort/ubench/20261014T055202Z_memory_resident_20261014_port_r1/bundle_sort_gather",
+    "meta": {
+      "params": {
+        "workload": "sort_gather",
+        "n_rows": 65536,
+        "n_cols": 4,
+        "key_bits": 13,
+        "variant": "sort_gather",
+        "storage.keys.offset": 0,
+        "storage.keys.count": 65536,
+        "storage.payload.offset": 524288,
+        "storage.payload.count": 262144,
+        "image_bytes": 2621440
+      },
+      "layout": {
+        "keys": {
+          "offset": 0,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        },
+        "payload": {
+          "offset": 524288,
+          "count": 262144,
+          "dtype": "int64",
+          "bytes": 2097152
+        }
+      },
+      "image_sha256": "0db9c13cb378138274884efc00199d6397e3fbbce6d44d69306e381c339adc09",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "d4e795515a2457b813d8b5ba0a57cd9ce2b2bd8126d51df1d1957bc87ea3c094",
+      "expected.npz": "c3b142dfb697cabd4893b032ebc2653b8ca0c4146a12f16364e22e405285c8e6",
+      "image.bin": "0db9c13cb378138274884efc00199d6397e3fbbce6d44d69306e381c339adc09",
+      "params.txt": "4b559ceb4a358b1987690e8e3b5117131989d64051f01efa8568f1b66ad4b732"
+    }
+  },
+  {
+    "case": "13_cudf_strings",
+    "variant": "strings_match",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/13_cudf_strings/ubench/20261014T055209Z_memory_resident_20261014_port_r1/bundle_strings_match",
+    "meta": {
+      "params": {
+        "workload": "strings_match",
+        "n_rows": 4096,
+        "contains_len": 4,
+        "find_len": 2,
+        "variant": "strings_match",
+        "storage.chars.offset": 0,
+        "storage.chars.count": 20414,
+        "image_bytes": 196608
+      },
+      "layout": {
+        "chars": {
+          "offset": 0,
+          "count": 20414,
+          "dtype": "uint64",
+          "bytes": 163312
+        }
+      },
+      "image_sha256": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            4097
+          ]
+        },
+        "contains_pattern": {
+          "dtype": "uint8",
+          "shape": [
+            4
+          ]
+        },
+        "find_pattern": {
+          "dtype": "uint8",
+          "shape": [
+            2
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "c4d7c72b6b48c25d7909d0b882887fa851c2b9fb9e7d03fcd4362c76a41b302f",
+      "expected.npz": "695a8096a0c566caf1ea93bac54f5beb5c1fc04c7464d04d7df9d6b74c7fd6a9",
+      "image.bin": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa",
+      "in_contains_pattern.bin": "97b05a77256e81496022fde0027b745f0613bf696f3dd45f3d7cb3e175fbf1b8",
+      "in_find_pattern.bin": "71546855d6279ef70d20909b292c42c2dcb02cd06bde01485da52d13e304ebf4",
+      "in_offsets.bin": "e6fa1de79e5e7549c58ae06f31d01e652d36cf171c562de2d414617f22f3f093",
+      "params.txt": "24944927b801a3eea1486239366d6e3ef060ac659e5f93aa9652c7ba73cd531e"
+    }
+  },
+  {
+    "case": "14_cudf_csv_decode",
+    "variant": "csv_decode",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/14_cudf_csv_decode/ubench/20261014T055215Z_memory_resident_20261014_port_r1/bundle_csv_decode",
+    "meta": {
+      "params": {
+        "workload": "csv_decode",
+        "n_bytes": 89213,
+        "header_bytes": 13,
+        "n_cols": 4,
+        "max_rows": 4097,
+        "variant": "csv_decode",
+        "storage.csv.offset": 0,
+        "storage.csv.count": 11152,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "csv": {
+          "offset": 0,
+          "count": 11152,
+          "dtype": "uint64",
+          "bytes": 89216
+        }
+      },
+      "image_sha256": "c4817ffa74ae836b1642e6cb54a9dd6fbdfa9a99f2c6dd4e71a8568116be6544",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "725a39f352b620491055a051d9454b73e8e86bb2062f283dc8ecd90dbfda243b",
+      "expected.npz": "f9a57221dad2ae6a23db02395374c2c46db9bcb53f9a221e81fd603a160658b0",
+      "image.bin": "c4817ffa74ae836b1642e6cb54a9dd6fbdfa9a99f2c6dd4e71a8568116be6544",
+      "params.txt": "1298498dae1866db48e8f2bd12cde9cabd67d56fe27701e4f50598c1c57c24c5"
+    }
+  },
+  {
+    "case": "15_cugraph_bfs",
+    "variant": "bfs",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/15_cugraph_bfs/ubench/20261014T055222Z_memory_resident_20261014_port_r1/bundle_bfs",
+    "meta": {
+      "params": {
+        "workload": "bfs",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "source": 0,
+        "variant": "bfs",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "cff38ece7f747dab52d70ec4755bffbf0adbeb7847031da191a8944d6fc5d6ff",
+      "expected.npz": "1577c9a801b5f7ff3f217c2a2f5fd48d120c67af7f02a4abafb5fc19c66c469a",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "params.txt": "c0020c18ee6894549fcdbd2a28596511a231de8ad774516beb065f864c21e35e"
+    }
+  },
+  {
+    "case": "16_cugraph_pagerank_cc",
+    "variant": "pagerank",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/16_cugraph_pagerank_cc/ubench/20261014T055229Z_memory_resident_20261014_port_r1/bundle_pagerank",
+    "meta": {
+      "params": {
+        "workload": "pagerank",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "iterations": 100,
+        "alpha": "0.85",
+        "variant": "pagerank",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "b8b2563210cd5858f2f66256e5be81bc432d81ab4dca9fc4624e5faf4e777723",
+      "expected.npz": "3902129f0450d359957caa099798254673246173f2f5ae04ee1f00fe8a0400ed",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "params.txt": "bed7cb7b6fdc555bab501eb6e046a2f08e799c003c2d097c716e62723d60d0d3"
+    }
+  },
+  {
+    "case": "16_cugraph_pagerank_cc",
+    "variant": "components",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/16_cugraph_pagerank_cc/ubench/20261014T055229Z_memory_resident_20261014_port_r1/bundle_components",
+    "meta": {
+      "params": {
+        "workload": "components",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "variant": "components",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "d50753298aaa59eddd8ab2c4e8056e30011b35d417e232473c0e2a5ea83ede8f",
+      "expected.npz": "9a864b28bec3925f495ef363ca3ca38c3ca713707184c9f3f5fdf32a15356254",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "params.txt": "2045e1261bdfb474d3596c0c7f2f7e5f6b4d69daf2b54f842cacdba8c64325f7"
+    }
+  },
+  {
+    "case": "17_cugraph_louvain_modularity",
+    "variant": "louvain",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/17_cugraph_louvain_modularity/ubench/20261014T055242Z_memory_resident_20261014_port_r1/bundle_louvain",
+    "meta": {
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "n_parts": 7,
+        "variant": "louvain",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        },
+        "parts": {
+          "dtype": "int32",
+          "shape": [
+            986
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "84dabf4d2f5cdb985aca41f30da41be674491bc5b58d3af904d8cf1eddf4ed64",
+      "expected.npz": "b932b871c5a287152e96ebb5a8380aaa3fb6a9ac3208993f14e6d256e1708e12",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "in_parts.bin": "480eab8361884600833fc12e3a85fdccfe4f83310adebbb482c3f952f7d06fc1",
+      "params.txt": "7b3767b2db09306f41c2dc947d833134fc2dce6e3069425adb2c1b88894211ff"
+    }
+  },
+  {
+    "case": "17_cugraph_louvain_modularity",
+    "variant": "leiden",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/17_cugraph_louvain_modularity/ubench/20261014T055242Z_memory_resident_20261014_port_r1/bundle_leiden",
+    "meta": {
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "n_parts": 9,
+        "variant": "leiden",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        },
+        "parts": {
+          "dtype": "int32",
+          "shape": [
+            986
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "3773e0991bce1daa8589cfd4844ce68c4e1aea287d711502eabf67ee70224345",
+      "expected.npz": "1723f1464d7b2bd0a4fb92c91f393cb85dc63b742b84a8b18a91cc63c542748b",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "in_parts.bin": "ac594e0de2312b552337ac9833d75349160f86bcafa4eff66237dcf400d81bc4",
+      "params.txt": "9d90ad899916fd43bdd67c94fd5d809b7c0f5ecfe64baf55e64f73304ffde621"
+    }
+  },
+  {
+    "case": "17_cugraph_louvain_modularity",
+    "variant": "louvain_level0",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/17_cugraph_louvain_modularity/ubench/20261014T055242Z_memory_resident_20261014_port_r1/bundle_louvain_level0",
+    "meta": {
+      "params": {
+        "workload": "louvain_level0",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "threshold": "1e-07",
+        "min_gain": "0.05234322434077079",
+        "max_sweeps": 1000,
+        "variant": "louvain_level0",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "1cb68d7196a5bcc9e5b7592e326a339bd551bf13986d98a5c95f6706a4836a1c",
+      "expected.npz": "0b216db7cba5bd6c98ea84fdde48ce814f0a7f2e28db15adfa8da99ab28e0676",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "params.txt": "843a5ef44475952836388272193fb72a9cba978ad0b3e05db8abb188b01c8baa"
+    }
+  },
+  {
+    "case": "18_cuml_dbscan",
+    "variant": "dbscan",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/18_cuml_dbscan/ubench/20261014T055301Z_memory_resident_20261014_port_r1/bundle_dbscan",
+    "meta": {
+      "params": {
+        "workload": "dbscan",
+        "n_points": 1056,
+        "min_samples": 5,
+        "eps2": "0.25",
+        "max_adjacency": 83806,
+        "variant": "dbscan",
+        "storage.points.offset": 0,
+        "storage.points.count": 2112,
+        "image_bytes": 65536
+      },
+      "layout": {
+        "points": {
+          "offset": 0,
+          "count": 2112,
+          "dtype": "float32",
+          "bytes": 8448
+        }
+      },
+      "image_sha256": "c23a440ab9db0ea8afcbb4799b1e443a5fb619fddaf3ecbc958576e4cdd6340c",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "fe92a09294ba3739f2e171f47f1fc5e761147d84a30bc6b851b1eb2858a9a3e7",
+      "expected.npz": "1c9dad4e82386ff526c25d4cbb29bf8a52c9e9eb6ab4b5f26f6cc02ea95aa63b",
+      "image.bin": "c23a440ab9db0ea8afcbb4799b1e443a5fb619fddaf3ecbc958576e4cdd6340c",
+      "params.txt": "f14e061e51de028984ac79ecb1f980cf7d7161d6e64b580f212d381fe5f964d8"
+    }
+  },
+  {
+    "case": "19_cuml_pca_scaler",
+    "variant": "scaler",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/19_cuml_pca_scaler/ubench/20261014T055307Z_memory_resident_20261014_port_r1/bundle_scaler",
+    "meta": {
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 4096,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "scaler",
+        "variant": "scaler",
+        "storage.x.offset": 0,
+        "storage.x.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "x": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "e6ba75bc755c83083dece31998b15b9a8b15e0f43e9f9bfe2b13c93dc69cb9f2",
+      "expected.npz": "48afbc049f9fd93deddf5f978c9b5f92db3ab4ce8804f0cfb104e470ea9a8510",
+      "image.bin": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d",
+      "params.txt": "29e2d3c8aaf51f9447f8a7491f318bcea3907dde72b1310cb439622209454b94"
+    }
+  },
+  {
+    "case": "19_cuml_pca_scaler",
+    "variant": "pca",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/19_cuml_pca_scaler/ubench/20261014T055307Z_memory_resident_20261014_port_r1/bundle_pca",
+    "meta": {
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 4096,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "pca",
+        "variant": "pca",
+        "storage.x.offset": 0,
+        "storage.x.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "x": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "cb8a8222c7ddf92b429df56e7d11ffa9e3a0eab0a0fb37649340f394a3b839eb",
+      "expected.npz": "fca6964d05c5ac3e95dfd6d5a6809c129e24fa1d4a6b087b4b8b88891dd983e3",
+      "image.bin": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d",
+      "params.txt": "1f57387873b5a0906d35d3bdf73c0756d27b415970fa51495658e8dd7f095111"
+    }
+  },
+  {
+    "case": "20_cuml_umap_knn_graph",
+    "variant": "knn_graph",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/20_cuml_umap_knn_graph/ubench/20261014T055320Z_memory_resident_20261014_port_r1/bundle_knn_graph",
+    "meta": {
+      "params": {
+        "workload": "knn",
+        "n_rows": 512,
+        "dim": 64,
+        "n_queries": 512,
+        "k": 15,
+        "variant": "knn_graph",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 32768,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 32768,
+          "dtype": "float32",
+          "bytes": 131072
+        }
+      },
+      "image_sha256": "0a7710afac6c7b14dadc19d5c58f0ee6fe8ace463af308de3d8b0d6f9b1aad01",
+      "inputs": {
+        "queries": {
+          "dtype": "float32",
+          "shape": [
+            512,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "a37aa140ff6aeb31d3857cbe05c679d8cfc4658705a4ab43e2e5e8264c9fff00",
+      "expected.npz": "4f9c559ba1758813afb95f8a9b736911076182bd6769e758d503091ba8fd0a46",
+      "image.bin": "0a7710afac6c7b14dadc19d5c58f0ee6fe8ace463af308de3d8b0d6f9b1aad01",
+      "in_queries.bin": "0a7710afac6c7b14dadc19d5c58f0ee6fe8ace463af308de3d8b0d6f9b1aad01",
+      "params.txt": "84207728ba77d57c02db7485a1436a9610cf11b72d798c653a13335aaf65b37e"
+    }
+  },
+  {
+    "case": "21_cuspatial_pip_join",
+    "variant": "pip_join",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/21_cuspatial_pip_join/ubench/20261014T055329Z_memory_resident_20261014_port_r1/bundle_pip_join",
+    "meta": {
+      "params": {
+        "workload": "pip_join",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "max_pairs": 1974,
+        "variant": "pip_join",
+        "storage.ring_x.offset": 0,
+        "storage.ring_x.count": 219,
+        "storage.ring_y.offset": 65536,
+        "storage.ring_y.count": 219,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "ring_x": {
+          "offset": 0,
+          "count": 219,
+          "dtype": "float64",
+          "bytes": 1752
+        },
+        "ring_y": {
+          "offset": 65536,
+          "count": 219,
+          "dtype": "float64",
+          "bytes": 1752
+        }
+      },
+      "image_sha256": "fd4d7d95d2173ede8f704d7b312d396c4f8855ec0f106d2a1bb3f30bbbb198d0",
+      "inputs": {
+        "poly_offsets": {
+          "dtype": "int64",
+          "shape": [
+            25
+          ]
+        },
+        "bboxes": {
+          "dtype": "float64",
+          "shape": [
+            24,
+            4
+          ]
+        },
+        "points_x": {
+          "dtype": "float64",
+          "shape": [
+            8192
+          ]
+        },
+        "points_y": {
+          "dtype": "float64",
+          "shape": [
+            8192
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "5f6eba9075e548ff0f12d41eb0f67e75c7f3ebb5e3b40acc456b7a14d2db6f73",
+      "expected.npz": "3196c38ba24eb9dba59ca7fa96b6422048511c893d4404baf57663ba2dafaf3d",
+      "image.bin": "fd4d7d95d2173ede8f704d7b312d396c4f8855ec0f106d2a1bb3f30bbbb198d0",
+      "in_bboxes.bin": "6f1fd2cb7ee281144c805b75e547886d8358409aa02502e2c05044536fc09333",
+      "in_points_x.bin": "ac8b72341742e9cece45f7b6665225bc9c88aea738d3d4ad2aac2e3e2a8ff139",
+      "in_points_y.bin": "c628f3ce5f26f9e045f5aa0eec150c7f663979a99625a95c32013eb840dddd0b",
+      "in_poly_offsets.bin": "13f5477802620f4c69376c8f1da28586bd3e8cb230306d9ddabd83d376226896",
+      "params.txt": "9babfc85fbdadab9caa95d2b3dfe6f5db2c1c15ba4ccd04cf2bca54d220bc596"
+    }
+  },
+  {
+    "case": "21_cuspatial_pip_join",
+    "variant": "grid_join",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/21_cuspatial_pip_join/ubench/20261014T055329Z_memory_resident_20261014_port_r1/bundle_grid_join",
+    "meta": {
+      "params": {
+        "workload": "grid_join",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "n_items": 666,
+        "n_cells": 1024,
+        "ring_len": 219,
+        "max_pairs": 1974,
+        "variant": "grid_join",
+        "storage.sorted_x.offset": 0,
+        "storage.sorted_x.count": 8192,
+        "storage.sorted_y.offset": 65536,
+        "storage.sorted_y.count": 8192,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "sorted_x": {
+          "offset": 0,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        },
+        "sorted_y": {
+          "offset": 65536,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        }
+      },
+      "image_sha256": "7c8f5c2a859f1f8483eccd3519727d9d09bf5ce36f0060ae8d460d95db6cead7",
+      "inputs": {
+        "sorted_index": {
+          "dtype": "int64",
+          "shape": [
+            8192
+          ]
+        },
+        "cell_offsets": {
+          "dtype": "int64",
+          "shape": [
+            1025
+          ]
+        },
+        "items": {
+          "dtype": "int64",
+          "shape": [
+            1332
+          ]
+        },
+        "ring_x": {
+          "dtype": "float64",
+          "shape": [
+            219
+          ]
+        },
+        "ring_y": {
+          "dtype": "float64",
+          "shape": [
+            219
+          ]
+        },
+        "poly_offsets": {
+          "dtype": "int64",
+          "shape": [
+            25
+          ]
+        },
+        "bboxes": {
+          "dtype": "float64",
+          "shape": [
+            24,
+            4
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "cabbcdc8447743cdbd794c16eadaef14199cba9f7f6b72205689f5d5ef9b3c89",
+      "expected.npz": "3196c38ba24eb9dba59ca7fa96b6422048511c893d4404baf57663ba2dafaf3d",
+      "image.bin": "7c8f5c2a859f1f8483eccd3519727d9d09bf5ce36f0060ae8d460d95db6cead7",
+      "in_bboxes.bin": "6f1fd2cb7ee281144c805b75e547886d8358409aa02502e2c05044536fc09333",
+      "in_cell_offsets.bin": "c03b6641c250b19b0f95bcb44e08ec2fb7f1d5baa781c7a4e9703968be6e2827",
+      "in_items.bin": "30e4fae4eb3965c6445c08a1d186a7cb5a593d7d30d24a20b86424e7847ed3fa",
+      "in_poly_offsets.bin": "13f5477802620f4c69376c8f1da28586bd3e8cb230306d9ddabd83d376226896",
+      "in_ring_x.bin": "564ba6112797c284dd651a33130e3ca0c3c630f53d9e953c795f43598e64dd3c",
+      "in_ring_y.bin": "80e0081f4043a04bdca15977892b1c1451e435e3132d916fc1e349e7820733ba",
+      "in_sorted_index.bin": "e511c61914465e4868584d538818630bc8dde832ac4be37cf75f8a5d3176e3eb",
+      "params.txt": "2713b24196345c5ff975e4beeae8f236f2dd5a9094c49f03db70ba2a842a181c"
+    }
+  },
+  {
+    "case": "21_cuspatial_pip_join",
+    "variant": "grid_build",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/21_cuspatial_pip_join/ubench/20261014T055329Z_memory_resident_20261014_port_r1/bundle_grid_build",
+    "meta": {
+      "params": {
+        "workload": "grid_build",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "n_items": 666,
+        "n_cells": 1024,
+        "ring_len": 219,
+        "max_pairs": 1974,
+        "grid": 32,
+        "x0": "0.051011783731302884",
+        "y0": "0.010749057273384821",
+        "x1": "99.99509288846089",
+        "y1": "99.99749395084791",
+        "variant": "grid_build",
+        "storage.points_x.offset": 0,
+        "storage.points_x.count": 8192,
+        "storage.points_y.offset": 65536,
+        "storage.points_y.count": 8192,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "points_x": {
+          "offset": 0,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        },
+        "points_y": {
+          "offset": 65536,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        }
+      },
+      "image_sha256": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33",
+      "inputs": {
+        "items": {
+          "dtype": "int64",
+          "shape": [
+            1332
+          ]
+        },
+        "ring_x": {
+          "dtype": "float64",
+          "shape": [
+            219
+          ]
+        },
+        "ring_y": {
+          "dtype": "float64",
+          "shape": [
+            219
+          ]
+        },
+        "poly_offsets": {
+          "dtype": "int64",
+          "shape": [
+            25
+          ]
+        },
+        "bboxes": {
+          "dtype": "float64",
+          "shape": [
+            24,
+            4
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "e8d2efc85c4d3e64fe3de3d38e88b77cdb3c1b50447f692617ef36a0c08541a2",
+      "expected.npz": "27f0a56dc18a6ca3712babb20137f41dd56eca104ab2073f65b94f7798237a6c",
+      "image.bin": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33",
+      "in_bboxes.bin": "6f1fd2cb7ee281144c805b75e547886d8358409aa02502e2c05044536fc09333",
+      "in_items.bin": "30e4fae4eb3965c6445c08a1d186a7cb5a593d7d30d24a20b86424e7847ed3fa",
+      "in_poly_offsets.bin": "13f5477802620f4c69376c8f1da28586bd3e8cb230306d9ddabd83d376226896",
+      "in_ring_x.bin": "564ba6112797c284dd651a33130e3ca0c3c630f53d9e953c795f43598e64dd3c",
+      "in_ring_y.bin": "80e0081f4043a04bdca15977892b1c1451e435e3132d916fc1e349e7820733ba",
+      "params.txt": "7262aa615aeaa1f080671f4e239ef05115fbe305548bde1330c88eea80638e00"
+    }
+  },
+  {
+    "case": "22_dataframe_query",
+    "variant": "single",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/22_dataframe_query/ubench/20261014T055347Z_memory_resident_20261014_port_r1/bundle_single",
+    "meta": {
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 65536,
+        "partitions": 1,
+        "shipdate_cutoff": 2400,
+        "variant": "single",
+        "storage.lineitem.offset": 0,
+        "storage.lineitem.count": 458752,
+        "image_bytes": 3670016
+      },
+      "layout": {
+        "lineitem": {
+          "offset": 0,
+          "count": 458752,
+          "dtype": "int64",
+          "bytes": 3670016
+        }
+      },
+      "image_sha256": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "c476707858782a3ba6a0f475b809a9d4baa7354dd144f30e55e9305897eeb48b",
+      "expected.npz": "32f496457ad487de13a6e8120db58dfacf0d412aef02060fbc7c6b6cd276baa8",
+      "image.bin": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9",
+      "params.txt": "91d634c24c7aa0fc80bc5457205f5a645a694c874f9f1bb4b666c0037bbfc22e"
+    }
+  },
+  {
+    "case": "22_dataframe_query",
+    "variant": "partitioned",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/22_dataframe_query/ubench/20261014T055347Z_memory_resident_20261014_port_r1/bundle_partitioned",
+    "meta": {
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 65536,
+        "partitions": 8,
+        "shipdate_cutoff": 2400,
+        "variant": "partitioned",
+        "storage.lineitem.offset": 0,
+        "storage.lineitem.count": 458752,
+        "image_bytes": 3670016
+      },
+      "layout": {
+        "lineitem": {
+          "offset": 0,
+          "count": 458752,
+          "dtype": "int64",
+          "bytes": 3670016
+        }
+      },
+      "image_sha256": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "10f84021b43107bbb7bc766762d0e5783d4236fceebbc6543c1b9350b545d2d3",
+      "expected.npz": "32f496457ad487de13a6e8120db58dfacf0d412aef02060fbc7c6b6cd276baa8",
+      "image.bin": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9",
+      "params.txt": "34ef9ae2df0c812c9d2462e28f9b04bb6bea46d33788f3b663a645e739d26400"
+    }
+  },
+  {
+    "case": "23_nvcomp_codecs",
+    "variant": "snappy_decode",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/23_nvcomp_codecs/ubench/20261014T055359Z_memory_resident_20261014_port_r1/bundle_snappy_decode",
+    "meta": {
+      "params": {
+        "workload": "snappy",
+        "n_chunks": 16,
+        "variant": "snappy_decode",
+        "storage.blob.offset": 0,
+        "storage.blob.count": 41222,
+        "image_bytes": 393216
+      },
+      "layout": {
+        "blob": {
+          "offset": 0,
+          "count": 41222,
+          "dtype": "uint64",
+          "bytes": 329776
+        }
+      },
+      "image_sha256": "08a3d6586f08732094257b9268af591ba8d317b121524a460c6990a857754142",
+      "inputs": {
+        "comp_offsets": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "comp_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "raw_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "a431c1219a8ccef480064a4527b9096c648ea68925c78ff9df5e1126e19bf63e",
+      "expected.npz": "988f7526fad78aae4ebdbb6defc54ca268f6a459019e955771d946d60da6a6c6",
+      "image.bin": "08a3d6586f08732094257b9268af591ba8d317b121524a460c6990a857754142",
+      "in_comp_offsets.bin": "4297b168fc8d1365696f6b9d4e92c22a65090be7c37d7593f9f99150d27d4030",
+      "in_comp_sizes.bin": "4d50a3f051a8298add0fb0d960e819f7b8df885ef7cd907aee87583e0c50c454",
+      "in_raw_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "params.txt": "9f0810d369efb2e1e7961c7850c13fa7952555d58626aee0d5ded38451e86ed3"
+    }
+  },
+  {
+    "case": "23_nvcomp_codecs",
+    "variant": "lz4_encode",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/23_nvcomp_codecs/ubench/20261014T055359Z_memory_resident_20261014_port_r1/bundle_lz4_encode",
+    "meta": {
+      "params": {
+        "workload": "lz4_encode",
+        "n_chunks": 16,
+        "variant": "lz4_encode",
+        "storage.raw.offset": 0,
+        "storage.raw.count": 131072,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "raw": {
+          "offset": 0,
+          "count": 131072,
+          "dtype": "uint64",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "inputs": {
+        "raw_sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "bfd12eb5e8da32606537eef0946c0a00ee916ba5ee07bff29f8bd3f3bd4e9bd0",
+      "expected.npz": "d296c92d9aa950d6689680be1d5c2506db03cfbab6a055fafe224efb49253d22",
+      "image.bin": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "in_raw_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "params.txt": "b836ceeb26cbf4331c2537dfdd9d4e6de5e881624201a3f84f897db84dd48b3a"
+    }
+  },
+  {
+    "case": "24_dali_resize_normalize",
+    "variant": "resize_normalize",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/24_dali_resize_normalize/ubench/20261014T055412Z_memory_resident_20261014_port_r1/bundle_resize_normalize",
+    "meta": {
+      "params": {
+        "workload": "resize_normalize",
+        "n_images": 4,
+        "height": 128,
+        "width": 160,
+        "resize_h": 96,
+        "resize_w": 96,
+        "crop_h": 80,
+        "crop_w": 80,
+        "crop_y0": 8,
+        "crop_x0": 8,
+        "variant": "resize_normalize",
+        "storage.images.offset": 0,
+        "storage.images.count": 245760,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "images": {
+          "offset": 0,
+          "count": 245760,
+          "dtype": "uint8",
+          "bytes": 245760
+        }
+      },
+      "image_sha256": "4212217ea1d32924e8ab840f1f8da3ea93d7acae4e5d77e86c5289f9c97bea05",
+      "inputs": {
+        "inv_std": {
+          "dtype": "float32",
+          "shape": [
+            3
+          ]
+        },
+        "shift": {
+          "dtype": "float32",
+          "shape": [
+            3
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "345be5d68332bf86733de729a5c6c03281a2a2912448fd8b2b645e82c4f65a49",
+      "expected.npz": "1a551abbdb0616c2af0f9efc089138deb324000124f873e98306108dcf3cba37",
+      "image.bin": "4212217ea1d32924e8ab840f1f8da3ea93d7acae4e5d77e86c5289f9c97bea05",
+      "in_inv_std.bin": "8a6d4923235008a59657f45f3b3cf90bfbff8b5a1eab5c95f86e8d8619832484",
+      "in_shift.bin": "929e044d41d9db5e6c55234ae5ed1464641cf5138d3b492bedc2523df4c6b40d",
+      "params.txt": "63f34ce61dced120c198acad4daeffcf2658faf732a6b78ffb550b5bdd529d5d"
+    }
+  },
+  {
+    "case": "25_cuvs_ivf_build",
+    "variant": "ivf_build",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/25_cuvs_ivf_build/ubench/20261014T055420Z_memory_resident_20261014_port_r1/bundle_ivf_build",
+    "meta": {
+      "params": {
+        "workload": "ivf_build",
+        "n_rows": 4096,
+        "dim": 64,
+        "n_lists": 64,
+        "veclen": 4,
+        "group": 32,
+        "variant": "ivf_build",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {
+        "centers": {
+          "dtype": "float32",
+          "shape": [
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "7b0525138f060344d3c43920be89be4cc56b5ea0605b121dc12841b2bfed1db2",
+      "expected.npz": "07f7a25824759ae2e6eec1bb5b2548a5f35a4a8fd1fef9fb222de54da5e00809",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "in_centers.bin": "02341c2e6fc9837e13cb8113778143a0a30c9f324f52bd18cff2562f8fec24db",
+      "params.txt": "d1609910ed7de723bb2ccc2688db2b1946e6f143d439cd6e3d2da15c2a10d859"
+    }
+  },
+  {
+    "case": "26_cuvs_quantize",
+    "variant": "scalar",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/26_cuvs_quantize/ubench/20261014T055427Z_memory_resident_20261014_port_r1/bundle_scalar",
+    "meta": {
+      "params": {
+        "workload": "quantize",
+        "n_rows": 4096,
+        "dim": 64,
+        "mode": "scalar",
+        "qmin": "-2.57309627532959",
+        "qmax": "2.5733442306518555",
+        "scale": "49.54880945453979",
+        "offset": "-0.5061429455080884",
+        "fused": 1,
+        "variant": "scalar",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "d797fa186a0c1164870bd291d187a66dbe33ae02a2faa904a9bb60eeb488a805",
+      "expected.npz": "ae8f893505ab1c947dd78088c13c08a585f679197580fd14288a54cd8a164969",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "params.txt": "40243e3e8e85e753bb448b74d20a7943c12ef7c23a4590d43938c154079f86a3"
+    }
+  },
+  {
+    "case": "26_cuvs_quantize",
+    "variant": "binary",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/26_cuvs_quantize/ubench/20261014T055427Z_memory_resident_20261014_port_r1/bundle_binary",
+    "meta": {
+      "params": {
+        "workload": "quantize",
+        "n_rows": 4096,
+        "dim": 64,
+        "mode": "binary",
+        "variant": "binary",
+        "storage.vectors.offset": 0,
+        "storage.vectors.count": 262144,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "vectors": {
+          "offset": 0,
+          "count": 262144,
+          "dtype": "float32",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "inputs": {
+        "threshold": {
+          "dtype": "float32",
+          "shape": [
+            64
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "1e4f00056b3ec7043e3b4abf257e60beaf89cae40ec1ccf744e4d0b8e3b49d2e",
+      "expected.npz": "9099af4177384be504177599b0c386002191a1abe4ca3d1cfb6e97e38c2740ec",
+      "image.bin": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40",
+      "in_threshold.bin": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "params.txt": "ce1bc9ff944e72daccb2bbf344bcc3a65f54c082c0c192df05aa55ba319a7b77"
+    }
+  },
+  {
+    "case": "27_cudf_transform_rolling",
+    "variant": "transform",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/27_cudf_transform_rolling/ubench/20261014T055441Z_memory_resident_20261014_port_r1/bundle_transform",
+    "meta": {
+      "params": {
+        "workload": "column_transform",
+        "n_rows": 65536,
+        "variant": "transform",
+        "storage.price.offset": 0,
+        "storage.price.count": 65536,
+        "storage.discount.offset": 524288,
+        "storage.discount.count": 65536,
+        "storage.quantity.offset": 1048576,
+        "storage.quantity.count": 65536,
+        "storage.quantity_valid.offset": 1572864,
+        "storage.quantity_valid.count": 65536,
+        "storage.ship_ts.offset": 1638400,
+        "storage.ship_ts.count": 65536,
+        "image_bytes": 2162688
+      },
+      "layout": {
+        "price": {
+          "offset": 0,
+          "count": 65536,
+          "dtype": "float64",
+          "bytes": 524288
+        },
+        "discount": {
+          "offset": 524288,
+          "count": 65536,
+          "dtype": "float64",
+          "bytes": 524288
+        },
+        "quantity": {
+          "offset": 1048576,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        },
+        "quantity_valid": {
+          "offset": 1572864,
+          "count": 65536,
+          "dtype": "uint8",
+          "bytes": 65536
+        },
+        "ship_ts": {
+          "offset": 1638400,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        }
+      },
+      "image_sha256": "64cabdd81497ac4fc2f7d9446934f62a1623b36ab285dd9af497f4eada1731c9",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "a3026f5b1f4eef208304aa2054822bda60869c8c0298b86029c468f479657335",
+      "expected.npz": "4d8ea6e87ef8e9f68df5e7e83f4870b1005c7149fa96bfad893b540bfc07b85a",
+      "image.bin": "64cabdd81497ac4fc2f7d9446934f62a1623b36ab285dd9af497f4eada1731c9",
+      "params.txt": "09b510ee6c965ac45098e038761a0c0e75fdfa8277066353e9131e4a57a5fc5a"
+    }
+  },
+  {
+    "case": "27_cudf_transform_rolling",
+    "variant": "rolling",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/27_cudf_transform_rolling/ubench/20261014T055441Z_memory_resident_20261014_port_r1/bundle_rolling",
+    "meta": {
+      "params": {
+        "workload": "rolling",
+        "n_rows": 65536,
+        "window": 16,
+        "variant": "rolling",
+        "storage.amount.offset": 0,
+        "storage.amount.count": 65536,
+        "image_bytes": 524288
+      },
+      "layout": {
+        "amount": {
+          "offset": 0,
+          "count": 65536,
+          "dtype": "int64",
+          "bytes": 524288
+        }
+      },
+      "image_sha256": "712d4fd6e67740489aae3b2612c850a0489848084d7b07e5f6f4c2f1212fc6aa",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "97808e958ce9eaad71c3817e3b780dcf1be775297947e5020123367a8d3ae41d",
+      "expected.npz": "e88f4f50c90a0f7d0c3bcc5aa7489f2ac3f7bc950d78451d1532130f677fde26",
+      "image.bin": "712d4fd6e67740489aae3b2612c850a0489848084d7b07e5f6f4c2f1212fc6aa",
+      "params.txt": "e237fd91f9e51ce791c1cfdf68fac1e7ddb442162ce8fd0385f729c3e0790a0e"
+    }
+  },
+  {
+    "case": "28_cugraph_triangle_jaccard",
+    "variant": "triangles",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/28_cugraph_triangle_jaccard/ubench/20261014T055454Z_memory_resident_20261014_port_r1/bundle_triangles",
+    "meta": {
+      "params": {
+        "workload": "triangles",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "variant": "triangles",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "9ce18b0a339ba5afcb5eb49f5eba818f4c29a54d36d5dde121d4877f8227453c",
+      "expected.npz": "b91dd901cc36b8f040b07150cd5f183a93dc46837a64d4411d876f83aa53e033",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "params.txt": "f5d77c77c547d7bca08c7a3d4c67639137d47119582272985497d7f423a2238f"
+    }
+  },
+  {
+    "case": "28_cugraph_triangle_jaccard",
+    "variant": "jaccard",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/28_cugraph_triangle_jaccard/ubench/20261014T055454Z_memory_resident_20261014_port_r1/bundle_jaccard",
+    "meta": {
+      "params": {
+        "workload": "jaccard",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "n_pairs": 16064,
+        "variant": "jaccard",
+        "storage.indices.offset": 0,
+        "storage.indices.count": 32128,
+        "image_bytes": 262144
+      },
+      "layout": {
+        "indices": {
+          "offset": 0,
+          "count": 32128,
+          "dtype": "int64",
+          "bytes": 257024
+        }
+      },
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            987
+          ]
+        },
+        "pairs": {
+          "dtype": "int64",
+          "shape": [
+            32128
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "076aae0abb0f704b12d1aba5a2ae76f49c94af791e4aea76f260a0cd27122c49",
+      "expected.npz": "a980cb92f77018496929ed7d66fc364a42d37c4db57bc952d10b826e8c4d5190",
+      "image.bin": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676",
+      "in_offsets.bin": "2a4cbf3affc480f052b038980a69c137218326c0ae4dd09b03f114cbcd6a1687",
+      "in_pairs.bin": "bac4d386ccf3b6cc8553865f271b14ffc4127b186fee363e3e0f7e1cbe60c407",
+      "params.txt": "4a98b25afe9c3078792d6716753135e0a109d4be9f09f7130a587907b83ba154"
+    }
+  },
+  {
+    "case": "29_cuml_onehot_tfidf",
+    "variant": "onehot",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/29_cuml_onehot_tfidf/ubench/20261014T055509Z_memory_resident_20261014_port_r1/bundle_onehot",
+    "meta": {
+      "params": {
+        "workload": "onehot",
+        "n_rows": 65536,
+        "n_cols": 3,
+        "n_categories": 1057,
+        "variant": "onehot",
+        "storage.values.offset": 0,
+        "storage.values.count": 196608,
+        "image_bytes": 1572864
+      },
+      "layout": {
+        "values": {
+          "offset": 0,
+          "count": 196608,
+          "dtype": "int64",
+          "bytes": 1572864
+        }
+      },
+      "image_sha256": "25ce83784d3ef6c70815ffab6b7a24fa55a7d134c9cb34ba318a6bfa14be19ff",
+      "inputs": {
+        "categories": {
+          "dtype": "int64",
+          "shape": [
+            1057
+          ]
+        },
+        "cat_offsets": {
+          "dtype": "int64",
+          "shape": [
+            4
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "92c51b179f6df6fac6503b50c7760ee13538629b67a74ce54057d7e244c2137e",
+      "expected.npz": "dd8d3dc75c11c89bab358c568ce292faeb8f3f769a972b439f04d445e8ac7707",
+      "image.bin": "25ce83784d3ef6c70815ffab6b7a24fa55a7d134c9cb34ba318a6bfa14be19ff",
+      "in_cat_offsets.bin": "d0f106f041e1db13d0aab6f329729f1d6dd152fc05bb27e77b86e367cff05cee",
+      "in_categories.bin": "bcf17569a5d9b71fbc63458b9139b306e5b0c1f69a6d024692acdd31de5431e0",
+      "params.txt": "63e26502b5ff8bbf3dd6dd06511b78d32d5903b29f026c520efccc78debde3ef"
+    }
+  },
+  {
+    "case": "29_cuml_onehot_tfidf",
+    "variant": "tfidf",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/29_cuml_onehot_tfidf/ubench/20261014T055509Z_memory_resident_20261014_port_r1/bundle_tfidf",
+    "meta": {
+      "params": {
+        "workload": "tfidf",
+        "n_docs": 4096,
+        "n_terms": 1657,
+        "n_bytes": 163307,
+        "n_vchars": 14592,
+        "variant": "tfidf",
+        "storage.chars.offset": 0,
+        "storage.chars.count": 20414,
+        "image_bytes": 196608
+      },
+      "layout": {
+        "chars": {
+          "offset": 0,
+          "count": 20414,
+          "dtype": "uint64",
+          "bytes": 163312
+        }
+      },
+      "image_sha256": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa",
+      "inputs": {
+        "doc_offsets": {
+          "dtype": "int64",
+          "shape": [
+            4097
+          ]
+        },
+        "byte_class": {
+          "dtype": "uint8",
+          "shape": [
+            256
+          ]
+        },
+        "fold": {
+          "dtype": "uint8",
+          "shape": [
+            256
+          ]
+        },
+        "vocab_chars": {
+          "dtype": "uint8",
+          "shape": [
+            14592
+          ]
+        },
+        "vocab_offsets": {
+          "dtype": "int64",
+          "shape": [
+            1658
+          ]
+        },
+        "idf": {
+          "dtype": "float32",
+          "shape": [
+            1657
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "3399767d22adfe40b5e71afbd4a648b7850b9db82bf96239ab23a93734151297",
+      "expected.npz": "f55f24d81e5d8db392c53b89bd00583f4d346fda2529ca1678ec85eca7c8c079",
+      "image.bin": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa",
+      "in_byte_class.bin": "03bf66e5e1674b19f4660dad139f36cf7766c7fcb91a39f5d9f666e8444413a1",
+      "in_doc_offsets.bin": "e6fa1de79e5e7549c58ae06f31d01e652d36cf171c562de2d414617f22f3f093",
+      "in_fold.bin": "00c700f38385659ba060672f86d4a9a5376eadf9ed1cabb1c63290a0fdefe36a",
+      "in_idf.bin": "198690bacf0f277e953e0786c5a9d89a037a06d624e717ef43d98d2d453e8aa7",
+      "in_vocab_chars.bin": "895aeeb9a73634217437e450672dadac36e1e157f143eba6c648e914d6a4a530",
+      "in_vocab_offsets.bin": "7db62253e1ae37617e5b3d7d1f33faad3c236a47d08fff9a7461438a0def10f2",
+      "params.txt": "4b65b6935d643300360838a78f30e7fd794924e30bc4943ca70a37fd3046774b"
+    }
+  },
+  {
+    "case": "30_cuspatial_linestring_trajectory",
+    "variant": "nearest_linestring",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/30_cuspatial_linestring_trajectory/ubench/20261014T055522Z_memory_resident_20261014_port_r1/bundle_nearest_linestring",
+    "meta": {
+      "params": {
+        "workload": "nearest_linestring",
+        "n_points": 8192,
+        "n_linestrings": 64,
+        "n_ls_vertices": 576,
+        "variant": "nearest_linestring",
+        "storage.points_x.offset": 0,
+        "storage.points_x.count": 8192,
+        "storage.points_y.offset": 65536,
+        "storage.points_y.count": 8192,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "points_x": {
+          "offset": 0,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        },
+        "points_y": {
+          "offset": 65536,
+          "count": 8192,
+          "dtype": "float64",
+          "bytes": 65536
+        }
+      },
+      "image_sha256": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33",
+      "inputs": {
+        "ls_x": {
+          "dtype": "float64",
+          "shape": [
+            576
+          ]
+        },
+        "ls_y": {
+          "dtype": "float64",
+          "shape": [
+            576
+          ]
+        },
+        "ls_offsets": {
+          "dtype": "int64",
+          "shape": [
+            65
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "87891202392ad1b411554dda750d2d375bcb4072c63fdc43c7534a77a5b0fde1",
+      "expected.npz": "14d57f6baccf85c4500351081045f227d16e896130d46c8ded79cfcbd3521585",
+      "image.bin": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33",
+      "in_ls_offsets.bin": "95cf1722b0ed8dd78938e7501b3a138f5b07c7c909aa305861792cefb328305d",
+      "in_ls_x.bin": "ec63077717cfe7ebb7b2668017d08c8c6ea68d1867ad7b843f44683f2463b866",
+      "in_ls_y.bin": "7ece9e4655c35869c56210cbd1c00a19db5b5bcc9f3f1e88f403d2cafac93a62",
+      "params.txt": "9a0327e2860da9643320c6f7541579c667158c68c0dc17fd300a10fdd978a228"
+    }
+  },
+  {
+    "case": "30_cuspatial_linestring_trajectory",
+    "variant": "trajectory",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/30_cuspatial_linestring_trajectory/ubench/20261014T055522Z_memory_resident_20261014_port_r1/bundle_trajectory",
+    "meta": {
+      "params": {
+        "workload": "trajectory",
+        "n_points": 16384,
+        "n_objects": 64,
+        "t_min": 1790814008389,
+        "key_bits": 38,
+        "variant": "trajectory",
+        "storage.object_ids.offset": 0,
+        "storage.object_ids.count": 16384,
+        "storage.timestamps.offset": 131072,
+        "storage.timestamps.count": 16384,
+        "storage.xs.offset": 262144,
+        "storage.xs.count": 16384,
+        "storage.ys.offset": 393216,
+        "storage.ys.count": 16384,
+        "image_bytes": 524288
+      },
+      "layout": {
+        "object_ids": {
+          "offset": 0,
+          "count": 16384,
+          "dtype": "int64",
+          "bytes": 131072
+        },
+        "timestamps": {
+          "offset": 131072,
+          "count": 16384,
+          "dtype": "int64",
+          "bytes": 131072
+        },
+        "xs": {
+          "offset": 262144,
+          "count": 16384,
+          "dtype": "float64",
+          "bytes": 131072
+        },
+        "ys": {
+          "offset": 393216,
+          "count": 16384,
+          "dtype": "float64",
+          "bytes": 131072
+        }
+      },
+      "image_sha256": "c2d4ce413e147f6ba94b257d7fd3cf7589038bc0f24d9d36b239ce67c98755da",
+      "inputs": {}
+    },
+    "files": {
+      "bundle.json": "c93f3a463d8aee77507213260a094394a2f2de8736fef20c464c0576df0c2985",
+      "expected.npz": "28bc46d3c5e13503d3402de26020f5b21132ea9dc2a9e7adb2edfb6d2f337d1b",
+      "image.bin": "c2d4ce413e147f6ba94b257d7fd3cf7589038bc0f24d9d36b239ce67c98755da",
+      "params.txt": "70b6a4d733fa2fddb1e092f94f3cd54f0f6f4fdd209b5e40025095ff696abe63"
+    }
+  },
+  {
+    "case": "31_nvcomp_crc32",
+    "variant": "crc32",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/31_nvcomp_crc32/ubench/20261014T055533Z_memory_resident_20261014_port_r1/bundle_crc32",
+    "meta": {
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 16,
+        "poly": 3988292384,
+        "variant": "crc32",
+        "storage.blob.offset": 0,
+        "storage.blob.count": 131072,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "blob": {
+          "offset": 0,
+          "count": 131072,
+          "dtype": "uint64",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "table": {
+          "dtype": "uint32",
+          "shape": [
+            256
+          ]
+        },
+        "x2n": {
+          "dtype": "uint32",
+          "shape": [
+            32
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "f45afb4cdc414a6f416275de3193ea576f9eb5209839d9dff2ed23934baad8cc",
+      "expected.npz": "23a83712e7cd8b171f1e9cb203b86594ed8da098f63bc812ff28f5670ad47baa",
+      "image.bin": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "in_offsets.bin": "c97af57bbb6f56f0b8a92446d13dd4f948e64b24ad50c32cad630e0716f8b5f1",
+      "in_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "in_table.bin": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86",
+      "in_x2n.bin": "a7c747cdacf907124321fc602329434a696fd09c8c531112842c5ee03eb9e877",
+      "params.txt": "4e1be79308a4e97080287543e5ca972976ef1fdcd4876e0081ec8ccf7765746b"
+    }
+  },
+  {
+    "case": "31_nvcomp_crc32",
+    "variant": "crc32c",
+    "bundle": "/workspace/GPU-init-Storage-sim/benchmarks/results/31_nvcomp_crc32/ubench/20261014T055533Z_memory_resident_20261014_port_r1/bundle_crc32c",
+    "meta": {
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 16,
+        "poly": 2197175160,
+        "variant": "crc32c",
+        "storage.blob.offset": 0,
+        "storage.blob.count": 131072,
+        "image_bytes": 1048576
+      },
+      "layout": {
+        "blob": {
+          "offset": 0,
+          "count": 131072,
+          "dtype": "uint64",
+          "bytes": 1048576
+        }
+      },
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "inputs": {
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "sizes": {
+          "dtype": "int64",
+          "shape": [
+            16
+          ]
+        },
+        "table": {
+          "dtype": "uint32",
+          "shape": [
+            256
+          ]
+        },
+        "x2n": {
+          "dtype": "uint32",
+          "shape": [
+            32
+          ]
+        }
+      }
+    },
+    "files": {
+      "bundle.json": "7589299fa886ae8635fe16c30dc43fac8770a04e0297a90cd290299538c13e31",
+      "expected.npz": "53777b9262e6392d2b060c729d8acf2abc43223d7e1db4d27753c7e94754634e",
+      "image.bin": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "in_offsets.bin": "c97af57bbb6f56f0b8a92446d13dd4f948e64b24ad50c32cad630e0716f8b5f1",
+      "in_sizes.bin": "9c4b62527d6179ff00db87154a162095ca771dafbe3b02dba0d7145fb8f77134",
+      "in_table.bin": "80e69247cbc7e738ecdb10a5dcf3ef62bb27b3ab61c6ecf146b2c57ceffb212f",
+      "in_x2n.bin": "10f0dad059125663bf9a6fdb4e523fea99e25a96dbe9655a7449f824bda8fb47",
+      "params.txt": "4efd6b3e086003bd029b4707acd3bf5bca0be850989687abbd0ba9d1bc852f28"
+    }
+  }
+]

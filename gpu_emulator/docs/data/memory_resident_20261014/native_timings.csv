@@ -1,0 +1,72 @@
+case,timing,scope,scope_note,clock,process_repeats,warmup,samples_per_process,median_ms,run_min_ms,run_max_ms,r1_median_ms,r2_median_ms,r3_median_ms
+01_cuvs_refine,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.68858,0.66427,1.2835,1.2835,0.68858,0.66427
+02_cuvs_ivf_flat,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.29295,0.27943,0.50131,0.50131,0.29295,0.27943
+03_cuvs_cagra,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.94112,1.93846,2.26583,1.93846,1.94112,2.26583
+04_cudf_filter_gather,timing.predicate_and_filter,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.15562,0.13049,0.2122,0.2122,0.15562,0.13049
+04_cudf_filter_gather,timing.gather,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.06995,0.06082,0.09966,0.09966,0.06995,0.06082
+04_cudf_filter_gather,timing.fused_apply_boolean_mask,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.11198,0.09201,0.14844,0.14844,0.11198,0.09201
+04_cudf_filter_gather,timing.cudf_dataframe,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.09536,0.95263,1.65533,1.65533,1.09536,0.95263
+05_cudf_join_gather,timing.inner_join_maps,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.27831,0.25801,0.3234,0.27831,0.25801,0.3234
+05_cudf_join_gather,timing.gather,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.51666,0.37585,0.55339,0.51666,0.55339,0.37585
+05_cudf_join_gather,timing.cudf_merge,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,3.04629,2.25,3.58163,3.04629,2.25,3.58163
+06_cugraph_sample_gather,timing.sample,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,15.16625,13.73173,18.4804,15.16625,13.73173,18.4804
+06_cugraph_sample_gather,timing.feature_gather,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.04549,0.04544,0.05384,0.04549,0.05384,0.04544
+07_nvcomp_decompress,rows[compression_input.bin].timing.encode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.78277,0.77904,0.88882,0.88882,0.77904,0.78277
+07_nvcomp_decompress,rows[compression_input.bin].timing.decode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.55811,0.55345,0.70873,0.70873,0.55345,0.55811
+07_nvcomp_decompress,rows[compression_text.bin].timing.encode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,8.58674,8.56994,8.73261,8.58674,8.56994,8.73261
+07_nvcomp_decompress,rows[compression_text.bin].timing.decode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,4.20392,4.13957,4.25025,4.25025,4.20392,4.13957
+08_cuvs_bruteforce_knn,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.36847,0.2525,0.42449,0.36847,0.42449,0.2525
+09_cudf_groupby_agg,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,2.59532,2.568,5.36585,5.36585,2.59532,2.568
+10_cuml_kmeans_assign,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.39629,0.38852,0.40908,0.40908,0.39629,0.38852
+11_faiss_ivfpq,timing,gpu_index_host_queries,GPU index 상주; query H2D + search + 결과 D2H 포함,host_wall_synchronized,3,3,20,0.15625,0.14215,0.16256,0.16256,0.15625,0.14215
+12_cudf_sort,timing.stable_sorted_order,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.36988,0.33791,0.45157,0.45157,0.36988,0.33791
+12_cudf_sort,timing.gather,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.5024,0.45117,0.65975,0.65975,0.5024,0.45117
+12_cudf_sort,timing.cudf_sort_values,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,2.10629,2.08715,2.38055,2.08715,2.38055,2.10629
+13_cudf_strings,timing.str_contains,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.222,0.19913,0.31706,0.31706,0.222,0.19913
+13_cudf_strings,timing.str_find,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.23619,0.21008,0.33523,0.33523,0.23619,0.21008
+13_cudf_strings,timing.str_len,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.15392,0.13536,0.22311,0.22311,0.15392,0.13536
+14_cudf_csv_decode,timing.read_csv_file,host_file_page_cache,방금 쓴 CSV의 OS page-cache read + H2D + parse,host_wall_synchronized,3,3,20,1.21696,1.1712,1.34264,1.34264,1.21696,1.1712
+14_cudf_csv_decode,timing.read_csv_buffer,host_memory_input,host BytesIO CSV + H2D + GPU parse,host_wall_synchronized,3,3,20,0.86698,0.8637,0.89956,0.89956,0.8637,0.86698
+15_cugraph_bfs,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,4.82507,4.70602,4.83591,4.83591,4.82507,4.70602
+16_cugraph_pagerank_cc,timing.pagerank,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,4.95037,4.61593,4.9579,4.9579,4.95037,4.61593
+16_cugraph_pagerank_cc,timing.connected_components,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,11.91567,10.90657,12.0574,11.91567,12.0574,10.90657
+17_cugraph_louvain_modularity,timing.louvain,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,29.44099,28.45076,29.79662,29.44099,29.79662,28.45076
+17_cugraph_louvain_modularity,timing.leiden,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,45.73185,45.67102,46.22691,46.22691,45.67102,45.73185
+18_cuml_dbscan,timing,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.95616,0.93041,1.42799,1.42799,0.93041,0.95616
+19_cuml_pca_scaler,timing.scaler_fit,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,3.40016,2.15932,4.21867,4.21867,3.40016,2.15932
+19_cuml_pca_scaler,timing.scaler_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.14443,0.74137,1.46869,1.14443,0.74137,1.46869
+19_cuml_pca_scaler,timing.pca_fit,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,2.78801,1.7399,4.01484,4.01484,1.7399,2.78801
+20_cuml_umap_knn_graph,timing.knn_fit_kneighbors,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.52238,0.50687,0.63984,0.63984,0.52238,0.50687
+20_cuml_umap_knn_graph,timing.umap_fit_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,93.28871,92.06699,93.50251,93.50251,93.28871,92.06699
+21_cuspatial_pip_join,timing.point_in_polygon,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,31.82669,31.62736,32.767,31.62736,31.82669,32.767
+21_cuspatial_pip_join,timing.quadtree_build,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,7.48649,7.35877,7.89088,7.48649,7.89088,7.35877
+21_cuspatial_pip_join,timing.quadtree_join_query,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,10.49847,10.25882,10.50176,10.50176,10.49847,10.25882
+22_dataframe_query,timing.pandas_cpu,cpu_reference,CPU pandas 기준값; GPU 성능에 포함하지 않음,host_wall_synchronized,3,3,20,13.18531,12.69877,13.24434,13.18531,13.24434,12.69877
+22_dataframe_query,timing.polars_gpu,host_memory_input,host LazyFrame → GPU copy/IR/실행 → host 결과,host_wall_synchronized,3,3,20,61.48923,58.55416,62.35835,62.35835,61.48923,58.55416
+22_dataframe_query,timing.dask_cudf,gpu_resident_distributed_api,1 GPU worker에 persist; graph/scheduler/compute/결과 회수 포함,host_wall_synchronized,3,3,20,831.80194,821.78428,889.66441,821.78428,831.80194,889.66441
+22_dataframe_query,timing.spark_rapids,host_file_page_cache,Spark SQL planning + page-cache Parquet scan + GPU + collect,host_wall_collect,3,3,20,1870.55212,442.80157,2164.23503,442.80157,2164.23503,1870.55212
+23_nvcomp_codecs,rows[compression_text.bin].timing.snappy_encode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,7.13213,7.04733,7.16936,7.04733,7.13213,7.16936
+23_nvcomp_codecs,rows[compression_text.bin].timing.snappy_decode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.77614,0.76555,0.79919,0.77614,0.79919,0.76555
+23_nvcomp_codecs,rows[compression_text.bin].timing.lz4_encode,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,8.59974,8.57913,8.61183,8.57913,8.59974,8.61183
+24_dali_resize_normalize,timing,host_memory_input,DALI host external_source H2D + resize + normalize + pipeline 비용,host_wall_synchronized,3,3,20,0.69469,0.55713,0.88563,0.55713,0.69469,0.88563
+25_cuvs_ivf_build,timing.build,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,28.88034,27.20737,30.40916,30.40916,28.88034,27.20737
+25_cuvs_ivf_build,timing.train,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,28.20343,27.08159,29.15159,28.20343,27.08159,29.15159
+25_cuvs_ivf_build,timing.extend,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,2.5682,2.42163,2.74477,2.74477,2.5682,2.42163
+26_cuvs_quantize,timing.scalar_train,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.5821,0.54951,0.63406,0.54951,0.5821,0.63406
+26_cuvs_quantize,timing.scalar_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.06947,0.06769,0.07886,0.06947,0.06769,0.07886
+26_cuvs_quantize,timing.binary_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.07113,0.071,0.08264,0.07113,0.071,0.08264
+27_cudf_transform_rolling,timing.transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.74304,1.7325,3.06436,3.06436,1.7325,1.74304
+27_cudf_transform_rolling,timing.rolling_sum,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.59456,0.58428,0.69159,0.69159,0.58428,0.59456
+27_cudf_transform_rolling,timing.rolling_min,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.40287,1.39375,1.71166,1.71166,1.39375,1.40287
+27_cudf_transform_rolling,timing.rolling_max,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.40345,1.38603,1.73773,1.73773,1.38603,1.40345
+27_cudf_transform_rolling,timing.rolling_mean,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,1.31436,1.29686,1.5955,1.5955,1.29686,1.31436
+28_cugraph_triangle_jaccard,timing.triangle_count,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,6.53316,4.82535,8.39277,6.53316,8.39277,4.82535
+28_cugraph_triangle_jaccard,timing.jaccard,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,5.03658,4.84987,9.00761,9.00761,5.03658,4.84987
+29_cuml_onehot_tfidf,timing.onehot_fit_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,26.41885,26.27545,29.95704,26.41885,29.95704,26.27545
+29_cuml_onehot_tfidf,timing.tfidf_fit_transform,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,38.68221,38.5366,39.28293,38.5366,39.28293,38.68221
+30_cuspatial_linestring_trajectory,timing.quadtree_pipeline,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,37.74584,37.07659,38.20368,37.74584,37.07659,38.20368
+30_cuspatial_linestring_trajectory,timing.pairwise_brute_force,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,19.69537,19.65515,19.98187,19.98187,19.69537,19.65515
+30_cuspatial_linestring_trajectory,timing.derive_trajectories,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,6.53364,6.53268,6.53374,6.53364,6.53374,6.53268
+30_cuspatial_linestring_trajectory,timing.trajectory_distances_and_speeds,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,6.33266,6.31757,6.39042,6.31757,6.39042,6.33266
+31_nvcomp_crc32,timing.crc32,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.02967,0.02927,0.03346,0.02927,0.03346,0.02967
+31_nvcomp_crc32,timing.crc32c,gpu_resident_api,GPU 입력/구조 준비 후 framework API; Python/launch/allocation/sync 포함,host_wall_synchronized,3,3,20,0.02947,0.0294,0.03306,0.0294,0.03306,0.02947

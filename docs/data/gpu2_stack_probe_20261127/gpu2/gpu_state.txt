@@ -1,0 +1,9 @@
+# nvidia-smi -i 2, before and after the timing runs (2026-11-27 17:36-17:37 KST)
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 39
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 39
+compute apps before: [] after: []
+# before and after the Nsight Compute run (17:41-17:44 KST)
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 39
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 39

@@ -1,0 +1,13 @@
+{
+  "reference": "original stats-off array",
+  "kernels": 6,
+  "machine_code": {
+    "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+    "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+    "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+    "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+    "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+    "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+  },
+  "changed": []
+}

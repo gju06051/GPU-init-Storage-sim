@@ -1,0 +1,44 @@
+{
+  "parameters": {
+    "rows": 1042160640,
+    "storage_bytes": 28101987446,
+    "note": "capped at 27.2 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/14_cudf_csv_decode/expected_columns.npy": {
+      "bytes": 33349140608,
+      "sha256": "d8a0d6159d486d1abaa3aab6ca58a2a6ae9833621005b01230005f2bc0fb2f81"
+    },
+    "derived/14_cudf_csv_decode/csv_words.npy": {
+      "bytes": 28101987576,
+      "sha256": "1b2529fc77c035562206e81da4661f797676884e2c6dac3028f15a3f3e65eaf6"
+    },
+    "derived/14_cudf_csv_decode/export.lock.json": {
+      "bytes": 416,
+      "sha256": "196e10ebad2e7e5eec18f2b29415b5b9acd7a3a2babfe1002306b62c6d18597d"
+    }
+  },
+  "variants": {
+    "csv_decode": {
+      "storage_bytes": {
+        "csv": 28101987448
+      },
+      "storage_total": 28101987448,
+      "cache_ratio": 6.543,
+      "params": {
+        "workload": "csv_decode",
+        "n_bytes": 28101987446,
+        "header_bytes": 13,
+        "n_cols": 4,
+        "max_rows": 1042160641,
+        "variant": "csv_decode",
+        "tier": "xlarge"
+      },
+      "image_bytes": 28102033408,
+      "image_sha256": "b197c8a6fdd55ca63e583fba00c884c4dfe14d0c1a9589474d37a9ba502eaa0c",
+      "build_s": 64.1
+    }
+  },
+  "generate_s": 331.73,
+  "generate_wall_s": 406.9
+}

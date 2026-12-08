@@ -1,0 +1,59 @@
+{
+  "id": "faiss",
+  "title": "7. Faiss — 벡터 검색 비교",
+  "environment_profile": "faiss",
+  "source": "faiss",
+  "source_paths": [
+    "benchs",
+    "demos",
+    "faiss/gpu"
+  ],
+  "official_docs": "https://github.com/facebookresearch/faiss/wiki/Faiss-on-the-GPU",
+  "notes": "공식 pytorch channel faiss-gpu 1.14.1 (CUDA 12.6, Python 3.12, mkl 2024.2.2) 사용. 1.14.0은 libsvs-runtime 의존성 때문에 conda 해석 불가, 1.15.1 공식 binary는 Python3.12/CUDA13.2만 제공. 고정 source는 v1.14.0(binary보다 1 patch 낮음)과 1.15.1 reference. cuVS와 동일 vector·distance·k·recall로 비교하며 index build/transfer와 search 시간을 분리한다.",
+  "operators": [
+    {
+      "id": "faiss_01",
+      "operation": "GPU Flat search",
+      "process": "전체 vector 거리 계산과 top-k",
+      "use_case": "정확 검색 비교",
+      "access_pattern": "dense vector scan",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "GpuIndexFlatL2 recall@10 1.0; faiss-gpu 1.14.1 py3.12 사용(1.14.0은 conda 해석 불가)"
+    },
+    {
+      "id": "faiss_02",
+      "operation": "GPU IVF-Flat",
+      "process": "선택 inverted list 원본 vector 검색",
+      "use_case": "ANN 구현 비교",
+      "access_pattern": "list payload 읽기",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "GpuIndexIVFFlat nlist 64: CPU 동일 index와 일치, nprobe 64 recall 1.0(nprobe 8은 0.444)"
+    },
+    {
+      "id": "faiss_03",
+      "operation": "GPU IVF-PQ",
+      "process": "압축 vector code 기반 근사 검색",
+      "use_case": "압축 ANN 비교",
+      "access_pattern": "code 읽기 및 lookup",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "GpuIndexIVFPQ M8×8bit: CPU 동일 index와 일치; recall@10 0.228(nprobe 8)/0.341(64), 근사"
+    },
+    {
+      "id": "faiss_04",
+      "operation": "Index add / conversion / multi-GPU",
+      "process": "vector 추가·CPU/GPU index 변환·shard/replica",
+      "use_case": "검색 index 운영",
+      "access_pattern": "구축·전송·검색 단계를 분리",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "단일 GPU add·CPU↔GPU 변환만 검증(결과 bitwise 동일); multi-GPU shard/replica 미실행"
+    }
+  ]
+}

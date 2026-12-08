@@ -1,0 +1,3 @@
+name	suite	expected_class	workdir	command	main_reason
+gids_native_writeback_sector	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_native_writeback_probe 1	One modified 32B sector per page; typed store, flush, eviction and functional reload
+gids_native_writeback_line	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_native_writeback_probe 4	Four modified sectors per page; typed store, flush, eviction and functional reload

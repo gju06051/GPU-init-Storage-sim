@@ -1,0 +1,92 @@
+{
+  "parameters": {
+    "rows": 32537600,
+    "lists": 4096,
+    "probes": 32,
+    "queries": 256,
+    "padded_rows": 32599872,
+    "buffer_stride": 316832,
+    "storage_bytes": 8606366208,
+    "gpu_buffer_bytes": 973307904,
+    "note": null,
+    "lists_probed": 3536,
+    "list_fraction": 0.8633,
+    "rows_scanned": 64941400,
+    "scans_of_storage": 1.996,
+    "distinct_fraction": 0.8629
+  },
+  "files": {
+    "derived/02_cuvs_ivf_flat/ivf_list_indices.npy": {
+      "bytes": 260799104,
+      "sha256": "781825c7a30a4e1db1e6b52b67007ef848180bd9b7f15ff33dd808338dd2e9eb"
+    },
+    "derived/02_cuvs_ivf_flat/ivf_list_data.npy": {
+      "bytes": 8345567360,
+      "sha256": "312d700dcc662c6e2992d83e15efc69e03ec5127bb53acbdbdf440fa6b729c52"
+    },
+    "generated/02_cuvs_ivf_flat/queries.npy": {
+      "bytes": 65664,
+      "sha256": "36b5295289793e94201c3e4932d8e9d5f969555ebede42817a4a980753aaac6e"
+    },
+    "derived/02_cuvs_ivf_flat/ivf_centers.npy": {
+      "bytes": 1048704,
+      "sha256": "ef7cf0f0d473d8253c8a3f9f65e2525e59bb7f18de296e4cfcb77e35aeeca5cb"
+    },
+    "derived/02_cuvs_ivf_flat/ivf_list_offsets.npy": {
+      "bytes": 32904,
+      "sha256": "84a3612faa1699c0861841dec9782dd7cf911370635318b7e67dcc761c286320"
+    },
+    "derived/02_cuvs_ivf_flat/ivf_list_sizes.npy": {
+      "bytes": 16512,
+      "sha256": "ca5c36487fada749faadb60daf58276feb9d3b6b8bec96fdc3f4120831c30d37"
+    },
+    "derived/02_cuvs_ivf_flat/expected_ids.npy": {
+      "bytes": 20608,
+      "sha256": "820d5d573ea4653c8686c91ade8f7d83665538aaa29ef479e69315f9e842cc84"
+    },
+    "derived/02_cuvs_ivf_flat/expected_distances.npy": {
+      "bytes": 10368,
+      "sha256": "60c42ff01925b8993ab6d52924b06f6a9af393453b839e05ee514aded55ca500"
+    },
+    "derived/02_cuvs_ivf_flat/expected_probes.npy": {
+      "bytes": 32896,
+      "sha256": "98bb047b7da6e7bac60508a784ce36234859a6c5f8967094b9b10eda2ad13f4d"
+    },
+    "derived/02_cuvs_ivf_flat/export.lock.json": {
+      "bytes": 783,
+      "sha256": "16a87d3cc6e0730adc76e734763fdabcc2726d639bb73a0f885aebf28937e540"
+    },
+    "config/02_cuvs_ivf_flat.json": {
+      "bytes": 78,
+      "sha256": "adaa3a28434429e7eb153b52c7d2572316a1283b9874643a7ab8e3f3062dd047"
+    }
+  },
+  "variants": {
+    "ivf_flat": {
+      "storage_bytes": {
+        "list_data": 8345567232,
+        "list_indices": 260798976
+      },
+      "storage_total": 8606366208,
+      "cache_ratio": 2.0038,
+      "params": {
+        "workload": "ivf_flat",
+        "n_lists": 4096,
+        "n_probes": 32,
+        "dim": 64,
+        "n_queries": 256,
+        "k": 10,
+        "veclen": 4,
+        "padded_rows": 32599872,
+        "buffer_stride": 316832,
+        "variant": "ivf_flat",
+        "tier": "large"
+      },
+      "image_bytes": 8606449664,
+      "image_sha256": "7b059a4a5f3753c2e3cdc9f74c81c9968aa9dcfb246f5903bfb9c94567a9d051",
+      "build_s": 16.72
+    }
+  },
+  "generate_s": 32.84,
+  "generate_wall_s": 55.3
+}

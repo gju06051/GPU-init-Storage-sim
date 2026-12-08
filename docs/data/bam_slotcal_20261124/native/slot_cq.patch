@@ -1,0 +1,63 @@
+--- a/headers/page_cache.h
++++ b/headers/page_cache.h
+@@ -2095,17 +2095,26 @@
+     uint64_t pc_prev_head;
+ 
+     uint32_t cq_pos = cq_poll(&qp->cq, cid, &head, &head_);
++#ifdef GDIO_SLOT_CQ
++    if (n_blocks == 8) gd_times[gd_tid()].primary_poll_return = gd_tick();
++#endif
+ 
+     qp->cq.tail.fetch_add(1, simt::memory_order_acq_rel);
+     pc_prev_head = pc->q_head->load(simt::memory_order_relaxed);
+     pc_pos = pc->q_tail->fetch_add(1, simt::memory_order_acq_rel);
+ 
+     cq_dequeue(&qp->cq, cq_pos, &qp->sq, head, head_);
++#ifdef GDIO_SLOT_CQ
++    if (n_blocks == 8) gd_times[gd_tid()].primary_dequeue_return = gd_tick();
++#endif
+     //sq_dequeue(&qp->sq, sq_pos);
+ 
+ 
+     //enqueue_second(page_cache_d_t* pc, QueuePair* qp, const uint64_t starting_lba, nvm_cmd_t* cmd, const uint16_t cid, const uint64_t pc_pos, const uint64_t pc_prev_head)
+     enqueue_second(pc, qp, starting_lba, &cmd, cid, pc_pos, pc_prev_head);
++#ifdef GDIO_SLOT_CQ
++    if (n_blocks == 8) gd_times[gd_tid()].enqueue_second_return = gd_tick();
++#endif
+ 
+ 
+ 
+--- a/headers/slot_probe.h
++++ b/headers/slot_probe.h
+@@ -9,7 +9,12 @@
+ static __device__ GdSlotRow gd_slots[4096];
+ static __device__ __forceinline__ unsigned gd_tid() {return blockIdx.x * blockDim.x + threadIdx.x;}
+ #ifdef GDIO_SLOT_TIMES
+-struct GdSlotTimes {unsigned long long ref_add, slot_enter, slot_exit, valid, ref_sub;};
++struct GdSlotTimes {
++    unsigned long long ref_add, slot_enter, slot_exit, valid, ref_sub;
++#ifdef GDIO_SLOT_CQ
++    unsigned long long primary_poll_return, primary_dequeue_return, enqueue_second_return;
++#endif
++};
+ static __device__ GdSlotTimes gd_times[4096];
+ static __device__ __forceinline__ unsigned long long gd_tick() {
+     unsigned long long v;
+@@ -36,6 +41,16 @@
+         const auto& t=times[i];
+         if(t.ref_add)std::fprintf(f,"%d,%llu,%llu,%llu,%llu,%llu\n",i,t.ref_add,t.slot_enter,t.slot_exit,t.valid,t.ref_sub);
+     }
+-    std::fclose(f);delete[] times;
++    std::fclose(f);
++#ifdef GDIO_SLOT_CQ
++    f=std::fopen("slot_cq.csv","w");if(!f)std::abort();
++    std::fprintf(f,"tid,primary_poll_return,primary_dequeue_return,enqueue_second_return\n");
++    for(int i=0;i<4096;++i) {
++        const auto& t=times[i];
++        if(t.primary_poll_return)std::fprintf(f,"%d,%llu,%llu,%llu\n",i,t.primary_poll_return,t.primary_dequeue_return,t.enqueue_second_return);
++    }
++    std::fclose(f);
++#endif
++    delete[] times;
+ #endif
+ }

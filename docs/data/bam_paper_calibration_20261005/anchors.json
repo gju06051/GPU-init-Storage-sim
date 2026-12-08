@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2203.04910v3",
+  "doi": "10.1145/3575693.3575748",
+  "pdf_sha256": "1a7b12045b44869b2aa2b38cad32b29a3102925a9c46b3b006864e9c9b7ed63e",
+  "date": "2026-10-05",
+  "scope": "Optane-first research evidence; no profile changes or new hardware claims",
+  "paper_platform": {
+    "gpu": "NVIDIA A100-80GB PCIe",
+    "cpu": "2 x AMD EPYC 7702",
+    "host_dram": "1 TB DDR4-3200",
+    "driver": "470.82",
+    "cuda": "11.4",
+    "source": "Table 1, PDF page 7",
+    "gpu_clocks": "not specified"
+  },
+  "evidence_classes": {
+    "PDF": "Text, table or caption; preserve rounded and approximate qualifiers",
+    "PDF_label": "Number explicitly printed on a figure",
+    "fig": "Estimate mapped from vector geometry; separate figure_points.csv",
+    "der": "Arithmetic on references; separate checks.json"
+  },
+  "anchors": [
+    {
+      "id": "optane_loaded_mean_latency",
+      "value": 11,
+      "unit": "us",
+      "evidence": "PDF",
+      "location": "2.2",
+      "pdf_page": 3,
+      "conditions": "Optane, measured at maximum throughput",
+      "role": "effective_input",
+      "notes": "Already used by both models. Not an unloaded media latency or independent queueing parameter."
+    },
+    {
+      "id": "pcie_measured_effective_bandwidth",
+      "value": 26,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "2.2",
+      "pdf_page": 3,
+      "conditions": "Gen4 x16",
+      "role": "platform_context",
+      "notes": "Approximately 26; keep distinct from 25 GBps in 5.1 and simulator 18 bytes/cycle at 1.41 GHz."
+    },
+    {
+      "id": "optane_device_read_512",
+      "value": 5.1,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "Table 2",
+      "pdf_page": 8,
+      "conditions": "One Intel Optane P5800X, 512 B",
+      "role": "device_specification",
+      "notes": "Device table, not an independent BaM measurement. Writes lack a directional latency anchor."
+    },
+    {
+      "id": "optane_device_write_512",
+      "value": 1.0,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "Table 2",
+      "pdf_page": 8,
+      "conditions": "One Intel Optane P5800X, 512 B",
+      "role": "device_specification",
+      "notes": "Device table, not an independent BaM measurement. Writes lack a directional latency anchor."
+    },
+    {
+      "id": "optane_device_read_4096",
+      "value": 1.5,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "Table 2",
+      "pdf_page": 8,
+      "conditions": "One Intel Optane P5800X, 4096 B",
+      "role": "device_specification",
+      "notes": "Device table, not an independent BaM measurement. Writes lack a directional latency anchor."
+    },
+    {
+      "id": "optane_device_write_4096",
+      "value": 1.5,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "Table 2",
+      "pdf_page": 8,
+      "conditions": "One Intel Optane P5800X, 4096 B",
+      "role": "device_specification",
+      "notes": "Device table, not an independent BaM measurement. Writes lack a directional latency anchor."
+    },
+    {
+      "id": "raw_queue_depth",
+      "value": 1024,
+      "unit": "entries",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "All available queues; random 512 B; one request per thread",
+      "role": "experiment_condition",
+      "notes": "Total queue-pair count is not specified in this paragraph; do not equate it to the artifact command automatically."
+    },
+    {
+      "id": "raw_near_peak_threads_text",
+      "value": [
+        16384,
+        65536
+      ],
+      "unit": "threads",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "One Optane, 512 B",
+      "role": "qualitative_range",
+      "notes": "Near peak has no numeric threshold; Figure 4 reaches 90% of its endpoint later."
+    },
+    {
+      "id": "raw_read_10ssd",
+      "value": 45.8,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "10 Optane, 512 B random reads",
+      "role": "validation_target",
+      "notes": "Figure endpoint is about 45.5 after vector extraction; retain text and figure independently."
+    },
+    {
+      "id": "raw_write_10ssd",
+      "value": 10.6,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "10 Optane, 512 B random writes",
+      "role": "validation_target",
+      "notes": ""
+    },
+    {
+      "id": "raw_read_bandwidth_printed",
+      "value": 22.9,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "10 Optane, 512 B",
+      "role": "unit_crosscheck",
+      "notes": "45.8e6 * 512 / 1e9 = 23.4496 decimal GB/s; printed number corresponds to 500 bytes/op."
+    },
+    {
+      "id": "raw_write_bandwidth_printed",
+      "value": 5.3,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "4.3",
+      "pdf_page": 7,
+      "conditions": "10 Optane, 512 B",
+      "role": "unit_crosscheck",
+      "notes": "10.6e6 * 512 / 1e9 = 5.4272 decimal GB/s; do not silently substitute."
+    },
+    {
+      "id": "unbatched_consistency_read_overhead",
+      "value": 100,
+      "unit": "percent",
+      "evidence": "PDF",
+      "location": "4.4",
+      "pdf_page": 7,
+      "conditions": "Extra read per request for P2P visibility",
+      "role": "mechanism_target",
+      "notes": "Compare against the same stack without this extra read; not a device-latency setting."
+    },
+    {
+      "id": "batched_consistency_read_overhead_upper",
+      "value": 8,
+      "unit": "percent",
+      "evidence": "PDF",
+      "location": "4.4",
+      "pdf_page": 8,
+      "conditions": "Shared virtual-queue batching",
+      "role": "upper_bound",
+      "notes": "Paper says less than 8%; exact batch distribution and run conditions are missing."
+    },
+    {
+      "id": "bam_sequential_bandwidth",
+      "value": 25,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "5.1 / Figure 5",
+      "pdf_page": 8,
+      "conditions": "4 SSDs; warp per I/O block; consecutive blocks of 128 GB",
+      "role": "validation_target",
+      "notes": "Approximately 25 at 4 KB and larger. Sequential transfer differs from Figure 4 random queue reads."
+    },
+    {
+      "id": "gds_4kb_pcie_fraction",
+      "value": 23.6,
+      "unit": "percent",
+      "evidence": "PDF",
+      "location": "5.1 / Figure 5",
+      "pdf_page": 8,
+      "conditions": "GDS control; fio; 128 GB; 4 SSDs; 16 CPU threads",
+      "role": "control_only",
+      "notes": "Host-issued control, not a GPU-initiated SSD calibration anchor."
+    },
+    {
+      "id": "cache_cold_peak_512",
+      "value": 17,
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "5.1 / Figure 6 caption",
+      "pdf_page": 9,
+      "conditions": "4 Optane; 512 B lines; 8 GB cache",
+      "role": "validation_target",
+      "notes": "Figure 6 effective-bandwidth bar is about 8.5 GBps; exact 512-byte conversion would be 8.704 GB/s."
+    },
+    {
+      "id": "cache_cold_bandwidth_4k_8k",
+      "value": 24,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "5.1",
+      "pdf_page": 9,
+      "conditions": "4 Optane; 4 KB or 8 KB lines; 8 GB cache",
+      "role": "validation_target",
+      "notes": "Approximate peak, not every thread-count condition."
+    },
+    {
+      "id": "cache_hot_peak",
+      "value": 430,
+      "unit": "GBps_paper",
+      "evidence": "PDF",
+      "location": "5.1 / Figure 6 caption",
+      "pdf_page": 9,
+      "conditions": "Warm cache; 8 KB lines; 1M threads",
+      "role": "validation_target",
+      "notes": "Cache-hit useful-data throughput, not SSD payload bandwidth. Full six-case grid is in figure_points.csv."
+    },
+    {
+      "id": "graph_cache_capacity",
+      "value": 8,
+      "unit": "GB_paper",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "BFS/CC defaults",
+      "role": "experiment_condition",
+      "notes": "Paper labels GB; resolve exact allocation bytes from code before matching."
+    },
+    {
+      "id": "graph_line_bytes",
+      "value": 4096,
+      "unit": "bytes",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "BFS/CC defaults",
+      "role": "experiment_condition",
+      "notes": ""
+    },
+    {
+      "id": "graph_queue_pairs",
+      "value": 128,
+      "unit": "pairs",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "4 Optane; QD1024",
+      "role": "experiment_condition",
+      "notes": "Do not transfer this graph setting to the incompletely specified Figure 4 setup."
+    },
+    {
+      "id": "bfs_min_sources",
+      "value": 32,
+      "unit": "sources",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "Average across vertices with more than two neighbors",
+      "role": "experiment_condition",
+      "notes": "Different BFS start vertices can change accesses and runtime."
+    },
+    {
+      "id": "bfs_4ssd_vs_1ssd",
+      "value": 3.48,
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "Graph workload average",
+      "role": "application_guard",
+      "notes": "Dataset-specific; includes cache/locality and I/O behavior."
+    },
+    {
+      "id": "cc_4ssd_vs_1ssd",
+      "value": 4.0,
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 9,
+      "conditions": "Graph workload average",
+      "role": "application_guard",
+      "notes": ""
+    },
+    {
+      "id": "graph_four_ssd_iops_range",
+      "value": [
+        5,
+        6.2
+      ],
+      "unit": "MIOPS",
+      "evidence": "PDF",
+      "location": "5.2",
+      "pdf_page": 10,
+      "conditions": "4 Optane, 4 KB cache lines",
+      "role": "application_guard",
+      "notes": "Aggregate workload range; not one microbenchmark point."
+    },
+    {
+      "id": "bfs_naive_cache_speedup",
+      "value": 11.9,
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "Figure 8 caption / 5.2",
+      "pdf_page": 10,
+      "conditions": "Mean vs no cache",
+      "role": "application_guard",
+      "notes": ""
+    },
+    {
+      "id": "bfs_coalescing_reuse_speedup",
+      "value": 6.07,
+      "unit": "additional_speedup",
+      "evidence": "PDF",
+      "location": "Figure 8 caption / 5.2",
+      "pdf_page": 10,
+      "conditions": "Mean optimized vs naive cache",
+      "role": "application_guard",
+      "notes": "Warp coalescing and reference reuse are jointly changed; not isolated component costs."
+    },
+    {
+      "id": "cc_naive_cache_speedup",
+      "value": 12.65,
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "Figure 8 caption / 5.2",
+      "pdf_page": 10,
+      "conditions": "Mean vs no cache",
+      "role": "application_guard",
+      "notes": ""
+    },
+    {
+      "id": "cc_coalescing_reuse_speedup",
+      "value": 11.24,
+      "unit": "additional_speedup",
+      "evidence": "PDF",
+      "location": "Figure 8 caption / 5.2",
+      "pdf_page": 10,
+      "conditions": "Mean optimized vs naive cache",
+      "role": "application_guard",
+      "notes": "Warp coalescing and reference reuse are jointly changed; not isolated component costs."
+    },
+    {
+      "id": "cache_sensitivity_flat_range",
+      "value": [
+        1,
+        8
+      ],
+      "unit": "GB_paper",
+      "evidence": "PDF",
+      "location": "5.2 / Figure 10",
+      "pdf_page": 11,
+      "conditions": "GAP-kron, BFS/CC",
+      "role": "qualitative_range",
+      "notes": "Roughly unchanged slowdown; not unchanged hit rate for all workloads."
+    },
+    {
+      "id": "queue_contention_onset",
+      "value": 40,
+      "unit": "pairs",
+      "evidence": "PDF",
+      "location": "5.2 / Figure 11",
+      "pdf_page": 11,
+      "conditions": "GAP-kron, relative to 128 QP",
+      "role": "qualitative_threshold",
+      "notes": "Figure has small variation before 40; treat onset as approximate."
+    },
+    {
+      "id": "vectoradd_slowdown",
+      "value": 1.51,
+      "unit": "ratio",
+      "evidence": "PDF",
+      "location": "5.4",
+      "pdf_page": 12,
+      "conditions": "4 billion 8-byte elements per vector; two input vectors, one output",
+      "role": "future_write_validation",
+      "notes": "Paper implementation does not overlap read-miss service and write-back; comparison baseline uses five tiles."
+    },
+    {
+      "id": "rapids_max_speedup",
+      "value": 5.3,
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "5.3 / Figure 12",
+      "pdf_page": 11,
+      "conditions": "NYC Taxi Q0-Q5; 4 SSDs",
+      "role": "application_context",
+      "notes": "Private BaM analytics implementation; not a reproducible standalone timing anchor."
+    },
+    {
+      "id": "rapids_max_ssd_scaling",
+      "value": [
+        1.46,
+        1.62
+      ],
+      "unit": "speedup",
+      "evidence": "PDF",
+      "location": "5.3",
+      "pdf_page": 11,
+      "conditions": "Two/four SSDs vs one SSD",
+      "role": "application_context",
+      "notes": "End-to-end setup cost is included."
+    },
+    {
+      "id": "rapids_selected_rows_fraction",
+      "value": 0.03,
+      "unit": "percent",
+      "evidence": "PDF",
+      "location": "B.1",
+      "pdf_page": 14,
+      "conditions": "511K qualifying trips; roughly 1.7B rows",
+      "role": "workload_design",
+      "notes": "Rounded selectivity, not the BaM cache-hit fraction."
+    },
+    {
+      "id": "rapids_q1_io_amplification",
+      "value": 2.02,
+      "unit": "ratio",
+      "evidence": "PDF",
+      "location": "B.1",
+      "pdf_page": 14,
+      "conditions": "Proactive full-column loading",
+      "role": "workload_design",
+      "notes": "CPU-centric control; BaM selective access should be measured separately."
+    },
+    {
+      "id": "registers_BFS",
+      "value": {
+        "without_BaM": 28,
+        "with_BaM": 68
+      },
+      "unit": "registers_per_thread",
+      "evidence": "PDF_label",
+      "location": "Figure 13 labels",
+      "pdf_page": 12,
+      "conditions": "Paper application kernels",
+      "role": "resource_crosscheck",
+      "notes": "Labeled counts, not estimates from bar height; do not apply these to unrelated cache/pattern kernels."
+    },
+    {
+      "id": "registers_CC",
+      "value": {
+        "without_BaM": 36,
+        "with_BaM": 66
+      },
+      "unit": "registers_per_thread",
+      "evidence": "PDF_label",
+      "location": "Figure 13 labels",
+      "pdf_page": 12,
+      "conditions": "Paper application kernels",
+      "role": "resource_crosscheck",
+      "notes": "Labeled counts, not estimates from bar height; do not apply these to unrelated cache/pattern kernels."
+    },
+    {
+      "id": "registers_RAPIDS_Q0",
+      "value": {
+        "without_BaM": 12,
+        "with_BaM": 90
+      },
+      "unit": "registers_per_thread",
+      "evidence": "PDF_label",
+      "location": "Figure 13 labels",
+      "pdf_page": 12,
+      "conditions": "Paper application kernels",
+      "role": "resource_crosscheck",
+      "notes": "Labeled counts, not estimates from bar height; do not apply these to unrelated cache/pattern kernels."
+    },
+    {
+      "id": "registers_RAPIDS_Q5",
+      "value": {
+        "without_BaM": 21,
+        "with_BaM": 255
+      },
+      "unit": "registers_per_thread",
+      "evidence": "PDF_label",
+      "location": "Figure 13 labels",
+      "pdf_page": 12,
+      "conditions": "Paper application kernels",
+      "role": "resource_crosscheck",
+      "notes": "Labeled counts, not estimates from bar height; do not apply these to unrelated cache/pattern kernels."
+    },
+    {
+      "id": "registers_VecAdd",
+      "value": {
+        "without_BaM": 32,
+        "with_BaM": 112
+      },
+      "unit": "registers_per_thread",
+      "evidence": "PDF_label",
+      "location": "Figure 13 labels",
+      "pdf_page": 12,
+      "conditions": "Paper application kernels",
+      "role": "resource_crosscheck",
+      "notes": "Labeled counts, not estimates from bar height; do not apply these to unrelated cache/pattern kernels."
+    }
+  ],
+  "missing": [
+    "Optane 4 KiB raw scaling coordinates: omitted in the paper",
+    "Per-request SSD latency distributions and unloaded latency",
+    "GPU to NVMe doorbell latency and completion visibility latency",
+    "Figure 4 exact QP count, clocks, CTA geometry and raw repeat logs",
+    "RAPIDS BaM implementation and exact per-kernel timing"
+  ],
+  "exclusions": [
+    "Samsung application slowdown plots are outside this Optane-focused addition",
+    "Figure 7 whole-application bars mix compute, API, I/O and host file-loading scopes; use retained summary guards before digitizing individual bars",
+    "Figure 12/14/15 CPU and private-analytics comparisons are contextual, not core SSD fitting targets"
+  ]
+}

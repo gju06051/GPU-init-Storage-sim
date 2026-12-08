@@ -1,0 +1,236 @@
+{
+  "sim/atomic_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/atomic_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "sim/base_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/base_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "sim/far80_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/far80_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "sim/opdep_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/opdep_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "sim/ordered_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/ordered_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "sim/ordered_far80_bam": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 7,
+      "2": 250,
+      "1": 2
+    }
+  },
+  "sim/ordered_far80_direct": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/stock_bam": {
+    "labels": 512
+  },
+  "hw/stock_direct": {
+    "labels": 512
+  },
+  "hw/timed_bam_1": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_bam_2": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_bam_3": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_bam_4": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_bam_5": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_bam_6": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 8,
+      "2": 250,
+      "1": 1
+    }
+  },
+  "hw/timed_bam_7": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 9,
+      "2": 250
+    }
+  },
+  "hw/timed_direct_1": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_2": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_3": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_4": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_5": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_6": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  },
+  "hw/timed_direct_7": {
+    "labels": 512,
+    "edge_lanes": 2022,
+    "warp_pages": 259,
+    "state_counts": {
+      "0": 259
+    }
+  }
+}

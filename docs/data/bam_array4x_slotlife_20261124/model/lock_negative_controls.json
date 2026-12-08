@@ -1,0 +1,23 @@
+[
+  {
+    "op": "or.acquire",
+    "private_identical_rows": 3520,
+    "all_records_identical": false,
+    "old_sha256": "6bc30727ae1cf169a8c5d62d09df7269775f7c9fb12d770b6747280c1c8f738c",
+    "candidate_sha256": "f613c3eabbb66b8bbaf3819897761e7b9707ef23d6b07592dec1ae69db80b8c9"
+  },
+  {
+    "op": "or.relaxed",
+    "private_identical_rows": 1760,
+    "all_records_identical": false,
+    "old_sha256": "7e50d5a4bcfb512d982d57475c07271effbf2099b9b8cb0c0feb604d12f2d892",
+    "candidate_sha256": "58128ad0c0175f02512d1dfab4532944b21dfb309c09742b0101260d3b26dfb4"
+  },
+  {
+    "op": "cas.acquire",
+    "private_identical_rows": 1760,
+    "all_records_identical": true,
+    "old_sha256": "f8979a9208539b5e78792663f666492b75e50a01b60006a4f3a6a06866d92ecd",
+    "candidate_sha256": "f8979a9208539b5e78792663f666492b75e50a01b60006a4f3a6a06866d92ecd"
+  }
+]

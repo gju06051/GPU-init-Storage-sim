@@ -1,0 +1,3 @@
+PASS: small BFS and connected-components kernels use GIDS and drain cleanly.
+  frontier_bfs: launches=1, accesses=4096, misses=32, request_peak=32, sim_cycles=147391, checksum=16896.000000
+  connected_components: launches=2, accesses=16384, misses=64, request_peak=64, sim_cycles=110982, checksum=16896.000000

@@ -1,0 +1,84 @@
+{
+  "parameters": {
+    "rows": 33554432,
+    "storage_bytes": 8589934592,
+    "note": null,
+    "near_boundary_checked": 32
+  },
+  "files": {
+    "generated/26_cuvs_quantize/vectors.npy": {
+      "bytes": 8589934720,
+      "sha256": "faccbce3eec890fe0170582992e476aaf76cb051053d5431c935b75338d83e29"
+    },
+    "derived/26_cuvs_quantize/expected_codes_binary.npy": {
+      "bytes": 268435584,
+      "sha256": "0f0c2a4fd5ea82c21271c015c5d485291727ff79c4e5d44b16f81ddd002aea91"
+    },
+    "derived/26_cuvs_quantize/expected_codes_scalar.npy": {
+      "bytes": 2147483776,
+      "sha256": "e65ce80c7aeab38b65fa4c655e92929f2f463806251ac1f0f89b8886847b2108"
+    },
+    "derived/26_cuvs_quantize/scalar_minmax.npy": {
+      "bytes": 136,
+      "sha256": "46c3ac53f5918f6de0450fba191dc97939b842dd39cffa1432fe04fbb2c03c94"
+    },
+    "derived/26_cuvs_quantize/binary_threshold.npy": {
+      "bytes": 384,
+      "sha256": "16d061550427b3334c06722f8e261c93fec769e1794203cead4c9586163e5298"
+    },
+    "derived/26_cuvs_quantize/export.lock.json": {
+      "bytes": 539,
+      "sha256": "85444f841bc9a3f78f28341f2cef11e65d4869fc32e3636799447f87617d576b"
+    },
+    "config/26_cuvs_quantize.json": {
+      "bytes": 23,
+      "sha256": "5ae4a4a320425699495aa26b644fc8527d5c14678e2571e552884faafe1ceb37"
+    }
+  },
+  "variants": {
+    "scalar": {
+      "storage_bytes": {
+        "vectors": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "quantize",
+        "n_rows": 33554432,
+        "dim": 64,
+        "mode": "scalar",
+        "qmin": "-2.57309627532959",
+        "qmax": "2.5733442306518555",
+        "scale": "49.54880945453979",
+        "offset": "-0.5061429455080884",
+        "fused": 1,
+        "variant": "scalar",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "2fd399f1e2548262c687c55ef798f119e30dcc6f7733992877ad5edd58123d9b",
+      "build_s": 16.94
+    },
+    "binary": {
+      "storage_bytes": {
+        "vectors": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "quantize",
+        "n_rows": 33554432,
+        "dim": 64,
+        "mode": "binary",
+        "variant": "binary",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "2fd399f1e2548262c687c55ef798f119e30dcc6f7733992877ad5edd58123d9b",
+      "image_linked_to": "scalar",
+      "build_s": 19.91
+    }
+  },
+  "generate_s": 35.48,
+  "generate_wall_s": 76.9
+}

@@ -1,0 +1,15 @@
+program,ssds,reference,repeat,same_runtime,same_binary,same_config,same_effective_options,reference_windows,observed_windows,matching_boundaries,identical_launches,reference_cycles,observed_cycles,delta_cycles,max_abs_common_window_difference,same_complete_device_log_stats,all_completed_reads_writes_bytes_equal
+cache,1,spill_grid_resident,spill_resident,False,True,True,True,2,2,2,True,336905,336905,0,0,True,True
+sssp,1,spill_grid_resident,spill_resident,False,True,True,True,20,20,20,True,484483,484483,0,0,True,True
+sssp_float,1,spill_grid_resident,spill_resident,False,True,True,True,20,20,20,True,490263,490263,0,0,True,True
+cache,4,spill_grid_resident,spill_resident,False,True,True,True,2,2,2,True,260109,260109,0,0,True,True
+sssp,4,spill_grid_resident,spill_resident,False,True,True,True,20,20,20,True,493649,493649,0,0,True,True
+sssp_float,4,spill_grid_resident,spill_resident,False,True,True,True,20,19,19,True,500245,500245,0,0,True,True
+cache,1,spill_grid_resident_only,spill_resident_only,False,True,True,True,2,2,2,True,330529,330529,0,0,True,True
+sssp,1,spill_grid_resident_only,spill_resident_only,False,True,True,True,19,20,19,True,484288,484083,-205,164,True,True
+sssp_float,1,spill_grid_resident_only,spill_resident_only,False,True,True,True,19,20,19,True,490329,490329,0,0,True,True
+cache,4,spill_grid_resident_only,spill_resident_only,False,True,True,True,2,2,2,True,257344,257344,0,0,True,True
+sssp,4,spill_grid_resident_only,spill_resident_only,False,True,True,True,20,20,20,True,495921,495921,0,0,True,True
+sssp_float,4,spill_grid_resident_only,spill_resident_only,False,True,True,True,20,20,20,True,498969,498969,0,0,True,True
+sssp,1,spill_grid_resident_only,repeated_spill_residency,True,True,True,True,19,20,19,True,484288,484083,-205,164,True,True
+sssp_float,1,spill_grid_resident_only,repeated_spill_residency,True,True,True,True,19,20,19,True,490329,490329,0,0,True,True

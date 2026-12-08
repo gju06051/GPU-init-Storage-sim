@@ -1,0 +1,31 @@
+==> before_g108.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 35
+
+==> before_g512.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 36
+
+==> before_single.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 35
+
+==> before_yield2.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 36
+
+==> released_g108.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 7 %, 1410 MHz, 35
+
+==> released_g512.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 36
+
+==> released_single.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 36
+
+==> released_yield2.csv <==
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 36

@@ -1,0 +1,55 @@
+{
+  "parameters": {
+    "copies": 39738,
+    "chunks": 635808,
+    "storage_bytes": 14587342944,
+    "decoded_bytes": 41668313088,
+    "note": "capped at 13.6 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/07_nvcomp_decompress/compression_text_lz4_words.npy": {
+      "bytes": 14587343072,
+      "sha256": "9f1d6a12535428966e4a4c36ce01edeb93e96e64905a733c651b6423804ab94c"
+    },
+    "derived/07_nvcomp_decompress/compression_text_comp_offsets.npy": {
+      "bytes": 5086592,
+      "sha256": "bd3f13893d20808f2cd64a33b15d839d7379b202de3750c9eef370323291aa39"
+    },
+    "derived/07_nvcomp_decompress/compression_text_comp_sizes.npy": {
+      "bytes": 5086592,
+      "sha256": "5a8d1a518480e564a9f40fd5e754e46bec0ddbacf640d57267814d333ca665e1"
+    },
+    "derived/07_nvcomp_decompress/compression_text_raw_sizes.npy": {
+      "bytes": 5086592,
+      "sha256": "667a61b75601c0851499283cedd3442af282a7290efcd412263f976a8aa3f532"
+    },
+    "derived/07_nvcomp_decompress/expected_decoded.npy": {
+      "bytes": 41668313216,
+      "sha256": "3371e2c13f090bf4c380e19030be262ce361a5a215865c4fffa9aab625b7aad1"
+    },
+    "derived/07_nvcomp_decompress/export.lock.json": {
+      "bytes": 357,
+      "sha256": "bfd4bce6ba61cedb983f6de00e2e563ba9047e0c6058f6f2757b192da8d6ace3"
+    }
+  },
+  "variants": {
+    "text": {
+      "storage_bytes": {
+        "blob": 14587342944
+      },
+      "storage_total": 14587342944,
+      "cache_ratio": 3.3964,
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 635808,
+        "variant": "text",
+        "tier": "xlarge"
+      },
+      "image_bytes": 14587396096,
+      "image_sha256": "6c8fabc52f26b8b7e328e9acf9e11fadaeca3e7e9645e65fc8684853060a8737",
+      "build_s": 29.41
+    }
+  },
+  "generate_s": 145.19,
+  "generate_wall_s": 183.4
+}

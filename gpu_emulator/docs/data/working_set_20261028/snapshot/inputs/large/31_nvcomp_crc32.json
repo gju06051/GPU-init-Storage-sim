@@ -1,0 +1,69 @@
+{
+  "parameters": {
+    "copies": 8192,
+    "chunks": 131072,
+    "storage_bytes": 8589934592,
+    "note": null
+  },
+  "files": {
+    "derived/31_nvcomp_crc32/raw_words.npy": {
+      "bytes": 8589934720,
+      "sha256": "8d48a99be521c6b7b063889298801623f317e8e4ca8ed0e6d097de149acbd04c"
+    },
+    "derived/31_nvcomp_crc32/raw_sizes.npy": {
+      "bytes": 1048704,
+      "sha256": "d604f132302dd8032ad24257e1f67a2898663f156af17e004f9abc0a28164c0b"
+    },
+    "derived/31_nvcomp_crc32/expected_crc_crc32.npy": {
+      "bytes": 524416,
+      "sha256": "5bfed18906c54a4cf1b1befe688054855c6fd0e2b8df78d7b26e800c53e30b40"
+    },
+    "derived/31_nvcomp_crc32/expected_crc_crc32c.npy": {
+      "bytes": 524416,
+      "sha256": "4918c68918add79d3102b4c095ed79aa3847556c03ab7fcb6d6cf22175ec4d43"
+    },
+    "derived/31_nvcomp_crc32/export.lock.json": {
+      "bytes": 319,
+      "sha256": "84de5eb3f7874196276da88089d8c56c3077b02dc4d84a29c5e79d59168ad886"
+    }
+  },
+  "variants": {
+    "crc32": {
+      "storage_bytes": {
+        "blob": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 131072,
+        "poly": 3988292384,
+        "variant": "crc32",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "d144ca9b5c393fdc667ccb7c6ef29cc9dc41e7a0f8b253f201ea20f975ab339d",
+      "build_s": 16.33
+    },
+    "crc32c": {
+      "storage_bytes": {
+        "blob": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 131072,
+        "poly": 2197175160,
+        "variant": "crc32c",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "d144ca9b5c393fdc667ccb7c6ef29cc9dc41e7a0f8b253f201ea20f975ab339d",
+      "image_linked_to": "crc32",
+      "build_s": 20.74
+    }
+  },
+  "generate_s": 24.65,
+  "generate_wall_s": 66.2
+}

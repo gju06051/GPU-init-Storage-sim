@@ -1,0 +1,15 @@
+{
+  "seed": 20261001,
+  "input": "compression_text.bin",
+  "chunk_bytes": 65536,
+  "codecs": [
+    "Snappy",
+    "LZ4"
+  ],
+  "lz4_encode_reference": true,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

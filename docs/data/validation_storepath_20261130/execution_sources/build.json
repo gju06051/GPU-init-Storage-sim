@@ -1,0 +1,22 @@
+{
+ "git_head": "5954866fdb04d1ab5da020805e241e88965335ea",
+ "simulator_dirty": false,
+ "libcudart_sha256": "bcb2d30be7f53aa89bf6b6a475b99a214cb90a74497db02978973ac068e9f7d5",
+ "config": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config",
+ "config_sha256": "9d53190a8ae400dd454f1d4467c9153858c9fb8e413f07e821d1128dbc32eabe",
+ "vm_profile": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/vm/ampere_a100.vm.config",
+ "vm_sha256": "f5b4887a64d5fc3a7ac5b5598791ae3062abf7c48393723c5e7c6d8e2b192b59",
+ "binaries_sha256": {
+  "benchmarks/build_validation/gids/bam_workloads": "fe0c7b2bf425d1cb4ae7a939c0f70e20f5ec305762cf3f46f3b51e5c3f25f10d",
+  "benchmarks/build_simdev/simdev/bam_workloads": "041c0dac768c82b8191fb62efc9cd527e8d80591ddcf0d59451b4eccec7339b8",
+  "gpu_emulator/build/sim/simbam/block": "80a97865e857b39634fa0dd73a4ab4e8fac9632ac71ff25928f7b7fa8dfda29d",
+  "gpu_emulator/build/sim/simqb/queue_bench": "ee3d339fcc08d67bba5fef15c35082a9ac33a957110bbdfa9e1e9fb184683842",
+  "AccelSim2-GIDS/gids/ubench/its/its_sim": "8b1f865c3990d7a14b0f1b417c4b51c0f5180b1cb48afe7d3c03b4b9c4752d26",
+  "AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim": "96b2eb5a9361978658d52089765b49eaf0275bde4043bd44abcbc49929af5333",
+  "AccelSim2-GIDS/gids/ubench/memory_order/mo_sim": "9544b2d9eb689ab3fa6618df18aab3f318cd19c8a61ec2994800e2ec4a497ef0",
+  "AccelSim2-GIDS/gids/ubench/memory_order/mo_fence_sim": "1c79a65134265776b2cb17f6bb62ba789ee3a2399e416524b30fd59a6cc44849",
+  "AccelSim2-GIDS/gids/ubench/memory_order/mo_extra_sim": "886c54c47bd31ee3e847fcaaa15232ce17a846178133f39937a02ca725fdaeb1",
+  "AccelSim2-GIDS/gpu_benchmark/benchmarks/prepare/bin/gids_vm_translation_probe": "6c8b22f0822f705da00019441bd455b1ebdc4e2c1b7598ae31a5023f0aa5e969",
+  "atomic_probe_66d8a40": "ba611db83135975a4e4aedba9bb6ad57e755037fe637b94fb22b6aca85d3b937"
+ }
+}

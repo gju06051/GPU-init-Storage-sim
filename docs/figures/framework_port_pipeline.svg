@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1008pt" height="453.6pt" viewBox="0 0 1008 453.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>GPU-init-Storage-sim docs/scripts/render_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 453.6
+L 1008 453.6
+L 1008 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.76 289.44
+L 228.24 289.44
+Q 235.44 289.44 235.44 282.24
+L 235.44 110.16
+Q 235.44 102.96 228.24 102.96
+L 23.76 102.96
+Q 16.56 102.96 16.56 110.16
+L 16.56 282.24
+Q 16.56 289.44 23.76 289.44
+z
+" clip-path="url(#p98367944d7)" style="fill: #f7f3fa; stroke: #8b61af; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 275.76 289.44
+L 480.24 289.44
+Q 487.44 289.44 487.44 282.24
+L 487.44 110.16
+Q 487.44 102.96 480.24 102.96
+L 275.76 102.96
+Q 268.56 102.96 268.56 110.16
+L 268.56 282.24
+Q 268.56 289.44 275.76 289.44
+z
+" clip-path="url(#p98367944d7)" style="fill: #f0faf8; stroke: #15958b; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 527.76 289.44
+L 732.24 289.44
+Q 739.44 289.44 739.44 282.24
+L 739.44 110.16
+Q 739.44 102.96 732.24 102.96
+L 527.76 102.96
+Q 520.56 102.96 520.56 110.16
+L 520.56 282.24
+Q 520.56 289.44 527.76 289.44
+z
+" clip-path="url(#p98367944d7)" style="fill: #f1f6fc; stroke: #2463a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 779.76 289.44
+L 984.24 289.44
+Q 991.44 289.44 991.44 282.24
+L 991.44 110.16
+Q 991.44 102.96 984.24 102.96
+L 779.76 102.96
+Q 772.56 102.96 772.56 110.16
+L 772.56 282.24
+Q 772.56 289.44 779.76 289.44
+z
+" clip-path="url(#p98367944d7)" style="fill: #fdf8ee; stroke: #d0922e; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 237.44127 195.84
+Q 251.999684 195.84 264.881048 195.84
+" clip-path="url(#p98367944d7)" style="fill: none; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 260.081048 193.44
+L 264.881048 195.84
+L 260.081048 198.24
+z
+" clip-path="url(#p98367944d7)" style="fill: #8b61af; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 489.44127 195.84
+Q 503.999684 195.84 516.881048 195.84
+" clip-path="url(#p98367944d7)" style="fill: none; stroke: #15958b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 512.081048 193.44
+L 516.881048 195.84
+L 512.081048 198.24
+z
+" clip-path="url(#p98367944d7)" style="fill: #15958b; stroke: #15958b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 741.44127 195.84
+Q 755.999684 195.84 768.881048 195.84
+" clip-path="url(#p98367944d7)" style="fill: none; stroke: #2463a6; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 764.081048 193.44
+L 768.881048 195.84
+L 764.081048 198.24
+z
+" clip-path="url(#p98367944d7)" style="fill: #2463a6; stroke: #2463a6; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 275.76 415.44
+L 984.24 415.44
+Q 991.44 415.44 991.44 408.24
+L 991.44 336.96
+Q 991.44 329.76 984.24 329.76
+L 275.76 329.76
+Q 268.56 329.76 268.56 336.96
+L 268.56 408.24
+Q 268.56 415.44 275.76 415.44
+z
+" clip-path="url(#p98367944d7)" style="fill: #fafcfe; stroke: #c9d6e4; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 882 291.443203
+Q 882 309.602989 882 326.085723
+" clip-path="url(#p98367944d7)" style="fill: none; stroke: #d0922e; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 884.4 321.285723
+L 882 326.085723
+L 879.6 321.285723
+z
+" clip-path="url(#p98367944d7)" style="fill: #d0922e; stroke: #d0922e; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #172b45; font: 700 18px 'DejaVu Sans'; text-anchor: start" x="18" y="30.096563" transform="rotate(-0 18 30.096563)">Framework ports: from a library operation to a checked BaM workload</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #52657b; font: 11px 'DejaVu Sans'; text-anchor: start" x="18" y="57.035313" transform="rotate(-0 18 57.035313)">The library runs once, for reference; the port reproduces the operation's inputs, outputs and storage reads in kernels BaM can serve.</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #8b61af; font: 700 11.5px 'DejaVu Sans'; text-anchor: start" x="30.96" y="129.128359" transform="rotate(-0 30.96 129.128359)">1  Original library</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 158.418516)">cuVS, cuDF, cuGraph, … at a</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 170.861066)">pinned version, through its</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 183.303617)">public API on the A100</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 195.746168)"/>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 208.188719)">keeps its output; exports what</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 220.63127)">the port reuses (centroids,</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(30.96 233.07382)">sampled IDs, partitions)</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: start" x="30.96" y="274.58825" transform="rotate(-0 30.96 274.58825)">fixtures only</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #15958b; font: 700 11.5px 'DejaVu Sans'; text-anchor: start" x="282.96" y="129.173281" transform="rotate(-0 282.96 129.173281)">2  Bundle</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 158.418516)">image.bin: the arrays that</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 170.861066)">live on storage</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 183.303617)">in_*.bin: inputs kept in</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 196.010387)">GPU memory</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 208.452937)">params.txt: sizes, offsets</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(282.96 220.895488)">expected: the CPU reference</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: start" x="282.96" y="274.58825" transform="rotate(-0 282.96 274.58825)">reference: the kernels' operation order</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #2463a6; font: 700 11.5px 'DejaVu Sans'; text-anchor: start" x="534.96" y="129.173281" transform="rotate(-0 534.96 129.173281)">3  Port</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 158.418516)">CUDA kernels redo the</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 170.861066)">operation; storage arrays</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 183.303617)">are read only through x[i]</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 195.746168)"/>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 208.188719)">host side: declare · setup ·</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(534.96 220.63127)">pass · save, per case</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: start" x="534.96" y="274.58825" transform="rotate(-0 534.96 274.58825)">one source, two builds</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #d0922e; font: 700 11.5px 'DejaVu Sans'; text-anchor: start" x="786.96" y="129.173281" transform="rotate(-0 786.96 129.173281)">4  Runs</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(786.96 158.418516)">A100 + GPU emulator:</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(786.96 170.861066)">bam and direct mode</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(786.96 183.303617)"/>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(786.96 195.746168)">Simulator: BaM's device</text>
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'" transform="translate(786.96 208.188719)">code and direct mode</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: start" x="786.96" y="274.58825" transform="rotate(-0 786.96 274.58825)">fixtures; 2, 8, 32 GiB on the A100</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #172b45; font: 700 11.5px 'DejaVu Sans'; text-anchor: start" x="284.4" y="354.533281" transform="rotate(-0 284.4 354.533281)">Checks</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #172b45; font: 9.8px 'DejaVu Sans'; text-anchor: start" x="284.4" y="380.704187" transform="rotate(-0 284.4 380.704187)">Every run: each saved pass's outputs equal the CPU reference bit for bit, at every input size.</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #52657b; font: 9.8px 'DejaVu Sans'; text-anchor: start" x="284.4" y="403.024187" transform="rotate(-0 284.4 403.024187)">Fixtures: the CPU reference agrees with the library's own output (same top-k ids, distances within float error, …).</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: end" x="874.8" y="312.02825" transform="rotate(-0 874.8 312.02825)">outputs</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 126 291.439058
+L 126 380.8
+Q 126 388.8 134 388.8
+L 264.88311 388.8
+" style="fill: none; stroke-dasharray: 6,4.5; stroke-dashoffset: 0; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 260.08311 386.4
+L 264.88311 388.8
+L 260.08311 391.2
+z
+" style="fill: #8b61af; stroke-dasharray: 6,4.5; stroke-dashoffset: 0; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <text style="fill: #52657b; font: 8.8px 'DejaVu Sans'; text-anchor: start" x="133.2" y="358.82825" transform="rotate(-0 133.2 358.82825)">library output</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #52657b; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="18" y="441.821406" transform="rotate(-0 18 441.821406)">Generated 2–32 GiB inputs have no library run: their references come from the CPU, in the kernels' operation order.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p98367944d7">
+   <rect x="0" y="0" width="1008" height="453.6"/>
+  </clipPath>
+ </defs>
+</svg>

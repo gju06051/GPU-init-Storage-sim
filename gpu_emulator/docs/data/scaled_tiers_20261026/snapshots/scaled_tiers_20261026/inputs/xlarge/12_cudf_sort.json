@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "rows": 585676800,
+    "key_bits": 13,
+    "storage_bytes": 23427072000,
+    "note": "capped at 21.8 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "generated/12_cudf_sort/fact_payload.npy": {
+      "bytes": 18741657728,
+      "sha256": "6b73130b854bdfd62599f899f11dca805650ddd4fb9bfd58e59d5bf8f1210786"
+    },
+    "generated/12_cudf_sort/fact_keys.npy": {
+      "bytes": 4685414528,
+      "sha256": "27b035349ca31ec87b7759e496c0ad1873153c5a619f4ca60103797632d5222c"
+    },
+    "derived/12_cudf_sort/expected_columns.npy": {
+      "bytes": 28112486528,
+      "sha256": "28bfc810cc70cf1d451d3ff94618637ef5963e156ee3a6f12fb0c4168832c457"
+    },
+    "derived/12_cudf_sort/export.lock.json": {
+      "bytes": 255,
+      "sha256": "dde4ef3ac2a8f1afc558d12d90cbc1481626421198f0a714995a1ed736eecb06"
+    }
+  },
+  "variants": {
+    "sort_gather": {
+      "storage_bytes": {
+        "keys": 4685414400,
+        "payload": 18741657600
+      },
+      "storage_total": 23427072000,
+      "cache_ratio": 5.4545,
+      "params": {
+        "workload": "sort_gather",
+        "n_rows": 585676800,
+        "n_cols": 4,
+        "key_bits": 13,
+        "variant": "sort_gather",
+        "tier": "xlarge"
+      },
+      "image_bytes": 23427088384,
+      "image_sha256": "37c053fabd9ef5bd14a5dabf1e49f728d96076c5042704da12d87d1f72a4d036",
+      "build_s": 50.03
+    }
+  },
+  "generate_s": 198.88,
+  "generate_wall_s": 256.6
+}

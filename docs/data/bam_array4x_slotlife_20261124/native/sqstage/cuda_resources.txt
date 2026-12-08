@@ -1,0 +1,48 @@
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = src/array/main.cu ../../../bam_array24x_20261124/hw/bin/auto.o ../../../bam14_accuracy_20261123/hw/bin/activity.o 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = src/array/main.cu
+
+Resource usage:
+ Common:
+  GLOBAL:11075619
+ Function _Z20random_access_kernelP9array_d_tImEmPyPmm:
+  REG:80 STACK:48 SHARED:0 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z24sequential_access_kernelP9array_d_tImEmPym:
+  REG:80 STACK:48 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z7__flushP14page_cache_d_t:
+  REG:44 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = auto_emu.cu
+
+Resource usage:
+ Common:
+  GLOBAL:136
+ Function _ZN3emu19printf_setup_kernelEi:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:356 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3emu11stop_kernelEPNS_7ControlE:
+  REG:8 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3emu15emulator_kernelENS_12KernelParamsE:
+  REG:228 STACK:48 SHARED:0 LOCAL:0 CONSTANT[0]:496 TEXTURE:0 SURFACE:0 SAMPLER:0

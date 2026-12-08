@@ -1,0 +1,1 @@
+PASS: integrated Stage 1 resource/scheduler/latency accounting is nonzero, consistent, and cleanly drained.

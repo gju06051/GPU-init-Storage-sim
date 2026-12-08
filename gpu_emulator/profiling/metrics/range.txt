@@ -1,0 +1,21 @@
+# Nsight Compute app-range replay: GPU-wide totals over one profiler range
+# (queue_bench / cache_bench --profile-range=run, or a BaM program with
+# GPU_UBENCH_PROFILE_RANGE=run). The range holds the emulator's whole life,
+# so every value includes the emulator; profile.py subtracts an emulator-only
+# baseline (queue_bench --threads=0 --idle-ms=N) per unit of time.
+gpu__time_duration.sum
+sm__cycles_elapsed.avg.per_second
+sm__cycles_active.avg
+smsp__inst_executed.sum
+# (smsp__sass_* metrics need SASS instrumentation: not in range replay)
+l1tex__t_requests_pipe_lsu_mem_global_op_atom.sum
+l1tex__t_requests_pipe_lsu_mem_global_op_red.sum
+lts__t_sectors_op_read.sum
+lts__t_sectors_op_write.sum
+lts__t_sectors_op_atom.sum
+lts__t_sectors_op_red.sum
+lts__t_sector_hit_rate.pct
+dram__bytes_read.sum
+dram__bytes_write.sum
+pcie__read_bytes.sum
+pcie__write_bytes.sum

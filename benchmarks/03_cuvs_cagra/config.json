@@ -1,0 +1,23 @@
+{
+  "seed": 20261001,
+  "rows": 4096,
+  "dim": 64,
+  "queries": 32,
+  "k": 10,
+  "graph_degree": 32,
+  "intermediate_graph_degree": 64,
+  "itopk_size": 64,
+  "min_recall": 0.9,
+  "proxy": {
+    "algorithm": "best-first search on the CAGRA graph, search width 1",
+    "itopk": 64,
+    "seeds": 32,
+    "max_iterations": 256,
+    "salt": 20261001
+  },
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

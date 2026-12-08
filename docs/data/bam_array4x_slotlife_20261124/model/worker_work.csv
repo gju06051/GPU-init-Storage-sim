@@ -1,0 +1,6 @@
+arm,ssds,controller,primary,auxiliary,payload_bytes,charged_ps,ps_per_byte
+worker130_stock,1,1,1024,54,4221952,548853760,130
+worker130_stock,4,1,256,9,1053184,136913920,130
+worker130_stock,4,2,256,16,1056768,137379840,130
+worker130_stock,4,3,256,16,1056768,137379840,130
+worker130_stock,4,4,256,10,1053696,136980480,130

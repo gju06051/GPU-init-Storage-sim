@@ -1,0 +1,3799 @@
+{
+ "label": "simdev_launch0_20261027",
+ "device_dir": "launch0_20261027/dev",
+ "control_dir": "launch0_20261027/control5000",
+ "summary": {
+  "variants": 47,
+  "pass": 47,
+  "same_launches": 47,
+  "kernels": 907,
+  "kernel_deltas_of_minus_5000": 218,
+  "kernel_deltas_within_130_of_minus_5000": 635,
+  "reads_changed": 20,
+  "check_identical": 9,
+  "check_variants": 9,
+  "device_rows": 5,
+  "control_identical": 2,
+  "control_rows": 2,
+  "m13_points_reproduce_snapshot": true
+ },
+ "errors": {
+  "m13": {
+   "block, low load, BaM's own code": {
+    "n": 4,
+    "rel_mse": 0.0029831139449425456,
+    "mape": 3.6802388550697174,
+    "median_ratio": 1.0192362615716708,
+    "r_log": 0.9774935544439638
+   },
+   "frameworks, bam, BaM's own code, cold pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.0378233760914992,
+    "mape": 13.366654570184677,
+    "median_ratio": 0.9563744121271566,
+    "r_log": 0.9908317448918514
+   },
+   "frameworks, bam, BaM's own code, kernels only (nsys, both passes)": {
+    "n": 47,
+    "rel_mse": 0.03919620335738648,
+    "mape": 14.08898555194065,
+    "median_ratio": 0.9275669887516519,
+    "r_log": 0.9939236568658557
+   },
+   "frameworks, bam, BaM's own code, warm pass": {
+    "n": 47,
+    "rel_mse": 0.09136440687617862,
+    "mape": 23.48866193805439,
+    "median_ratio": 0.8082113219273233,
+    "r_log": 0.9690443266046626
+   },
+   "frameworks, bam, BaM's own code, warm pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.051100356320315926,
+    "mape": 17.923356733135453,
+    "median_ratio": 0.8943036215294567,
+    "r_log": 0.9946357223776822
+   },
+   "hit probe, bam, BaM's own code": {
+    "n": 1,
+    "rel_mse": 0.05130105803330301,
+    "mape": 22.649736871165416,
+    "median_ratio": 0.7735026312883458
+   }
+  },
+  "fixed": {
+   "block, low load, BaM's own code": {
+    "n": 4,
+    "rel_mse": 0.004172176213908883,
+    "mape": 5.481613198112734,
+    "median_ratio": 1.0295203437331086,
+    "r_log": 0.9605735380176492
+   },
+   "frameworks, bam, BaM's own code, cold pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.039414177574918635,
+    "mape": 13.63642106006078,
+    "median_ratio": 0.9311287475420156,
+    "r_log": 0.9912455141027506
+   },
+   "frameworks, bam, BaM's own code, kernels only (nsys, both passes)": {
+    "n": 47,
+    "rel_mse": 0.04233351257163397,
+    "mape": 15.913899557815997,
+    "median_ratio": 0.8780506350917259,
+    "r_log": 0.9942770435248651
+   },
+   "frameworks, bam, BaM's own code, warm pass": {
+    "n": 47,
+    "rel_mse": 0.12634267087543907,
+    "mape": 29.826662433547856,
+    "median_ratio": 0.7054011779571208,
+    "r_log": 0.9676106679902294
+   },
+   "frameworks, bam, BaM's own code, warm pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.051066508103887645,
+    "mape": 18.910698593320163,
+    "median_ratio": 0.8473880101295534,
+    "r_log": 0.9950664682954296
+   },
+   "hit probe, bam, BaM's own code": {
+    "n": 1,
+    "rel_mse": 0.053492730646073045,
+    "mape": 23.128495551175188,
+    "median_ratio": 0.7687150444882481
+   }
+  },
+  "m13_same_rows": {
+   "block, low load, BaM's own code": {
+    "n": 4,
+    "rel_mse": 0.0029831139449425456,
+    "mape": 3.6802388550697174,
+    "median_ratio": 1.0192362615716708,
+    "r_log": 0.9774935544439638
+   },
+   "frameworks, bam, BaM's own code, cold pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.0378233760914992,
+    "mape": 13.366654570184677,
+    "median_ratio": 0.9563744121271566,
+    "r_log": 0.9908317448918514
+   },
+   "frameworks, bam, BaM's own code, kernels only (nsys, both passes)": {
+    "n": 47,
+    "rel_mse": 0.03919620335738648,
+    "mape": 14.08898555194065,
+    "median_ratio": 0.9275669887516519,
+    "r_log": 0.9939236568658557
+   },
+   "frameworks, bam, BaM's own code, warm pass": {
+    "n": 47,
+    "rel_mse": 0.09136440687617862,
+    "mape": 23.48866193805439,
+    "median_ratio": 0.8082113219273233,
+    "r_log": 0.9690443266046626
+   },
+   "frameworks, bam, BaM's own code, warm pass (host replay)": {
+    "n": 45,
+    "rel_mse": 0.051100356320315926,
+    "mape": 17.923356733135453,
+    "median_ratio": 0.8943036215294567,
+    "r_log": 0.9946357223776822
+   },
+   "hit probe, bam, BaM's own code": {
+    "n": 1,
+    "rel_mse": 0.05130105803330301,
+    "mape": 22.649736871165416,
+    "median_ratio": 0.7735026312883458
+   }
+  }
+ },
+ "points": [
+  {
+   "group": "block, low load, BaM's own code",
+   "row": "blk512_ideal_t1024_r16",
+   "emu_us": 4792.32,
+   "sim_us_m13": 4973.146808510638,
+   "sim_us": 5110.446808510638
+  },
+  {
+   "group": "block, low load, BaM's own code",
+   "row": "blk512_ideal_t32_r16",
+   "emu_us": 3881.98,
+   "sim_us_m13": 3857.0205673758865,
+   "sim_us": 3853.478723404255
+  },
+  {
+   "group": "block, low load, BaM's own code",
+   "row": "blk512_optane_t1024_r16",
+   "emu_us": 6094.85,
+   "sim_us_m13": 6099.359574468085,
+   "sim_us": 5825.709219858156
+  },
+  {
+   "group": "block, low load, BaM's own code",
+   "row": "blk512_optane_t32_r16",
+   "emu_us": 3836.93,
+   "sim_us_m13": 4229.476595744681,
+   "sim_us": 4225.922695035461
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "01_cuvs_refine/refine",
+   "emu_us": 300.032,
+   "sim_us_m13": 310.64714184397167,
+   "sim_us": 305.9499787234043
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "02_cuvs_ivf_flat/ivf_flat",
+   "emu_us": 637.9520000000001,
+   "sim_us_m13": 648.0541702127659,
+   "sim_us": 631.2619716312056
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "03_cuvs_cagra/graph_search",
+   "emu_us": 12215.3,
+   "sim_us_m13": 10084.599244680852,
+   "sim_us": 10139.004918439716
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "04_cudf_filter_gather/filter_gather",
+   "emu_us": 455.67999999999995,
+   "sim_us_m13": 474.8416276595745,
+   "sim_us": 461.20216666666664
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "05_cudf_join_gather/join_gather",
+   "emu_us": 683.008,
+   "sim_us_m13": 691.653735460993,
+   "sim_us": 677.4161468085107
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "06_cugraph_sample_gather/online",
+   "emu_us": 225.792,
+   "sim_us_m13": 273.8658546099291,
+   "sim_us": 215.7029042553192
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "06_cugraph_sample_gather/replay",
+   "emu_us": 93.696,
+   "sim_us_m13": 99.82869148936172,
+   "sim_us": 92.76715957446808
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "07_nvcomp_decompress/fixture",
+   "emu_us": 277.50399999999996,
+   "sim_us_m13": 267.4570638297873,
+   "sim_us": 260.36273758865246
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "07_nvcomp_decompress/text",
+   "emu_us": 4356.095,
+   "sim_us_m13": 3632.1219858156023,
+   "sim_us": 3624.1631205673752
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "08_cuvs_bruteforce_knn/knn",
+   "emu_us": 482.81600000000003,
+   "sim_us_m13": 537.248730496454,
+   "sim_us": 495.4678794326241
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "09_cudf_groupby_agg/groupby",
+   "emu_us": 398.84799999999996,
+   "sim_us_m13": 433.95853546099295,
+   "sim_us": 389.12696666666676
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "10_cuml_kmeans_assign/kmeans_assign",
+   "emu_us": 341.504,
+   "sim_us_m13": 350.8345248226951,
+   "sim_us": 345.1139574468085
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "11_faiss_ivfpq/ivf_pq",
+   "emu_us": 288.76800000000003,
+   "sim_us_m13": 315.0351631205674,
+   "sim_us": 297.46778723404253
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "12_cudf_sort/sort_gather",
+   "emu_us": 10031.6,
+   "sim_us_m13": 3323.48529787234,
+   "sim_us": 3209.2079929078013
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "13_cudf_strings/strings_match",
+   "emu_us": 714.24,
+   "sim_us_m13": 665.8468014184397,
+   "sim_us": 662.4666595744682
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "14_cudf_csv_decode/csv_decode",
+   "emu_us": 217.088,
+   "sim_us_m13": 192.426024822695,
+   "sim_us": 176.0295709219858
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "15_cugraph_bfs/bfs",
+   "emu_us": 1386.4950000000001,
+   "sim_us_m13": 1181.6736,
+   "sim_us": 1181.6736
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "16_cugraph_pagerank_cc/pagerank",
+   "emu_us": 4178.945000000001,
+   "sim_us_m13": 4038.692400000001,
+   "sim_us": 3211.3500000000004
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/leiden",
+   "emu_us": 135.68000000000004,
+   "sim_us_m13": 146.6464503546099,
+   "sim_us": 129.34999645390067
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/louvain",
+   "emu_us": 135.68000000000004,
+   "sim_us_m13": 145.2168617021277,
+   "sim_us": 127.80906028368793
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/louvain_level0",
+   "emu_us": 15931.900000000001,
+   "sim_us_m13": 11961.978399999995,
+   "sim_us": 11961.978399999995
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "19_cuml_pca_scaler/pca",
+   "emu_us": 616.448,
+   "sim_us_m13": 621.5767219858157,
+   "sim_us": 583.1887787234043
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "19_cuml_pca_scaler/scaler",
+   "emu_us": 724.992,
+   "sim_us_m13": 683.5643971631207,
+   "sim_us": 637.8530496453901
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "20_cuml_umap_knn_graph/knn_graph",
+   "emu_us": 572.416,
+   "sim_us_m13": 489.7321985815603,
+   "sim_us": 483.0456737588653
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "21_cuspatial_pip_join/grid_build",
+   "emu_us": 1147.39,
+   "sim_us_m13": 1185.2529517730495,
+   "sim_us": 974.7370113475176
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "21_cuspatial_pip_join/grid_join",
+   "emu_us": 711.168,
+   "sim_us_m13": 628.7217262411348,
+   "sim_us": 625.5415843971631
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "21_cuspatial_pip_join/pip_join",
+   "emu_us": 2863.105,
+   "sim_us_m13": 2400.9591021276597,
+   "sim_us": 2394.6286056737586
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "22_dataframe_query/partitioned",
+   "emu_us": 3362.3050000000003,
+   "sim_us_m13": 3502.548521276596,
+   "sim_us": 3591.3300815602834
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "22_dataframe_query/single",
+   "emu_us": 1149.44,
+   "sim_us_m13": 1070.2341950354612,
+   "sim_us": 1110.2774574468085
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "23_nvcomp_codecs/lz4_encode",
+   "emu_us": 8633.34,
+   "sim_us_m13": 7325.541822695035,
+   "sim_us": 7318.027638297873
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "23_nvcomp_codecs/snappy_decode",
+   "emu_us": 4531.2,
+   "sim_us_m13": 3993.245021276596,
+   "sim_us": 3988.690411347518
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "24_dali_resize_normalize/resize_normalize",
+   "emu_us": 144.38400000000001,
+   "sim_us_m13": 138.0851631205674,
+   "sim_us": 152.6738156028369
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "25_cuvs_ivf_build/ivf_build",
+   "emu_us": 1332.22,
+   "sim_us_m13": 1334.972,
+   "sim_us": 1127.076
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "26_cuvs_quantize/binary",
+   "emu_us": 291.32800000000003,
+   "sim_us_m13": 305.7934751773049,
+   "sim_us": 290.4998581560284
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "26_cuvs_quantize/scalar",
+   "emu_us": 385.024,
+   "sim_us_m13": 368.3558510638298,
+   "sim_us": 358.506914893617
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "27_cudf_transform_rolling/rolling",
+   "emu_us": 297.47200000000004,
+   "sim_us_m13": 284.41797872340425,
+   "sim_us": 281.27542553191495
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "27_cudf_transform_rolling/transform",
+   "emu_us": 695.808,
+   "sim_us_m13": 757.2400141843972,
+   "sim_us": 733.4662553191489
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "28_cugraph_triangle_jaccard/jaccard",
+   "emu_us": 14616.6,
+   "sim_us_m13": 5861.597539007093,
+   "sim_us": 5863.916687943262
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "28_cugraph_triangle_jaccard/triangles",
+   "emu_us": 32629.199999999997,
+   "sim_us_m13": 18283.480322695035,
+   "sim_us": 18261.809400709222
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "29_cuml_onehot_tfidf/onehot",
+   "emu_us": 392.192,
+   "sim_us_m13": 373.0033404255319,
+   "sim_us": 368.88844680851065
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "29_cuml_onehot_tfidf/tfidf",
+   "emu_us": 1568.7649999999999,
+   "sim_us_m13": 1292.3776,
+   "sim_us": 1292.3776
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+   "emu_us": 276.992,
+   "sim_us_m13": 336.2585106382979,
+   "sim_us": 332.5875886524823
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "30_cuspatial_linestring_trajectory/trajectory",
+   "emu_us": 8027.6500000000015,
+   "sim_us_m13": 5597.1777588652485,
+   "sim_us": 5535.891234042553
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "31_nvcomp_crc32/crc32",
+   "emu_us": 1734.1449999999998,
+   "sim_us_m13": 1266.2641007092197,
+   "sim_us": 1267.1534624113474
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, cold pass (host replay)",
+   "row": "31_nvcomp_crc32/crc32c",
+   "emu_us": 1753.085,
+   "sim_us_m13": 1260.4365815602837,
+   "sim_us": 1263.028780141844
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "01_cuvs_refine/refine",
+   "emu_us": 326.306,
+   "sim_us_m13": 326.1829787234043,
+   "sim_us": 314.44964539007094
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "02_cuvs_ivf_flat/ivf_flat",
+   "emu_us": 990.659,
+   "sim_us_m13": 937.9553191489362,
+   "sim_us": 907.5496453900709
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "03_cuvs_cagra/graph_search",
+   "emu_us": 23710.446,
+   "sim_us_m13": 19412.187234042554,
+   "sim_us": 19495.92624113475
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "04_cudf_filter_gather/filter_gather",
+   "emu_us": 485.409,
+   "sim_us_m13": 500.58510638297867,
+   "sim_us": 463.4234042553191
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "05_cudf_join_gather/join_gather",
+   "emu_us": 749.347,
+   "sim_us_m13": 759.7709219858157,
+   "sim_us": 713.663829787234
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "06_cugraph_sample_gather/online",
+   "emu_us": 270.04799999999994,
+   "sim_us_m13": 367.7588652482269,
+   "sim_us": 233.0893617021277
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "06_cugraph_sample_gather/replay",
+   "emu_us": 85.184,
+   "sim_us_m13": 90.44397163120568,
+   "sim_us": 73.30992907801419
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "07_nvcomp_decompress/fixture",
+   "emu_us": 414.17600000000004,
+   "sim_us_m13": 394.07517730496454,
+   "sim_us": 379.89432624113476
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "07_nvcomp_decompress/text",
+   "emu_us": 8321.58,
+   "sim_us_m13": 6880.4624113475165,
+   "sim_us": 6865.5113475177295
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "08_cuvs_bruteforce_knn/knn",
+   "emu_us": 728.098,
+   "sim_us_m13": 764.3333333333333,
+   "sim_us": 716.0170212765958
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "09_cudf_groupby_agg/groupby",
+   "emu_us": 491.713,
+   "sim_us_m13": 499.26099290780144,
+   "sim_us": 423.6652482269503
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "10_cuml_kmeans_assign/kmeans_assign",
+   "emu_us": 435.64899999999994,
+   "sim_us_m13": 426.5716312056738,
+   "sim_us": 416.68936170212766
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "11_faiss_ivfpq/ivf_pq",
+   "emu_us": 417.34499999999997,
+   "sim_us_m13": 446.2978723404256,
+   "sim_us": 411.1695035460993
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "12_cudf_sort/sort_gather",
+   "emu_us": 12000.913,
+   "sim_us_m13": 5234.124822695036,
+   "sim_us": 5091.065248226951
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "13_cudf_strings/strings_match",
+   "emu_us": 1369.186,
+   "sim_us_m13": 1259.3744680851064,
+   "sim_us": 1252.509219858156
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "14_cudf_csv_decode/csv_decode",
+   "emu_us": 344.00200000000007,
+   "sim_us_m13": 293.0290780141844,
+   "sim_us": 258.57943262411345
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "15_cugraph_bfs/bfs",
+   "emu_us": 430.945,
+   "sim_us_m13": 407.72482269503547,
+   "sim_us": 367.941134751773
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "16_cugraph_pagerank_cc/components",
+   "emu_us": 476.4150000000001,
+   "sim_us_m13": 381.51489361702124,
+   "sim_us": 359.45602836879425
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "16_cugraph_pagerank_cc/pagerank",
+   "emu_us": 8119.438000000007,
+   "sim_us_m13": 7674.115602836883,
+   "sim_us": 6262.512056737587
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "17_cugraph_louvain_modularity/leiden",
+   "emu_us": 157.632,
+   "sim_us_m13": 168.84113475177304,
+   "sim_us": 144.57801418439715
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "17_cugraph_louvain_modularity/louvain",
+   "emu_us": 158.208,
+   "sim_us_m13": 167.42836879432625,
+   "sim_us": 143.02411347517727
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "17_cugraph_louvain_modularity/louvain_level0",
+   "emu_us": 25098.593,
+   "sim_us_m13": 19089.253900709224,
+   "sim_us": 18648.853191489372
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "18_cuml_dbscan/dbscan",
+   "emu_us": 25406.207000000002,
+   "sim_us_m13": 22301.18439716312,
+   "sim_us": 22223.20425531915
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "19_cuml_pca_scaler/pca",
+   "emu_us": 1003.6469999999999,
+   "sim_us_m13": 944.1680851063829,
+   "sim_us": 891.5141843971631
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "19_cuml_pca_scaler/scaler",
+   "emu_us": 1144.291,
+   "sim_us_m13": 1071.6028368794327,
+   "sim_us": 1004.7531914893615
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "20_cuml_umap_knn_graph/knn_graph",
+   "emu_us": 897.825,
+   "sim_us_m13": 842.7617021276596,
+   "sim_us": 829.7723404255319
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "21_cuspatial_pip_join/grid_build",
+   "emu_us": 2030.819,
+   "sim_us_m13": 1791.5205673758867,
+   "sim_us": 1698.9368794326242
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "21_cuspatial_pip_join/grid_join",
+   "emu_us": 965.92,
+   "sim_us_m13": 824.5801418439715,
+   "sim_us": 797.2836879432624
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "21_cuspatial_pip_join/pip_join",
+   "emu_us": 5413.35,
+   "sim_us_m13": 4473.8631205673755,
+   "sim_us": 4448.36524822695
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "22_dataframe_query/partitioned",
+   "emu_us": 4048.771,
+   "sim_us_m13": 3914.431205673758,
+   "sim_us": 3971.558865248227
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "22_dataframe_query/single",
+   "emu_us": 1504.13,
+   "sim_us_m13": 1356.709219858156,
+   "sim_us": 1389.7304964539007
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "23_nvcomp_codecs/lz4_encode",
+   "emu_us": 16636.274999999998,
+   "sim_us_m13": 13709.748226950356,
+   "sim_us": 13698.621985815604
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "23_nvcomp_codecs/snappy_decode",
+   "emu_us": 8627.179,
+   "sim_us_m13": 7586.379432624114,
+   "sim_us": 7575.1
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "24_dali_resize_normalize/resize_normalize",
+   "emu_us": 189.376,
+   "sim_us_m13": 168.2035460992908,
+   "sim_us": 175.70141843971632
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "25_cuvs_ivf_build/ivf_build",
+   "emu_us": 2084.5480000000002,
+   "sim_us_m13": 1861.609219858156,
+   "sim_us": 1788.9822695035461
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "26_cuvs_quantize/binary",
+   "emu_us": 311.744,
+   "sim_us_m13": 315.6652482269503,
+   "sim_us": 296.69290780141847
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "26_cuvs_quantize/scalar",
+   "emu_us": 408.737,
+   "sim_us_m13": 377.3028368794326,
+   "sim_us": 363.7368794326241
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "27_cudf_transform_rolling/rolling",
+   "emu_us": 386.304,
+   "sim_us_m13": 363.9283687943263,
+   "sim_us": 356.74468085106383
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "27_cudf_transform_rolling/transform",
+   "emu_us": 776.1929999999999,
+   "sim_us_m13": 778.5056737588652,
+   "sim_us": 751.1170212765957
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "28_cugraph_triangle_jaccard/jaccard",
+   "emu_us": 32797.799,
+   "sim_us_m13": 11615.837588652483,
+   "sim_us": 11622.871631205675
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "28_cugraph_triangle_jaccard/triangles",
+   "emu_us": 61891.053,
+   "sim_us_m13": 36435.00283687943,
+   "sim_us": 36399.00283687943
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "29_cuml_onehot_tfidf/onehot",
+   "emu_us": 416.86500000000007,
+   "sim_us_m13": 386.67021276595744,
+   "sim_us": 378.59290780141845
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "29_cuml_onehot_tfidf/tfidf",
+   "emu_us": 2883.649,
+   "sim_us_m13": 2256.8163120567374,
+   "sim_us": 2237.5078014184396
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+   "emu_us": 432.12799999999993,
+   "sim_us_m13": 544.7574468085106,
+   "sim_us": 537.5177304964539
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "30_cuspatial_linestring_trajectory/trajectory",
+   "emu_us": 15439.157000000001,
+   "sim_us_m13": 10480.193617021274,
+   "sim_us": 10355.124822695036
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "31_nvcomp_crc32/crc32",
+   "emu_us": 3154.499,
+   "sim_us_m13": 2195.6751773049646,
+   "sim_us": 2193.0262411347517
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, kernels only (nsys, both passes)",
+   "row": "31_nvcomp_crc32/crc32c",
+   "emu_us": 3121.924,
+   "sim_us_m13": 2189.9,
+   "sim_us": 2189.6078014184395
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "01_cuvs_refine/refine",
+   "emu_us": 31.744,
+   "sim_us_m13": 29.602836879432623,
+   "sim_us": 22.566666666666666
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "02_cuvs_ivf_flat/ivf_flat",
+   "emu_us": 330.23999999999995,
+   "sim_us_m13": 303.5191489361702,
+   "sim_us": 289.90567375886525
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "03_cuvs_cagra/graph_search",
+   "emu_us": 11365.9,
+   "sim_us_m13": 9346.691489361701,
+   "sim_us": 9376.024822695035
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "04_cudf_filter_gather/filter_gather",
+   "emu_us": 36.864000000000004,
+   "sim_us_m13": 38.41276595744681,
+   "sim_us": 20.758156028368795
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "05_cudf_join_gather/join_gather",
+   "emu_us": 77.824,
+   "sim_us_m13": 82.35248226950354,
+   "sim_us": 54.0290780141844
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "06_cugraph_sample_gather/online",
+   "emu_us": 98.816,
+   "sim_us_m13": 123.10851063829787,
+   "sim_us": 55.732624113475175
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "06_cugraph_sample_gather/replay",
+   "emu_us": 20.48,
+   "sim_us_m13": 15.790780141843971,
+   "sim_us": 8.692198581560284
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "07_nvcomp_decompress/fixture",
+   "emu_us": 156.672,
+   "sim_us_m13": 139.8241134751773,
+   "sim_us": 132.73758865248226
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "07_nvcomp_decompress/text",
+   "emu_us": 3966.9750000000004,
+   "sim_us_m13": 3261.2404255319148,
+   "sim_us": 3254.248226950355
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "08_cuvs_bruteforce_knn/knn",
+   "emu_us": 224.76800000000003,
+   "sim_us_m13": 239.71560283687944,
+   "sim_us": 233.18014184397163
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "09_cudf_groupby_agg/groupby",
+   "emu_us": 90.624,
+   "sim_us_m13": 83.91063829787234,
+   "sim_us": 60.370921985815606
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "10_cuml_kmeans_assign/kmeans_assign",
+   "emu_us": 84.48,
+   "sim_us_m13": 87.08510638297872,
+   "sim_us": 82.92340425531916
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "11_faiss_ivfpq/ivf_pq",
+   "emu_us": 122.88000000000001,
+   "sim_us_m13": 144.10070921985815,
+   "sim_us": 126.53971631205674
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "12_cudf_sort/sort_gather",
+   "emu_us": 3005.95,
+   "sim_us_m13": 1928.486524822695,
+   "sim_us": 1899.7042553191488
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "13_cudf_strings/strings_match",
+   "emu_us": 658.432,
+   "sim_us_m13": 604.3666666666667,
+   "sim_us": 600.8815602836879
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "14_cudf_csv_decode/csv_decode",
+   "emu_us": 152.06399999999996,
+   "sim_us_m13": 117.84255319148936,
+   "sim_us": 99.78936170212766
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "15_cugraph_bfs/bfs",
+   "emu_us": 1357.31,
+   "sim_us_m13": 95.19787234042553,
+   "sim_us": 73.9049645390071
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "16_cugraph_pagerank_cc/components",
+   "emu_us": 1360.385,
+   "sim_us_m13": 167.73191489361702,
+   "sim_us": 147.31560283687944
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "16_cugraph_pagerank_cc/pagerank",
+   "emu_us": 3949.055,
+   "sim_us_m13": 3799.4567375886527,
+   "sim_us": 3092.6007092198583
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "17_cugraph_louvain_modularity/leiden",
+   "emu_us": 49.664,
+   "sim_us_m13": 40.91418439716312,
+   "sim_us": 33.94751773049645
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "17_cugraph_louvain_modularity/louvain",
+   "emu_us": 49.664,
+   "sim_us_m13": 40.13900709219858,
+   "sim_us": 33.14255319148936
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "17_cugraph_louvain_modularity/louvain_level0",
+   "emu_us": 15689.199999999999,
+   "sim_us_m13": 9506.787234042553,
+   "sim_us": 9284.404255319148
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "18_cuml_dbscan/dbscan",
+   "emu_us": 14202.400000000001,
+   "sim_us_m13": 11128.809929078014,
+   "sim_us": 11089.802836879433
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "19_cuml_pca_scaler/pca",
+   "emu_us": 358.4,
+   "sim_us_m13": 334.39716312056737,
+   "sim_us": 320.13120567375887
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "19_cuml_pca_scaler/scaler",
+   "emu_us": 450.56,
+   "sim_us_m13": 398.21843971631205,
+   "sim_us": 377.0801418439716
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "20_cuml_umap_knn_graph/knn_graph",
+   "emu_us": 338.432,
+   "sim_us_m13": 371.2695035460993,
+   "sim_us": 364.96666666666664
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "21_cuspatial_pip_join/grid_build",
+   "emu_us": 1113.6,
+   "sim_us_m13": 831.9134751773049,
+   "sim_us": 785.5347517730496
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "21_cuspatial_pip_join/grid_join",
+   "emu_us": 439.808,
+   "sim_us_m13": 340.42907801418437,
+   "sim_us": 326.68652482269505
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "21_cuspatial_pip_join/pip_join",
+   "emu_us": 2845.7,
+   "sim_us_m13": 2181.3241134751775,
+   "sim_us": 2176.8070921985814
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "22_dataframe_query/partitioned",
+   "emu_us": 411.648,
+   "sim_us_m13": 427.9141843971631,
+   "sim_us": 396.2602836879433
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "22_dataframe_query/single",
+   "emu_us": 319.488,
+   "sim_us_m13": 302.586524822695,
+   "sim_us": 295.5645390070922
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "23_nvcomp_codecs/lz4_encode",
+   "emu_us": 7765.504999999999,
+   "sim_us_m13": 6395.3234042553195,
+   "sim_us": 6391.71134751773
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "23_nvcomp_codecs/snappy_decode",
+   "emu_us": 4100.094999999999,
+   "sim_us_m13": 3605.462411347518,
+   "sim_us": 3598.7375886524824
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "24_dali_resize_normalize/resize_normalize",
+   "emu_us": 55.808,
+   "sim_us_m13": 43.0063829787234,
+   "sim_us": 35.91560283687943
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "25_cuvs_ivf_build/ivf_build",
+   "emu_us": 1053.695,
+   "sim_us_m13": 778.4390070921986,
+   "sim_us": 750.1141843971632
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "26_cuvs_quantize/binary",
+   "emu_us": 30.720000000000002,
+   "sim_us_m13": 22.55177304964539,
+   "sim_us": 18.873049645390072
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "26_cuvs_quantize/scalar",
+   "emu_us": 28.672,
+   "sim_us_m13": 20.521985815602836,
+   "sim_us": 16.80496453900709
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "27_cudf_transform_rolling/rolling",
+   "emu_us": 115.2,
+   "sim_us_m13": 90.64539007092199,
+   "sim_us": 86.60425531914893
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "27_cudf_transform_rolling/transform",
+   "emu_us": 70.14399999999999,
+   "sim_us_m13": 33.827659574468086,
+   "sim_us": 30.21276595744681
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "28_cugraph_triangle_jaccard/jaccard",
+   "emu_us": 14536.699999999999,
+   "sim_us_m13": 5770.17304964539,
+   "sim_us": 5774.887943262412
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "28_cugraph_triangle_jaccard/triangles",
+   "emu_us": 32458.25,
+   "sim_us_m13": 18170.178014184396,
+   "sim_us": 18155.848936170212
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "29_cuml_onehot_tfidf/onehot",
+   "emu_us": 32.768,
+   "sim_us_m13": 25.99787234042553,
+   "sim_us": 22.0354609929078
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "29_cuml_onehot_tfidf/tfidf",
+   "emu_us": 1542.14,
+   "sim_us_m13": 1095.782269503546,
+   "sim_us": 1082.2716312056737
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+   "emu_us": 162.304,
+   "sim_us_m13": 221.64893617021278,
+   "sim_us": 218.08014184397163
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "30_cuspatial_linestring_trajectory/trajectory",
+   "emu_us": 7332.35,
+   "sim_us_m13": 4905.719858156029,
+   "sim_us": 4841.937588652482
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "31_nvcomp_crc32/crc32",
+   "emu_us": 1375.745,
+   "sim_us_m13": 942.4212765957446,
+   "sim_us": 938.8829787234042
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass",
+   "row": "31_nvcomp_crc32/crc32c",
+   "emu_us": 1378.305,
+   "sim_us_m13": 942.7014184397163,
+   "sim_us": 939.8170212765957
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "01_cuvs_refine/refine",
+   "emu_us": 31.744,
+   "sim_us_m13": 34.320836879432626,
+   "sim_us": 27.284666666666663
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "02_cuvs_ivf_flat/ivf_flat",
+   "emu_us": 330.23999999999995,
+   "sim_us_m13": 310.3901489361702,
+   "sim_us": 296.77667375886523
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "03_cuvs_cagra/graph_search",
+   "emu_us": 11365.9,
+   "sim_us_m13": 9358.426989361702,
+   "sim_us": 9387.760322695036
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "04_cudf_filter_gather/filter_gather",
+   "emu_us": 36.864000000000004,
+   "sim_us_m13": 50.023755319148925,
+   "sim_us": 37.79110283687943
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "05_cudf_join_gather/join_gather",
+   "emu_us": 77.824,
+   "sim_us_m13": 89.60903191489362,
+   "sim_us": 64.82959929078014
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "06_cugraph_sample_gather/online",
+   "emu_us": 98.816,
+   "sim_us_m13": 136.5870106382979,
+   "sim_us": 78.29209574468085
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "06_cugraph_sample_gather/replay",
+   "emu_us": 20.48,
+   "sim_us_m13": 28.110280141843976,
+   "sim_us": 23.945627659574466
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "07_nvcomp_decompress/fixture",
+   "emu_us": 156.672,
+   "sim_us_m13": 144.54111347517733,
+   "sim_us": 137.45458865248224
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "07_nvcomp_decompress/text",
+   "emu_us": 3966.9750000000004,
+   "sim_us_m13": 3267.388425531915,
+   "sim_us": 3260.3962269503545
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "08_cuvs_bruteforce_knn/knn",
+   "emu_us": 224.76800000000003,
+   "sim_us_m13": 245.5076028368794,
+   "sim_us": 238.97214184397163
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "09_cudf_groupby_agg/groupby",
+   "emu_us": 90.624,
+   "sim_us_m13": 95.23994822695035,
+   "sim_us": 78.67325319148937
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "10_cuml_kmeans_assign/kmeans_assign",
+   "emu_us": 84.48,
+   "sim_us_m13": 91.37010638297872,
+   "sim_us": 87.20840425531915
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "11_faiss_ivfpq/ivf_pq",
+   "emu_us": 122.88000000000001,
+   "sim_us_m13": 150.20970921985815,
+   "sim_us": 132.64871631205676
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "12_cudf_sort/sort_gather",
+   "emu_us": 3005.95,
+   "sim_us_m13": 1942.9835248226952,
+   "sim_us": 1915.3712446808513
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "13_cudf_strings/strings_match",
+   "emu_us": 658.432,
+   "sim_us_m13": 608.9606666666666,
+   "sim_us": 605.4755602836879
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "14_cudf_csv_decode/csv_decode",
+   "emu_us": 152.06399999999996,
+   "sim_us_m13": 126.29805319148936,
+   "sim_us": 108.24486170212766
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "15_cugraph_bfs/bfs",
+   "emu_us": 1357.31,
+   "sim_us_m13": 1202.3916,
+   "sim_us": 1202.3916
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "16_cugraph_pagerank_cc/pagerank",
+   "emu_us": 3949.055,
+   "sim_us_m13": 3981.6072000000004,
+   "sim_us": 3163.8152
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/leiden",
+   "emu_us": 49.664,
+   "sim_us_m13": 51.289684397163114,
+   "sim_us": 44.32301773049646
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/louvain",
+   "emu_us": 49.664,
+   "sim_us_m13": 49.88250709219859,
+   "sim_us": 42.88605319148937
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "17_cugraph_louvain_modularity/louvain_level0",
+   "emu_us": 15689.199999999999,
+   "sim_us_m13": 11387.305999999999,
+   "sim_us": 11387.305999999999
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "19_cuml_pca_scaler/pca",
+   "emu_us": 358.4,
+   "sim_us_m13": 364.1881631205673,
+   "sim_us": 349.92220567375887
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "19_cuml_pca_scaler/scaler",
+   "emu_us": 450.56,
+   "sim_us_m13": 402.93743971631204,
+   "sim_us": 381.7991418439716
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "20_cuml_umap_knn_graph/knn_graph",
+   "emu_us": 338.432,
+   "sim_us_m13": 382.62350354609936,
+   "sim_us": 376.3206666666667
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "21_cuspatial_pip_join/grid_build",
+   "emu_us": 1113.6,
+   "sim_us_m13": 965.0641687943263,
+   "sim_us": 961.3159418439717
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "21_cuspatial_pip_join/grid_join",
+   "emu_us": 439.808,
+   "sim_us_m13": 389.4995333333333,
+   "sim_us": 385.7364127659574
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "21_cuspatial_pip_join/pip_join",
+   "emu_us": 2845.7,
+   "sim_us_m13": 2337.5029815602834,
+   "sim_us": 2340.79659858156
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "22_dataframe_query/partitioned",
+   "emu_us": 411.648,
+   "sim_us_m13": 436.24968439716315,
+   "sim_us": 404.5957836879433
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "22_dataframe_query/single",
+   "emu_us": 319.488,
+   "sim_us_m13": 312.026024822695,
+   "sim_us": 305.00403900709216
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "23_nvcomp_codecs/lz4_encode",
+   "emu_us": 7765.504999999999,
+   "sim_us_m13": 6403.6764042553195,
+   "sim_us": 6400.06434751773
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "23_nvcomp_codecs/snappy_decode",
+   "emu_us": 4100.094999999999,
+   "sim_us_m13": 3612.205411347518,
+   "sim_us": 3605.4805886524823
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "24_dali_resize_normalize/resize_normalize",
+   "emu_us": 55.808,
+   "sim_us_m13": 47.90538297872341,
+   "sim_us": 40.81460283687943
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "25_cuvs_ivf_build/ivf_build",
+   "emu_us": 1053.695,
+   "sim_us_m13": 876.8064000000002,
+   "sim_us": 876.8064000000002
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "26_cuvs_quantize/binary",
+   "emu_us": 30.720000000000002,
+   "sim_us_m13": 27.315773049645387,
+   "sim_us": 23.63704964539007
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "26_cuvs_quantize/scalar",
+   "emu_us": 28.672,
+   "sim_us_m13": 26.046985815602834,
+   "sim_us": 22.32996453900709
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "27_cudf_transform_rolling/rolling",
+   "emu_us": 115.2,
+   "sim_us_m13": 96.07339007092199,
+   "sim_us": 92.03225531914893
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "27_cudf_transform_rolling/transform",
+   "emu_us": 70.14399999999999,
+   "sim_us_m13": 39.91965957446809,
+   "sim_us": 36.30476595744681
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "28_cugraph_triangle_jaccard/jaccard",
+   "emu_us": 14536.699999999999,
+   "sim_us_m13": 5780.506049645391,
+   "sim_us": 5785.220943262411
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "28_cugraph_triangle_jaccard/triangles",
+   "emu_us": 32458.25,
+   "sim_us_m13": 18182.209514184397,
+   "sim_us": 18167.880436170213
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "29_cuml_onehot_tfidf/onehot",
+   "emu_us": 32.768,
+   "sim_us_m13": 32.207672340425525,
+   "sim_us": 28.2452609929078
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "29_cuml_onehot_tfidf/tfidf",
+   "emu_us": 1542.14,
+   "sim_us_m13": 1263.9836,
+   "sim_us": 1263.9836
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+   "emu_us": 162.304,
+   "sim_us_m13": 226.4241361702128,
+   "sim_us": 222.85534184397164
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "30_cuspatial_linestring_trajectory/trajectory",
+   "emu_us": 7332.35,
+   "sim_us_m13": 4922.694858156028,
+   "sim_us": 4861.205088652482
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "31_nvcomp_crc32/crc32",
+   "emu_us": 1375.745,
+   "sim_us_m13": 947.5222765957446,
+   "sim_us": 943.9839787234042
+  },
+  {
+   "group": "frameworks, bam, BaM's own code, warm pass (host replay)",
+   "row": "31_nvcomp_crc32/crc32c",
+   "emu_us": 1378.305,
+   "sim_us_m13": 948.4324184397163,
+   "sim_us": 945.5480212765957
+  },
+  {
+   "group": "hit probe, bam, BaM's own code",
+   "row": "chase_p1_w1",
+   "emu_us": 2.893305319148936,
+   "sim_us_m13": 2.2379792774822693,
+   "sim_us": 2.2241273271276594
+  }
+ ],
+ "rows": [
+  {
+   "row": "01_cuvs_refine/refine",
+   "kernels": 4,
+   "m13_cycles": 459918,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 767.5,
+   "m13_wall_s": 2353.5,
+   "same_launches": true,
+   "new_cycles": 443374,
+   "kernel_deltas": [
+    -1622,
+    -5001,
+    -4921,
+    -5000
+   ],
+   "minus_5000": 1,
+   "near_5000": 3,
+   "pass_cycles_m13": [
+    418178,
+    41740
+   ],
+   "pass_cycles": [
+    411555,
+    31819
+   ],
+   "reads_m13": 259,
+   "reads": 259,
+   "sq_doorbells_m13": 21,
+   "sq_doorbells": 21
+  },
+  {
+   "row": "02_cuvs_ivf_flat/ivf_flat",
+   "kernels": 8,
+   "m13_cycles": 1322517,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2741.2,
+   "m13_wall_s": 5115.5,
+   "same_launches": true,
+   "new_cycles": 1279645,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    -28464,
+    14787,
+    -4859,
+    -5000,
+    -4150,
+    -5186
+   ],
+   "minus_5000": 3,
+   "near_5000": 3,
+   "pass_cycles_m13": [
+    894555,
+    427962
+   ],
+   "pass_cycles": [
+    870878,
+    408767
+   ],
+   "reads_m13": 305,
+   "reads": 305,
+   "sq_doorbells_m13": 52,
+   "sq_doorbells": 45
+  },
+  {
+   "row": "03_cuvs_cagra/graph_search",
+   "kernels": 2,
+   "m13_cycles": 27371184,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 8895.6,
+   "m13_wall_s": 14054.9,
+   "same_launches": true,
+   "new_cycles": 27489256,
+   "kernel_deltas": [
+    76712,
+    41360
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    14192349,
+    13178835
+   ],
+   "pass_cycles": [
+    14269061,
+    13220195
+   ],
+   "reads_m13": 483,
+   "reads": 480,
+   "sq_doorbells_m13": 391,
+   "sq_doorbells": 389
+  },
+  {
+   "row": "04_cudf_filter_gather/filter_gather",
+   "kernels": 10,
+   "m13_cycles": 705825,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 955.8,
+   "m13_wall_s": 3277.6,
+   "same_launches": true,
+   "new_cycles": 653427,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -7505,
+    -4992,
+    -5000,
+    -5000,
+    -4988,
+    -4913
+   ],
+   "minus_5000": 6,
+   "near_5000": 9,
+   "pass_cycles_m13": [
+    651663,
+    54162
+   ],
+   "pass_cycles": [
+    624158,
+    29269
+   ],
+   "reads_m13": 515,
+   "reads": 515,
+   "sq_doorbells_m13": 19,
+   "sq_doorbells": 19
+  },
+  {
+   "row": "05_cudf_join_gather/join_gather",
+   "kernels": 16,
+   "m13_cycles": 1071277,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2458.7,
+   "m13_wall_s": 5906.8,
+   "same_launches": true,
+   "new_cycles": 1006266,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    1273,
+    -5013,
+    -5000,
+    -5000,
+    -4991,
+    3656,
+    -4997,
+    -5023,
+    -5055,
+    -4962,
+    -5000,
+    -5000,
+    -4999,
+    -4900
+   ],
+   "minus_5000": 6,
+   "near_5000": 14,
+   "pass_cycles_m13": [
+    955160,
+    116117
+   ],
+   "pass_cycles": [
+    930085,
+    76181
+   ],
+   "reads_m13": 653,
+   "reads": 653,
+   "sq_doorbells_m13": 111,
+   "sq_doorbells": 110
+  },
+  {
+   "row": "06_cugraph_sample_gather/online",
+   "kernels": 38,
+   "m13_cycles": 518540,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 71.7,
+   "m13_wall_s": 160.4,
+   "same_launches": true,
+   "new_cycles": 328656,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5001,
+    -4999,
+    -4996,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -4888,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000
+   ],
+   "minus_5000": 34,
+   "near_5000": 38,
+   "pass_cycles_m13": [
+    344957,
+    173583
+   ],
+   "pass_cycles": [
+    250073,
+    78583
+   ],
+   "reads_m13": 6,
+   "reads": 6,
+   "sq_doorbells_m13": 6,
+   "sq_doorbells": 6,
+   "check_identical": true
+  },
+  {
+   "row": "06_cugraph_sample_gather/replay",
+   "kernels": 4,
+   "m13_cycles": 127526,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 44.5,
+   "m13_wall_s": 112.0,
+   "same_launches": true,
+   "new_cycles": 103367,
+   "kernel_deltas": [
+    -5000,
+    -9150,
+    -5000,
+    -5009
+   ],
+   "minus_5000": 2,
+   "near_5000": 3,
+   "pass_cycles_m13": [
+    105261,
+    22265
+   ],
+   "pass_cycles": [
+    91111,
+    12256
+   ],
+   "reads_m13": 4,
+   "reads": 4,
+   "sq_doorbells_m13": 4,
+   "sq_doorbells": 4,
+   "check_identical": true
+  },
+  {
+   "row": "07_nvcomp_decompress/fixture",
+   "kernels": 4,
+   "m13_cycles": 555646,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 119.3,
+   "m13_wall_s": 215.2,
+   "same_launches": true,
+   "new_cycles": 535651,
+   "kernel_deltas": [
+    -5004,
+    -4999,
+    -4992,
+    -5000
+   ],
+   "minus_5000": 1,
+   "near_5000": 4,
+   "pass_cycles_m13": [
+    358494,
+    197152
+   ],
+   "pass_cycles": [
+    348491,
+    187160
+   ],
+   "reads_m13": 5,
+   "reads": 5,
+   "sq_doorbells_m13": 5,
+   "sq_doorbells": 5,
+   "check_identical": true
+  },
+  {
+   "row": "07_nvcomp_decompress/text",
+   "kernels": 4,
+   "m13_cycles": 9701452,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2334.4,
+   "m13_wall_s": 5473.1,
+   "same_launches": true,
+   "new_cycles": 9680371,
+   "kernel_deltas": [
+    -6779,
+    -4443,
+    -4946,
+    -4913
+   ],
+   "minus_5000": 0,
+   "near_5000": 2,
+   "pass_cycles_m13": [
+    5103103,
+    4598349
+   ],
+   "pass_cycles": [
+    5091881,
+    4588490
+   ],
+   "reads_m13": 106,
+   "reads": 106,
+   "sq_doorbells_m13": 77,
+   "sq_doorbells": 74
+  },
+  {
+   "row": "08_cuvs_bruteforce_knn/knn",
+   "kernels": 4,
+   "m13_cycles": 1077710,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2841.1,
+   "m13_wall_s": 5649.1,
+   "same_launches": true,
+   "new_cycles": 1009584,
+   "kernel_deltas": [
+    -53986,
+    -4925,
+    -4868,
+    -4347
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    739711,
+    337999
+   ],
+   "pass_cycles": [
+    680800,
+    328784
+   ],
+   "reads_m13": 265,
+   "reads": 264,
+   "sq_doorbells_m13": 55,
+   "sq_doorbells": 51
+  },
+  {
+   "row": "09_cudf_groupby_agg/groupby",
+   "kernels": 16,
+   "m13_cycles": 703958,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1098.4,
+   "m13_wall_s": 3532.4,
+   "same_launches": true,
+   "new_cycles": 597368,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    -5000,
+    -38363,
+    -5005,
+    -5000,
+    -5001,
+    -5030,
+    -4999,
+    -4989,
+    -4981,
+    1807,
+    -5005,
+    -5000,
+    -5000,
+    -5024
+   ],
+   "minus_5000": 6,
+   "near_5000": 14,
+   "pass_cycles_m13": [
+    585644,
+    118314
+   ],
+   "pass_cycles": [
+    512245,
+    85123
+   ],
+   "reads_m13": 266,
+   "reads": 266,
+   "sq_doorbells_m13": 69,
+   "sq_doorbells": 68,
+   "check_identical": true
+  },
+  {
+   "row": "10_cuml_kmeans_assign/kmeans_assign",
+   "kernels": 2,
+   "m13_cycles": 601466,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2962.0,
+   "m13_wall_s": 6323.7,
+   "same_launches": true,
+   "new_cycles": 587532,
+   "kernel_deltas": [
+    -8066,
+    -5868
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    478676,
+    122790
+   ],
+   "pass_cycles": [
+    470610,
+    116922
+   ],
+   "reads_m13": 264,
+   "reads": 265,
+   "sq_doorbells_m13": 59,
+   "sq_doorbells": 59
+  },
+  {
+   "row": "11_faiss_ivfpq/ivf_pq",
+   "kernels": 10,
+   "m13_cycles": 629280,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 622.0,
+   "m13_wall_s": 1965.6,
+   "same_launches": true,
+   "new_cycles": 579749,
+   "kernel_deltas": [
+    -5000,
+    -5000,
+    -5000,
+    -4875,
+    -4895,
+    -5011,
+    -5000,
+    -5132,
+    -5067,
+    -4551
+   ],
+   "minus_5000": 4,
+   "near_5000": 8,
+   "pass_cycles_m13": [
+    426098,
+    203182
+   ],
+   "pass_cycles": [
+    401328,
+    178421
+   ],
+   "reads_m13": 18,
+   "reads": 18,
+   "sq_doorbells_m13": 10,
+   "sq_doorbells": 10
+  },
+  {
+   "row": "12_cudf_sort/sort_gather",
+   "kernels": 16,
+   "m13_cycles": 7380116,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 8750.6,
+   "m13_wall_s": 15696.4,
+   "same_launches": true,
+   "new_cycles": 7178402,
+   "kernel_deltas": [
+    9495,
+    -4898,
+    -5000,
+    -5017,
+    -4982,
+    -5000,
+    -5001,
+    -140728,
+    -5213,
+    -4984,
+    -5000,
+    -4966,
+    -5033,
+    -5000,
+    -5015,
+    -5372
+   ],
+   "minus_5000": 4,
+   "near_5000": 12,
+   "pass_cycles_m13": [
+    4660950,
+    2719166
+   ],
+   "pass_cycles": [
+    4499819,
+    2678583
+   ],
+   "reads_m13": 670,
+   "reads": 671,
+   "sq_doorbells_m13": 91,
+   "sq_doorbells": 91
+  },
+  {
+   "row": "13_cudf_strings/strings_match",
+   "kernels": 2,
+   "m13_cycles": 1775718,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 817.1,
+   "m13_wall_s": 1770.6,
+   "same_launches": true,
+   "new_cycles": 1766038,
+   "kernel_deltas": [
+    -4766,
+    -4914
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    923561,
+    852157
+   ],
+   "pass_cycles": [
+    918795,
+    847243
+   ],
+   "reads_m13": 42,
+   "reads": 42,
+   "sq_doorbells_m13": 10,
+   "sq_doorbells": 10
+  },
+  {
+   "row": "14_cudf_csv_decode/csv_decode",
+   "kernels": 10,
+   "m13_cycles": 413171,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 393.7,
+   "m13_wall_s": 850.0,
+   "same_launches": true,
+   "new_cycles": 364597,
+   "kernel_deltas": [
+    -3230,
+    -5000,
+    -5000,
+    -4961,
+    -4928,
+    -4976,
+    -5000,
+    -5000,
+    -5191,
+    -5288
+   ],
+   "minus_5000": 4,
+   "near_5000": 7,
+   "pass_cycles_m13": [
+    247013,
+    166158
+   ],
+   "pass_cycles": [
+    223894,
+    140703
+   ],
+   "reads_m13": 23,
+   "reads": 23,
+   "sq_doorbells_m13": 9,
+   "sq_doorbells": 10,
+   "check_identical": true
+  },
+  {
+   "row": "15_cugraph_bfs/bfs",
+   "kernels": 12,
+   "m13_cycles": 574892,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 278.7,
+   "m13_wall_s": 850.9,
+   "same_launches": true,
+   "new_cycles": 518797,
+   "kernel_deltas": [
+    -5000,
+    -4998,
+    -5001,
+    -1084,
+    -4988,
+    -5001,
+    -5000,
+    -5000,
+    -5067,
+    -4949,
+    -5006,
+    -5001
+   ],
+   "minus_5000": 3,
+   "near_5000": 11,
+   "pass_cycles_m13": [
+    440663,
+    134229
+   ],
+   "pass_cycles": [
+    414591,
+    104206
+   ],
+   "reads_m13": 69,
+   "reads": 69,
+   "sq_doorbells_m13": 37,
+   "sq_doorbells": 37,
+   "check_identical": true
+  },
+  {
+   "row": "16_cugraph_pagerank_cc/components",
+   "kernels": 11,
+   "m13_cycles": 537936,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 491.6,
+   "m13_wall_s": 1577.3,
+   "same_launches": true,
+   "new_cycles": 506833,
+   "kernel_deltas": [
+    -5000,
+    18147,
+    -5379,
+    -4986,
+    -5098,
+    -5000,
+    -4694,
+    -4819,
+    -4975,
+    -4273,
+    -5026
+   ],
+   "minus_5000": 2,
+   "near_5000": 6,
+   "pass_cycles_m13": [
+    301434,
+    236502
+   ],
+   "pass_cycles": [
+    299118,
+    207715
+   ],
+   "reads_m13": 65,
+   "reads": 66,
+   "sq_doorbells_m13": 18,
+   "sq_doorbells": 19,
+   "check_identical": true
+  },
+  {
+   "row": "16_cugraph_pagerank_cc/pagerank",
+   "kernels": 400,
+   "m13_cycles": 10820503,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 10425.9,
+   "m13_wall_s": 19111.3,
+   "same_launches": true,
+   "new_cycles": 8830142,
+   "kernel_deltas": [
+    -5000,
+    2963,
+    -5005,
+    -4837,
+    -4996,
+    -5063,
+    -5002,
+    -5332,
+    -5000,
+    -4731,
+    -4999,
+    -4945,
+    -4996,
+    -5141,
+    -5007,
+    -5260,
+    -5005,
+    -4865,
+    -5004,
+    -5072,
+    -4999,
+    -4864,
+    -4997,
+    -5027,
+    -5006,
+    -5148,
+    -5000,
+    -5149,
+    -5009,
+    -4823,
+    -5002,
+    -5195,
+    -5000,
+    -4874,
+    -4997,
+    -4882,
+    -5003,
+    -5661,
+    -4997,
+    -5047,
+    -5002,
+    -4890,
+    -5004,
+    -4974,
+    -4996,
+    -5115,
+    -4999,
+    -5086,
+    -5002,
+    -5947,
+    -5001,
+    -4712,
+    -5007,
+    -5053,
+    -4998,
+    -4563,
+    -4998,
+    -4920,
+    -4997,
+    -5305,
+    -5002,
+    -4704,
+    -5004,
+    -4850,
+    -4996,
+    -5218,
+    -4999,
+    -4683,
+    -4993,
+    -4855,
+    -4994,
+    -4738,
+    -4995,
+    -5011,
+    -5005,
+    -4900,
+    -5004,
+    -5294,
+    -4993,
+    -5683,
+    -5009,
+    -4978,
+    -5002,
+    -4949,
+    -4998,
+    -5742,
+    -5004,
+    -5008,
+    -5002,
+    -5069,
+    -5006,
+    -4421,
+    -5000,
+    -5051,
+    -4997,
+    -4863,
+    -5000,
+    -4818,
+    -4998,
+    -4997,
+    -5001,
+    -5529,
+    -5006,
+    -5135,
+    -5002,
+    -5155,
+    -4997,
+    -4964,
+    -5000,
+    -5197,
+    -5000,
+    -4980,
+    -5001,
+    -6121,
+    -5005,
+    -5268,
+    -5005,
+    -5474,
+    -5002,
+    -5060,
+    -5000,
+    -5129,
+    -5003,
+    -4958,
+    -5006,
+    -5026,
+    -4995,
+    -4160,
+    -4993,
+    -4691,
+    -5003,
+    -4975,
+    -5001,
+    -5019,
+    -4995,
+    -4834,
+    -5002,
+    -4971,
+    -5004,
+    -5817,
+    -5000,
+    -4984,
+    -5001,
+    -4645,
+    -4998,
+    -5061,
+    -5004,
+    -5039,
+    -5007,
+    -4908,
+    -4994,
+    -4882,
+    -5001,
+    -4732,
+    -4997,
+    -4104,
+    -4997,
+    -5876,
+    -4996,
+    -4817,
+    -4999,
+    -4156,
+    -4998,
+    -4691,
+    -4993,
+    -5207,
+    -4993,
+    -5362,
+    -4999,
+    -5080,
+    -5001,
+    -4514,
+    -5001,
+    -4786,
+    -4999,
+    -4819,
+    -4996,
+    -4860,
+    -4996,
+    -4695,
+    -4997,
+    -5783,
+    -4996,
+    -5163,
+    -5002,
+    -5106,
+    -5002,
+    -4725,
+    -5000,
+    -4949,
+    -5004,
+    -5037,
+    -4996,
+    -5080,
+    -4997,
+    -4718,
+    -4998,
+    -5332,
+    -4999,
+    -4759,
+    -5002,
+    -5115,
+    -4997,
+    -4962,
+    -4999,
+    -5513,
+    -4995,
+    -5018,
+    -5008,
+    -5205,
+    -4996,
+    -4930,
+    -4997,
+    -4142,
+    -5004,
+    -3753,
+    -4998,
+    -4982,
+    -4998,
+    -4919,
+    -4992,
+    -5089,
+    -4998,
+    -4855,
+    -5004,
+    -4804,
+    -4997,
+    -5329,
+    -5002,
+    -5426,
+    -4998,
+    -4679,
+    -5003,
+    -5086,
+    -5000,
+    -4992,
+    -5006,
+    -5010,
+    -5000,
+    -4987,
+    -5001,
+    -4793,
+    -5004,
+    -5039,
+    -4996,
+    -4726,
+    -4994,
+    -5297,
+    -5000,
+    -5065,
+    -5003,
+    -4856,
+    -4992,
+    -4530,
+    -5005,
+    -5162,
+    -5001,
+    -4519,
+    -5007,
+    -4749,
+    -4999,
+    -4971,
+    -5004,
+    -4852,
+    -4996,
+    -4855,
+    -5000,
+    -4614,
+    -4999,
+    -5151,
+    -4997,
+    -5071,
+    -5002,
+    -5245,
+    -4997,
+    -4748,
+    -5002,
+    -4688,
+    -5000,
+    -4857,
+    -5004,
+    -5070,
+    -5002,
+    -5296,
+    -4999,
+    -4734,
+    -5000,
+    -4725,
+    -4999,
+    -6480,
+    -5006,
+    -5178,
+    -4999,
+    -5097,
+    -4996,
+    -5082,
+    -4994,
+    -4749,
+    -5003,
+    -5171,
+    -4998,
+    -5017,
+    -5007,
+    -5149,
+    -4998,
+    -4723,
+    -4998,
+    -5019,
+    -4998,
+    -4807,
+    -4998,
+    -5316,
+    -5002,
+    -3191,
+    -5000,
+    -5163,
+    -5000,
+    -5308,
+    -5003,
+    -5345,
+    -4998,
+    -6040,
+    -4998,
+    -4982,
+    -5000,
+    -4819,
+    -5007,
+    -4583,
+    -4998,
+    -4972,
+    -4998,
+    -4869,
+    -4997,
+    -5017,
+    -4998,
+    -5057,
+    -5000,
+    -5341,
+    -5000,
+    -4397,
+    -5003,
+    -4451,
+    -4998,
+    -5181,
+    -4996,
+    -4818,
+    -4995,
+    -4748,
+    -4999,
+    -5134,
+    -4996,
+    -4822,
+    -4993,
+    -4658,
+    -5002,
+    -4736,
+    -5004,
+    -4915,
+    -4998,
+    -5138,
+    -5006,
+    -5162,
+    -5000,
+    -4430,
+    -5001,
+    -4916,
+    -4998,
+    -5061,
+    -5003,
+    -6481,
+    -5007,
+    -4971,
+    -4998,
+    -4705,
+    -4995,
+    -4611,
+    -5004,
+    -4994,
+    -5003,
+    -6007,
+    -4995,
+    -5130,
+    -4998,
+    -4967,
+    -5001,
+    -5182,
+    -5004,
+    -5018,
+    -4996,
+    -5326,
+    -5001,
+    -5224,
+    -5003,
+    -4970,
+    -5000,
+    -3430,
+    -4999,
+    -5020,
+    -5004,
+    -5189
+   ],
+   "minus_5000": 24,
+   "near_5000": 274,
+   "pass_cycles_m13": [
+    5463269,
+    5357234
+   ],
+   "pass_cycles": [
+    4469575,
+    4360567
+   ],
+   "reads_m13": 65,
+   "reads": 65,
+   "sq_doorbells_m13": 17,
+   "sq_doorbells": 18
+  },
+  {
+   "row": "17_cugraph_louvain_modularity/leiden",
+   "kernels": 4,
+   "m13_cycles": 238066,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 231.0,
+   "m13_wall_s": 988.1,
+   "same_launches": true,
+   "new_cycles": 203855,
+   "kernel_deltas": [
+    -19388,
+    -5000,
+    -4823,
+    -5000
+   ],
+   "minus_5000": 2,
+   "near_5000": 2,
+   "pass_cycles_m13": [
+    180377,
+    57689
+   ],
+   "pass_cycles": [
+    155989,
+    47866
+   ],
+   "reads_m13": 66,
+   "reads": 65,
+   "sq_doorbells_m13": 18,
+   "sq_doorbells": 18
+  },
+  {
+   "row": "17_cugraph_louvain_modularity/louvain",
+   "kernels": 4,
+   "m13_cycles": 236074,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 231.2,
+   "m13_wall_s": 945.4,
+   "same_launches": true,
+   "new_cycles": 201664,
+   "kernel_deltas": [
+    -19545,
+    -5000,
+    -4865,
+    -5000
+   ],
+   "minus_5000": 2,
+   "near_5000": 2,
+   "pass_cycles_m13": [
+    179478,
+    56596
+   ],
+   "pass_cycles": [
+    154933,
+    46731
+   ],
+   "reads_m13": 66,
+   "reads": 65,
+   "sq_doorbells_m13": 18,
+   "sq_doorbells": 18,
+   "check_identical": true
+  },
+  {
+   "row": "17_cugraph_louvain_modularity/louvain_level0",
+   "kernels": 126,
+   "m13_cycles": 26915848,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 10288.7,
+   "m13_wall_s": 18829.3,
+   "same_launches": true,
+   "new_cycles": 26294883,
+   "kernel_deltas": [
+    -5000,
+    -1849,
+    -5000,
+    -5000,
+    -4914,
+    -4918,
+    -5000,
+    -4989,
+    -4822,
+    -4806,
+    -5000,
+    -4997,
+    -4739,
+    -5088,
+    -5000,
+    -4981,
+    -5204,
+    -5825,
+    -5000,
+    -5022,
+    -5183,
+    -5474,
+    -5000,
+    -4988,
+    -3817,
+    -5735,
+    -5000,
+    -5000,
+    -4979,
+    -4454,
+    -5000,
+    -4990,
+    -4865,
+    -4503,
+    -5000,
+    -5002,
+    -6098,
+    -4990,
+    -5000,
+    -4983,
+    -4302,
+    -5162,
+    -5000,
+    -5015,
+    -4638,
+    -3878,
+    -5000,
+    -5007,
+    -5209,
+    -5239,
+    -5000,
+    -5005,
+    -3701,
+    -4589,
+    -5000,
+    -5013,
+    -4975,
+    -4385,
+    -5000,
+    -5009,
+    -4721,
+    -4342,
+    -5000,
+    -5003,
+    -4816,
+    -5000,
+    -4994,
+    -5151,
+    -5092,
+    -5000,
+    -4995,
+    -4435,
+    -4777,
+    -5000,
+    -5005,
+    -5882,
+    -5063,
+    -5000,
+    -4991,
+    -4644,
+    -4994,
+    -5000,
+    -5013,
+    -4976,
+    -5201,
+    -5000,
+    -4997,
+    -5381,
+    -4865,
+    -5000,
+    -4996,
+    -4635,
+    -4905,
+    -5000,
+    -5008,
+    -5196,
+    -4890,
+    -5000,
+    -5014,
+    -4324,
+    -5572,
+    -5000,
+    -4984,
+    -4158,
+    -5137,
+    -5000,
+    -5001,
+    -5095,
+    -5450,
+    -5000,
+    -5005,
+    -5484,
+    -4977,
+    -5000,
+    -4999,
+    -5157,
+    -5015,
+    -5000,
+    -4983,
+    -3579,
+    -4890,
+    -5000,
+    -5030,
+    -4917,
+    -4884,
+    -5000
+   ],
+   "minus_5000": 35,
+   "near_5000": 82,
+   "pass_cycles_m13": [
+    13511278,
+    13404570
+   ],
+   "pass_cycles": [
+    13203873,
+    13091010
+   ],
+   "reads_m13": 65,
+   "reads": 65,
+   "sq_doorbells_m13": 17,
+   "sq_doorbells": 17
+  },
+  {
+   "row": "18_cuml_dbscan/dbscan",
+   "kernels": 22,
+   "m13_cycles": 31444670,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 9211.1,
+   "m13_wall_s": 13315.2,
+   "same_launches": true,
+   "new_cycles": 31334718,
+   "kernel_deltas": [
+    -4952,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000
+   ],
+   "minus_5000": 21,
+   "near_5000": 22,
+   "pass_cycles_m13": [
+    15753048,
+    15691622
+   ],
+   "pass_cycles": [
+    15698096,
+    15636622
+   ],
+   "reads_m13": 4,
+   "reads": 4,
+   "sq_doorbells_m13": 4,
+   "sq_doorbells": 4
+  },
+  {
+   "row": "19_cuml_pca_scaler/pca",
+   "kernels": 8,
+   "m13_cycles": 1331277,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1131.1,
+   "m13_wall_s": 2378.4,
+   "same_launches": true,
+   "new_cycles": 1257035,
+   "kernel_deltas": [
+    -38638,
+    -5001,
+    -5540,
+    -4948,
+    -4996,
+    -4998,
+    -4982,
+    -5139
+   ],
+   "minus_5000": 0,
+   "near_5000": 5,
+   "pass_cycles_m13": [
+    859777,
+    471500
+   ],
+   "pass_cycles": [
+    805650,
+    451385
+   ],
+   "reads_m13": 268,
+   "reads": 266,
+   "sq_doorbells_m13": 77,
+   "sq_doorbells": 72
+  },
+  {
+   "row": "19_cuml_pca_scaler/scaler",
+   "kernels": 12,
+   "m13_cycles": 1510960,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 941.7,
+   "m13_wall_s": 2117.6,
+   "same_launches": true,
+   "new_cycles": 1416702,
+   "kernel_deltas": [
+    -38638,
+    -5001,
+    -5225,
+    -4997,
+    -5000,
+    -5592,
+    -4993,
+    -4996,
+    -5045,
+    -4999,
+    -5001,
+    -4771
+   ],
+   "minus_5000": 1,
+   "near_5000": 8,
+   "pass_cycles_m13": [
+    949472,
+    561488
+   ],
+   "pass_cycles": [
+    885019,
+    531683
+   ],
+   "reads_m13": 268,
+   "reads": 266,
+   "sq_doorbells_m13": 77,
+   "sq_doorbells": 72
+  },
+  {
+   "row": "20_cuml_umap_knn_graph/knn_graph",
+   "kernels": 4,
+   "m13_cycles": 1188294,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 6518.7,
+   "m13_wall_s": 9314.6,
+   "same_launches": true,
+   "new_cycles": 1169979,
+   "kernel_deltas": [
+    -4350,
+    -5078,
+    -3969,
+    -4918
+   ],
+   "minus_5000": 0,
+   "near_5000": 2,
+   "pass_cycles_m13": [
+    664804,
+    523490
+   ],
+   "pass_cycles": [
+    655376,
+    514603
+   ],
+   "reads_m13": 34,
+   "reads": 34,
+   "sq_doorbells_m13": 9,
+   "sq_doorbells": 9
+  },
+  {
+   "row": "21_cuspatial_pip_join/grid_build",
+   "kernels": 26,
+   "m13_cycles": 2526044,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 502.0,
+   "m13_wall_s": 1234.8,
+   "same_launches": true,
+   "new_cycles": 2395501,
+   "kernel_deltas": [
+    -5134,
+    -4983,
+    -5000,
+    -5000,
+    -4979,
+    -5000,
+    -5000,
+    -5000,
+    -5172,
+    -4985,
+    -5000,
+    -5000,
+    -4896,
+    -5005,
+    -4998,
+    -5000,
+    -5000,
+    -5002,
+    -5000,
+    -5000,
+    -5005,
+    -5105,
+    -4994,
+    -5000,
+    -5000,
+    -5285
+   ],
+   "minus_5000": 13,
+   "near_5000": 23,
+   "pass_cycles_m13": [
+    1353046,
+    1172998
+   ],
+   "pass_cycles": [
+    1287897,
+    1107604
+   ],
+   "reads_m13": 34,
+   "reads": 34,
+   "sq_doorbells_m13": 16,
+   "sq_doorbells": 14
+  },
+  {
+   "row": "21_cuspatial_pip_join/grid_join",
+   "kernels": 8,
+   "m13_cycles": 1162658,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 221.5,
+   "m13_wall_s": 485.8,
+   "same_launches": true,
+   "new_cycles": 1124170,
+   "kernel_deltas": [
+    -4627,
+    -5000,
+    -5000,
+    -4484,
+    -4071,
+    -5000,
+    -5000,
+    -5306
+   ],
+   "minus_5000": 4,
+   "near_5000": 4,
+   "pass_cycles_m13": [
+    682653,
+    480005
+   ],
+   "pass_cycles": [
+    663542,
+    460628
+   ],
+   "reads_m13": 33,
+   "reads": 33,
+   "sq_doorbells_m13": 17,
+   "sq_doorbells": 17,
+   "check_identical": true
+  },
+  {
+   "row": "21_cuspatial_pip_join/pip_join",
+   "kernels": 8,
+   "m13_cycles": 6308147,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 5519.1,
+   "m13_wall_s": 8860.8,
+   "same_launches": true,
+   "new_cycles": 6272195,
+   "kernel_deltas": [
+    -10657,
+    -5000,
+    -5000,
+    -8926,
+    -1013,
+    -5000,
+    -5000,
+    4644
+   ],
+   "minus_5000": 4,
+   "near_5000": 4,
+   "pass_cycles_m13": [
+    3232480,
+    3075667
+   ],
+   "pass_cycles": [
+    3202897,
+    3069298
+   ],
+   "reads_m13": 4,
+   "reads": 4,
+   "sq_doorbells_m13": 4,
+   "sq_doorbells": 4
+  },
+  {
+   "row": "22_dataframe_query/partitioned",
+   "kernels": 18,
+   "m13_cycles": 5519348,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 5995.7,
+   "m13_wall_s": 7369.2,
+   "same_launches": true,
+   "new_cycles": 5599898,
+   "kernel_deltas": [
+    -15498,
+    -61294,
+    11279,
+    61861,
+    68741,
+    8148,
+    19822,
+    37123,
+    -5000,
+    -4920,
+    -4780,
+    -4903,
+    -4859,
+    -5071,
+    -5057,
+    -5008,
+    -5034,
+    -5000
+   ],
+   "minus_5000": 2,
+   "near_5000": 8,
+   "pass_cycles_m13": [
+    4915989,
+    603359
+   ],
+   "pass_cycles": [
+    5041171,
+    558727
+   ],
+   "reads_m13": 976,
+   "reads": 987,
+   "sq_doorbells_m13": 396,
+   "sq_doorbells": 399
+  },
+  {
+   "row": "22_dataframe_query/single",
+   "kernels": 4,
+   "m13_cycles": 1912960,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 3980.8,
+   "m13_wall_s": 5770.1,
+   "same_launches": true,
+   "new_cycles": 1959520,
+   "kernel_deltas": [
+    61461,
+    -5000,
+    -4901,
+    -5000
+   ],
+   "minus_5000": 2,
+   "near_5000": 3,
+   "pass_cycles_m13": [
+    1486313,
+    426647
+   ],
+   "pass_cycles": [
+    1542774,
+    416746
+   ],
+   "reads_m13": 939,
+   "reads": 939,
+   "sq_doorbells_m13": 356,
+   "sq_doorbells": 358
+  },
+  {
+   "row": "23_nvcomp_codecs/lz4_encode",
+   "kernels": 2,
+   "m13_cycles": 19330745,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 4576.1,
+   "m13_wall_s": 6821.7,
+   "same_launches": true,
+   "new_cycles": 19315057,
+   "kernel_deltas": [
+    -10595,
+    -5093
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    10313339,
+    9017406
+   ],
+   "pass_cycles": [
+    10302744,
+    9012313
+   ],
+   "reads_m13": 272,
+   "reads": 272,
+   "sq_doorbells_m13": 94,
+   "sq_doorbells": 95
+  },
+  {
+   "row": "23_nvcomp_codecs/snappy_decode",
+   "kernels": 4,
+   "m13_cycles": 10696795,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2770.7,
+   "m13_wall_s": 5876.5,
+   "same_launches": true,
+   "new_cycles": 10680891,
+   "kernel_deltas": [
+    -1508,
+    -4914,
+    -4616,
+    -4866
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    5613093,
+    5083702
+   ],
+   "pass_cycles": [
+    5606671,
+    5074220
+   ],
+   "reads_m13": 99,
+   "reads": 97,
+   "sq_doorbells_m13": 69,
+   "sq_doorbells": 67
+  },
+  {
+   "row": "24_dali_resize_normalize/resize_normalize",
+   "kernels": 4,
+   "m13_cycles": 237167,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 509.4,
+   "m13_wall_s": 1965.6,
+   "same_launches": true,
+   "new_cycles": 247739,
+   "kernel_deltas": [
+    25568,
+    -4998,
+    -5000,
+    -4998
+   ],
+   "minus_5000": 1,
+   "near_5000": 3,
+   "pass_cycles_m13": [
+    176528,
+    60639
+   ],
+   "pass_cycles": [
+    197098,
+    50641
+   ],
+   "reads_m13": 62,
+   "reads": 63,
+   "sq_doorbells_m13": 18,
+   "sq_doorbells": 19
+  },
+  {
+   "row": "25_cuvs_ivf_build/ivf_build",
+   "kernels": 16,
+   "m13_cycles": 2624869,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 5546.2,
+   "m13_wall_s": 7789.1,
+   "same_launches": true,
+   "new_cycles": 2522465,
+   "kernel_deltas": [
+    -27200,
+    -5006,
+    -4992,
+    -5022,
+    -5000,
+    -5000,
+    -5006,
+    -5240,
+    -5111,
+    -5004,
+    -5002,
+    -5000,
+    -5000,
+    -5000,
+    -5003,
+    -4818
+   ],
+   "minus_5000": 5,
+   "near_5000": 13,
+   "pass_cycles_m13": [
+    1527270,
+    1097599
+   ],
+   "pass_cycles": [
+    1464804,
+    1057661
+   ],
+   "reads_m13": 265,
+   "reads": 266,
+   "sq_doorbells_m13": 66,
+   "sq_doorbells": 69
+  },
+  {
+   "row": "26_cuvs_quantize/binary",
+   "kernels": 2,
+   "m13_cycles": 445088,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 809.7,
+   "m13_wall_s": 2527.3,
+   "same_launches": true,
+   "new_cycles": 418337,
+   "kernel_deltas": [
+    -21564,
+    -5187
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    413290,
+    31798
+   ],
+   "pass_cycles": [
+    391726,
+    26611
+   ],
+   "reads_m13": 265,
+   "reads": 263,
+   "sq_doorbells_m13": 56,
+   "sq_doorbells": 49
+  },
+  {
+   "row": "26_cuvs_quantize/scalar",
+   "kernels": 2,
+   "m13_cycles": 531997,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1066.4,
+   "m13_wall_s": 3174.7,
+   "same_launches": true,
+   "new_cycles": 512869,
+   "kernel_deltas": [
+    -13887,
+    -5241
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    503061,
+    28936
+   ],
+   "pass_cycles": [
+    489174,
+    23695
+   ],
+   "reads_m13": 270,
+   "reads": 269,
+   "sq_doorbells_m13": 83,
+   "sq_doorbells": 76
+  },
+  {
+   "row": "27_cudf_transform_rolling/rolling",
+   "kernels": 2,
+   "m13_cycles": 513139,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1464.7,
+   "m13_wall_s": 3862.0,
+   "same_launches": true,
+   "new_cycles": 503010,
+   "kernel_deltas": [
+    -4431,
+    -5698
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    385329,
+    127810
+   ],
+   "pass_cycles": [
+    380898,
+    122112
+   ],
+   "reads_m13": 134,
+   "reads": 134,
+   "sq_doorbells_m13": 36,
+   "sq_doorbells": 36
+  },
+  {
+   "row": "27_cudf_transform_rolling/transform",
+   "kernels": 2,
+   "m13_cycles": 1097693,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2362.7,
+   "m13_wall_s": 5604.3,
+   "same_launches": true,
+   "new_cycles": 1059075,
+   "kernel_deltas": [
+    -33521,
+    -5097
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    1049996,
+    47697
+   ],
+   "pass_cycles": [
+    1016475,
+    42600
+   ],
+   "reads_m13": 554,
+   "reads": 552,
+   "sq_doorbells_m13": 180,
+   "sq_doorbells": 181
+  },
+  {
+   "row": "28_cugraph_triangle_jaccard/jaccard",
+   "kernels": 2,
+   "m13_cycles": 16378331,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 18931.1,
+   "m13_wall_s": 33759.7,
+   "same_launches": true,
+   "new_cycles": 16388249,
+   "kernel_deltas": [
+    3270,
+    6648
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    8242387,
+    8135944
+   ],
+   "pass_cycles": [
+    8245657,
+    8142592
+   ],
+   "reads_m13": 66,
+   "reads": 66,
+   "sq_doorbells_m13": 17,
+   "sq_doorbells": 17
+  },
+  {
+   "row": "28_cugraph_triangle_jaccard/triangles",
+   "kernels": 2,
+   "m13_cycles": 51373354,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 19779.9,
+   "m13_wall_s": 28488.0,
+   "same_launches": true,
+   "new_cycles": 51322594,
+   "kernel_deltas": [
+    -30556,
+    -20204
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    25753403,
+    25619951
+   ],
+   "pass_cycles": [
+    25722847,
+    25599747
+   ],
+   "reads_m13": 65,
+   "reads": 65,
+   "sq_doorbells_m13": 16,
+   "sq_doorbells": 17
+  },
+  {
+   "row": "29_cuml_onehot_tfidf/onehot",
+   "kernels": 2,
+   "m13_cycles": 545205,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1133.2,
+   "m13_wall_s": 3461.4,
+   "same_launches": true,
+   "new_cycles": 533816,
+   "kernel_deltas": [
+    -5802,
+    -5587
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    508548,
+    36657
+   ],
+   "pass_cycles": [
+    502746,
+    31070
+   ],
+   "reads_m13": 395,
+   "reads": 395,
+   "sq_doorbells_m13": 79,
+   "sq_doorbells": 72
+  },
+  {
+   "row": "29_cuml_onehot_tfidf/tfidf",
+   "kernels": 8,
+   "m13_cycles": 3182111,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1531.0,
+   "m13_wall_s": 3910.2,
+   "same_launches": true,
+   "new_cycles": 3154886,
+   "kernel_deltas": [
+    6748,
+    -5000,
+    -5000,
+    -4923,
+    -3585,
+    -5000,
+    -5000,
+    -5465
+   ],
+   "minus_5000": 4,
+   "near_5000": 5,
+   "pass_cycles_m13": [
+    1637058,
+    1545053
+   ],
+   "pass_cycles": [
+    1628883,
+    1526003
+   ],
+   "reads_m13": 42,
+   "reads": 43,
+   "sq_doorbells_m13": 10,
+   "sq_doorbells": 11
+  },
+  {
+   "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+   "kernels": 2,
+   "m13_cycles": 768108,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 1164.8,
+   "m13_wall_s": 2475.1,
+   "same_launches": true,
+   "new_cycles": 757900,
+   "kernel_deltas": [
+    -5176,
+    -5032
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    455583,
+    312525
+   ],
+   "pass_cycles": [
+    450407,
+    307493
+   ],
+   "reads_m13": 34,
+   "reads": 34,
+   "sq_doorbells_m13": 16,
+   "sq_doorbells": 14
+  },
+  {
+   "row": "30_cuspatial_linestring_trajectory/trajectory",
+   "kernels": 36,
+   "m13_cycles": 14777073,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 2862.5,
+   "m13_wall_s": 5718.3,
+   "same_launches": true,
+   "new_cycles": 14600726,
+   "kernel_deltas": [
+    -21389,
+    -4965,
+    -5000,
+    -5000,
+    -4987,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -5000,
+    -4999,
+    -5000,
+    -5000,
+    -4997,
+    -5000,
+    -5000,
+    -5000,
+    14923,
+    -5104,
+    -5027,
+    -5000,
+    -5000,
+    -5005,
+    -5000,
+    -5000,
+    -4996,
+    -5000,
+    -5000,
+    -4999,
+    -5000,
+    -5000,
+    -4876,
+    -5000,
+    -5000,
+    -4999,
+    -4927
+   ],
+   "minus_5000": 22,
+   "near_5000": 34,
+   "pass_cycles_m13": [
+    7860008,
+    6917065
+   ],
+   "pass_cycles": [
+    7773594,
+    6827132
+   ],
+   "reads_m13": 138,
+   "reads": 136,
+   "sq_doorbells_m13": 30,
+   "sq_doorbells": 30
+  },
+  {
+   "row": "31_nvcomp_crc32/crc32",
+   "kernels": 2,
+   "m13_cycles": 3095902,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 582.1,
+   "m13_wall_s": 1263.9,
+   "same_launches": true,
+   "new_cycles": 3092167,
+   "kernel_deltas": [
+    1254,
+    -4989
+   ],
+   "minus_5000": 0,
+   "near_5000": 1,
+   "pass_cycles_m13": [
+    1767088,
+    1328814
+   ],
+   "pass_cycles": [
+    1768342,
+    1323825
+   ],
+   "reads_m13": 261,
+   "reads": 260,
+   "sq_doorbells_m13": 9,
+   "sq_doorbells": 8
+  },
+  {
+   "row": "31_nvcomp_crc32/crc32c",
+   "kernels": 2,
+   "m13_cycles": 3087759,
+   "status": "PASS",
+   "verified": true,
+   "wall_s": 588.2,
+   "m13_wall_s": 1586.1,
+   "same_launches": true,
+   "new_cycles": 3087347,
+   "kernel_deltas": [
+    3655,
+    -4067
+   ],
+   "minus_5000": 0,
+   "near_5000": 0,
+   "pass_cycles_m13": [
+    1758550,
+    1329209
+   ],
+   "pass_cycles": [
+    1762205,
+    1325142
+   ],
+   "reads_m13": 261,
+   "reads": 260,
+   "sq_doorbells_m13": 9,
+   "sq_doorbells": 8
+  }
+ ],
+ "device_rows": [
+  {
+   "row": "hit",
+   "m13": {
+    "cycles": [
+     5597897,
+     807821,
+     807821
+    ],
+    "reads": 128.0,
+    "sq_doorbells": 128.0,
+    "mean_service_ns": 12700.0
+   },
+   "rerun": {
+    "cycles": [
+     5592878,
+     802821,
+     802821
+    ],
+    "reads": 128.0,
+    "sq_doorbells": 128.0,
+    "mean_service_ns": 12700.0
+   },
+   "kernel_deltas": [
+    -5019,
+    -5000,
+    -5000
+   ]
+  },
+  {
+   "row": "blk512_ideal_t32_r16",
+   "m13": {
+    "cycles": [
+     5438399
+    ],
+    "reads": 529.0,
+    "sq_doorbells": 33.0,
+    "mean_service_ns": 1700.0
+   },
+   "rerun": {
+    "cycles": [
+     5433405
+    ],
+    "reads": 529.0,
+    "sq_doorbells": 33.0,
+    "mean_service_ns": 1700.0
+   },
+   "kernel_deltas": [
+    -4994
+   ]
+  },
+  {
+   "row": "blk512_optane_t32_r16",
+   "m13": {
+    "cycles": [
+     5963562
+    ],
+    "reads": 529.0,
+    "sq_doorbells": 33.0,
+    "mean_service_ns": 12700.0
+   },
+   "rerun": {
+    "cycles": [
+     5958551
+    ],
+    "reads": 529.0,
+    "sq_doorbells": 33.0,
+    "mean_service_ns": 12700.0
+   },
+   "kernel_deltas": [
+    -5011
+   ]
+  },
+  {
+   "row": "blk512_ideal_t1024_r16",
+   "m13": {
+    "cycles": [
+     7012137
+    ],
+    "reads": 16441.0,
+    "sq_doorbells": 1118.0,
+    "mean_service_ns": 1700.0
+   },
+   "rerun": {
+    "cycles": [
+     7205730
+    ],
+    "reads": 16446.0,
+    "sq_doorbells": 1192.0,
+    "mean_service_ns": 1700.0
+   },
+   "control": {
+    "cycles": [
+     7012137
+    ],
+    "reads": 16441.0,
+    "sq_doorbells": 1118.0,
+    "mean_service_ns": 1700.0
+   },
+   "kernel_deltas": [
+    193593
+   ],
+   "control_identical": true
+  },
+  {
+   "row": "blk512_optane_t1024_r16",
+   "m13": {
+    "cycles": [
+     8600097
+    ],
+    "reads": 16442.0,
+    "sq_doorbells": 1034.0,
+    "mean_service_ns": 55774.8
+   },
+   "rerun": {
+    "cycles": [
+     8214250
+    ],
+    "reads": 16442.0,
+    "sq_doorbells": 1191.0,
+    "mean_service_ns": 44512.0
+   },
+   "control": {
+    "cycles": [
+     8600097
+    ],
+    "reads": 16442.0,
+    "sq_doorbells": 1034.0,
+    "mean_service_ns": 55774.8
+   },
+   "kernel_deltas": [
+    -385847
+   ],
+   "control_identical": true
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+  "case": "frameworks/cuspatial",
+  "stage": "native",
+  "run_id": "20261009T081649Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "cuspatial",
+  "seed": 20261001,
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009/benchmarks/.venvs/cuspatial/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cupy-cuda12x": "13.6.0",
+      "rmm-cu12": "25.4.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "cuspatial-cu12": "25.4.0",
+      "libcuspatial-cu12": "25.4.0",
+      "cudf-cu12": "25.4.0",
+      "shapely": "2.1.2",
+      "geopandas": "1.2.0",
+      "numba": "0.61.2",
+      "numba-cuda": "0.4.0",
+      "cuda-bindings": "12.9.9"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040,
+    "numba_cuda_shim": {
+      "applied": true,
+      "symbols_bound_to_v1": [
+        "cuCtxGetDevice",
+        "cuCtxSynchronize"
+      ],
+      "reason": "numba-cuda 0.4.0 calls CUDA-13 cuCtxGetDevice_v2/cuCtxSynchronize_v2 with v1 signatures -> SIGSEGV",
+      "unshimmed_probe": {
+        "command": "import cudf; cudf.Series([1, 2, 3]).values",
+        "returncode": 0,
+        "segfault": false,
+        "stderr_tail": []
+      }
+    }
+  },
+  "inputs": "generated in-script (seed above)",
+  "operators": {
+    "Point-in-polygon": {
+      "catalog_id": "cuspatial_01",
+      "api": "cuspatial.point_in_polygon",
+      "input": "65536 uniform points in [0,100]^2, 24 star polygons (5-11 vertices), float64",
+      "oracle": "shapely.contains_xy per polygon",
+      "tolerance": "exact boolean matrix; no point within 1e-09 of an edge (edge convention unused)",
+      "checks": {
+        "matrix_equal": true,
+        "no_boundary_points": true
+      },
+      "metrics": {
+        "shape": [
+          65536,
+          24
+        ],
+        "true_pairs": 14868,
+        "mismatches": 0,
+        "points_within_tol_of_edges": 0
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 32.72777,
+        "min": 32.33167,
+        "max": 42.17998,
+        "samples": [
+          32.89959,
+          32.72613,
+          42.17998,
+          32.91318,
+          32.72941,
+          39.01175,
+          33.29456,
+          32.56063,
+          32.61923,
+          35.40517,
+          32.44238,
+          32.5205,
+          40.29957,
+          32.88758,
+          32.33899,
+          32.72263,
+          33.36169,
+          32.34274,
+          32.47921,
+          32.33167
+        ]
+      },
+      "status": "PASS"
+    },
+    "Quadtree build + spatial join": {
+      "catalog_id": [
+        "cuspatial_02",
+        "cuspatial_03"
+      ],
+      "api": "quadtree_on_points -> polygon_bounding_boxes -> join_quadtree_and_bounding_boxes -> quadtree_point_in_polygon",
+      "input": "same 65536 points, 256 star polygons (r 1.5-5), max_depth 7, max_size 128, scale 0.78125",
+      "oracle": "shapely.STRtree(points).query(polygons, predicate='contains')",
+      "tolerance": "exact (polygon, point) pair set; quadtree: point permutation and leaf coverage",
+      "checks": {
+        "point_indices_permutation": true,
+        "leaves_cover_all_points": true,
+        "pairs_equal_strtree": true,
+        "no_duplicate_pairs": true,
+        "no_boundary_points": true
+      },
+      "metrics": {
+        "pairs": 24459,
+        "result_rows": 24459,
+        "quadtree_nodes": 1364,
+        "leaves": 1024,
+        "polygon_quadrant_pairs": 1644,
+        "points_within_tol_of_edges": 0
+      },
+      "timing": {
+        "build": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 7.74806,
+          "min": 7.706,
+          "max": 8.03073,
+          "samples": [
+            7.8243,
+            7.81363,
+            7.79699,
+            7.79613,
+            8.03073,
+            7.89962,
+            7.73399,
+            7.7203,
+            7.72284,
+            7.71345,
+            7.7163,
+            7.78882,
+            7.75509,
+            7.74103,
+            7.706,
+            7.72134,
+            7.72995,
+            7.73565,
+            7.99188,
+            7.79226
+          ]
+        },
+        "join_query": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 10.2796,
+          "min": 10.21738,
+          "max": 10.51326,
+          "samples": [
+            10.31301,
+            10.29907,
+            10.30586,
+            10.33641,
+            10.35373,
+            10.51326,
+            10.30372,
+            10.2551,
+            10.24512,
+            10.27259,
+            10.27652,
+            10.30624,
+            10.28269,
+            10.25733,
+            10.26445,
+            10.22012,
+            10.21738,
+            10.23122,
+            10.25073,
+            10.32515
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    "Spatial window filter": {
+      "catalog_id": "cuspatial_05",
+      "api": "cuspatial.points_in_spatial_window",
+      "input": "same 65536 points, window x(20,60) y(30,70)",
+      "oracle": "NumPy strict-inequality mask, original order",
+      "tolerance": "bitwise equal coordinates",
+      "checks": {
+        "same_points_same_order": true
+      },
+      "metrics": {
+        "selected": 10353,
+        "returned": 10353
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 9.09309,
+        "min": 9.04488,
+        "max": 9.28605,
+        "samples": [
+          9.14119,
+          9.10845,
+          9.12517,
+          9.13132,
+          9.14676,
+          9.07586,
+          9.07678,
+          9.12766,
+          9.12805,
+          9.28605,
+          9.06741,
+          9.08282,
+          9.07803,
+          9.09316,
+          9.09302,
+          9.10612,
+          9.0591,
+          9.04488,
+          9.04659,
+          9.06784
+        ]
+      },
+      "status": "PASS"
+    }
+  },
+  "phases_ms": {
+    "h2d_geoseries": 172.3538
+  },
+  "timing_note": "host wall per call between device-wide syncs; points/polygons already on device"
+}

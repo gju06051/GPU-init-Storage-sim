@@ -1,0 +1,15 @@
+{
+  "patch_sha256": "5ca63233ad75d9511a329ef1e3444953b4c695ad13b0cb4fa5e08ae6bd1b7c80",
+  "compute_arch": "90",
+  "identical_kernel_entry_hashes": {
+    "_Z7__flushP14page_cache_d_t": "25314a9c94e4300453ba6ae7c7a6a2988184290c2c70ed0010197e7d116669ef",
+    "_Z15kernel_baselinePbPKfPfmPKmS4_S1_": "db8d667b71cf13fec6aed8a6fec395a421b20a01e6b64021f7516e91dc9f6eaf",
+    "_Z18kernel_baseline_pcP9array_d_tImEPS_IfEPbPKfPfmPKmS9_S6_": "b8931169843bb8f0ed8f06db40c68733f6d48a3cddb584e12b22f06a7e2c3f44",
+    "_Z15kernel_coalescePbPKfPfmPKmS4_S1_": "f8ac19d46f91b72519c5eff50edeaacbcba446ef5eaf1cfac970fbead06c4251",
+    "_Z18kernel_coalesce_pcP9array_d_tImEPS_IfEPbPKfPfmPKmS9_S6_": "bf6cdb5a236dd0a0ae028e1acf9964af6c428e8e36a6715cbb59894e26f36108",
+    "_Z21kernel_coalesce_chunkPbPKfPfmPKmS4_S1_": "615f6b675cbec68b197fdcb630fa422d0daf2d12c3ad501c1277f24d685d96b5",
+    "_Z24kernel_coalesce_chunk_pcP9array_d_tImEPS_IfEPbPKfPfmPKmS9_S6_": "6a2477f0dd4324b36d11b056f56c36bf0f5a6f6ec56ee83a006e6036245ac03a",
+    "_Z6updatePbPfS0_jS_": "7f23106736fc03fb5d6337f52ba0207b902268d4ce325ff2b41b883cea1bdffe",
+    "_Z15throttle_memoryPj": "b6894dfab3fc7b49c4e15c164182555495d83d6efb61a94244cec3be6dfe51d3"
+  }
+}

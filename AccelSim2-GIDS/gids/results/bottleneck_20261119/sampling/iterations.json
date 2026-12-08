@@ -1,0 +1,802 @@
+[
+ {
+  "config": "4k",
+  "run": "01_cuvs_refine__refine",
+  "status": "PASS",
+  "kernels": 4,
+  "cycles": 235341,
+  "names": 2,
+  "by_name": {
+   "error": 0.6800637944099306,
+   "detailed": 0.8659222149986615
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "02_cuvs_ivf_flat__ivf_flat",
+  "status": "PASS",
+  "kernels": 8,
+  "cycles": 1087992,
+  "names": 4,
+  "by_name": {
+   "error": 0.25820440699923464,
+   "detailed": 0.6307215494231575
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "03_cuvs_cagra__graph_search",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 27173455,
+  "names": 1,
+  "by_name": {
+   "error": 0.03751143067008389,
+   "detailed": 0.5190727862908857
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "04_cudf_filter_gather__filter_gather",
+  "status": "PASS",
+  "kernels": 10,
+  "cycles": 281242,
+  "names": 5,
+  "by_name": {
+   "error": 0.5177908947041201,
+   "detailed": 0.8913533540509597
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "05_cudf_join_gather__join_gather",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 628221,
+  "names": 8,
+  "by_name": {
+   "error": 0.666200590630156,
+   "detailed": 0.8828692450586657
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "06_cugraph_sample_gather__online",
+  "status": "PASS",
+  "kernels": 38,
+  "cycles": 333988,
+  "names": 9,
+  "by_name": {
+   "error": 1.1577941403914958,
+   "detailed": 0.6584398241853001
+  },
+  "by_name_pass": {
+   "error": 0.42217345795424466,
+   "detailed": 0.8011126148244847
+  },
+  "two_term": {
+   "error": -0.006353632284786026,
+   "detailed": 0.9440399056253518
+  }
+ },
+ {
+  "config": "4k",
+  "run": "06_cugraph_sample_gather__replay",
+  "status": "PASS",
+  "kernels": 4,
+  "cycles": 104994,
+  "names": 2,
+  "by_name": {
+   "error": 0.7043260254998374,
+   "detailed": 0.8846219783987657
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "11_faiss_ivfpq__ivf_pq",
+  "status": "PASS",
+  "kernels": 10,
+  "cycles": 587426,
+  "names": 5,
+  "by_name": {
+   "error": 0.35749596392543137,
+   "detailed": 0.68577999611866
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "12_cudf_sort__sort_gather",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 6246992,
+  "names": 5,
+  "by_name": {
+   "error": 0.12521238334705576,
+   "detailed": 0.386052359279474
+  },
+  "by_name_pass": {
+   "error": 0.08739998386423409,
+   "detailed": 0.6267557249953257
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "15_cugraph_bfs__bfs",
+  "status": "PASS",
+  "kernels": 12,
+  "cycles": 508079,
+  "names": 2,
+  "by_name": {
+   "error": 2.035214135692739,
+   "detailed": 0.19890804382782992
+  },
+  "by_name_pass": {
+   "error": 0.7034179903248818,
+   "detailed": 0.22419544992018958
+  },
+  "two_term": {
+   "error": -0.3067642502347653,
+   "detailed": 0.3657423353454876
+  }
+ },
+ {
+  "config": "4k",
+  "run": "25_cuvs_ivf_build__ivf_build",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 2429579,
+  "names": 8,
+  "by_name": {
+   "error": 0.13417788569957945,
+   "detailed": 0.5675028472010994
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "28_cugraph_triangle_jaccard__jaccard",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 16410722,
+  "names": 1,
+  "by_name": {
+   "error": 0.00401758599369173,
+   "detailed": 0.5024006865755206
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "28_cugraph_triangle_jaccard__triangles",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 54780177,
+  "names": 1,
+  "by_name": {
+   "error": -0.0015380813231320456,
+   "detailed": 0.5006905326355554
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_bfs",
+  "status": "PASS",
+  "kernels": 6,
+  "cycles": 4034369,
+  "names": 1,
+  "by_name": {
+   "error": -0.8316352909941801,
+   "detailed": 0.02415644181283368
+  },
+  "by_name_pass": {
+   "error": -0.8316352909941801,
+   "detailed": 0.02415644181283368
+  },
+  "two_term": {
+   "error": -0.05237915037612961,
+   "detailed": 0.31713807041448117
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_block",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 4559938,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_block_1t",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 640174,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_block_2w",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 3381294,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_cc",
+  "status": "PASS",
+  "kernels": 6,
+  "cycles": 14505911,
+  "names": 1,
+  "by_name": {
+   "error": 0.020261002859704114,
+   "detailed": 0.2123234452493194
+  },
+  "by_name_pass": {
+   "error": 0.020261002859704114,
+   "detailed": 0.2123234452493194
+  },
+  "two_term": {
+   "error": 0.026943185374997514,
+   "detailed": 0.26518989396805204
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_pagerank",
+  "status": "partial (no record)",
+  "kernels": 25,
+  "cycles": 24023266,
+  "names": 3,
+  "by_name": {
+   "error": 0.0033879792885662674,
+   "detailed": 0.08373549208504788
+  },
+  "by_name_pass": {
+   "error": 0.0033879792885662674,
+   "detailed": 0.08373549208504788
+  },
+  "two_term": {
+   "error": -0.006930055338165597,
+   "detailed": 0.16551970910200137
+  }
+ },
+ {
+  "config": "4k",
+  "run": "bam_sssp",
+  "status": "PASS",
+  "kernels": 42,
+  "cycles": 10736090,
+  "names": 2,
+  "by_name": {
+   "error": -0.41051241990272624,
+   "detailed": 0.01723718784026587
+  },
+  "by_name_pass": {
+   "error": -0.41051241990272624,
+   "detailed": 0.01723718784026587
+  },
+  "two_term": {
+   "error": -0.08673100051564808,
+   "detailed": 0.07190914010594174
+  }
+ },
+ {
+  "config": "512",
+  "run": "01_cuvs_refine__refine",
+  "status": "PASS",
+  "kernels": 4,
+  "cycles": 218123,
+  "names": 2,
+  "by_name": {
+   "error": 0.6499500183910847,
+   "detailed": 0.8527344663332157
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "02_cuvs_ivf_flat__ivf_flat",
+  "status": "PASS",
+  "kernels": 8,
+  "cycles": 2146227,
+  "names": 4,
+  "by_name": {
+   "error": 0.5893224436430398,
+   "detailed": 0.8099660473938683
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "03_cuvs_cagra__graph_search",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 33346481,
+  "names": 1,
+  "by_name": {
+   "error": 0.21475250454725714,
+   "detailed": 0.6099305950753844
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "04_cudf_filter_gather__filter_gather",
+  "status": "PASS",
+  "kernels": 10,
+  "cycles": 350571,
+  "names": 5,
+  "by_name": {
+   "error": 0.255051042851421,
+   "detailed": 0.9130989157688457
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "05_cudf_join_gather__join_gather",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 687774,
+  "names": 8,
+  "by_name": {
+   "error": 0.5912225300252194,
+   "detailed": 0.8915821185447546
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "06_cugraph_sample_gather__online",
+  "status": "PASS",
+  "kernels": 38,
+  "cycles": 411631,
+  "names": 9,
+  "by_name": {
+   "error": 0.7798873627313732,
+   "detailed": 0.5264010728054981
+  },
+  "by_name_pass": {
+   "error": 0.1929215660580601,
+   "detailed": 0.6407972188683554
+  },
+  "two_term": {
+   "error": -0.0043282382080108706,
+   "detailed": 0.9559678449873795
+  }
+ },
+ {
+  "config": "512",
+  "run": "06_cugraph_sample_gather__replay",
+  "status": "PASS",
+  "kernels": 4,
+  "cycles": 104699,
+  "names": 2,
+  "by_name": {
+   "error": 0.6709570550450785,
+   "detailed": 0.8827113917038367
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "11_faiss_ivfpq__ivf_pq",
+  "status": "PASS",
+  "kernels": 10,
+  "cycles": 607974,
+  "names": 5,
+  "by_name": {
+   "error": 0.3846994079881032,
+   "detailed": 0.7039560902275426
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "12_cudf_sort__sort_gather",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 6409301,
+  "names": 5,
+  "by_name": {
+   "error": 0.12658242447596635,
+   "detailed": 0.40065897981698784
+  },
+  "by_name_pass": {
+   "error": 0.08227933124064535,
+   "detailed": 0.6329473370028963
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "15_cugraph_bfs__bfs",
+  "status": "PASS",
+  "kernels": 12,
+  "cycles": 1032330,
+  "names": 2,
+  "by_name": {
+   "error": 0.5382413423971029,
+   "detailed": 0.0981924384644445
+  },
+  "by_name_pass": {
+   "error": -0.12035613800094913,
+   "detailed": 0.11063903984191102
+  },
+  "two_term": {
+   "error": -0.30932957745847145,
+   "detailed": 0.536226787945715
+  }
+ },
+ {
+  "config": "512",
+  "run": "25_cuvs_ivf_build__ivf_build",
+  "status": "PASS",
+  "kernels": 16,
+  "cycles": 2426276,
+  "names": 8,
+  "by_name": {
+   "error": 0.12651708719844934,
+   "detailed": 0.5638365132408679
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "28_cugraph_triangle_jaccard__jaccard",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 16305701,
+  "names": 1,
+  "by_name": {
+   "error": -0.0002948227501790024,
+   "detailed": 0.5014627705978418
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "28_cugraph_triangle_jaccard__triangles",
+  "status": "PASS",
+  "kernels": 2,
+  "cycles": 48682742,
+  "names": 1,
+  "by_name": {
+   "error": 0.0016285893165508547,
+   "detailed": 0.5045942358793184
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_bfs",
+  "status": "PASS",
+  "kernels": 6,
+  "cycles": 13185820,
+  "names": 1,
+  "by_name": {
+   "error": -0.9185171984964678,
+   "detailed": 0.0075126158251819
+  },
+  "by_name_pass": {
+   "error": -0.9185171984964678,
+   "detailed": 0.0075126158251819
+  },
+  "two_term": {
+   "error": 0.2495413988881443,
+   "detailed": 0.6531869083606481
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_block",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 964836,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_block_1t",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 641455,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_block_2w",
+  "status": "PASS",
+  "kernels": 1,
+  "cycles": 3346332,
+  "names": 1,
+  "by_name": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "by_name_pass": {
+   "error": 0.0,
+   "detailed": 1.0
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_cc",
+  "status": "partial (no record)",
+  "kernels": 2,
+  "cycles": 30095379,
+  "names": 1,
+  "by_name": {
+   "error": 0.07221392473176125,
+   "detailed": 0.44964398022699764
+  },
+  "by_name_pass": {
+   "error": 0.07221392473176125,
+   "detailed": 0.44964398022699764
+  },
+  "two_term": {
+   "error": 0.0,
+   "detailed": 1.0
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_pagerank",
+  "status": "partial (no record)",
+  "kernels": 25,
+  "cycles": 25071360,
+  "names": 3,
+  "by_name": {
+   "error": 0.003566451194513265,
+   "detailed": 0.08386533478838004
+  },
+  "by_name_pass": {
+   "error": 0.003566451194513265,
+   "detailed": 0.08386533478838004
+  },
+  "two_term": {
+   "error": 0.0006134272394169304,
+   "detailed": 0.1669473853831623
+  }
+ },
+ {
+  "config": "512",
+  "run": "bam_sssp",
+  "status": "PASS",
+  "kernels": 42,
+  "cycles": 10890775,
+  "names": 2,
+  "by_name": {
+   "error": -0.38961630168827377,
+   "detailed": 0.017326957907036002
+  },
+  "by_name_pass": {
+   "error": -0.38961630168827377,
+   "detailed": 0.017326957907036002
+  },
+  "two_term": {
+   "error": -0.20210012185367632,
+   "detailed": 0.10867408425938466
+  }
+ }
+]

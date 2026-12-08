@@ -1,0 +1,20 @@
+Support ten configured controllers and the measured SM80 spills on the coalesced read path.
+The FP32 minimum passes the bit pattern of the new distance to the uint32 atomicCAS.
+
+--- a/main.cu
++++ b/main.cu
+@@ -53,3 +53,3 @@
+ using std::string;
+-const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7"};
++const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7", "/dev/libnvm8", "/dev/libnvm9"};
+ //const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7"};
+@@ -104 +104 @@
+-        old = atomicCAS(address_as_i, assumed, __int_as_float(value));
++        old = atomicCAS(address_as_i, assumed, __float_as_uint(value));
+@@ -211,0 +212,4 @@
++#if GDIO_BAM_LOCAL_COALESCE
++            EdgeT next = de->seq_read<true>(i);
++            WeightT weight = dw->seq_read<true>(i);
++#else
+@@ -214,0 +219 @@
++#endif

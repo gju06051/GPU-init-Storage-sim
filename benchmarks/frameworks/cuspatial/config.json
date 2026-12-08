@@ -1,0 +1,78 @@
+{
+  "id": "cuspatial",
+  "title": "5. cuSpatial — 공간 데이터",
+  "environment_profile": "cuspatial",
+  "source": "cuspatial",
+  "source_paths": [
+    "cpp",
+    "python/cuspatial"
+  ],
+  "official_docs": "https://docs.rapids.ai/api/cuspatial/stable/",
+  "notes": "최종 릴리스 25.04, upstream archived. RAPIDS 26.08과 호환 환경을 공유하지 않는다. quadtree 후보 탐색 → polygon 좌표 gather를 우선 검토한다. 경계점 포함 여부를 oracle에 명시한다.",
+  "operators": [
+    {
+      "id": "cuspatial_01",
+      "operation": "Point-in-polygon",
+      "process": "점이 polygon 경계 내부인지 판정",
+      "use_case": "GPS 행정구역 분류",
+      "access_pattern": "polygon offsets·좌표 읽기",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "point_in_polygon 65536점×24 polygon = shapely(경계점 0); numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요"
+    },
+    {
+      "id": "cuspatial_02",
+      "operation": "Spatial join",
+      "process": "공간 관계로 점·다각형 결합",
+      "use_case": "위치 기반 레코드 연결",
+      "access_pattern": "후보 pair 탐색 후 geometry gather",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "quadtree_point_in_polygon join 24459 pair = shapely STRtree; numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요"
+    },
+    {
+      "id": "cuspatial_03",
+      "operation": "Quadtree build / query",
+      "process": "공간 분할 index 구축·후보 선택",
+      "use_case": "공간 검색 가속",
+      "access_pattern": "tree/index 탐색",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "quadtree_on_points(depth 7, max_size 128) 순열·leaf 검사 + join 결과로 검증; numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요"
+    },
+    {
+      "id": "cuspatial_04",
+      "operation": "Nearest linestring",
+      "process": "점과 가까운 선분·경로 검색",
+      "use_case": "도로 매칭",
+      "access_pattern": "후보 linestring의 가변 길이 좌표",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cuspatial_05",
+      "operation": "Spatial window filter",
+      "process": "사각 범위 안의 점 추출",
+      "use_case": "지도 영역 필터",
+      "access_pattern": "좌표 scan 및 선택 row gather",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "points_in_spatial_window = NumPy strict mask(순서 포함); numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요"
+    },
+    {
+      "id": "cuspatial_06",
+      "operation": "Distance / trajectory",
+      "process": "위치 거리·경로 통계 계산",
+      "use_case": "이동 경로 분석",
+      "access_pattern": "trajectory offsets와 좌표 구간 읽기",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    }
+  ]
+}

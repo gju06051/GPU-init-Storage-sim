@@ -1,0 +1,5 @@
+request_id,kernel,kernel_uid,sm,dynamic_warp,lane_mask,page_state,gpu_cache_slot_address,path,fill_owner_id,request_cycle,first_lookup_cycle,hit_slot_cycle,join_cycle,fill_io_begin_cycle,fill_io_done_cycle,fill_publish_cycle,payload_issue_cycle,payload_ready_cycle,total_cycles,dram_cache_cycles,gpu_io_stack_cycles,storage_wait_cycles,dependent_nvme_ids
+1:0:0:1:0xffffffff,gdio_bam_single_probe,1,0,0,0xffffffff,0xc262caa0,0xc2610000,miss_owner,1:0:0:1:0xffffffff,1718,6869,,,11564,94548,95380,95866,96079,94361,11377,44632,38352,"1:1:0,1:1:1"
+1:0:0:2:0xffffffff,gdio_bam_single_probe,1,0,0,0xffffffff,0xc262caa0,0xc2610000,immediate_hit,,96543,98226,98694,,,,,99201,99414,2871,2871,0,0,
+2:0:1:1:0xffffffff,gdio_bam_shared_probe,2,0,1,0xffffffff,0xc262cac0,0xc2611000,miss_owner,2:0:1:1:0xffffffff,101773,103621,,,107840,187969,188801,189469,189682,87909,7780,41777,38352,"1:1:2,1:1:3"
+2:0:2:1:0xffffffff,gdio_bam_shared_probe,2,0,2,0xffffffff,0xc262cac0,0xc2611000,fill_waiter,2:0:1:1:0xffffffff,101774,103622,190690,104281,107840,187969,188801,191200,191413,89639,9510,41777,38352,"1:1:2,1:1:3"

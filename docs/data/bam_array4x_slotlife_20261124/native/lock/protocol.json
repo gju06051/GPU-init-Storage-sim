@@ -1,0 +1,17 @@
+{
+  "physical_gpu": 2,
+  "emulator_controllers": 0,
+  "blocks": 32,
+  "trials": 4,
+  "operations": [
+    "32-bit OR acquire GPU scope",
+    "32-bit OR relaxed GPU scope",
+    "32-bit CAS (0\u21921) acquire GPU scope"
+  ],
+  "reset": "ST.release.gpu.u32, CTA barrier before and after each competition round",
+  "layouts": "Same word per CTA or separate word per active thread. 1/4 warps per CTA. Rank1 chosen by returned old=0. A lane stops contending after success; private controls all rank1. No cross-CTA lock conflict.",
+  "payload": "success_round and attempts for every active lane; native host also checks inactive lanes zero, complete permutation no duplicate winner or missing round in shared mode.",
+  "active_rows": 337920,
+  "groups": 7680,
+  "source_sha256": "0387000867725bd01f0e23e01ea9887a972b6fb0d4b2d2627254cb9c983c813e"
+}

@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "rows": 1073741824,
+    "selected_rows": 107362390,
+    "storage_bytes": 34359738368,
+    "note": null
+  },
+  "files": {
+    "generated/04_cudf_filter_gather/fact_predicate.npy": {
+      "bytes": 4294967424,
+      "sha256": "c46401973631288d5382029f419f8bd60a7c3f5a3b7312b5c0ff393190d2609a"
+    },
+    "generated/04_cudf_filter_gather/fact_payload.npy": {
+      "bytes": 34359738496,
+      "sha256": "681af40712cb5adc8723970c74a6a2ab4114d64eee702265939e0b980bf07c09"
+    },
+    "derived/04_cudf_filter_gather/expected_columns.npy": {
+      "bytes": 3435596608,
+      "sha256": "acca1b3f63eeda72fe577d2d35842671043f0eef2db87f2d04d4bfb108e83f1f"
+    },
+    "derived/04_cudf_filter_gather/expected_selected.npy": {
+      "bytes": 858899248,
+      "sha256": "b5c7fe00648e5c097be3e77a9baae5fe57c2168a16866665143f48f7904ebe64"
+    },
+    "derived/04_cudf_filter_gather/export.lock.json": {
+      "bytes": 252,
+      "sha256": "c629d15a8aacfe72a8771d48162cf0793a7aaa1ff51829725f89f7dd2d47f3e3"
+    }
+  },
+  "variants": {
+    "filter_gather": {
+      "storage_bytes": {
+        "payload": 34359738368
+      },
+      "storage_total": 34359738368,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "filter_gather",
+        "n_rows": 1073741824,
+        "n_cols": 4,
+        "threshold": 10,
+        "max_selected": 107362390,
+        "variant": "filter_gather",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "5f12d9d9ae58fc7487db3ee19475825c389aca656db2a449ad01f902332095d2",
+      "build_s": 73.16
+    }
+  },
+  "generate_s": 168.47,
+  "generate_wall_s": 255.7
+}

@@ -1,0 +1,23 @@
+env-setup/
+gpu-app-collection/
+hw_run/
+hw_run*
+sim_run_*
+*.DS_Store*
+*.csv
+*.csv#
+4.2/
+gpucomputingsdk_4.2.9_linux.run
+util/job_launching/*.txt
+# The GIDS-sim superproject vendors the modified GPGPU-Sim source so the
+# cycle-level implementation is reproducible from one checkout.
+.vscode/*
+extern
+gpu-simulator/accel_sim.pyi
+compile_commands.json
+.cache
+
+# LLM tools
+.claude
+CLAUDE.md
+.cursor

@@ -1,0 +1,4 @@
+		Function : _Z12same_addressImEvPN4cuda3__46atomicIT_LNS0_3std3__48__detail12thread_scopeE1EEEPmPjjj
+        /*0210*/                   ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;        /* 0x000000060406798a */
+		Function : _Z12same_addressIjEvPN4cuda3__46atomicIT_LNS0_3std3__48__detail12thread_scopeE1EEEPmPjjj
+        /*0200*/                   ATOM.E.ADD.STRONG.GPU PT, R2, [R2.64], R7 ;           /* 0x000000070202798a */

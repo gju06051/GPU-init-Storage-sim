@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "filter_gather": {
+      "storage_bytes": {
+        "payload": 2097152
+      },
+      "storage_total": 2097152,
+      "cache_ratio": 0.000488,
+      "params": {
+        "workload": "filter_gather",
+        "n_rows": 65536,
+        "n_cols": 4,
+        "threshold": 10,
+        "variant": "filter_gather",
+        "image_bytes": 2097152
+      },
+      "image_bytes": 2097152,
+      "image_sha256": "4c31619e0f88ee9d386c5448ac8d3cd253714390ae948990c1e4db0cbb388eac"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

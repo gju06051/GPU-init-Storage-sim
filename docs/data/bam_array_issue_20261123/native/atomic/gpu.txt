@@ -1,0 +1,1 @@
+visible=1 gpu=NVIDIA A100 80GB PCIe pci=0000:05:00.0 sm=108

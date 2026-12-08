@@ -1,0 +1,85 @@
+{
+  "id": "cugraph",
+  "title": "3. cuGraph — 그래프 분석",
+  "environment_profile": "rapids",
+  "source": "cugraph",
+  "source_paths": [
+    "cpp/tests",
+    "cpp/include/cugraph",
+    "python/cugraph"
+  ],
+  "official_docs": "https://docs.nvidia.com/cugraph/latest/graph_support/algorithms/",
+  "notes": "기존 BOY2-107 및 06 workload와 BaM BFS/CC를 참고. single-GPU 지원과 정확한 API는 고정 버전에서 확인; 샘플링 seed·fanout·중복 정책 고정.",
+  "operators": [
+    {
+      "id": "cugraph_01",
+      "operation": "BFS / SSSP",
+      "process": "frontier 이웃 확장 또는 edge weight 기반 최단 거리",
+      "use_case": "관계 탐색·경로",
+      "access_pattern": "CSR adjacency의 불규칙 읽기",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_02",
+      "operation": "PageRank",
+      "process": "이웃 점수의 반복 집계와 갱신",
+      "use_case": "중요도 분석",
+      "access_pattern": "edge scan 및 vertex score gather",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_03",
+      "operation": "Connected components",
+      "process": "연결된 정점 집합 식별",
+      "use_case": "연결 그룹",
+      "access_pattern": "adjacency 읽기와 component label 갱신",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_04",
+      "operation": "Triangle counting",
+      "process": "정점 이웃 집합 교차로 삼각형 계산",
+      "use_case": "관계 밀도",
+      "access_pattern": "가변 길이 neighbor list 교차",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_05",
+      "operation": "Louvain / Leiden",
+      "process": "모듈성·커뮤니티 품질을 높이는 반복 병합",
+      "use_case": "소셜·거래 군집",
+      "access_pattern": "이웃 읽기와 community 상태 갱신",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_06",
+      "operation": "Jaccard / similarity",
+      "process": "두 정점의 이웃 집합 비교",
+      "use_case": "링크 예측",
+      "access_pattern": "두 neighbor list의 불규칙 읽기",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cugraph_07",
+      "operation": "Random walk / sampling",
+      "process": "이웃 일부를 선택해 순회·샘플링",
+      "use_case": "GNN 입력 생성",
+      "access_pattern": "부분 adjacency 및 feature row gather",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    }
+  ]
+}

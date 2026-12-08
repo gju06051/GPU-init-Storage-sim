@@ -1,0 +1,81 @@
+{
+  "params": {
+    "fetch_visit_ns": 2700,
+    "post_visit_ns": 3500,
+    "post_marker_ns": 1200,
+    "same_queue_post_to_fetch_ns": 900,
+    "copy_payload_ps_B": 310,
+    "pattern_training_ps_B": 130
+  },
+  "train": "4 SSD array pattern mode, rep 2..5. Different queued descriptor on the same service warp known ready before prior phase, conditional event timestamps; fixed absolute start-to-start gaps decompose into busy times and post timestamp position. No reduction/scan observations used for coefficients.",
+  "rows": {
+    "FF": {
+      "ready_pairs": 141,
+      "net_gap_by_rep_ns": [
+        2539.52,
+        2471.04,
+        2583.04,
+        2583.04
+      ]
+    },
+    "FP": {
+      "ready_pairs": 42,
+      "net_gap_by_rep_ns": [
+        4225.280000000001,
+        4076.7999999999997,
+        3959.04,
+        3862.3999999999996
+      ]
+    },
+    "PF": {
+      "ready_pairs": 36,
+      "net_gap_by_rep_ns": [
+        1840.0,
+        2176.0,
+        2656.0,
+        2624.0
+      ]
+    },
+    "PP": {
+      "ready_pairs": 70,
+      "net_gap_by_rep_ns": [
+        3472.0,
+        3360.0,
+        3392.0,
+        3328.0
+      ]
+    }
+  },
+  "within_queue_PF_n": 7,
+  "within_queue_PF_observed_ns": [
+    2528,
+    2624,
+    864,
+    864,
+    896,
+    2624,
+    896
+  ],
+  "loo": [
+    {
+      "fetch_visit_ns": 2700,
+      "post_visit_ns": 3500,
+      "post_marker_ns": 1100
+    },
+    {
+      "fetch_visit_ns": 2700,
+      "post_visit_ns": 3500,
+      "post_marker_ns": 1100
+    },
+    {
+      "fetch_visit_ns": 2600,
+      "post_visit_ns": 3400,
+      "post_marker_ns": 1400
+    },
+    {
+      "fetch_visit_ns": 2600,
+      "post_visit_ns": 3500,
+      "post_marker_ns": 1400
+    }
+  ]
+}

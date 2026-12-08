@@ -1,0 +1,115 @@
+# Sensitivity of one command's GPU-side cost: issuing threads (32..131072 on one SSD's 128 queues) and queues
+# (1..64 at 4096 threads), raw and bam paths, an ideal device (0 ns) or 11 us; each with phase tracing (auto)
+# and untraced (--trace-every=0 --emu-series-cap=0: only times, no instrumentation).
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t32
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t32_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t64
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t64_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t128
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t128_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t256
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t256_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t512
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t512_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t1024
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t1024_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t4096
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t4096_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t16384
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t16384_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t65536
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t65536_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat0_t131072
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat0_t131072_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat0_q1
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat0_q1_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat0_q4
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat0_q4_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat0_q16
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat0_q16_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat0_q64
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat0_q64_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t32
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t32_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t64
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t64_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t128
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t128_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t256
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t256_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t512
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t512_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t1024
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t1024_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t4096
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t4096_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t16384
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t16384_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t65536
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t65536_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=6 --label=thr_raw_lat11000_t131072
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_raw_lat11000_t131072_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat11000_q1
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat11000_q1_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat11000_q4
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat11000_q4_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat11000_q16
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat11000_q16_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=raw --data=none --verify=0 --emu-sms=6 --label=q_raw_lat11000_q64
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=raw --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_raw_lat11000_q64_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t32
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t32_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t64
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t64_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t128
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t128_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t256
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t256_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t512
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t512_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t1024
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t1024_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t4096
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t4096_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t16384
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t16384_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t65536
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t65536_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat0_t131072
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat0_t131072_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat0_q1
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat0_q1_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat0_q4
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat0_q4_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat0_q16
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat0_q16_untraced
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat0_q64
+sens queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat0_q64_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t32
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t32_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t64
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=64 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t64_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t128
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=128 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t128_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t256
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=256 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t256_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t512
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=512 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t512_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t1024
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t1024_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t4096
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t4096_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t16384
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t16384_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t65536
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=65536 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t65536_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=6 --label=thr_bam_lat11000_t131072
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=thr_bam_lat11000_t131072_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat11000_q1
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=1 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat11000_q1_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat11000_q4
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=4 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat11000_q4_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat11000_q16
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=16 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat11000_q16_untraced
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=bam --data=none --verify=0 --emu-sms=6 --label=q_bam_lat11000_q64
+sens queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --threads=4096 --queues=64 --path=bam --data=none --verify=0 --emu-sms=6 --trace-every=0 --emu-series-cap=0 --label=q_bam_lat11000_q64_untraced

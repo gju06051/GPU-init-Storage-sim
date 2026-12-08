@@ -1,0 +1,162 @@
+{
+  "case": "24_dali_resize_normalize",
+  "stage": "native",
+  "run_id": "20261009T081549Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "nvidia.dali fn.external_source -> fn.resize(gpu, INTERP_LINEAR, antialias=False, uint8) -> fn.crop_mirror_normalize(gpu, crop 80x80, crop_pos 0.5/0.5, FLOAT, CHW)",
+  "config": {
+    "seed": 20261001,
+    "images": 4,
+    "height": 128,
+    "width": 160,
+    "resize": [
+      96,
+      96
+    ],
+    "crop": [
+      80,
+      80
+    ],
+    "mean": [
+      123.675,
+      116.28,
+      103.53
+    ],
+    "std": [
+      58.395,
+      57.12,
+      57.375
+    ],
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009/benchmarks/.venvs/dali/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "compute_capability": "8.0"
+    },
+    "packages": {
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "nvidia-dali-cuda120": "2.3.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "inputs": {
+    "images": "generated in-script (seed)",
+    "images_sha256": "d96bcdd7bca20c54cc5c548ad877721a1c510a7ee7150127ff536df9d973aaa8"
+  },
+  "outputs": {
+    "dali_resized_sha256": "ed389d2db1d10217ec0ba10c6c46424b5fa4a110f720d42029772462640149e8",
+    "dali_out_sha256": "ed5200edeaebdf99bd0e7bb7e62d9dac4f94bab1a71520f697e8c42f37fa1550"
+  },
+  "oracle": {
+    "resize": "NumPy reference: half-pixel centres: src = (dst + 0.5) * in/out - 0.5 clamped to [0, in-1], neighbours floor(src) and floor(src)+1 clamped to the edge, float64 bilinear, rounded half to even (np.rint, as DALI's GPU __float2int_rn) and saturated to 0..255; pass if max |dali - ref| <= 1",
+    "crop_normalize": "crop of DALI's own resized output at the anchor found by search over all windows (must equal DALI's CropAttr rounding rule), (v - mean) / std in float64; pass if max abs err <= 1e-5"
+  },
+  "checks": {
+    "shapes_dtypes": true,
+    "resize_max_abs_diff_le_1": true,
+    "crop_anchor_equals_dali_rule": true,
+    "normalize_max_abs_err_le_1e-5": true
+  },
+  "metrics": {
+    "resize_max_abs_diff": 1,
+    "resize_diff_count": 8612,
+    "resize_values": 110592,
+    "resize_diff_histogram": {
+      "0": 101980,
+      "1": 8612
+    },
+    "resize_half_tie_values": 16981,
+    "resize_diffs_at_half_ties": 8612,
+    "crop_y0": 8,
+    "crop_x0": 8,
+    "crop_rule_y0_x0": [
+      8,
+      8
+    ],
+    "normalize_max_abs_err": 2.0155979374436583e-07,
+    "second_best_crop_err": 0.6274510097607546,
+    "float32_emulation": {
+      "resize_rule": "DALI bilinear_impl.cuh in float32: x (width) pass first, then y pass (DALI's cost model order for this shape); per pass scale = float(in)/out, s = fmaf(dst, scale, fmaf(scale, 0.5, -0.5)), i = floor(s), q = s - i, v = fmaf(p[clamp(i+1)] - p[clamp(i)], q, p[clamp(i)]) with clamp to [0, in-1]; float32 intermediate; output __float2int_rn (half even) saturated to uint8",
+      "resize_mismatches": 0,
+      "normalize_rule": "fmaf(v, inv, add) with inv = float(1 / double(float(std))), add = float(-float(mean) * inv)",
+      "normalize_bit_mismatches": 0
+    }
+  },
+  "shapes": {
+    "images": [
+      [
+        4,
+        128,
+        160,
+        3
+      ],
+      "uint8"
+    ],
+    "dali_resized": [
+      [
+        4,
+        96,
+        96,
+        3
+      ],
+      "uint8"
+    ],
+    "dali_out": [
+      [
+        4,
+        3,
+        80,
+        80
+      ],
+      "float32"
+    ]
+  },
+  "timing": {
+    "warmup": 3,
+    "repeats": 20,
+    "unit": "ms",
+    "clock": "host_wall_synchronized",
+    "median": 0.70522,
+    "min": 0.58416,
+    "max": 0.96276,
+    "samples": [
+      0.68798,
+      0.73146,
+      0.71144,
+      0.7242,
+      0.96276,
+      0.76246,
+      0.72574,
+      0.90263,
+      0.6871,
+      0.84679,
+      0.69255,
+      0.67658,
+      0.64879,
+      0.74362,
+      0.641,
+      0.64574,
+      0.63676,
+      0.69901,
+      0.58416,
+      0.7559
+    ]
+  },
+  "timing_note": "host wall time of pipe.run() (batch 4, prefetch_queue_depth 1); no extra device sync (the dali profile has no CuPy): pipe.run() without cuda_stream returns host-synchronous outputs. Includes external_source H2D, resize and crop_mirror_normalize; excludes the output copy to host.",
+  "phases_ms": {
+    "build": 223.6979,
+    "run_and_d2h": 3.8877
+  }
+}

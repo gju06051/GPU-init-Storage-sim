@@ -1,0 +1,3 @@
+c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da  inputs/ring_v512_d4_s1.bel.col
+00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322  inputs/ring_v512_d4_s1.bel.dst
+675cd48f32ecdeb1f463eb0565ab8e99d24fad53dd051b61108703d9bf0407a9  inputs/ring_v512_d4_s1.ref.json

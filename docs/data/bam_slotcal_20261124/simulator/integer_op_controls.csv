@@ -1,0 +1,7 @@
+platform,operation,dependent_step_cycles,throughput_warp_ops_per_cycle,source
+GPU2,div_u32,56.50,0.275,gpu_emulator/results/gap3_20261013/a100/inst_lat.out
+GPU2,rem_u32,56.49,0.324,gpu_emulator/results/gap3_20261013/a100/inst_lat.out
+normal,div_u32,25.06,1.958,AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/normal/op_probe/stdout.log
+normal,rem_u32,25.06,1.880,AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/normal/op_probe/stdout.log
+rem32,div_u32,25.06,1.958,AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/rem32/op_probe/stdout.log
+rem32,rem_u32,56.05,0.327,AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/rem32/op_probe/stdout.log

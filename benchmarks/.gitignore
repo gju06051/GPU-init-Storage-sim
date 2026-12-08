@@ -1,0 +1,15 @@
+/upstream/
+/.venv/
+/wheelhouse/
+/data/generated/
+/data/downloads/
+/results/
+/logs/
+__pycache__/
+
+/.venvs/
+/runtimes/
+/build*/
+/data/derived/
+/data/scaled/
+/linear/

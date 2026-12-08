@@ -1,0 +1,10 @@
+threads,cache_pages,cold_pass_us,hit_pass_us,run_id,row,source
+6912,65536,225.28,18.432,20261009_141640_1367,cache_T1_w2,gpu_emulator/docs/data/a100_20261009/orig_sweep_no_stats/rows.jsonl
+27648,65536,670.72,27.648,20261009_141640_1367,cache_T1_w8,gpu_emulator/docs/data/a100_20261009/orig_sweep_no_stats/rows.jsonl
+55296,65536,1271.81,40.96,20261009_141640_1367,cache_T1_w16,gpu_emulator/docs/data/a100_20261009/orig_sweep_no_stats/rows.jsonl
+110592,65536,2458.62,75.776,20261009_141640_1367,cache_T1_w32,gpu_emulator/docs/data/a100_20261009/orig_sweep_no_stats/rows.jsonl
+221184,65536,4838.4,152.576,20261009_141640_1367,cache_T1_w64,gpu_emulator/docs/data/a100_20261009/orig_sweep_no_stats/rows.jsonl
+1048576,2097152,22262.8,440.32,20261009_141422_a8b6,artifact_cache,gpu_emulator/docs/data/a100_20261009/bam_no_stats/rows.jsonl
+1048576,2097152,22429.7,472.064,20261011_065843_9030,artifact_cache,gpu_emulator/docs/data/a100_20261009/v_bam_nostats_r1/rows.jsonl
+1048576,2097152,22411.3,461.824,20261011_070112_1500,artifact_cache,gpu_emulator/docs/data/a100_20261009/v_bam_nostats_r2/rows.jsonl
+1048576,2097152,22753.3,573.44,20261011_070340_bae7,artifact_cache,gpu_emulator/docs/data/a100_20261009/v_bam_nostats_r3/rows.jsonl

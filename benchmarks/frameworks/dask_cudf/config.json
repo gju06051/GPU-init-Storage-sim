@@ -1,0 +1,25 @@
+{
+  "id": "dask_cudf",
+  "title": "6c. Dask cuDF — 분산 dataframe",
+  "environment_profile": "rapids",
+  "source": "dask_cuda",
+  "source_paths": [
+    "dask_cuda",
+    "examples"
+  ],
+  "official_docs": "https://docs.nvidia.com/cudf/latest/dask-cudf/",
+  "notes": "dask-cudf 소스는 cudf/python/dask_cudf. multi-GPU 확장은 후속이며 GPU scheduler/통신 성능을 GIDS storage 성능으로 오인하지 않는다.",
+  "operators": [
+    {
+      "id": "dask_cudf_01",
+      "operation": "Partition dataframe / distributed aggregation / join",
+      "process": "partition별 GPU 처리 후 필요한 데이터 교환",
+      "use_case": "multi-GPU 데이터 분석",
+      "access_pattern": "single partition native를 먼저 고정하고 shuffle은 별도 측정",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "groupby-agg, broadcast·shuffle merge(4 partition) = pandas; 단일 GPU synchronous scheduler, multi-GPU 미실행"
+    }
+  ]
+}

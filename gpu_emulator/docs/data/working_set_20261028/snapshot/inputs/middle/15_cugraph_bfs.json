@@ -1,0 +1,70 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 8388608,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 2276,
+      "entries": 267123880,
+      "storage_bytes": 2136991040,
+      "entries_generated": 278620922,
+      "duplicates_dropped": 11497042,
+      "max_degree": 1872,
+      "min_degree": 4,
+      "buckets": 4,
+      "generate_s": 15.0,
+      "sort_s": 13.5
+    },
+    "source": 0,
+    "levels": 6,
+    "reached": 8388608,
+    "storage_bytes": 2136991040,
+    "note": null
+  },
+  "files": {
+    "derived/15_cugraph_bfs/csr_offsets.npy": {
+      "bytes": 67109000,
+      "sha256": "98d456266f804be8f4126dd7da272151bc470e8cef4a0ea5d632397d613f97ce"
+    },
+    "derived/15_cugraph_bfs/csr_indices.npy": {
+      "bytes": 2136991168,
+      "sha256": "43721314d5f62bf4b9fa177bfa4f618ab4464f2380ac8c721c7cdbf589729c1a"
+    },
+    "derived/15_cugraph_bfs/expected_distances.npy": {
+      "bytes": 33554560,
+      "sha256": "2009f9f8c61637d355fd4fad533586cc20c925151cffee8569b307f6b7826343"
+    },
+    "derived/15_cugraph_bfs/export.lock.json": {
+      "bytes": 162,
+      "sha256": "1cfac7ce630aeaa5bcc24fdc6c2db5d6c2c4022f4eba9e526db8420c995cfd15"
+    }
+  },
+  "variants": {
+    "bfs": {
+      "storage_bytes": {
+        "indices": 2136991040
+      },
+      "storage_total": 2136991040,
+      "cache_ratio": 0.4976,
+      "params": {
+        "workload": "bfs",
+        "n_vertices": 8388608,
+        "n_edges": 267123880,
+        "source": 0,
+        "variant": "bfs",
+        "tier": "middle"
+      },
+      "image_bytes": 2136997888,
+      "image_sha256": "a08d2c5670c19f6e64d196f3bc22a8264e730f3750b9cd2282f83859959280b0",
+      "build_s": 3.93
+    }
+  },
+  "generate_s": 33.07,
+  "generate_wall_s": 40.6
+}

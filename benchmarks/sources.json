@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "cuvs",
+      "repository": "https://github.com/rapidsai/cuvs.git",
+      "version": "v26.08.01",
+      "commit": "25b1be43a8c127e5ab6d2f29f20c62dbfd3351ab"
+    },
+    {
+      "name": "cudf",
+      "repository": "https://github.com/rapidsai/cudf.git",
+      "version": "v26.08.01",
+      "commit": "ee6d3d2564869c910f8efa93c6668cf0f50ae5bb"
+    },
+    {
+      "name": "cugraph",
+      "repository": "https://github.com/rapidsai/cugraph.git",
+      "version": "v26.08.00",
+      "commit": "d66c8ac3d6b31df999e06e55d4a8193f1274da5b"
+    },
+    {
+      "name": "nvcomp_samples",
+      "repository": "https://github.com/NVIDIA/CUDALibrarySamples.git",
+      "version": "main snapshot 2026-10-01",
+      "commit": "07c4f09223302ce4310eef945ed458e092598d17",
+      "sparse_paths": [
+        "nvCOMP"
+      ]
+    },
+    {
+      "name": "cuml",
+      "repository": "https://github.com/rapidsai/cuml.git",
+      "version": "v26.08.00",
+      "commit": "265b9da6a0e75dbef071a3168398b993a5ff6f0e"
+    },
+    {
+      "name": "cuspatial",
+      "repository": "https://github.com/rapidsai/cuspatial.git",
+      "version": "v25.04.00",
+      "commit": "5f0910bc8c4fa83adbc4343f3bc64e31ed087961"
+    },
+    {
+      "name": "polars",
+      "repository": "https://github.com/pola-rs/polars.git",
+      "version": "py-1.42.1",
+      "commit": "0df0c25d4db895ec8cad773bedc4e98400e3135e"
+    },
+    {
+      "name": "spark_rapids",
+      "repository": "https://github.com/NVIDIA/spark-rapids.git",
+      "version": "v26.08.1",
+      "commit": "1253310626da939c5924017d1c21e94d0932e0c1"
+    },
+    {
+      "name": "faiss_1_15_1_reference",
+      "repository": "https://github.com/facebookresearch/faiss.git",
+      "version": "v1.15.1",
+      "commit": "75c755c5a1fc854756aaf3bd1131213aeb21d8d1"
+    },
+    {
+      "name": "dali",
+      "repository": "https://github.com/NVIDIA/DALI.git",
+      "version": "v2.3.0",
+      "commit": "68b40ed8bd2f77985c4cf114e50fcca065cb66d7"
+    },
+    {
+      "name": "dask_cuda",
+      "repository": "https://github.com/rapidsai/dask-cuda.git",
+      "version": "v26.08.00",
+      "commit": "2339d7d84a0e7cac57555b6d225027392191aaae"
+    },
+    {
+      "name": "faiss",
+      "repository": "https://github.com/facebookresearch/faiss.git",
+      "version": "v1.14.0",
+      "commit": "e56d96aa01c14eda55def5d4fea2046ac96dcab8"
+    }
+  ]
+}

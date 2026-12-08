@@ -1,0 +1,171 @@
+Experiment, not a fix: BaM's back-off sleeps chosen at build time.
+
+Why: BaM polls its locks, tickets and completion entries with an exponential
+back-off, __nanosleep(8, 16, ..., 256 ns), and waits 100 ns in two page-cache
+lock loops. On an RTX 3090 any request up to 1 us sleeps ~2048 SM cycles
+(first-look F1), while the GIDS simulator sleeps exactly the requested ns.
+This patch routes every active call through bam_backoff() so the three
+behaviours can be compared on the same hardware (GPU_UBENCH_BACKOFF=0 is the
+original code). Not applied by default (make applies bam_emu/patches/*.patch):
+
+  make BUILD=build/exp_backoff_exact NVCCFLAGS="-O3 -std=c++17 -lineinfo -DGPU_UBENCH_BACKOFF=1" \
+       BAM_PATCHES="$(echo bam_emu/patches/*.patch) bam_emu/patches/experiments/backoff.patch" all bam
+  (GPU_UBENCH_BACKOFF=2 for no back-off)
+
+--- a/nvm_parallel_queue.h
++++ b/nvm_parallel_queue.h
+@@ -22,6 +22,35 @@
+ #include "nvm_types.h"
+ #include "nvm_util.h"
+ #include <simt/atomic>
++
++// gpu_ubench experiment (bam_emu/patches/experiments/backoff.patch; not a
++// fix): BaM's back-off sleeps, chosen at build time. For any request up to
++// 1 us the hardware sleeps ~2048 SM cycles or more (first-look F1); the GIDS
++// simulator sleeps exactly the requested ns.
++//   GPU_UBENCH_BACKOFF=0  __nanosleep(ns), unchanged
++//   GPU_UBENCH_BACKOFF=1  spin for exactly ns (GPU_UBENCH_CYCLES_PER_NS SM
++//                         cycles per ns): the simulator's timing, although
++//                         the warp keeps issuing while it waits
++//   GPU_UBENCH_BACKOFF=2  no back-off: poll continuously
++#ifndef GPU_UBENCH_BACKOFF
++#define GPU_UBENCH_BACKOFF 0
++#endif
++#ifndef GPU_UBENCH_CYCLES_PER_NS
++#define GPU_UBENCH_CYCLES_PER_NS 1.9
++#endif
++#ifdef __CUDACC__
++__device__ __forceinline__ void bam_backoff(unsigned int ns) {
++#if GPU_UBENCH_BACKOFF == 0
++    __nanosleep(ns);
++#elif GPU_UBENCH_BACKOFF == 1
++    const long long end = clock64() + (long long)(ns * GPU_UBENCH_CYCLES_PER_NS);
++    while (clock64() < end) {
++    }
++#else
++    (void)ns;
++#endif
++}
++#endif
+ #define LOCKED   1
+ #define UNLOCKED 0
+ 
+@@ -193,7 +222,7 @@
+                    (unsigned long long)(sq->head.load(simt::memory_order_acquire) & (sq->qs_minus_1)), (unsigned long long)(sq->tail.load(simt::memory_order_acquire) & (sq->qs_minus_1)));
+                    }*/
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-        __nanosleep(ns);
++        bam_backoff(ns);
+         if (ns < 256) {
+             ns *= 2;
+         }
+@@ -209,7 +238,7 @@
+                    (unsigned long long)(sq->head.load(simt::memory_order_acquire) & (sq->qs_minus_1)), (unsigned long long)(sq->tail.load(simt::memory_order_acquire) & (sq->qs_minus_1)));
+                    }*/
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-        __nanosleep(ns);
++        bam_backoff(ns);
+         if (ns < 256) {
+             ns *= 2;
+         }
+@@ -313,7 +342,7 @@
+         cont = sq->tail_mark[pos].val.load(simt::memory_order_relaxed) == LOCKED;
+         if (cont) {
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-            __nanosleep(ns);
++            bam_backoff(ns);
+             if (ns < 256) {
+                 ns *= 2;
+             }
+@@ -362,7 +391,7 @@
+             cont = sq->head_mark[pos].val.load(simt::memory_order_relaxed) == LOCKED;
+             if (cont) {
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-                __nanosleep(ns);
++                bam_backoff(ns);
+                 if (ns < 256) {
+                     ns *= 2;
+                 }
+@@ -413,7 +442,7 @@
+         }
+         j++;
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-         __nanosleep(ns);
++         bam_backoff(ns);
+          if (ns < 256) {
+              ns *= 2;
+          }
+@@ -434,7 +463,7 @@
+                    (unsigned long long)(sq->head.load(simt::memory_order_acquire) & (sq->qs_minus_1)), (unsigned long long)(sq->tail.load(simt::memory_order_acquire) & (sq->qs_minus_1)));
+                    }*/
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-        __nanosleep(ns);
++        bam_backoff(ns);
+         if (ns < 256) {
+             ns *= 2;
+         }
+@@ -450,7 +479,7 @@
+                    (unsigned long long)(sq->head.load(simt::memory_order_acquire) & (sq->qs_minus_1)), (unsigned long long)(sq->tail.load(simt::memory_order_acquire) & (sq->qs_minus_1)));
+                    }*/
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-        __nanosleep(ns);
++        bam_backoff(ns);
+         if (ns < 256) {
+             ns *= 2;
+         }
+@@ -492,7 +521,7 @@
+             cont = cq->head_mark[pos].val.load(simt::memory_order_relaxed) == LOCKED;
+             if (cont) {
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-                __nanosleep(ns);
++                bam_backoff(ns);
+                 if (ns < 256) {
+                     ns *= 2;
+                 }
+@@ -524,7 +553,7 @@
+         j++;
+         new_head = cq->head.load(simt::memory_order_relaxed);
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-        __nanosleep(ns);
++        bam_backoff(ns);
+         if (ns < 256) {
+             ns *= 2;
+         }
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -272,7 +272,7 @@
+                     st = entry->state.fetch_or(VALID_, simt::memory_order_acquire);
+                     if ((st & VALID_) == 0)
+                         break;
+-                    __nanosleep(100);
++                    bam_backoff(100);
+                 } while (true);
+ 
+                 if ((entry->page != nullptr) && (gid == entry->global_id)) {
+@@ -307,7 +307,7 @@
+                     if (++c % 100000 == 0)
+                         printf("c: %llu\ttid: %llu\twanted_gid: %llu\tgot_gid: %llu\tst: %llx\tst&0x7: %llx\n", (unsigned long long) c, (unsigned long long) (TID), (unsigned long long) gid, (unsigned long long) entry->global_id, (unsigned long long) st, (unsigned long long) (st & 0x7fffffff));
+                     entry->state.store(st, simt::memory_order_relaxed);
+-                    __nanosleep(100);
++                    bam_backoff(100);
+ 
+                 }
+ 
+@@ -1214,7 +1214,7 @@
+             //if ((++j % 1000000) == 0)
+             //    printf("failed to acquire_page: j: %llu\tcnt_shift+1: %llu\tpage: %llu\tread_state: %llx\tst: %llx\tst_new: %llx\n", (unsigned long long)j, (unsigned long long) (CNT_SHIFT+1), (unsigned long long) index, (unsigned long long)read_state, (unsigned long long)st, (unsigned long long)st_new);
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-            __nanosleep(ns);
++            bam_backoff(ns);
+             if (ns < 256) {
+                 ns *= 2;
+             }
+@@ -2000,7 +2000,7 @@
+             }
+         }
+ #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__))
+-         __nanosleep(ns);
++         bam_backoff(ns);
+          if (ns < 256) {
+              ns *= 2;
+          }

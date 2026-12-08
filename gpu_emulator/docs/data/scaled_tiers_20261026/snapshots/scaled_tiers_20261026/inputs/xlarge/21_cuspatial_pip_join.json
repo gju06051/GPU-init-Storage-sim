@@ -1,0 +1,122 @@
+{
+  "parameters": {
+    "points": 1012406192,
+    "grid": 256,
+    "items": 28429,
+    "pairs": 247794387,
+    "storage_bytes": 16198499072,
+    "note": "capped at 15.1 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/21_cuspatial_pip_join/points_y.npy": {
+      "bytes": 8099249664,
+      "sha256": "f2d6fc55127d88c17ff594ceed595e3bd1237b115275106bbca29e1fe12c7772"
+    },
+    "derived/21_cuspatial_pip_join/points_x.npy": {
+      "bytes": 8099249664,
+      "sha256": "f74505b72426c4e2b8dd349cd306d94912b21322b5d8d2c577735c6675278b98"
+    },
+    "derived/21_cuspatial_pip_join/sorted_x.npy": {
+      "bytes": 8099249664,
+      "sha256": "f74505b72426c4e2b8dd349cd306d94912b21322b5d8d2c577735c6675278b98"
+    },
+    "derived/21_cuspatial_pip_join/sorted_y.npy": {
+      "bytes": 8099249664,
+      "sha256": "f2d6fc55127d88c17ff594ceed595e3bd1237b115275106bbca29e1fe12c7772"
+    },
+    "derived/21_cuspatial_pip_join/expected_pairs.npy": {
+      "bytes": 3964710320,
+      "sha256": "41c573d0bea937c7573dbab5a3cd6b6e3a10f4068bee147179d30749c93ca125"
+    },
+    "derived/21_cuspatial_pip_join/expected_index.npy": {
+      "bytes": 8099249664,
+      "sha256": "b79f2845f0ce5616cd1d07d3f1ba7b4eae1f2eafc875bd8a20e1dcb0e2bcdfe2"
+    },
+    "derived/21_cuspatial_pip_join/expected_cell_offsets.npy": {
+      "bytes": 524424,
+      "sha256": "69786f0fe5d41b98a90b931d1028d5b41fa86d81f073f2f924e1c8a85f3c74d6"
+    },
+    "derived/21_cuspatial_pip_join/grid_items.npy": {
+      "bytes": 454992,
+      "sha256": "3fae122ab20ca7e69f77e12363fb7575dbe1f06f032dafba28404dd1da06a83e"
+    },
+    "derived/21_cuspatial_pip_join/ring_x.npy": {
+      "bytes": 1880,
+      "sha256": "a9542520529f4cd477c4dea7087d9014b7249e9da17adc6af60cf3ce9b162b77"
+    },
+    "derived/21_cuspatial_pip_join/ring_y.npy": {
+      "bytes": 1880,
+      "sha256": "623f0366ee0a2cafb8f49a96fc8dd338fc30aee0cc175e7e9cd3bff0de17096f"
+    },
+    "derived/21_cuspatial_pip_join/poly_offsets.npy": {
+      "bytes": 328,
+      "sha256": "31afe57efa29b8a56a151271af7d214306e50da5d3225680bd29b90947456122"
+    },
+    "derived/21_cuspatial_pip_join/bboxes.npy": {
+      "bytes": 896,
+      "sha256": "4208105e3d7d805c6aaff20b1f9358689a9ec589606cf6be8cf8aee5c782ae19"
+    },
+    "config/21_cuspatial_pip_join.json": {
+      "bytes": 18,
+      "sha256": "7c10025c1168ce794001ec0eff5724f5b4819d06d42f299d39994017c8b96a38"
+    },
+    "derived/21_cuspatial_pip_join/export.lock.json": {
+      "bytes": 641,
+      "sha256": "7a18d140cb8f5b992fd83bb7bc560291db74cf250f4e310b2c03cdda84b675c2"
+    }
+  },
+  "variants": {
+    "grid_join": {
+      "storage_bytes": {
+        "sorted_x": 8099249536,
+        "sorted_y": 8099249536
+      },
+      "storage_total": 16198499072,
+      "cache_ratio": 3.7715,
+      "params": {
+        "workload": "grid_join",
+        "n_points": 1012406192,
+        "n_polygons": 24,
+        "n_items": 28429,
+        "n_cells": 65536,
+        "ring_len": 219,
+        "max_pairs": 247794387,
+        "variant": "grid_join",
+        "tier": "xlarge"
+      },
+      "image_bytes": 16198533120,
+      "image_sha256": "e1de411bf3b638556c755f8d929ca880f2b28c9e381e9fb35e43a8885a9303a0",
+      "build_s": 33.53
+    },
+    "grid_build": {
+      "storage_bytes": {
+        "points_x": 8099249536,
+        "points_y": 8099249536
+      },
+      "storage_total": 16198499072,
+      "cache_ratio": 3.7715,
+      "params": {
+        "workload": "grid_build",
+        "n_points": 1012406192,
+        "n_polygons": 24,
+        "n_items": 28429,
+        "n_cells": 65536,
+        "ring_len": 219,
+        "max_pairs": 247794387,
+        "grid": 256,
+        "x0": "0.0",
+        "y0": "0.0",
+        "x1": "100.0",
+        "y1": "100.0",
+        "variant": "grid_build",
+        "tier": "xlarge"
+      },
+      "image_bytes": 16198533120,
+      "image_sha256": "e1de411bf3b638556c755f8d929ca880f2b28c9e381e9fb35e43a8885a9303a0",
+      "image_linked_to": "grid_join",
+      "build_s": 29.35
+    }
+  },
+  "generate_s": 72.04,
+  "generate_wall_s": 143.8
+}

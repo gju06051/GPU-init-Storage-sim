@@ -1,0 +1,16 @@
+--- a/src/gpgpu-sim/shader.cc
++++ b/src/gpgpu-sim/shader.cc
+@@ -1521,7 +1521,12 @@
+ 
+   m_scoreboard->reserveRegisters(*pipe_reg);
+   // -gpgpu_dep_latency_model
+-  if (m_config->dep_latency_model && dep_latency_candidate(**pipe_reg)) {
++  // A SASS expansion explicitly supplied by the opcode table reserves its
++  // measured issue slots and dependencies even when the global ALU model
++  // is disabled. Unlisted instructions keep the original scheduling path.
++  const bool measured_expansion = (*pipe_reg)->sass_slots > 1;
++  if ((m_config->dep_latency_model || measured_expansion) &&
++      dep_latency_candidate(**pipe_reg)) {
+     warp_inst_t &in = **pipe_reg;
+     const unsigned long long now =
+         m_gpu->gpu_sim_cycle + m_gpu->gpu_tot_sim_cycle;

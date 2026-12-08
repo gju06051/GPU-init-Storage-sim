@@ -1,0 +1,164 @@
+{
+  "case": "15_cugraph_bfs",
+  "stage": "native",
+  "run_id": "20261009T082709Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cugraph.bfs",
+  "config": {
+    "seed": 20261001,
+    "graph": "email-Eu-core (symmetrized, renumbered)",
+    "source": 0,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "upstream/cugraph/datasets/email-Eu-core.csv": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe"
+  },
+  "graph": {
+    "vertices": 986,
+    "undirected_edges": 16064,
+    "directed_adjacency_entries": 32128,
+    "min_degree": 1,
+    "max_degree": 345,
+    "rows_strictly_ascending": true,
+    "self_loops": 0,
+    "symmetric": true,
+    "provenance": {
+      "file": "upstream/cugraph/datasets/email-Eu-core.csv",
+      "sha256": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe",
+      "cugraph_commit": "d66c8ac3d6b31df999e06e55d4a8193f1274da5b",
+      "edge_lines": 25571,
+      "weights_all_one": true,
+      "self_loops_dropped": 642,
+      "ids_only_in_self_loops": [
+        580,
+        633,
+        648,
+        653,
+        658,
+        660,
+        670,
+        675,
+        684,
+        691,
+        703,
+        711,
+        731,
+        732,
+        744,
+        746,
+        772,
+        798,
+        808
+      ]
+    },
+    "cugraph_view": {
+      "renumbered": false,
+      "vertices": 986,
+      "undirected_edges": 16064,
+      "degree_vertices_equal": true,
+      "degrees_equal": true,
+      "ok": true
+    }
+  },
+  "oracle": {
+    "distances_equal_cpu_bfs": true,
+    "predecessors_form_bfs_tree": true,
+    "all_vertices_returned": true,
+    "cugraph_graph_equals_csr": true,
+    "mismatches": 0
+  },
+  "access": {
+    "V": 986,
+    "E_directed": 32128,
+    "max_level": 4,
+    "unreachable_count": 0,
+    "level_sizes": [
+      1,
+      42,
+      595,
+      334,
+      14
+    ],
+    "adjacency_entries_scanned": 32128,
+    "csr_bytes": 264920
+  },
+  "phases_ms": {
+    "load_inputs_host": 52.0658,
+    "graph_build": 58.1451,
+    "first_bfs": 20.8827,
+    "d2h": 0.9562
+  },
+  "timing": {
+    "warmup": 3,
+    "repeats": 20,
+    "unit": "ms",
+    "clock": "host_wall_synchronized",
+    "median": 4.66082,
+    "min": 4.60198,
+    "max": 12.12266,
+    "samples": [
+      4.68377,
+      4.69559,
+      4.71318,
+      4.67544,
+      4.65176,
+      4.64155,
+      4.60198,
+      4.64261,
+      4.65598,
+      4.60992,
+      4.6526,
+      4.90124,
+      4.70907,
+      12.12266,
+      4.65643,
+      4.69445,
+      4.66522,
+      4.63664,
+      4.67149,
+      4.64738
+    ]
+  },
+  "outputs": {
+    "distances_sha256": "17d451d46d23c3a4d80e68e36a6980ade5db90fdb04de2e43b7bf6974b2d2dfc"
+  }
+}

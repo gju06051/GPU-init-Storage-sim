@@ -1,0 +1,146 @@
+{
+  "case": "11_faiss_ivfpq",
+  "stage": "native",
+  "run_id": "20261009T081959Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "faiss.GpuIndexIVFPQ train / add / search (fp32 LUT, no precomputed tables, non-interleaved)",
+  "config": {
+    "seed": 20261001,
+    "rows": 4096,
+    "dim": 64,
+    "queries": 32,
+    "k": 10,
+    "nlist": 64,
+    "nprobe": 8,
+    "M": 8,
+    "nbits": 8,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venvs/faiss/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss": "1.14.1"
+    },
+    "faiss_compile_options": "OPTIMIZE AVX2 GPU "
+  },
+  "inputs": {
+    "vectors.npy": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3",
+    "queries.npy": "5af7526c4ad702eb8211ebf1ea45d38a949ae835f06481936e120933242683f6",
+    "ground_truth_ids.npy": "e35adce728cb08fba8081d420776bc6c33ccd3a2737dbca7ea97b121b6a94777"
+  },
+  "index": {
+    "ntotal": 4096,
+    "code_size": 8,
+    "by_residual": true,
+    "list_sizes_min_max": [
+      1,
+      107
+    ],
+    "gpu_index_config": {
+      "useFloat16LookupTables": false,
+      "usePrecomputedTables": false,
+      "interleavedLayout": false,
+      "useMMCodeDistance": false,
+      "use_cuvs": false,
+      "indicesOptions": 3
+    },
+    "cpu_copy_use_precomputed_table": 0,
+    "coarse_kmeans_seed": 1234,
+    "pq_kmeans_seed": 1234
+  },
+  "oracle": {
+    "gpu_vs_cpu_copy_same_nprobe": {
+      "rows": 32,
+      "exact_id_rows": 32,
+      "same_id_set_rows": 32,
+      "distances_close": true,
+      "max_abs_distance_error": 1.52587890625e-05
+    },
+    "recall_at_10_nprobe8": 0.228125,
+    "recall_at_10_nprobe64": 0.340625,
+    "fp64_replay_of_export_vs_gpu": {
+      "rows": 32,
+      "exact_id_rows": 32,
+      "same_id_set_rows": 32,
+      "distances_close": true,
+      "max_abs_distance_error": 1.0739124505221298e-05
+    },
+    "coarse_probe_rows_equal_fp64": 32,
+    "checks": {
+      "by_residual": true,
+      "code_size_equals_M": true,
+      "gpu_cpu_same_id_set_every_row": true,
+      "gpu_cpu_distances_close_1e-3": true,
+      "recall_at_10_nprobe8_above_0.2": true,
+      "lists_partition_dataset": true,
+      "exported_lists_equal_gpu_lists": true,
+      "fp64_replay_of_export_matches_gpu": true
+    },
+    "failed_checks": []
+  },
+  "access": {
+    "probed_lists": 256,
+    "scanned_codes": 19226,
+    "scanned_code_bytes": 153808,
+    "code_table_bytes": 32768,
+    "fraction_of_codes_per_query": 0.1467
+  },
+  "phases_ms": {
+    "load_inputs_host": 2.3941,
+    "train": 507.8714,
+    "add": 3.0898,
+    "first_search": 13.1972,
+    "gpu_to_cpu": 1.599,
+    "cpu_search": 1.1204
+  },
+  "timing": {
+    "warmup": 3,
+    "repeats": 20,
+    "unit": "ms",
+    "clock": "host_wall_synchronized",
+    "median": 0.15031,
+    "min": 0.14645,
+    "max": 0.16255,
+    "samples": [
+      0.15714,
+      0.15541,
+      0.15146,
+      0.16255,
+      0.14829,
+      0.15645,
+      0.14856,
+      0.15185,
+      0.14832,
+      0.1566,
+      0.1491,
+      0.14753,
+      0.1567,
+      0.14779,
+      0.14693,
+      0.14645,
+      0.15053,
+      0.14798,
+      0.1501,
+      0.1535
+    ]
+  },
+  "timing_note": "host wall of the blocking NumPy-in/out search (includes query H2D and result D2H); no CuPy in this profile, so phase sync is a no-op",
+  "outputs": {
+    "ids_sha256": "34b8f8666503d8d89ae8f77bdf86bf4835d5484c03e47d9d9d1c2dce24bb7e67",
+    "distances_sha256": "9322a457fe38263bc6d7705a5c28a487b12a81e12ff224ac51ec22fd97a8767f"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "selection_rule_sha256": "ddc2ef6bdf03b1d4f71e0969b80fe25297cca16c13d681a71fc6b91e3b3bc8d8",
+  "model_sha256": "bd1def46fa2acaab85a96349ed72b3a6b23f870fdfc4e4e9adc1c3bbc675e84c",
+  "controller": "emu_resident_only",
+  "read_spills": true,
+  "training_retained_sweeps": {
+    "1/array": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "1/cache": [
+      2,
+      3,
+      6
+    ],
+    "1/readwrite": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "1/block": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "1/reduction": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "4/array": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "4/cache": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "4/readwrite": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "4/block": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "4/reduction": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "training_controller_metrics": {
+    "baseline": {
+      "training_5_mape": {
+        "1": 23.427092162432604,
+        "4": 23.704797575493497
+      },
+      "training_10_median_abs_post_lag_ns": 887.385
+    },
+    "post2000": {
+      "training_5_mape": {
+        "1": 23.67618200265826,
+        "4": 23.989334135956977
+      },
+      "training_10_median_abs_post_lag_ns": 587.385
+    },
+    "emu_workers": {
+      "training_5_mape": {
+        "1": 21.707981151209093,
+        "4": 16.938235949273835
+      },
+      "training_10_median_abs_post_lag_ns": 1566.4460000000001
+    },
+    "emu_resident": {
+      "training_5_mape": {
+        "1": 17.91068902585319,
+        "4": 14.02514833132769
+      },
+      "training_10_median_abs_post_lag_ns": 992.5449999999998
+    },
+    "emu_resident_only": {
+      "training_5_mape": {
+        "1": null,
+        "4": 15.798274274895007
+      },
+      "training_10_median_abs_post_lag_ns": null
+    }
+  },
+  "training_cache_validation": {
+    "1": {
+      "original": {
+        "total_abs_error": 22.554623158626363,
+        "warm_abs_error": 29.962695920142735
+      },
+      "controller_only": {
+        "total_abs_error": 22.862909973868884,
+        "warm_abs_error": 29.96845556685982
+      },
+      "with_sass": {
+        "total_abs_error": 13.20465693756544,
+        "warm_abs_error": 10.732387461110871
+      }
+    },
+    "4": {
+      "original": {
+        "total_abs_error": 20.651516879719168,
+        "warm_abs_error": 30.945099514285246
+      },
+      "controller_only": {
+        "total_abs_error": 22.475053876133664,
+        "warm_abs_error": 30.949642300975977
+      },
+      "with_sass": {
+        "total_abs_error": 11.37369125490203,
+        "warm_abs_error": 11.6303062019941
+      }
+    }
+  },
+  "geometry_verified_training_sweeps": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "deploy": {
+    "1": {
+      "array": "emu_resident_only",
+      "cache": "spill_grid_resident_only",
+      "pattern": "emu_resident_only",
+      "block": "emu_resident_only",
+      "iodepth-block": "emu_resident_only",
+      "readwrite": "emu_resident_only",
+      "reduction": "emu_resident_only",
+      "scan": "emu_resident_only",
+      "vectoradd": "emu_resident_only",
+      "bfs": "emu_resident_only",
+      "cc": "emu_resident_only",
+      "pagerank": "emu_resident_only",
+      "sssp": "spill_grid_resident_only",
+      "sssp_float": "spill_grid_resident_only"
+    },
+    "4": {
+      "array": "emu_resident_only",
+      "cache": "spill_grid_resident_only",
+      "pattern": "emu_resident_only",
+      "block": "emu_resident_only",
+      "iodepth-block": "emu_resident_only",
+      "readwrite": "emu_resident_only",
+      "reduction": "emu_resident_only",
+      "scan": "emu_resident_only",
+      "vectoradd": "emu_resident_only",
+      "bfs": "emu_resident_only",
+      "cc": "emu_resident_only",
+      "pagerank": "emu_resident_only",
+      "sssp": "spill_grid_resident_only",
+      "sssp_float": "spill_grid_resident_only"
+    }
+  },
+  "frozen_utc": "2026-11-23T12:04:12.428983+00:00",
+  "decision_basis": "All training measurements are complete. The sixteen-worker candidate already exceeds the baseline median CQ-lag error, so the prespecified joint gate is false for any value of the still-running reservation-only 1SSD block diagnostic. Final selection rechecks equality to this decision when the diagnostic finishes."
+}

@@ -1,0 +1,34 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "graph_search": {
+      "storage_bytes": {
+        "vectors": 1048576,
+        "graph": 524288
+      },
+      "storage_total": 1572864,
+      "cache_ratio": 0.000366,
+      "params": {
+        "workload": "graph_search",
+        "n_rows": 4096,
+        "dim": 64,
+        "degree": 32,
+        "n_queries": 32,
+        "k": 10,
+        "itopk": 64,
+        "n_seeds": 32,
+        "max_iterations": 256,
+        "salt": 20261001,
+        "variant": "graph_search",
+        "image_bytes": 1572864
+      },
+      "image_bytes": 1572864,
+      "image_sha256": "1236593fed56456ff62ae5e02329a9689a7975e99bafec63483fbb0b89948b83"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

@@ -1,0 +1,122 @@
+{
+  "parameters": {
+    "rows_transform": 1041203200,
+    "rows_rolling": 1771673600,
+    "storage_bytes": {
+      "transform": 34359705600,
+      "rolling": 14173388800
+    },
+    "note": "rolling: capped at 13.2 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/27_cudf_transform_rolling/price.npy": {
+      "bytes": 8329625728,
+      "sha256": "c1ff59e1bb121c40a35b061a7590aabdd2f45cf62364699415ae6c8f75af5722"
+    },
+    "derived/27_cudf_transform_rolling/discount.npy": {
+      "bytes": 8329625728,
+      "sha256": "7785ac9b16c21ee13dd948ea201132163a1fcdd5513059c0f61710104c480daf"
+    },
+    "derived/27_cudf_transform_rolling/quantity.npy": {
+      "bytes": 8329625728,
+      "sha256": "4ae54c3062e791fcd9effcb611942682f1758581e734b347c798c161a2762490"
+    },
+    "derived/27_cudf_transform_rolling/quantity_valid.npy": {
+      "bytes": 1041203328,
+      "sha256": "a612c5277dc47236d293361390f40e69d9f1e72589cc30bfa2f709757450345a"
+    },
+    "derived/27_cudf_transform_rolling/ship_ts.npy": {
+      "bytes": 8329625728,
+      "sha256": "5496aa51a391c2e30d33ea38b6f0da016723f4f9e471a74fb4a6002b85259bd0"
+    },
+    "derived/27_cudf_transform_rolling/expected_revenue.npy": {
+      "bytes": 8329625728,
+      "sha256": "eef5d943f6e955f7fd3544d758db516c410e57c2748a61201030bafd0fb749cd"
+    },
+    "derived/27_cudf_transform_rolling/expected_qty_filled.npy": {
+      "bytes": 8329625728,
+      "sha256": "4ae54c3062e791fcd9effcb611942682f1758581e734b347c798c161a2762490"
+    },
+    "derived/27_cudf_transform_rolling/expected_price_f32.npy": {
+      "bytes": 4164812928,
+      "sha256": "f7a69a3e937e1e883505e05c2f64aec8a3d1ec6dee90672f5fa2266cbfa4255c"
+    },
+    "derived/27_cudf_transform_rolling/expected_year.npy": {
+      "bytes": 2082406528,
+      "sha256": "e018dff01f4732cbe45bee00d052c444e4aef81c1c33566b49d628ff83bd4efb"
+    },
+    "derived/27_cudf_transform_rolling/expected_month.npy": {
+      "bytes": 2082406528,
+      "sha256": "b5d08bb913810d201fcccce1e2e8a8c23d49e85a99bd5483e70e29d43049644b"
+    },
+    "derived/27_cudf_transform_rolling/expected_day.npy": {
+      "bytes": 2082406528,
+      "sha256": "e0249bddfe075288bb1fc8d709449871a86ad3eb6d8caf43f9faa6d1e32dc4a4"
+    },
+    "derived/27_cudf_transform_rolling/amount.npy": {
+      "bytes": 14173388928,
+      "sha256": "4bd8d8db020b32947ba66121a369e4f66959e68bd08231fc4763b3e9695cec5a"
+    },
+    "derived/27_cudf_transform_rolling/expected_sum.npy": {
+      "bytes": 14173388928,
+      "sha256": "b427cfd67976e34c21275bcf58c5ec33917bd65c074388b9c65b4ba939c2426b"
+    },
+    "derived/27_cudf_transform_rolling/expected_min.npy": {
+      "bytes": 14173388928,
+      "sha256": "1f3feace61b3eb80d9d6bf4d8c715407562f42edcbc9d0f9d00da75d1072fea0"
+    },
+    "derived/27_cudf_transform_rolling/expected_max.npy": {
+      "bytes": 14173388928,
+      "sha256": "3c572d5ab6383a2caa88a36d0d785a602897c92b71db62f0d446848045ff8ca5"
+    },
+    "derived/27_cudf_transform_rolling/expected_mean.npy": {
+      "bytes": 14173388928,
+      "sha256": "850e416c0eee312a325bc225f68a6ff0df805727c12e43d9f017193952a23cbe"
+    },
+    "derived/27_cudf_transform_rolling/export.lock.json": {
+      "bytes": 544,
+      "sha256": "21bba08864bc8417500f8b726124576e442485ba4d1dd0c1c74b2282ba2e6f59"
+    }
+  },
+  "variants": {
+    "transform": {
+      "storage_bytes": {
+        "price": 8329625600,
+        "discount": 8329625600,
+        "quantity": 8329625600,
+        "quantity_valid": 1041203200,
+        "ship_ts": 8329625600
+      },
+      "storage_total": 34359705600,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "column_transform",
+        "n_rows": 1041203200,
+        "variant": "transform",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "be337b4ec29afd3a68af903e17ae7ed9c72d9e1ff61a1511fe5a379cc08ef62a",
+      "build_s": 107.74
+    },
+    "rolling": {
+      "storage_bytes": {
+        "amount": 14173388800
+      },
+      "storage_total": 14173388800,
+      "cache_ratio": 3.3,
+      "params": {
+        "workload": "rolling",
+        "n_rows": 1771673600,
+        "window": 16,
+        "variant": "rolling",
+        "tier": "xlarge"
+      },
+      "image_bytes": 14173405184,
+      "image_sha256": "73b8548549090846f5dd73ea3278d43dd9b5eb817c83321bc14397fc59a1fba3",
+      "build_s": 53.06
+    }
+  },
+  "generate_s": 636.82,
+  "generate_wall_s": 810.7
+}

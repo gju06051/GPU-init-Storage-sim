@@ -1,0 +1,85 @@
+# E1/E2: preloaded hit path against the footprint, 2 MiB (cudaMalloc) and 64 KiB GPU pages, interleaved; 3 rounds
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=elem_64m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=bamptr512_64m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=elem_64m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=bamptr512_64m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=elem_256m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=bamptr512_256m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=elem_256m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=bamptr512_256m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=elem_1g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=bamptr512_1g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=elem_1g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=bamptr512_1g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=elem_2g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=bamptr512_2g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=elem_2g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=bamptr512_2g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=elem_4g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=bamptr512_4g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=elem_4g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=bamptr512_4g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=elem_8g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=bamptr512_8g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=elem_8g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=bamptr512_8g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=elem_16g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=bamptr512_16g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=elem_16g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=bamptr512_16g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=elem_64m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=bamptr512_64m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=elem_64m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=bamptr512_64m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=elem_256m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=bamptr512_256m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=elem_256m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=bamptr512_256m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=elem_1g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=bamptr512_1g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=elem_1g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=bamptr512_1g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=elem_2g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=bamptr512_2g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=elem_2g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=bamptr512_2g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=elem_4g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=bamptr512_4g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=elem_4g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=bamptr512_4g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=elem_8g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=bamptr512_8g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=elem_8g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=bamptr512_8g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=elem_16g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=bamptr512_16g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=elem_16g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=bamptr512_16g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=elem_64m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=2m --passes=5 --label=bamptr512_64m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=elem_64m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=67108864 --working-set=67108864 --gpu-pages=64k --passes=5 --label=bamptr512_64m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=elem_256m_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=2m --passes=5 --label=bamptr512_256m_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=elem_256m_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=268435456 --working-set=268435456 --gpu-pages=64k --passes=5 --label=bamptr512_256m_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=elem_1g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=2m --passes=5 --label=bamptr512_1g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=elem_1g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=1073741824 --working-set=1073741824 --gpu-pages=64k --passes=5 --label=bamptr512_1g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=elem_2g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=2m --passes=5 --label=bamptr512_2g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=elem_2g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=2147483648 --working-set=2147483648 --gpu-pages=64k --passes=5 --label=bamptr512_2g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=elem_4g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=2m --passes=5 --label=bamptr512_4g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=elem_4g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=4294967296 --working-set=4294967296 --gpu-pages=64k --passes=5 --label=bamptr512_4g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=elem_8g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=2m --passes=5 --label=bamptr512_8g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=elem_8g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=8589934592 --working-set=8589934592 --gpu-pages=64k --passes=5 --label=bamptr512_8g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=elem_16g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=2m --passes=5 --label=bamptr512_16g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=elem_16g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=17179869184 --working-set=17179869184 --gpu-pages=64k --passes=5 --label=bamptr512_16g_64k

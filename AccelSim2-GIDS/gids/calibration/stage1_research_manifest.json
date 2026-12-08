@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "name": "gids-stage1-research-calibration-addendum",
+  "frozen": true,
+  "cycle_time_ns": 1.0,
+  "methodology": {
+    "addendum_policy": "This addendum extends, but does not refit or replace, the frozen 13-row BaM/SwarmIO Stage 1 baseline.",
+    "storage_calibration": "Only direct 4 KiB random device observations calibrate the storage throughput/latency envelope.",
+    "zero_latency_semantics": "latency_ns=0 on AGILE rows means throughput-only: the paper row supplies no independent latency anchor and zero must not be interpreted as physical SSD latency.",
+    "queue_shape_semantics": "Controller/QP/QD columns freeze the simulator-envelope runner shape. AGILE Figure 5/6 constrains requests per SSD and bandwidth, not a uniform per-device QP count; QP16 is a conservative simulator normalization, not a claimed paper hardware setting.",
+    "relationship_guards": "Application and mechanism results are checked only as dimensionless ordering, scaling, plateau, or upper-bound relationships.",
+    "cross_system_policy": "Results from systems with different data paths are never fitted as a shared elapsed-time residual.",
+    "workload_specific_elapsed_residuals": "forbidden",
+    "validation_retuning": "forbidden"
+  },
+  "sources": [
+    {
+      "id": "gids_dataloader_pvldb24_paper",
+      "path": "../paper/[24'PVLDB] Accelerating Sampling and Aggregation Operations in GNN Frameworks with GPU Initiated Direct Storage Accesses.pdf",
+      "sha256": "0f4d096544876ad35451625236b13592233db72b46e38cba500df02a42aff92b",
+      "url": "https://www.vldb.org/pvldb/vol17/p1227-park.pdf",
+      "code_url": "https://github.com/jeongminpark417/GIDS",
+      "code_commit_inspected": "523836c6eb8a23cbf86da9212789e011b393036f"
+    },
+    {
+      "id": "agile_sc25_paper",
+      "path": "../paper/[25'SC] AGILE Lightweight and Efficient Asynchronous GPU-SSD Integration.pdf",
+      "sha256": "9ef6efcc1a755ae1a1859ff0e98ddf7002d0f0335d5f9d548ada3aee6c1b5721",
+      "url": "https://doi.org/10.1145/3712285.3759778",
+      "code_url": "https://github.com/arc-research-lab/AGILE",
+      "code_commit_inspected": "c644255b45f345fcd3c178159ab277ece2cb1d3d",
+      "artifact_url": "https://zenodo.org/records/17260393",
+      "artifact_md5": "44fd652bf9f1825c8b5817e11e42e7da"
+    },
+    {
+      "id": "helios_arxiv23_paper",
+      "path": "../paper/[23'Arxiv] Helios An Efficient Out-of-core GNN Training System on Terabyte-scale Graphs with In-memory Performance.pdf",
+      "sha256": "28f9f06caeb6961123dd34b475b16c5394ac6b084c0ac101296b8cb5c32cbb8e",
+      "url": "https://arxiv.org/abs/2310.00837",
+      "adoption": "relationship-only because no official implementation artifact or independent latency point was available"
+    }
+  ],
+  "frozen_parameters": {
+    "baseline_manifest_digest": "33531ced1611fb19b7b0f67d35cf7b5e90be46e7b6dbb3e4fada7278078042d1",
+    "gids_queue_pairs_per_controller": 128,
+    "agile_queue_pairs_per_controller": 16,
+    "queue_depth": 1024,
+    "request_bytes": 4096,
+    "bandwidth_unit": "decimal_GB_per_s",
+    "workload_stack_overhead_ns_per_access": 0.0
+  },
+  "calibration_rows": {
+    "gids_vldb24_fig8_optane_4kb_read": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 1.5, "latency_ns": 11000,
+      "controllers": 1, "queues_per_controller": 128, "queue_depth": 1024
+    },
+    "gids_vldb24_fig8_samsung980pro_4kb_read": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 0.7, "latency_ns": 324000,
+      "controllers": 1, "queues_per_controller": 128, "queue_depth": 1024
+    },
+    "agile_sc25_fig5_read_1ssd_4kb": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 0.9033203125, "latency_ns": 0,
+      "controllers": 1, "queues_per_controller": 16, "queue_depth": 1024
+    },
+    "agile_sc25_fig5_read_2ssd_4kb": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 524288,
+      "request_bytes": 4096, "target_miops": 1.806640625, "latency_ns": 0,
+      "controllers": 2, "queues_per_controller": 16, "queue_depth": 1024
+    },
+    "agile_sc25_fig5_read_3ssd_4kb": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 786432,
+      "request_bytes": 4096, "target_miops": 2.7099609375, "latency_ns": 0,
+      "controllers": 3, "queues_per_controller": 16, "queue_depth": 1024
+    },
+    "agile_sc25_fig6_write_1ssd_4kb": {
+      "kind": "direct_block", "storage_op": "write", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 0.537109375, "latency_ns": 0,
+      "controllers": 1, "queues_per_controller": 16, "queue_depth": 1024
+    },
+    "agile_sc25_fig6_write_2ssd_4kb": {
+      "kind": "direct_block", "storage_op": "write", "storage_requests": 524288,
+      "request_bytes": 4096, "target_miops": 1.07421875, "latency_ns": 0,
+      "controllers": 2, "queues_per_controller": 16, "queue_depth": 1024
+    },
+    "agile_sc25_fig6_write_3ssd_4kb": {
+      "kind": "direct_block", "storage_op": "write", "storage_requests": 786432,
+      "request_bytes": 4096, "target_miops": 1.6357421875, "latency_ns": 0,
+      "controllers": 3, "queues_per_controller": 16, "queue_depth": 1024
+    }
+  },
+  "diagnostic_rows": [],
+  "validation_workloads": [],
+  "research_guards": {
+    "gids_saturation": {
+      "target_fraction": 0.95,
+      "paper_model_outstanding": 812,
+      "measured_saturation_outstanding": 1024,
+      "max_measured_to_model_ratio": 1.3,
+      "current_code_snapshot_default_outstanding": 854.05
+    },
+    "gids_accumulator": {
+      "batch_sizes": [32, 64, 128],
+      "bam_gb_per_s": [7.6, 9.4, 10.1],
+      "accumulator_gb_per_s": [9.8, 10.4, 10.6],
+      "two_ssd_peak_gb_per_s": 11.6
+    },
+    "gids_window_buffer": {
+      "window_depths": [4, 8],
+      "cache_hit_ratio_gain": [1.2, 2.19],
+      "aggregation_time_ratio": [1.04, 1.13],
+      "depth_16_cache_sizes_gb": [4, 8, 16],
+      "depth_16_speedup": [1.20, 1.18, 1.12]
+    },
+    "agile_storage_scaling": {
+      "ssd_counts": [1, 2, 3],
+      "read_gb_per_s": [3.7, 7.4, 11.1],
+      "write_gb_per_s": [2.2, 4.4, 6.7],
+      "saturation_requests_per_device": 32768,
+      "max_per_device_variation": 0.02
+    },
+    "agile_ctc": {
+      "threads_per_block": 1024,
+      "commands_per_block": 64,
+      "peak_compute_to_communication_ratio": 0.9,
+      "peak_async_speedup": 1.88
+    },
+    "agile_qp_sensitivity": {
+      "queue_depth": 64,
+      "queue_pairs": [1, 2, 4, 8, 16],
+      "async_speedup_over_bam": [1.32, 1.41, 1.44, 1.46, 1.46],
+      "max_plateau_delta": 0.02
+    },
+    "agile_register_pressure": {
+      "workloads": ["Vector Mean", "BFS", "SpMV"],
+      "bam_registers_per_thread": [56, 56, 74],
+      "agile_registers_per_thread": [54, 46, 56],
+      "service_kernel_registers_per_thread": 37
+    },
+    "helios_io_resource_efficiency": {
+      "helios_thread_blocks": [32, 64, 128],
+      "helios_gpu_core_utilization": [0.30, 0.60, 1.00],
+      "gids_comparison_thread_blocks": 128,
+      "max_low_resource_block_ratio": 0.30,
+      "gids_min_fraction_of_max_io_throughput": 0.60,
+      "pcie4x16_saturation_ssds": 6,
+      "maximum_tested_ssds": 12,
+      "cpu_cache_ssd_count_max_speedup": 1.73,
+      "cpu_cache_feature_dimension_max_speedup": 2.91
+    }
+  }
+}

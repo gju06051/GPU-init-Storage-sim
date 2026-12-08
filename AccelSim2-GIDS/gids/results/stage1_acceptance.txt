@@ -1,0 +1,16 @@
+PASS: all canonical Stage 1 acceptance gates passed.
+  standalone components: storage backend, queue model, cache array
+  CSV schema: PASS: generated CSV headers are unique (files=85, normalized=0, removed_columns=0).
+  native HBM baseline: PASS: native HBM summary is clean
+  frozen calibration: PASS: Stage 1 calibration manifest frozen at 33531ced1611fb19b7b0f67d35cf7b5e90be46e7b6dbb3e4fada7278078042d1
+  artifact anchors: PASS: GIDS artifact calibration summary is within thresholds.
+  research addendum freeze: PASS: Stage 1 calibration manifest frozen at 3f1de33934bba82a35f8e80df0157891554ea53e802c38ff703b797ba0e1b94a
+  research storage anchors: PASS: GIDS artifact calibration summary is within thresholds.
+  research relationship guards: PASS: all 29 Stage 1 research relationship guards passed.
+  component trends: PASS: Stage 1 component trends satisfy all requirements.
+  QP scaling: PASS: QP64/QP128/QP256 Stage 1 shapes all drain exactly.
+  integrated statistics: PASS: integrated Stage 1 resource/scheduler/latency accounting is nonzero, consistent, and cleanly drained.
+  integrated serialized/MLP: PASS: integrated Stage 1 serialized-versus-MLP pair is clean and causal.
+  integrated compute overlap: PASS: integrated Stage 1 compute work overlaps the equal GIDS I/O window.
+  integrated overload: PASS: integrated Stage 1 QD4 overload is observable and cleanly drained.
+  small graph workloads: PASS: small BFS and connected-components kernels use GIDS and drain cleanly.

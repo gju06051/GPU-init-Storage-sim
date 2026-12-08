@@ -1,0 +1,86 @@
+{
+  "label": "bam_a100_eighth_same_g106",
+  "artifacts": {
+    "build_label": "bam_a100_eighth_20261205",
+    "inputs": "AccelSim2-GIDS/gids/results/uarch_20261121/inputs"
+  },
+  "gpu2_emulator": {
+    "build_label": "bam_a100_gpu2_islip_20261123",
+    "copy_service": {
+      "build_label": "bam_a100_gpu2_copy_service_20261124",
+      "options": {
+        "-gpgpu_nvme_emu_a100_copy_service": 1
+      }
+    },
+    "sm80_read_apps": [
+      "cache",
+      "sssp",
+      "sssp_float"
+    ],
+    "options": {
+      "-gpgpu_nvme_emu_resident_ctas": 2,
+      "-gpgpu_a100_atomic_add_lane_order": 1
+    }
+  },
+  "simulator": {
+    "gpu_config": "accelsim/canonical/a100_hbm2e_eighth_5ch.gpgpusim.config",
+    "vm_profile": "vm/ampere_a100_eighth.vm.config",
+    "vm_mode": "full",
+    "options": {
+      "-gpgpu_max_cycle": 100000000000,
+      "-gpgpu_nvme_fetch_ns": 900,
+      "-gpgpu_nvme_post_ns": 1700,
+      "-gpgpu_pc_sample_period": 64,
+      "-gpgpu_uarch_trace": 1
+    }
+  },
+  "page_bytes": {
+    "4k": 4096,
+    "2k": 2048,
+    "1k": 1024,
+    "512": 512
+  },
+  "ssd": {
+    "counts": [
+      1,
+      2,
+      4,
+      10
+    ],
+    "default_count": 4,
+    "profile": "optane",
+    "queues_per_ssd": 16,
+    "queue_depth": 1024,
+    "max_queue_pairs": 1024,
+    "service_overrides": {
+      "miops": null,
+      "ps_per_byte": null,
+      "latency_ns": null
+    }
+  },
+  "framework": {
+    "cache_bytes": 67108864,
+    "passes": 2,
+    "block_threads": 128,
+    "grid_sms": 106,
+    "tiers": [
+      "sim32m"
+    ],
+    "workloads": [
+      "01_cuvs_refine/refine",
+      "02_cuvs_ivf_flat/ivf_flat",
+      "03_cuvs_cagra/graph_search",
+      "11_faiss_ivfpq/ivf_pq",
+      "25_cuvs_ivf_build/ivf_build",
+      "06_cugraph_sample_gather/online",
+      "06_cugraph_sample_gather/replay",
+      "15_cugraph_bfs/bfs",
+      "28_cugraph_triangle_jaccard/triangles",
+      "28_cugraph_triangle_jaccard/jaccard",
+      "04_cudf_filter_gather/filter_gather",
+      "05_cudf_join_gather/join_gather",
+      "12_cudf_sort/sort_gather"
+    ]
+  },
+  "bam_rows": "../bam_a100/bam_rows.json"
+}

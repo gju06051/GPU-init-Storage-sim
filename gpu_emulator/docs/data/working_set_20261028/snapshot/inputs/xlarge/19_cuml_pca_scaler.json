@@ -1,0 +1,87 @@
+{
+  "parameters": {
+    "rows": 134217728,
+    "pca_rows": 92274688,
+    "storage_bytes": {
+      "scaler": 34359738368,
+      "pca": 23622320128
+    },
+    "note": "pca: capped at 22.0 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/19_cuml_pca_scaler/X.npy": {
+      "bytes": 34359738496,
+      "sha256": "fd81cc8bebe02a8b4f17f9d02e9e82f61bf5aef76812046898dc862910353681"
+    },
+    "derived/19_cuml_pca_scaler/expected_scaled_scaler.npy": {
+      "bytes": 34359738496,
+      "sha256": "ac7aea014250c16baca41b6ca9e423db380a2268219e6e1358d2d6124ce35541"
+    },
+    "derived/19_cuml_pca_scaler/expected_mean_scaler.npy": {
+      "bytes": 640,
+      "sha256": "622be118e2ac596333ad047d7ecc4c6f57a9a59274d28663b1648c8a05570a6d"
+    },
+    "derived/19_cuml_pca_scaler/expected_scale_scaler.npy": {
+      "bytes": 640,
+      "sha256": "0f1bb800a7f93a7375cc20de47239d1229b99be740c7a3504365fb3f300f4c40"
+    },
+    "derived/19_cuml_pca_scaler/expected_mean_pca.npy": {
+      "bytes": 640,
+      "sha256": "c3d6dad32fed6acd88a7d258409667fca831858de4dc27d17ee1991fd881cde3"
+    },
+    "derived/19_cuml_pca_scaler/expected_covariance_pca.npy": {
+      "bytes": 32896,
+      "sha256": "fbce8a3c2c4696d821a3922582f2a69bfd5bb294c9982a221cd3cc4f2b41c98c"
+    },
+    "config/19_cuml_pca_scaler.json": {
+      "bytes": 27,
+      "sha256": "f12129747a006f9c88964ef1a1aba9b6f6675472d9588ea803d16111d5d66e68"
+    },
+    "derived/19_cuml_pca_scaler/export.lock.json": {
+      "bytes": 548,
+      "sha256": "f658b8181a019d1f51299a15033cedac7e5f7fc9ce2a3ff85c9b62cbd1d0e205"
+    }
+  },
+  "variants": {
+    "scaler": {
+      "storage_bytes": {
+        "x": 34359738368
+      },
+      "storage_total": 34359738368,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 134217728,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "scaler",
+        "variant": "scaler",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "6b73ffca7a0b85c5e0bb3af0b67524b38086d52307b0481eda15270235893993",
+      "build_s": 81.21
+    },
+    "pca": {
+      "storage_bytes": {
+        "x": 23622320128
+      },
+      "storage_total": 23622320128,
+      "cache_ratio": 5.5,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 92274688,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "pca",
+        "variant": "pca",
+        "tier": "xlarge"
+      },
+      "image_bytes": 23622320128,
+      "image_sha256": "b89e21ff4c628faa663322b09e8612ad860e6f0c4dc204524a0ff777bd94c27b",
+      "build_s": 97.87
+    }
+  },
+  "generate_s": 312.96,
+  "generate_wall_s": 510.8
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 20261001,
+  "n_points": 1024,
+  "n_noise": 32,
+  "centers": 4,
+  "std": 0.4,
+  "eps": 0.5,
+  "min_samples": 5,
+  "dtype": "float32",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

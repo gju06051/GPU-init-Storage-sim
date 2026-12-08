@@ -1,0 +1,17 @@
+# E6: doorbell region gpu vs host, raw path
+doorbell queue_bench --doorbells=gpu --ssd=ideal --io=4096 --threads=32 --path=raw --label=db_gpu_ideal_t32
+doorbell queue_bench --doorbells=gpu --ssd=ideal --io=4096 --threads=1024 --path=raw --label=db_gpu_ideal_t1024
+doorbell queue_bench --doorbells=gpu --ssd=ideal --io=4096 --threads=16384 --path=raw --label=db_gpu_ideal_t16384
+doorbell queue_bench --doorbells=gpu --ssd=ideal --io=4096 --threads=131072 --path=raw --label=db_gpu_ideal_t131072
+doorbell queue_bench --doorbells=gpu --ssd=optane --io=4096 --threads=32 --path=raw --label=db_gpu_optane_t32
+doorbell queue_bench --doorbells=gpu --ssd=optane --io=4096 --threads=1024 --path=raw --label=db_gpu_optane_t1024
+doorbell queue_bench --doorbells=gpu --ssd=optane --io=4096 --threads=16384 --path=raw --label=db_gpu_optane_t16384
+doorbell queue_bench --doorbells=gpu --ssd=optane --io=4096 --threads=131072 --path=raw --label=db_gpu_optane_t131072
+doorbell queue_bench --doorbells=host --ssd=ideal --io=4096 --threads=32 --path=raw --label=db_host_ideal_t32
+doorbell queue_bench --doorbells=host --ssd=ideal --io=4096 --threads=1024 --path=raw --label=db_host_ideal_t1024
+doorbell queue_bench --doorbells=host --ssd=ideal --io=4096 --threads=16384 --path=raw --label=db_host_ideal_t16384
+doorbell queue_bench --doorbells=host --ssd=ideal --io=4096 --threads=131072 --path=raw --label=db_host_ideal_t131072
+doorbell queue_bench --doorbells=host --ssd=optane --io=4096 --threads=32 --path=raw --label=db_host_optane_t32
+doorbell queue_bench --doorbells=host --ssd=optane --io=4096 --threads=1024 --path=raw --label=db_host_optane_t1024
+doorbell queue_bench --doorbells=host --ssd=optane --io=4096 --threads=16384 --path=raw --label=db_host_optane_t16384
+doorbell queue_bench --doorbells=host --ssd=optane --io=4096 --threads=131072 --path=raw --label=db_host_optane_t131072

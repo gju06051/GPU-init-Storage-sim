@@ -1,0 +1,12 @@
+{
+  "a100": {
+    "instructions": 3176,
+    "mnemonic_operands_sha256": "642d601762a84c311a12cb5a67237eb4b93efdb2c607b067f7a238eca1882e74",
+    "sreg_clock_instructions": []
+  },
+  "tera07": {
+    "instructions": 3176,
+    "mnemonic_operands_sha256": "642d601762a84c311a12cb5a67237eb4b93efdb2c607b067f7a238eca1882e74",
+    "sreg_clock_instructions": []
+  }
+}

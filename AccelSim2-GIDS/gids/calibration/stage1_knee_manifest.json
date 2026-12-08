@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "frozen": true,
+  "evidence_class": "synthetic_mechanism_validation_not_product_calibration",
+  "base_manifest": "stage1_ssd_scaling_manifest.json",
+  "base_manifest_digest": "e3cd9515bcd6213443c1938ad27157169510eab0863e7bd5a0f88431fc83d19f",
+  "product_template": "bam_optane_512b_read",
+  "synthetic_product": "synthetic_linear_512b_read",
+  "per_ssd_miops": 5.1,
+  "ssd_counts": [1, 2, 4, 8, 16, 32],
+  "profiles": ["bam_a100_pcie4", "h100_pcie5"],
+  "mode": "full_cold_storage",
+  "relief_variations": [
+    "pcie_bw_double", "control_admission_4096", "sq_depth_4096",
+    "cq_depth_4096", "cid_count_4096", "hbm_buswidth_double"
+  ],
+  "knee_target_ratio_threshold": 0.9,
+  "minimum_relief_speedup": 1.05,
+  "policy": "Keep per-SSD service fixed and increase only SSD count. At every count change exactly one GPU-side resource relative to the reference. All points are synthetic linear projections, including one SSD. Do not calculate hardware MSE or require an inactive resource to show a speedup. A knee is only a discrete observed transition within the sampled range, not an interpolated physical constant."
+}

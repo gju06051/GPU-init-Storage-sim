@@ -1,0 +1,22 @@
+name	trace_path	trace_sm	trace_config	source
+nvcomp_lz4	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_lz4_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_snappy	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_snappy_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_gdeflate	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_gdeflate_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_deflate	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_deflate_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_zstd	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_zstd_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_cascaded	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_cascaded_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_bitcomp	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_bitcomp_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+nvcomp_ans	gpu_benchmark/benchmarks/prepare/results/nvcomp_accelsim_traces_4MiB/nvcomp_ans_4MiB/traces/kernelslist.g	86		nvCOMP memory-intensive 4MiB compression trace
+tango_cifarnet	gpu_benchmark/benchmarks/prepare/results/tango_h100_1stack_validation_sm86_20260522/traces/tango_cifarnet/traces/kernelslist.g	86		Tango SM86 trace validation
+tango_gru	gpu_benchmark/benchmarks/prepare/results/tango_h100_1stack_validation_sm86_20260522/traces/tango_gru/traces/kernelslist.g	86		Tango SM86 trace validation
+tango_lstm	gpu_benchmark/benchmarks/prepare/results/tango_h100_1stack_validation_sm86_20260522/traces/tango_lstm/traces/kernelslist.g	86		Tango SM86 trace validation
+tango_alexnet	gpu_benchmark/benchmarks/prepare/results/tango_large_h100_1stack_validation_sm86_20260522/traces/tango_alexnet/traces/kernelslist.g	86		Tango SM86 trace validation
+cudf_filter	gpu_benchmark/benchmarks/prepare/results/cudf_accelsim_traces_64MiB/cudf_filter_64MiB/traces/kernelslist.g	80		cuDF profiler-scoped 64MiB trace
+cudf_project	gpu_benchmark/benchmarks/prepare/results/cudf_accelsim_traces_64MiB/cudf_project_64MiB/traces/kernelslist.g	80		cuDF profiler-scoped 64MiB trace
+cudf_groupby	gpu_benchmark/benchmarks/prepare/results/cudf_accelsim_traces_64MiB/cudf_groupby_64MiB/traces/kernelslist.g	80		cuDF profiler-scoped 64MiB trace
+cudf_join	gpu_benchmark/benchmarks/prepare/results/cudf_accelsim_traces_64MiB/cudf_join_64MiB/traces/kernelslist.g	80		cuDF profiler-scoped 64MiB trace
+cudf_sort	gpu_benchmark/benchmarks/prepare/results/cudf_accelsim_traces_64MiB/cudf_sort_64MiB/traces/kernelslist.g	80		cuDF profiler-scoped 64MiB trace
+cudf_tpch_q1	gpu_benchmark/benchmarks/prepare/results/cudf_tpch_accelsim_traces_128MiB/cudf_tpch_q1_128MiB/traces/kernelslist.g	80		cuDF TPC-H profiler-scoped 128MiB trace
+cudf_tpch_q3	gpu_benchmark/benchmarks/prepare/results/cudf_tpch_accelsim_traces_128MiB/cudf_tpch_q3_128MiB/traces/kernelslist.g	80		cuDF TPC-H profiler-scoped 128MiB trace
+cudf_tpch_q6	gpu_benchmark/benchmarks/prepare/results/cudf_tpch_accelsim_traces_128MiB/cudf_tpch_q6_128MiB/traces/kernelslist.g	80		cuDF TPC-H profiler-scoped 128MiB trace
+cudf_tpch_q10	gpu_benchmark/benchmarks/prepare/results/cudf_tpch_accelsim_traces_128MiB/cudf_tpch_q10_128MiB/traces/kernelslist.g	80		cuDF TPC-H profiler-scoped 128MiB trace

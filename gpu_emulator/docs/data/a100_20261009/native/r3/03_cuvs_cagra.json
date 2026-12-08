@@ -1,0 +1,137 @@
+{
+  "case": "03_cuvs_cagra",
+  "stage": "native",
+  "run_id": "20261009T082630Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuvs.neighbors.cagra.build / search",
+  "config": {
+    "seed": 20261001,
+    "rows": 4096,
+    "dim": 64,
+    "queries": 32,
+    "k": 10,
+    "graph_degree": 32,
+    "intermediate_graph_degree": 64,
+    "itopk_size": 64,
+    "min_recall": 0.9,
+    "proxy": {
+      "algorithm": "best-first search on the CAGRA graph, search width 1",
+      "itopk": 64,
+      "seeds": 32,
+      "max_iterations": 256,
+      "salt": 20261001
+    },
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "vectors.npy": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3",
+    "queries.npy": "5af7526c4ad702eb8211ebf1ea45d38a949ae835f06481936e120933242683f6",
+    "ground_truth_ids.npy": "e35adce728cb08fba8081d420776bc6c33ccd3a2737dbca7ea97b121b6a94777",
+    "ground_truth_distances.npy": "6ff5ffe6c5752059284f00b4b28730628309119a55866bea5286cefd906a252d"
+  },
+  "index": {
+    "graph_shape": [
+      4096,
+      32
+    ],
+    "graph_dtype": "uint32",
+    "graph_sha256": "85a08473caa37ce389567ebf9a98cbc905c435a6d0525f8abebf35e9fea9ca3e",
+    "dataset_matches_input": true
+  },
+  "oracle": {
+    "recall_at_k": 0.946875,
+    "ids_valid": true,
+    "ids_unique_per_row": true,
+    "returned_distances_match_recomputed": true
+  },
+  "bam_proxy_reference": {
+    "recall_at_k": 0.940625,
+    "iterations_mean": 65.125,
+    "distance_evaluations_mean": 1497.90625,
+    "vector_rows_read": 47933,
+    "graph_rows_read": 2084,
+    "same_top_k_as_cagra_rows": 28
+  },
+  "phases_ms": {
+    "load_inputs_host": 2.6396,
+    "h2d": 1.4828,
+    "index_build": 1300.0106,
+    "first_search": 37.9152,
+    "d2h": 2.3338,
+    "cpu_proxy_reference": 158.3754
+  },
+  "timing": {
+    "warmup": 3,
+    "repeats": 20,
+    "unit": "ms",
+    "clock": "host_wall_synchronized",
+    "median": 1.91845,
+    "min": 1.8979,
+    "max": 1.96133,
+    "samples": [
+      1.96133,
+      1.93865,
+      1.93757,
+      1.93737,
+      1.9363,
+      1.91843,
+      1.92269,
+      1.92004,
+      1.91847,
+      1.91406,
+      1.9217,
+      1.91717,
+      1.91354,
+      1.91247,
+      1.91739,
+      1.91621,
+      1.91072,
+      1.92002,
+      1.8979,
+      1.91167
+    ]
+  },
+  "outputs": {
+    "ids_sha256": "d5d26e3e65f308dbdce6c12d25ba03ae2df0d740f014482464a92dbd180cc4a2",
+    "proxy_ids_sha256": "aaae1c448c3bd91e4c13083b9c7a30977093840d01efb4a829ff71ea806b67c3"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "case": "07_nvcomp_decompress",
+  "stage": "native",
+  "run_id": "20261009T081330Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "nvidia.nvcomp.Codec(LZ4, BitstreamKind.RAW) batched encode/decode",
+  "config": {
+    "seed": 20261001,
+    "codec": "LZ4",
+    "inputs": [
+      "compression_input.bin",
+      "compression_text.bin"
+    ],
+    "input_bytes": 1048576,
+    "chunk_bytes": 65536,
+    "backend": "CUDA SM on RTX3090",
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "compression_input.bin": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+    "compression_text.bin": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6"
+  },
+  "rows": [
+    {
+      "input": "compression_input.bin",
+      "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "chunks": 16,
+      "uncompressed_bytes": 1048576,
+      "compressed_bytes": 8352,
+      "compression_ratio": 125.5479,
+      "blob_bytes": 8442,
+      "max_chunk_compressed_bytes": 522,
+      "oracle": {
+        "gpu_decode_equal": true,
+        "cpu_lz4_block_decode_equal": true
+      },
+      "timing": {
+        "encode": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 0.76555,
+          "min": 0.75511,
+          "max": 0.80032,
+          "samples": [
+            0.80032,
+            0.78626,
+            0.76974,
+            0.76364,
+            0.7954,
+            0.76183,
+            0.76133,
+            0.77877,
+            0.75511,
+            0.75959,
+            0.75831,
+            0.76656,
+            0.77132,
+            0.75898,
+            0.7746,
+            0.76969,
+            0.75812,
+            0.76381,
+            0.78397,
+            0.76454
+          ]
+        },
+        "decode": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 0.5664,
+          "min": 0.53512,
+          "max": 1.64164,
+          "samples": [
+            0.557,
+            0.57677,
+            0.62345,
+            0.54996,
+            0.54719,
+            0.54344,
+            0.53512,
+            0.56788,
+            0.59084,
+            0.56492,
+            1.64164,
+            0.57048,
+            0.59666,
+            0.58278,
+            0.55873,
+            0.62544,
+            0.558,
+            0.55174,
+            0.542,
+            0.57083
+          ]
+        }
+      },
+      "decode_throughput_gbps": 1.8513
+    },
+    {
+      "input": "compression_text.bin",
+      "input_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "chunks": 16,
+      "uncompressed_bytes": 1048576,
+      "compressed_bytes": 366984,
+      "compression_ratio": 2.8573,
+      "blob_bytes": 367088,
+      "max_chunk_compressed_bytes": 27523,
+      "oracle": {
+        "gpu_decode_equal": true,
+        "cpu_lz4_block_decode_equal": true
+      },
+      "timing": {
+        "encode": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 8.56436,
+          "min": 8.51377,
+          "max": 8.77374,
+          "samples": [
+            8.5302,
+            8.56574,
+            8.77374,
+            8.58321,
+            8.56452,
+            8.55444,
+            8.53495,
+            8.60145,
+            8.56421,
+            8.57711,
+            8.59135,
+            8.55912,
+            8.53626,
+            8.5589,
+            8.60072,
+            8.55078,
+            8.58725,
+            8.55775,
+            8.51377,
+            8.59398
+          ]
+        },
+        "decode": {
+          "warmup": 3,
+          "repeats": 20,
+          "unit": "ms",
+          "clock": "host_wall_synchronized",
+          "median": 4.15791,
+          "min": 4.09726,
+          "max": 4.36614,
+          "samples": [
+            4.23906,
+            4.17642,
+            4.18445,
+            4.17657,
+            4.1682,
+            4.12493,
+            4.12358,
+            4.15545,
+            4.16844,
+            4.16038,
+            4.11633,
+            4.10877,
+            4.13269,
+            4.16371,
+            4.09726,
+            4.28636,
+            4.13519,
+            4.10253,
+            4.12623,
+            4.36614
+          ]
+        }
+      },
+      "decode_throughput_gbps": 0.2522
+    }
+  ],
+  "phases_ms": {
+    "compression_input.bin:h2d": 1.5788,
+    "compression_input.bin:d2h": 2.6935,
+    "compression_text.bin:h2d": 0.6087,
+    "compression_text.bin:d2h": 5.8997
+  }
+}

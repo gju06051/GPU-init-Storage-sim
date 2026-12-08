@@ -1,0 +1,3337 @@
+{
+  "run": "memory_resident_20261014",
+  "options": {
+    "gpu": "2",
+    "run": "memory_resident_20261014",
+    "repeats": 3,
+    "passes": 6,
+    "binary": "benchmarks/build_memory_20261014/ubench/bam_workloads"
+  },
+  "gpu_uuid": "GPU-fixture-A",
+  "source_commit": "9629ed01e9c47861838907db48953822c733e91b",
+  "source_status": "M benchmarks/bam/run_ubench.py\n M benchmarks/env/install-report.json\n M benchmarks/env/profiles/cuspatial.install.json\n M benchmarks/env/profiles/dali.install.json\n M benchmarks/env/profiles/rapids.install.json\n M benchmarks/env/profiles/spark.install.json\n?? gpu_emulator/a100/run_memory_resident.py",
+  "runner_sha256": "c4ff3ffdea19ab39a71957b02f0c8fd65c67a4d3d32c0252ac87263789ed0d50",
+  "build": {
+    "target": "ubench",
+    "built_at_utc": "2026-10-14T05:50:28.660337+00:00",
+    "binary_sha256": "8d3d2484a7f67a7f452c8965d348395dde6577327d452788785fe322f5dec299",
+    "sources": {
+      "bam_workloads.cuh": "bb9b66bc45933dd3cc8a35ffa582949060d1f78acdb022f425743d5e248e0cde",
+      "fma_probe.cu": "2d76a76e1cb551f0841c3dc3e65e24901affc5b4d00d997f4c14c706c3c18803",
+      "host_graph.inc": "4c6d79d8c1abf67a97fea4f55bc80a5bce65cd9ad649b4bd6cd39dd95e220090",
+      "host_media.inc": "ed334eb193bea050472d374bdea8c35fca4cfc45767a0f47b4c42a0b0d7a4a11",
+      "host_ml.inc": "90fd7a2ba12ea32a78f60b9c1f351795cbbaa739ec002a010bd4b2dd5d4dfd3e",
+      "host_probe.inc": "cf03b854e60d5a952fe03e053e3d7544c94b3e8d1aa7aadc7794ed2d8c090e89",
+      "host_table.inc": "42bfe8abf9d7461a714d241315ffabea032c12ed8a0129e6cd4e8ba543c393e9",
+      "k_graph.cuh": "415f3c1dd72340479b817648c31b5b392410b7fadf08cf74fe29a0a088a1e604",
+      "k_media.cuh": "ddb6323436522351906f2767ff80c0d0e22cc007827c27b44cecf529cd39adda",
+      "k_ml.cuh": "243169cbb05ee96c2c6445c08cf5f567033f10f2249b53a9a2e017dec81a5afa",
+      "k_probe.cuh": "d6a40758414f60e72222eebbe83b6f382b28b5c8d161a898abdc3dfbe2fdd96d",
+      "k_table.cuh": "47e8e9043df0f5a67638d2427beba2b78da3e3c6667c304bb959ebe746294512",
+      "shfl_probe.cu": "81bd77a5eb4624b5cf28172af4fce19b17d34522ef6ac7d3bb277d2d3ebac302",
+      "sim_check.cu": "fe60f0e7fa35d01fdcd65ef321a0267c174f9d24eb6e0adf6fb32f8be71bb4dd",
+      "sim_check2.cu": "a374aaae88c470f070c368bcc47af17d55b9de0a17ff385b2ecdebe186a29b42",
+      "sim_probe.cu": "e9543fafb946ebb6c6ab9acd8dc674876613271367b473de5d1fea047fc415cd",
+      "workloads.cu": "4e14e47359cc3797386038f677150d64efe8f582c6e76fe150302b1eaef2dd38"
+    },
+    "backend_tree_revision": "9629ed01e9c47861838907db48953822c733e91b",
+    "nvcc": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+    "flags": "-O3 -std=c++17 -lineinfo -ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh -gencode arch=compute_80,code=sm_80 -DBW_BACKEND_UBENCH -I/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_include -I/workspace/GPU-init-Storage-sim/gpu_emulator/include -I/workspace/GPU-init-Storage-sim/benchmarks/bam"
+  },
+  "build_config": {
+    "schema": 1,
+    "settings": {
+      "ARCHS": "80",
+      "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+      "BAM_INC": "../SwarmIO/bam/include",
+      "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch bam_emu/patches/experiments/no_stats.patch",
+      "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+      "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+      "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+      "GENCODE": "-gencode arch=compute_80,code=sm_80",
+      "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+      "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+      "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+    }
+  },
+  "cases": [
+    "01_cuvs_refine",
+    "02_cuvs_ivf_flat",
+    "03_cuvs_cagra",
+    "04_cudf_filter_gather",
+    "05_cudf_join_gather",
+    "06_cugraph_sample_gather",
+    "07_nvcomp_decompress",
+    "08_cuvs_bruteforce_knn",
+    "09_cudf_groupby_agg",
+    "10_cuml_kmeans_assign",
+    "11_faiss_ivfpq",
+    "12_cudf_sort",
+    "13_cudf_strings",
+    "14_cudf_csv_decode",
+    "15_cugraph_bfs",
+    "16_cugraph_pagerank_cc",
+    "17_cugraph_louvain_modularity",
+    "18_cuml_dbscan",
+    "19_cuml_pca_scaler",
+    "20_cuml_umap_knn_graph",
+    "21_cuspatial_pip_join",
+    "22_dataframe_query",
+    "23_nvcomp_codecs",
+    "24_dali_resize_normalize",
+    "25_cuvs_ivf_build",
+    "26_cuvs_quantize",
+    "27_cudf_transform_rolling",
+    "28_cugraph_triangle_jaccard",
+    "29_cuml_onehot_tfidf",
+    "30_cuspatial_linestring_trajectory",
+    "31_nvcomp_crc32"
+  ],
+  "variants": {
+    "01_cuvs_refine": [
+      "refine"
+    ],
+    "02_cuvs_ivf_flat": [
+      "ivf_flat"
+    ],
+    "03_cuvs_cagra": [
+      "graph_search"
+    ],
+    "04_cudf_filter_gather": [
+      "filter_gather"
+    ],
+    "05_cudf_join_gather": [
+      "join_gather"
+    ],
+    "06_cugraph_sample_gather": [
+      "online",
+      "replay"
+    ],
+    "07_nvcomp_decompress": [
+      "fixture",
+      "text"
+    ],
+    "08_cuvs_bruteforce_knn": [
+      "knn"
+    ],
+    "09_cudf_groupby_agg": [
+      "groupby"
+    ],
+    "10_cuml_kmeans_assign": [
+      "kmeans_assign"
+    ],
+    "11_faiss_ivfpq": [
+      "ivf_pq"
+    ],
+    "12_cudf_sort": [
+      "sort_gather"
+    ],
+    "13_cudf_strings": [
+      "strings_match"
+    ],
+    "14_cudf_csv_decode": [
+      "csv_decode"
+    ],
+    "15_cugraph_bfs": [
+      "bfs"
+    ],
+    "16_cugraph_pagerank_cc": [
+      "pagerank",
+      "components"
+    ],
+    "17_cugraph_louvain_modularity": [
+      "louvain",
+      "leiden",
+      "louvain_level0"
+    ],
+    "18_cuml_dbscan": [
+      "dbscan"
+    ],
+    "19_cuml_pca_scaler": [
+      "scaler",
+      "pca"
+    ],
+    "20_cuml_umap_knn_graph": [
+      "knn_graph"
+    ],
+    "21_cuspatial_pip_join": [
+      "pip_join",
+      "grid_join",
+      "grid_build"
+    ],
+    "22_dataframe_query": [
+      "single",
+      "partitioned"
+    ],
+    "23_nvcomp_codecs": [
+      "snappy_decode",
+      "lz4_encode"
+    ],
+    "24_dali_resize_normalize": [
+      "resize_normalize"
+    ],
+    "25_cuvs_ivf_build": [
+      "ivf_build"
+    ],
+    "26_cuvs_quantize": [
+      "scalar",
+      "binary"
+    ],
+    "27_cudf_transform_rolling": [
+      "transform",
+      "rolling"
+    ],
+    "28_cugraph_triangle_jaccard": [
+      "triangles",
+      "jaccard"
+    ],
+    "29_cuml_onehot_tfidf": [
+      "onehot",
+      "tfidf"
+    ],
+    "30_cuspatial_linestring_trajectory": [
+      "nearest_linestring",
+      "trajectory"
+    ],
+    "31_nvcomp_crc32": [
+      "crc32",
+      "crc32c"
+    ]
+  },
+  "gpu_before": {
+    "utc": "2026-10-14T05:50:37.270121+00:00",
+    "compute_apps": "",
+    "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.21 W"
+  },
+  "steps": [
+    {
+      "name": "port_r1_01_cuvs_refine",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "01_cuvs_refine",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:50:37.534045+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.21 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:50:43.783378+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.55 W"
+      }
+    },
+    {
+      "name": "port_r1_02_cuvs_ivf_flat",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "02_cuvs_ivf_flat",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:50:43.922502+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:50:50.220285+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.60 W"
+      }
+    },
+    {
+      "name": "port_r1_03_cuvs_cagra",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "03_cuvs_cagra",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:50:50.367691+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.21 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:50:56.646829+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.41 W"
+      }
+    },
+    {
+      "name": "port_r1_04_cudf_filter_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "04_cudf_filter_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:50:57.881602+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.41 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:03.086792+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.50 W"
+      }
+    },
+    {
+      "name": "port_r1_05_cudf_join_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "05_cudf_join_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:05.420415+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.58 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:10.596516+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.56 W"
+      }
+    },
+    {
+      "name": "port_r1_06_cugraph_sample_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "06_cugraph_sample_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:11.846437+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 66.00 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:21.640276+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.39 W"
+      }
+    },
+    {
+      "name": "port_r1_07_nvcomp_decompress",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "07_nvcomp_decompress",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:21.792001+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.52 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:31.917280+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.36 W"
+      }
+    },
+    {
+      "name": "port_r1_08_cuvs_bruteforce_knn",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "08_cuvs_bruteforce_knn",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:34.304359+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.41 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:40.839766+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.60 W"
+      }
+    },
+    {
+      "name": "port_r1_09_cudf_groupby_agg",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "09_cudf_groupby_agg",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:40.978702+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.85 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:47.403118+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.57 W"
+      }
+    },
+    {
+      "name": "port_r1_10_cuml_kmeans_assign",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "10_cuml_kmeans_assign",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:47.532530+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 66.09 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:51:54.063447+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.95 W"
+      }
+    },
+    {
+      "name": "port_r1_11_faiss_ivfpq",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "11_faiss_ivfpq",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:51:54.202610+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.61 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:00.412123+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.10 W"
+      }
+    },
+    {
+      "name": "port_r1_12_cudf_sort",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "12_cudf_sort",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:00.553606+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.98 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:06.923641+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.09 W"
+      }
+    },
+    {
+      "name": "port_r1_13_cudf_strings",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "13_cudf_strings",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:08.132655+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.15 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:13.210248+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.08 W"
+      }
+    },
+    {
+      "name": "port_r1_14_cudf_csv_decode",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "14_cudf_csv_decode",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:13.353695+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.97 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:19.618840+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.39 W"
+      }
+    },
+    {
+      "name": "port_r1_15_cugraph_bfs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "15_cugraph_bfs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:20.929329+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.19 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:26.107585+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.62 W"
+      }
+    },
+    {
+      "name": "port_r1_16_cugraph_pagerank_cc",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "16_cugraph_pagerank_cc",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:28.625386+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.88 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:39.318566+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.09 W"
+      }
+    },
+    {
+      "name": "port_r1_17_cugraph_louvain_modularity",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "17_cugraph_louvain_modularity",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:40.549515+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.87 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:52:58.380297+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.99 W"
+      }
+    },
+    {
+      "name": "port_r1_18_cuml_dbscan",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "18_cuml_dbscan",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:52:59.642826+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.08 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:53:07.359630+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.30 W"
+      }
+    },
+    {
+      "name": "port_r1_19_cuml_pca_scaler",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "19_cuml_pca_scaler",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:53:07.497072+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.15 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:53:18.954677+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.25 W"
+      }
+    },
+    {
+      "name": "port_r1_20_cuml_umap_knn_graph",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "20_cuml_umap_knn_graph",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:53:20.277886+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.51 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:53:27.003737+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 67.09 W"
+      }
+    },
+    {
+      "name": "port_r1_21_cuspatial_pip_join",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "21_cuspatial_pip_join",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:53:27.133290+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 67.18 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:53:46.249047+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.14 W"
+      }
+    },
+    {
+      "name": "port_r1_22_dataframe_query",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "22_dataframe_query",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:53:46.390856+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.28 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:53:58.842476+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.05 W"
+      }
+    },
+    {
+      "name": "port_r1_23_nvcomp_codecs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "23_nvcomp_codecs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:53:58.984314+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.47 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:54:11.832596+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.56 W"
+      }
+    },
+    {
+      "name": "port_r1_24_dali_resize_normalize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "24_dali_resize_normalize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:54:11.982013+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.17 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:54:18.633638+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.39 W"
+      }
+    },
+    {
+      "name": "port_r1_25_cuvs_ivf_build",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "25_cuvs_ivf_build",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:54:18.777116+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.76 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:54:25.334817+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.49 W"
+      }
+    },
+    {
+      "name": "port_r1_26_cuvs_quantize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "26_cuvs_quantize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:54:25.481410+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.47 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:54:40.866720+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.04 W"
+      }
+    },
+    {
+      "name": "port_r1_27_cudf_transform_rolling",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "27_cudf_transform_rolling",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:54:40.998997+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.50 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:54:53.775279+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.39 W"
+      }
+    },
+    {
+      "name": "port_r1_28_cugraph_triangle_jaccard",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "28_cugraph_triangle_jaccard",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:54:53.916125+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.65 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:07.028383+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.39 W"
+      }
+    },
+    {
+      "name": "port_r1_29_cuml_onehot_tfidf",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "29_cuml_onehot_tfidf",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:07.156476+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.30 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:19.932408+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.70 W"
+      }
+    },
+    {
+      "name": "port_r1_30_cuspatial_linestring_trajectory",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "30_cuspatial_linestring_trajectory",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:20.069809+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.70 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:32.538045+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.86 W"
+      }
+    },
+    {
+      "name": "port_r1_31_nvcomp_crc32",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "31_nvcomp_crc32",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r1"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:32.673795+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.96 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:45.231169+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.54 W"
+      }
+    },
+    {
+      "name": "port_r2_01_cuvs_refine",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "01_cuvs_refine",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:45.384532+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.54 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:51.760045+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.09 W"
+      }
+    },
+    {
+      "name": "port_r2_02_cuvs_ivf_flat",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "02_cuvs_ivf_flat",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:51.901942+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.79 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:55:58.439159+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.18 W"
+      }
+    },
+    {
+      "name": "port_r2_03_cuvs_cagra",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "03_cuvs_cagra",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:55:58.578818+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.45 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:05.090661+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.35 W"
+      }
+    },
+    {
+      "name": "port_r2_04_cudf_filter_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "04_cudf_filter_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:05.225400+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.68 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:11.382843+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.64 W"
+      }
+    },
+    {
+      "name": "port_r2_05_cudf_join_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "05_cudf_join_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:11.504330+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.55 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:17.794102+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.26 W"
+      }
+    },
+    {
+      "name": "port_r2_06_cugraph_sample_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "06_cugraph_sample_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:17.940827+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.68 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:28.779711+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      }
+    },
+    {
+      "name": "port_r2_07_nvcomp_decompress",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "07_nvcomp_decompress",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:29.911531+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:39.772920+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.76 W"
+      }
+    },
+    {
+      "name": "port_r2_08_cuvs_bruteforce_knn",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "08_cuvs_bruteforce_knn",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:39.910029+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.99 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:46.666445+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.65 W"
+      }
+    },
+    {
+      "name": "port_r2_09_cudf_groupby_agg",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "09_cudf_groupby_agg",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:46.808604+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.55 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:52.992965+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.66 W"
+      }
+    },
+    {
+      "name": "port_r2_10_cuml_kmeans_assign",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "10_cuml_kmeans_assign",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:53.162526+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.59 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:56:59.584069+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.17 W"
+      }
+    },
+    {
+      "name": "port_r2_11_faiss_ivfpq",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "11_faiss_ivfpq",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:56:59.718320+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.05 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:06.030383+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.05 W"
+      }
+    },
+    {
+      "name": "port_r2_12_cudf_sort",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "12_cudf_sort",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:06.176747+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.47 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:12.376809+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.35 W"
+      }
+    },
+    {
+      "name": "port_r2_13_cudf_strings",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "13_cudf_strings",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:12.517138+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.59 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:18.716423+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.29 W"
+      }
+    },
+    {
+      "name": "port_r2_14_cudf_csv_decode",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "14_cudf_csv_decode",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:18.844775+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.67 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:25.269286+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.53 W"
+      }
+    },
+    {
+      "name": "port_r2_15_cugraph_bfs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "15_cugraph_bfs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:25.414134+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.53 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:31.719243+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.58 W"
+      }
+    },
+    {
+      "name": "port_r2_16_cugraph_pagerank_cc",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "16_cugraph_pagerank_cc",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:31.852816+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.57 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:57:44.463786+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.67 W"
+      }
+    },
+    {
+      "name": "port_r2_17_cugraph_louvain_modularity",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "17_cugraph_louvain_modularity",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:57:44.606095+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.56 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:58:04.193999+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.08 W"
+      }
+    },
+    {
+      "name": "port_r2_18_cuml_dbscan",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "18_cuml_dbscan",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:58:05.333477+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.16 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:58:12.963538+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.28 W"
+      }
+    },
+    {
+      "name": "port_r2_19_cuml_pca_scaler",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "19_cuml_pca_scaler",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:58:13.097173+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.28 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:58:24.646066+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      }
+    },
+    {
+      "name": "port_r2_20_cuml_umap_knn_graph",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "20_cuml_umap_knn_graph",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:58:25.894248+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.26 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:58:32.852689+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.49 W"
+      }
+    },
+    {
+      "name": "port_r2_21_cuspatial_pip_join",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "21_cuspatial_pip_join",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:58:32.992887+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.35 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:58:51.686299+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.65 W"
+      }
+    },
+    {
+      "name": "port_r2_22_dataframe_query",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "22_dataframe_query",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:58:51.833657+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.64 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:59:01.538336+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.65 W"
+      }
+    },
+    {
+      "name": "port_r2_23_nvcomp_codecs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "23_nvcomp_codecs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:59:01.673659+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.79 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:59:16.521016+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.14 W"
+      }
+    },
+    {
+      "name": "port_r2_24_dali_resize_normalize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "24_dali_resize_normalize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:59:16.656577+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:59:22.954249+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.79 W"
+      }
+    },
+    {
+      "name": "port_r2_25_cuvs_ivf_build",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "25_cuvs_ivf_build",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:59:23.112128+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:59:37.207051+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.35 W"
+      }
+    },
+    {
+      "name": "port_r2_26_cuvs_quantize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "26_cuvs_quantize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:59:37.341442+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.29 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T05:59:52.576536+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.54 W"
+      }
+    },
+    {
+      "name": "port_r2_27_cudf_transform_rolling",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "27_cudf_transform_rolling",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T05:59:52.721522+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.36 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:00:02.951681+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.45 W"
+      }
+    },
+    {
+      "name": "port_r2_28_cugraph_triangle_jaccard",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "28_cugraph_triangle_jaccard",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:00:05.239800+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.54 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:00:18.486151+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.22 W"
+      }
+    },
+    {
+      "name": "port_r2_29_cuml_onehot_tfidf",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "29_cuml_onehot_tfidf",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:00:18.619602+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.34 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:00:32.266186+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.49 W"
+      }
+    },
+    {
+      "name": "port_r2_30_cuspatial_linestring_trajectory",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "30_cuspatial_linestring_trajectory",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:00:32.397630+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.45 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:00:48.790105+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.79 W"
+      }
+    },
+    {
+      "name": "port_r2_31_nvcomp_crc32",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "31_nvcomp_crc32",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "bam,direct",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r2"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:00:48.920550+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.14 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:00:59.007747+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.38 W"
+      }
+    },
+    {
+      "name": "port_r3_01_cuvs_refine",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "01_cuvs_refine",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:00:59.133408+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.38 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:05.459506+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.39 W"
+      }
+    },
+    {
+      "name": "port_r3_02_cuvs_ivf_flat",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "02_cuvs_ivf_flat",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:05.577729+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.64 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:11.843522+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.09 W"
+      }
+    },
+    {
+      "name": "port_r3_03_cuvs_cagra",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "03_cuvs_cagra",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:11.971180+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.67 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:18.098187+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.99 W"
+      }
+    },
+    {
+      "name": "port_r3_04_cudf_filter_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "04_cudf_filter_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:18.230092+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.14 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:24.420915+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 67.94 W"
+      }
+    },
+    {
+      "name": "port_r3_05_cudf_join_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "05_cudf_join_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:24.542311+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.18 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:33.322959+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.14 W"
+      }
+    },
+    {
+      "name": "port_r3_06_cugraph_sample_gather",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "06_cugraph_sample_gather",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:34.926010+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 42, 66.44 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:01:52.537730+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.08 W"
+      }
+    },
+    {
+      "name": "port_r3_07_nvcomp_decompress",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "07_nvcomp_decompress",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:01:52.675039+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.67 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:06.735362+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 66.11 W"
+      }
+    },
+    {
+      "name": "port_r3_08_cuvs_bruteforce_knn",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "08_cuvs_bruteforce_knn",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:06.879521+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.85 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:17.244460+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.77 W"
+      }
+    },
+    {
+      "name": "port_r3_09_cudf_groupby_agg",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "09_cudf_groupby_agg",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:17.381174+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.71 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:27.263749+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.70 W"
+      }
+    },
+    {
+      "name": "port_r3_10_cuml_kmeans_assign",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "10_cuml_kmeans_assign",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:27.403471+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.69 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:33.786382+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.97 W"
+      }
+    },
+    {
+      "name": "port_r3_11_faiss_ivfpq",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "11_faiss_ivfpq",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:33.913313+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.49 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:43.807062+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.97 W"
+      }
+    },
+    {
+      "name": "port_r3_12_cudf_sort",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "12_cudf_sort",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:43.938780+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.89 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:50.909295+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.92 W"
+      }
+    },
+    {
+      "name": "port_r3_13_cudf_strings",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "13_cudf_strings",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:51.033522+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.21 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:02:57.304547+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.11 W"
+      }
+    },
+    {
+      "name": "port_r3_14_cudf_csv_decode",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "14_cudf_csv_decode",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:02:57.425657+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.71 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:03:04.209619+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.89 W"
+      }
+    },
+    {
+      "name": "port_r3_15_cugraph_bfs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "15_cugraph_bfs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:03:05.702400+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.91 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:03:14.203557+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      }
+    },
+    {
+      "name": "port_r3_16_cugraph_pagerank_cc",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "16_cugraph_pagerank_cc",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:03:14.333720+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.02 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:03:30.728630+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      }
+    },
+    {
+      "name": "port_r3_17_cugraph_louvain_modularity",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "17_cugraph_louvain_modularity",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:03:30.856532+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:03:51.233348+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.07 W"
+      }
+    },
+    {
+      "name": "port_r3_18_cuml_dbscan",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "18_cuml_dbscan",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:03:51.366491+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.67 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:03:58.298549+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.72 W"
+      }
+    },
+    {
+      "name": "port_r3_19_cuml_pca_scaler",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "19_cuml_pca_scaler",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:03:59.283104+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.50 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:04:11.135792+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.74 W"
+      }
+    },
+    {
+      "name": "port_r3_20_cuml_umap_knn_graph",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "20_cuml_umap_knn_graph",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:04:11.266371+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.79 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:04:21.344880+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.71 W"
+      }
+    },
+    {
+      "name": "port_r3_21_cuspatial_pip_join",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "21_cuspatial_pip_join",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:04:21.496854+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.01 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:04:42.974570+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.41 W"
+      }
+    },
+    {
+      "name": "port_r3_22_dataframe_query",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "22_dataframe_query",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:04:44.211336+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.71 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:04:54.391650+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.02 W"
+      }
+    },
+    {
+      "name": "port_r3_23_nvcomp_codecs",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "23_nvcomp_codecs",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:04:54.528583+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.20 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:05:07.040616+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.08 W"
+      }
+    },
+    {
+      "name": "port_r3_24_dali_resize_normalize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "24_dali_resize_normalize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:05:07.169188+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 38, 64.60 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:05:15.685238+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 64.87 W"
+      }
+    },
+    {
+      "name": "port_r3_25_cuvs_ivf_build",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "25_cuvs_ivf_build",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:05:17.066240+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.08 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:05:25.039937+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.29 W"
+      }
+    },
+    {
+      "name": "port_r3_26_cuvs_quantize",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "26_cuvs_quantize",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:05:27.425610+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:05:38.959023+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.31 W"
+      }
+    },
+    {
+      "name": "port_r3_27_cudf_transform_rolling",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "27_cudf_transform_rolling",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:05:40.405041+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.41 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:05:50.490596+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.21 W"
+      }
+    },
+    {
+      "name": "port_r3_28_cugraph_triangle_jaccard",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "28_cugraph_triangle_jaccard",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:05:50.633043+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.49 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:06:03.457949+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.60 W"
+      }
+    },
+    {
+      "name": "port_r3_29_cuml_onehot_tfidf",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "29_cuml_onehot_tfidf",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:06:05.798661+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.60 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:06:16.542326+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 66.13 W"
+      }
+    },
+    {
+      "name": "port_r3_30_cuspatial_linestring_trajectory",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "30_cuspatial_linestring_trajectory",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:06:18.043414+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.62 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:06:36.830782+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.67 W"
+      }
+    },
+    {
+      "name": "port_r3_31_nvcomp_crc32",
+      "command": [
+        "/workspace/measurement/opt/envs/gids/bin/python3",
+        "/workspace/GPU-init-Storage-sim/benchmarks/bam/run_ubench.py",
+        "31_nvcomp_crc32",
+        "--gpu",
+        "GPU-fixture-A",
+        "--modes",
+        "direct,bam",
+        "--passes",
+        "6",
+        "--grid-sms",
+        "106",
+        "--binary",
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--no-current",
+        "--label",
+        "memory_resident_20261014_port_r3"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:06:36.977493+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.73 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:06:54.336894+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.78 W"
+      }
+    },
+    {
+      "name": "native_r1",
+      "command": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/native.sh",
+        "memory_resident_20261014_native_r1",
+        "01_cuvs_refine",
+        "02_cuvs_ivf_flat",
+        "03_cuvs_cagra",
+        "04_cudf_filter_gather",
+        "05_cudf_join_gather",
+        "06_cugraph_sample_gather",
+        "07_nvcomp_decompress",
+        "08_cuvs_bruteforce_knn",
+        "09_cudf_groupby_agg",
+        "10_cuml_kmeans_assign",
+        "11_faiss_ivfpq",
+        "12_cudf_sort",
+        "13_cudf_strings",
+        "14_cudf_csv_decode",
+        "15_cugraph_bfs",
+        "16_cugraph_pagerank_cc",
+        "17_cugraph_louvain_modularity",
+        "18_cuml_dbscan",
+        "19_cuml_pca_scaler",
+        "20_cuml_umap_knn_graph",
+        "21_cuspatial_pip_join",
+        "22_dataframe_query",
+        "23_nvcomp_codecs",
+        "24_dali_resize_normalize",
+        "25_cuvs_ivf_build",
+        "26_cuvs_quantize",
+        "27_cudf_transform_rolling",
+        "28_cugraph_triangle_jaccard",
+        "29_cuml_onehot_tfidf",
+        "30_cuspatial_linestring_trajectory",
+        "31_nvcomp_crc32"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:06:54.486994+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 125 MiB, P0, 1410 MHz, 1512 MHz, 40, 65.63 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:15:20.173763+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 25 MiB, P0, 1410 MHz, 1512 MHz, 41, 66.48 W"
+      }
+    },
+    {
+      "name": "native_r2",
+      "command": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/native.sh",
+        "memory_resident_20261014_native_r2",
+        "01_cuvs_refine",
+        "02_cuvs_ivf_flat",
+        "03_cuvs_cagra",
+        "04_cudf_filter_gather",
+        "05_cudf_join_gather",
+        "06_cugraph_sample_gather",
+        "07_nvcomp_decompress",
+        "08_cuvs_bruteforce_knn",
+        "09_cudf_groupby_agg",
+        "10_cuml_kmeans_assign",
+        "11_faiss_ivfpq",
+        "12_cudf_sort",
+        "13_cudf_strings",
+        "14_cudf_csv_decode",
+        "15_cugraph_bfs",
+        "16_cugraph_pagerank_cc",
+        "17_cugraph_louvain_modularity",
+        "18_cuml_dbscan",
+        "19_cuml_pca_scaler",
+        "20_cuml_umap_knn_graph",
+        "21_cuspatial_pip_join",
+        "22_dataframe_query",
+        "23_nvcomp_codecs",
+        "24_dali_resize_normalize",
+        "25_cuvs_ivf_build",
+        "26_cuvs_quantize",
+        "27_cudf_transform_rolling",
+        "28_cugraph_triangle_jaccard",
+        "29_cuml_onehot_tfidf",
+        "30_cuspatial_linestring_trajectory",
+        "31_nvcomp_crc32"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:15:20.324161+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 25 MiB, P0, 1410 MHz, 1512 MHz, 41, 65.99 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:23:12.688728+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 53 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.59 W"
+      }
+    },
+    {
+      "name": "native_r3",
+      "command": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/native.sh",
+        "memory_resident_20261014_native_r3",
+        "01_cuvs_refine",
+        "02_cuvs_ivf_flat",
+        "03_cuvs_cagra",
+        "04_cudf_filter_gather",
+        "05_cudf_join_gather",
+        "06_cugraph_sample_gather",
+        "07_nvcomp_decompress",
+        "08_cuvs_bruteforce_knn",
+        "09_cudf_groupby_agg",
+        "10_cuml_kmeans_assign",
+        "11_faiss_ivfpq",
+        "12_cudf_sort",
+        "13_cudf_strings",
+        "14_cudf_csv_decode",
+        "15_cugraph_bfs",
+        "16_cugraph_pagerank_cc",
+        "17_cugraph_louvain_modularity",
+        "18_cuml_dbscan",
+        "19_cuml_pca_scaler",
+        "20_cuml_umap_knn_graph",
+        "21_cuspatial_pip_join",
+        "22_dataframe_query",
+        "23_nvcomp_codecs",
+        "24_dali_resize_normalize",
+        "25_cuvs_ivf_build",
+        "26_cuvs_quantize",
+        "27_cudf_transform_rolling",
+        "28_cugraph_triangle_jaccard",
+        "29_cuml_onehot_tfidf",
+        "30_cuspatial_linestring_trajectory",
+        "31_nvcomp_crc32"
+      ],
+      "before": {
+        "utc": "2026-10-14T06:23:12.828417+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 53 MiB, P0, 1410 MHz, 1512 MHz, 39, 65.55 W"
+      },
+      "returncode": 0,
+      "after": {
+        "utc": "2026-10-14T06:31:28.697256+00:00",
+        "compute_apps": "",
+        "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 81 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.02 W"
+      }
+    }
+  ],
+  "status": "PASS",
+  "gpu_after": {
+    "utc": "2026-10-14T06:31:28.843800+00:00",
+    "compute_apps": "",
+    "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-A, NVIDIA A100 80GB PCIe, 550.54.14, 81 MiB, P0, 1410 MHz, 1512 MHz, 38, 65.11 W"
+  }
+}

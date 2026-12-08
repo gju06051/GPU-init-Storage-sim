@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1008pt" height="475.2pt" viewBox="0 0 1008 475.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>GPU-init-Storage-sim docs/scripts/render_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 475.2
+L 1008 475.2
+L 1008 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 147.6 149.76
+L 500.4 149.76
+Q 504 149.76 504 146.16
+L 504 127.44
+Q 504 123.84 500.4 123.84
+L 147.6 123.84
+Q 144 123.84 144 127.44
+L 144 146.16
+Q 144 149.76 147.6 149.76
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #dce8f5; stroke: #2463a6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 147.6 189.36
+L 500.4 189.36
+Q 504 189.36 504 185.76
+L 504 167.04
+Q 504 163.44 500.4 163.44
+L 147.6 163.44
+Q 144 163.44 144 167.04
+L 144 185.76
+Q 144 189.36 147.6 189.36
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 507.6 189.36
+L 565.2 189.36
+Q 568.8 189.36 568.8 185.76
+L 568.8 167.04
+Q 568.8 163.44 565.2 163.44
+L 507.6 163.44
+Q 504 163.44 504 167.04
+L 504 185.76
+Q 504 189.36 507.6 189.36
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #ece3f3; stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 507.6 149.76
+L 565.2 149.76
+Q 568.8 149.76 568.8 146.16
+L 568.8 127.44
+Q 568.8 123.84 565.2 123.84
+L 507.6 123.84
+Q 504 123.84 504 127.44
+L 504 146.16
+Q 504 149.76 507.6 149.76
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 576 189.36
+L 982.8 189.36
+Q 986.4 189.36 986.4 185.76
+L 986.4 127.44
+Q 986.4 123.84 982.8 123.84
+L 576 123.84
+Q 572.4 123.84 572.4 127.44
+L 572.4 185.76
+Q 572.4 189.36 576 189.36
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #e4ebf2; stroke: #a9b7c6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 147.6 322.56
+L 180 322.56
+Q 183.6 322.56 183.6 318.96
+L 183.6 300.24
+Q 183.6 296.64 180 296.64
+L 147.6 296.64
+Q 144 296.64 144 300.24
+L 144 318.96
+Q 144 322.56 147.6 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #ece3f3; stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 147.6 282.96
+L 180 282.96
+Q 183.6 282.96 183.6 279.36
+L 183.6 260.64
+Q 183.6 257.04 180 257.04
+L 147.6 257.04
+Q 144 257.04 144 260.64
+L 144 279.36
+Q 144 282.96 147.6 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 187.2 282.96
+L 295.2 282.96
+Q 298.8 282.96 298.8 279.36
+L 298.8 260.64
+Q 298.8 257.04 295.2 257.04
+L 187.2 257.04
+Q 183.6 257.04 183.6 260.64
+L 183.6 279.36
+Q 183.6 282.96 187.2 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #dce8f5; stroke: #2463a6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 187.2 322.56
+L 295.2 322.56
+Q 298.8 322.56 298.8 318.96
+L 298.8 300.24
+Q 298.8 296.64 295.2 296.64
+L 187.2 296.64
+Q 183.6 296.64 183.6 300.24
+L 183.6 318.96
+Q 183.6 322.56 187.2 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 302.4 322.56
+L 334.8 322.56
+Q 338.4 322.56 338.4 318.96
+L 338.4 300.24
+Q 338.4 296.64 334.8 296.64
+L 302.4 296.64
+Q 298.8 296.64 298.8 300.24
+L 298.8 318.96
+Q 298.8 322.56 302.4 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #ece3f3; stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 342 322.56
+L 482.4 322.56
+Q 486 322.56 486 318.96
+L 486 300.24
+Q 486 296.64 482.4 296.64
+L 342 296.64
+Q 338.4 296.64 338.4 300.24
+L 338.4 318.96
+Q 338.4 322.56 342 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: url(#h2e35002100); stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 302.4 282.96
+L 334.8 282.96
+Q 338.4 282.96 338.4 279.36
+L 338.4 260.64
+Q 338.4 257.04 334.8 257.04
+L 302.4 257.04
+Q 298.8 257.04 298.8 260.64
+L 298.8 279.36
+Q 298.8 282.96 302.4 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 342 282.96
+L 482.4 282.96
+Q 486 282.96 486 279.36
+L 486 260.64
+Q 486 257.04 482.4 257.04
+L 342 257.04
+Q 338.4 257.04 338.4 260.64
+L 338.4 279.36
+Q 338.4 282.96 342 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #dce8f5; stroke: #2463a6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 489.6 322.56
+L 594 322.56
+Q 597.6 322.56 597.6 318.96
+L 597.6 300.24
+Q 597.6 296.64 594 296.64
+L 489.6 296.64
+Q 486 296.64 486 300.24
+L 486 318.96
+Q 486 322.56 489.6 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #ece3f3; stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 489.6 282.96
+L 594 282.96
+Q 597.6 282.96 597.6 279.36
+L 597.6 260.64
+Q 597.6 257.04 594 257.04
+L 489.6 257.04
+Q 486 257.04 486 260.64
+L 486 279.36
+Q 486 282.96 489.6 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 601.2 282.96
+L 684 282.96
+Q 687.6 282.96 687.6 279.36
+L 687.6 260.64
+Q 687.6 257.04 684 257.04
+L 601.2 257.04
+Q 597.6 257.04 597.6 260.64
+L 597.6 279.36
+Q 597.6 282.96 601.2 282.96
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #dce8f5; stroke: #2463a6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 601.2 322.56
+L 684 322.56
+Q 687.6 322.56 687.6 318.96
+L 687.6 300.24
+Q 687.6 296.64 684 296.64
+L 601.2 296.64
+Q 597.6 296.64 597.6 300.24
+L 597.6 318.96
+Q 597.6 322.56 601.2 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 698.4 322.56
+L 982.8 322.56
+Q 986.4 322.56 986.4 318.96
+L 986.4 260.64
+Q 986.4 257.04 982.8 257.04
+L 698.4 257.04
+Q 694.8 257.04 694.8 260.64
+L 694.8 318.96
+Q 694.8 322.56 698.4 322.56
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #e4ebf2; stroke: #a9b7c6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 21.6 416.16
+L 46.8 416.16
+Q 50.4 416.16 50.4 412.56
+L 50.4 401.04
+Q 50.4 397.44 46.8 397.44
+L 21.6 397.44
+Q 18 397.44 18 401.04
+L 18 412.56
+Q 18 416.16 21.6 416.16
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #dce8f5; stroke: #2463a6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 165.6 416.16
+L 190.8 416.16
+Q 194.4 416.16 194.4 412.56
+L 194.4 401.04
+Q 194.4 397.44 190.8 397.44
+L 165.6 397.44
+Q 162 397.44 162 401.04
+L 162 412.56
+Q 162 416.16 165.6 416.16
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #ece3f3; stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 331.2 416.16
+L 356.4 416.16
+Q 360 416.16 360 412.56
+L 360 401.04
+Q 360 397.44 356.4 397.44
+L 331.2 397.44
+Q 327.6 397.44 327.6 401.04
+L 327.6 412.56
+Q 327.6 416.16 331.2 416.16
+z
+" clip-path="url(#p4fe96ac846)" style="fill: url(#h2e35002100); stroke: #8b61af; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 601.2 416.16
+L 626.4 416.16
+Q 630 416.16 630 412.56
+L 630 401.04
+Q 630 397.44 626.4 397.44
+L 601.2 397.44
+Q 597.6 397.44 597.6 401.04
+L 597.6 412.56
+Q 597.6 416.16 601.2 416.16
+z
+" clip-path="url(#p4fe96ac846)" style="fill: #eef1f4; stroke: #c9d3dd; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 568.8 196.56
+L 568.8 116.64
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke-dasharray: 5.6,4.2; stroke-dashoffset: 0; stroke: #172b45; stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 691.2 329.76
+L 691.2 249.84
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke-dasharray: 5.6,4.2; stroke-dashoffset: 0; stroke: #172b45; stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 745.2 406.8
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke: #172b45; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="ma5d224dc71" d="M -0 3.5
+L 3.5 -3.5
+L -3.5 -3.5
+z
+" style="stroke: #172b45; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4fe96ac846)">
+     <use xlink:href="#ma5d224dc71" x="745.2" y="406.8" style="fill: #172b45; stroke: #172b45; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="fill: #172b45; font: 700 18px 'DejaVu Sans'; text-anchor: start" x="18" y="30.096563" transform="rotate(-0 18 30.096563)">Independent thread scheduling: the diverged lanes of one warp take turns</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #52657b; font: 11px 'DejaVu Sans'; text-anchor: start" x="18" y="57.035312" transform="rotate(-0 18 57.035312)">BaM's submission queue as the example: lane 0 holds the queue lock and moves the tail while lanes 1–31 wait for their entries.</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #172b45; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="18" y="96.91125" transform="rotate(-0 18 96.91125)">Post-dominator stack</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #52657b; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="216" y="96.089297" transform="rotate(-0 216 96.089297)">-gpgpu_simt_its 0: one path runs to the join, then the next; the lanes move together</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #2463a6; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="18" y="139.559375" transform="rotate(-0 18 139.559375)">lane 0</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #8b61af; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="18" y="179.159375" transform="rotate(-0 18 179.159375)">lanes 1–31</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="324" y="139.283437" transform="rotate(-0 324 139.283437)">moves the tail over all 32 entries</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #52657b; font: 9px 'DejaVu Sans'; text-anchor: middle" x="324" y="178.883437" transform="rotate(-0 324 178.883437)">wait for lane 0's path to reach the join</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="536.4" y="178.883437" transform="rotate(-0 536.4 178.883437)">leave</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: start" x="574.56" y="113.328281" transform="rotate(-0 574.56 113.328281)">join</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="779.04" y="159.083437" transform="rotate(-0 779.04 159.083437)">all 32 lanes together: doorbell, completions, dequeue</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #172b45; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="18" y="230.064375" transform="rotate(-0 18 230.064375)">Independent thread scheduling</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #52657b; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="291.6" y="229.289297" transform="rotate(-0 291.6 229.289297)">-gpgpu_simt_its 1: one group issues until it yields, waits, sleeps or exits</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #2463a6; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="18" y="272.759375" transform="rotate(-0 18 272.759375)">lane 0</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #8b61af; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="18" y="312.359375" transform="rotate(-0 18 312.359375)">lanes 1–31</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="163.8" y="312.083438" transform="rotate(-0 163.8 312.083438)">poll</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="241.2" y="272.483437" transform="rotate(-0 241.2 272.483437)">move the tail</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="318.6" y="312.083438" transform="rotate(-0 318.6 312.083438)">poll</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="412.2" y="312.083438" transform="rotate(-0 412.2 312.083438)">nanosleep</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="412.2" y="272.483437" transform="rotate(-0 412.2 272.483437)">move the tail</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="541.8" y="312.083438" transform="rotate(-0 541.8 312.083438)">entry done: go on</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: middle" x="642.6" y="272.483437" transform="rotate(-0 642.6 272.483437)">finish, unlock</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'; text-anchor: start" x="696.96" y="246.528281" transform="rotate(-0 696.96 246.528281)">convergence barrier</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'" transform="translate(775.969453 286.902492)">merged once every member</text>
+    <text style="fill: #172b45; font: 9px 'DejaVu Sans'" transform="translate(809.569687 297.664383)">arrived or left</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="144" y="353.981406" transform="rotate(-0 144 353.981406)">Lanes 1–31 leave the lock loop as their own entries are done, while lane 0 is still in it: diverged lanes can overtake each other.</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="57.6" y="409.421406" transform="rotate(-0 57.6 409.421406)">lane 0 issues</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="201.6" y="409.421406" transform="rotate(-0 201.6 409.421406)">lanes 1–31 issue</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="367.2" y="409.421406" transform="rotate(-0 367.2 409.421406)">asleep (nanosleep): only its own group</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="637.2" y="409.421406" transform="rotate(-0 637.2 409.421406)">not issuing</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #172b45; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="756" y="409.421406" transform="rotate(-0 756 409.421406)">yield: a spinning loop's back edge</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #52657b; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="18" y="450.461406" transform="rotate(-0 18 450.461406)">Schematic: real runs repeat these steps for every entry; the post-dominator stack is GPGPU-Sim's default, independent thread scheduling the A100 configs'.</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 183.6 288.72
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m60839f1c91" d="M -0 3.5
+L 3.5 -3.5
+L -3.5 -3.5
+z
+" style="stroke: #8b61af; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4fe96ac846)">
+     <use xlink:href="#m60839f1c91" x="183.6" y="288.72" style="fill: #8b61af; stroke: #8b61af; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <path d="M 298.8 249.12
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke: #2463a6; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="ma7207671f6" d="M -0 3.5
+L 3.5 -3.5
+L -3.5 -3.5
+z
+" style="stroke: #2463a6; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4fe96ac846)">
+     <use xlink:href="#ma7207671f6" x="298.8" y="249.12" style="fill: #2463a6; stroke: #2463a6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_6">
+    <path d="M 597.6 288.72
+" clip-path="url(#p4fe96ac846)" style="fill: none; stroke: #8b61af; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p4fe96ac846)">
+     <use xlink:href="#m60839f1c91" x="597.6" y="288.72" style="fill: #8b61af; stroke: #8b61af; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4fe96ac846">
+   <rect x="0" y="0" width="1008" height="475.2"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="h2e35002100" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#ffffff"/>
+   <path d="M -36 36
+L 36 -36
+M -33 39
+L 39 -33
+M -30 42
+L 42 -30
+M -27 45
+L 45 -27
+M -24 48
+L 48 -24
+M -21 51
+L 51 -21
+M -18 54
+L 54 -18
+M -15 57
+L 57 -15
+M -12 60
+L 60 -12
+M -9 63
+L 63 -9
+M -6 66
+L 66 -6
+M -3 69
+L 69 -3
+M 0 72
+L 72 0
+M 3 75
+L 75 3
+M 6 78
+L 78 6
+M 9 81
+L 81 9
+M 12 84
+L 84 12
+M 15 87
+L 87 15
+M 18 90
+L 90 18
+M 21 93
+L 93 21
+M 24 96
+L 96 24
+M 27 99
+L 99 27
+M 30 102
+L 102 30
+M 33 105
+L 105 33
+M 36 108
+L 108 36
+" style="fill: #8b61af; stroke: #8b61af; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>

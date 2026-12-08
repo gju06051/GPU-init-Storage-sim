@@ -1,0 +1,218 @@
+{
+  "case": "frameworks/cuml",
+  "stage": "native",
+  "run_id": "20261009T082934Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "cuml",
+  "seed": 20261001,
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "vectors.npy": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3"
+  },
+  "operators": {
+    "K-Means": {
+      "catalog_id": "cuml_01",
+      "api": "cuml.cluster.KMeans(init=ndarray, n_init=1)",
+      "input": "make_blobs 8192x16 float32, 8 centers, std 1.0, box +-20, seed 20261001",
+      "oracle": "float64 per-cluster means/inertia of the true partition; sklearn KMeans with the same init",
+      "tolerance": "labels exact; centers abs <= 1e-3; inertia rel <= 1e-4",
+      "checks": {
+        "truth_is_lloyd_fixpoint": true,
+        "labels_equal_truth": true,
+        "labels_equal_sklearn": true,
+        "centers_match_cluster_means": true,
+        "inertia_matches": true
+      },
+      "metrics": {
+        "center_max_abs_err": 1.8067657947540283e-05,
+        "inertia_rel_err": 7.662960845509292e-05,
+        "inertia_rel_err_vs_own_centers_fp64": 7.662957985381647e-05,
+        "center_max_abs_err_vs_sklearn": 1.8067657951092997e-05,
+        "iterations": 2
+      },
+      "timing": {
+        "warmup": 2,
+        "repeats": 10,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 0.93163,
+        "min": 0.91451,
+        "max": 0.96314,
+        "samples": [
+          0.95609,
+          0.96314,
+          0.9316,
+          0.93972,
+          0.93167,
+          0.94943,
+          0.93014,
+          0.9215,
+          0.91451,
+          0.93133
+        ]
+      },
+      "status": "PASS"
+    },
+    "DBSCAN": {
+      "catalog_id": "cuml_02",
+      "api": "cuml.cluster.DBSCAN(eps=0.5, min_samples=5)",
+      "input": "make_blobs 2048x2 (4 centers, std 0.4) + 64 uniform noise points, float64, seed 20261001",
+      "oracle": "sklearn.cluster.DBSCAN same eps/min_samples (min_samples includes the point itself)",
+      "tolerance": "exact: partition up to relabeling, noise set, core-point set",
+      "checks": {
+        "same_partition_as_sklearn": true,
+        "same_noise_points": true,
+        "same_core_points": true
+      },
+      "metrics": {
+        "clusters": 4,
+        "noise_points": 64,
+        "core_points": 2046,
+        "sklearn_clusters": 4,
+        "pairs_within_1e-9_of_eps": 0
+      },
+      "timing": {
+        "warmup": 2,
+        "repeats": 10,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 1.18766,
+        "min": 1.17281,
+        "max": 1.22551,
+        "samples": [
+          1.22551,
+          1.21058,
+          1.19612,
+          1.19167,
+          1.17643,
+          1.18683,
+          1.1817,
+          1.1885,
+          1.18134,
+          1.17281
+        ]
+      },
+      "status": "PASS"
+    },
+    "PCA": {
+      "catalog_id": "cuml_03",
+      "api": "cuml.decomposition.PCA(n_components=8, svd_solver='full')",
+      "input": "4096x64 float32 Gaussian, geometric spectrum 10..0.1, random rotation + offset, seed 20261001",
+      "oracle": "sklearn PCA(svd_solver='full') in float64",
+      "tolerance": "explained_variance rel <= 1e-4; |cos| >= 1-1e-4; mean abs <= 1e-4; transform rel <= 1e-4",
+      "checks": {
+        "explained_variance": true,
+        "components_up_to_sign": true,
+        "mean": true,
+        "transform": true
+      },
+      "metrics": {
+        "explained_variance_max_rel_err": 2.7297655513791597e-07,
+        "component_min_abs_cos": 0.9999999508765228,
+        "mean_max_abs_err": 3.540710000748959e-07,
+        "transform_max_rel_err": 1.5971808230938685e-06
+      },
+      "timing": {
+        "warmup": 2,
+        "repeats": 10,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 1.80684,
+        "min": 1.7955,
+        "max": 1.84133,
+        "samples": [
+          1.84133,
+          1.8179,
+          1.80709,
+          1.8061,
+          1.8066,
+          1.8189,
+          1.81416,
+          1.80438,
+          1.7955,
+          1.80513
+        ]
+      },
+      "status": "PASS"
+    },
+    "StandardScaler": {
+      "catalog_id": "cuml_05",
+      "api": "cuml.preprocessing.StandardScaler",
+      "input": "vectors.npy (4096x64) with seeded per-column scale 0.5..20 and shift -5..5, float32",
+      "oracle": "NumPy float64 column mean / population std (sklearn convention)",
+      "tolerance": "mean <= 2e-5 std units; scale rel <= 2e-5 (ddof=1 would differ by 1.2e-4); output abs <= 2e-4",
+      "checks": {
+        "mean": true,
+        "scale_ddof0": true,
+        "transform": true
+      },
+      "metrics": {
+        "mean_max_err_in_std_units": 0.0,
+        "scale_max_rel_err": 8.000167728283714e-08,
+        "transform_max_abs_err": 5.310757016374623e-07,
+        "ddof1_scale_rel_gap": 0.00012209266879015246
+      },
+      "timing": {
+        "warmup": 2,
+        "repeats": 10,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 2.20391,
+        "min": 2.18123,
+        "max": 3.1864,
+        "samples": [
+          3.1864,
+          2.23516,
+          2.1986,
+          2.20022,
+          2.20995,
+          2.20739,
+          2.19449,
+          2.18123,
+          2.20131,
+          2.20652
+        ]
+      },
+      "status": "PASS"
+    }
+  },
+  "timing_note": "host wall per call between device-wide syncs; inputs already device-resident (CuPy)"
+}

@@ -1,0 +1,1618 @@
+{
+ "env": {
+  "nvidia_smi": "NVIDIA A100 80GB PCIe, 550.54.14, 1410 MHz, 1512 MHz, 00000000:05:00.0",
+  "nvcc": "Build cuda_12.3.r12.3/compiler.33567101_0",
+  "binary_sha256": "a4ca5f5696b27d504c2ee79bedc61243d94a3bf22f0643119976f1ef4abeb808",
+  "date": "2026-10-09 22:26:54 +0900"
+ },
+ "device": {
+  "device": "NVIDIA A100 80GB PCIe",
+  "sms": 108,
+  "cc": 8.0,
+  "l2_bytes": 41943040
+ },
+ "sm_ghz": 1.409,
+ "l1_reach": {
+  "rows": [
+   {
+    "pages": 4,
+    "one_page": 306.9,
+    "n_pages": 306.8,
+    "extra": -0.1
+   },
+   {
+    "pages": 5,
+    "one_page": 304.7,
+    "n_pages": 304.8,
+    "extra": 0.1
+   },
+   {
+    "pages": 6,
+    "one_page": 309.8,
+    "n_pages": 309.7,
+    "extra": -0.1
+   },
+   {
+    "pages": 7,
+    "one_page": 294.4,
+    "n_pages": 294.4,
+    "extra": 0.0
+   },
+   {
+    "pages": 8,
+    "one_page": 276.0,
+    "n_pages": 276.1,
+    "extra": 0.1
+   },
+   {
+    "pages": 9,
+    "one_page": 282.2,
+    "n_pages": 282.2,
+    "extra": 0.0
+   },
+   {
+    "pages": 10,
+    "one_page": 287.8,
+    "n_pages": 287.8,
+    "extra": 0.0
+   },
+   {
+    "pages": 11,
+    "one_page": 281.2,
+    "n_pages": 281.2,
+    "extra": 0.0
+   },
+   {
+    "pages": 12,
+    "one_page": 279.9,
+    "n_pages": 279.9,
+    "extra": 0.0
+   },
+   {
+    "pages": 13,
+    "one_page": 281.6,
+    "n_pages": 281.6,
+    "extra": 0.0
+   },
+   {
+    "pages": 14,
+    "one_page": 285.8,
+    "n_pages": 285.6,
+    "extra": -0.2
+   },
+   {
+    "pages": 15,
+    "one_page": 281.4,
+    "n_pages": 281.5,
+    "extra": 0.1
+   },
+   {
+    "pages": 16,
+    "one_page": 274.5,
+    "n_pages": 274.6,
+    "extra": 0.1
+   },
+   {
+    "pages": 17,
+    "one_page": 271.1,
+    "n_pages": 281.3,
+    "extra": 10.2
+   },
+   {
+    "pages": 18,
+    "one_page": 268.2,
+    "n_pages": 278.3,
+    "extra": 10.1
+   },
+   {
+    "pages": 19,
+    "one_page": 272.2,
+    "n_pages": 282.4,
+    "extra": 10.2
+   },
+   {
+    "pages": 20,
+    "one_page": 278.5,
+    "n_pages": 288.7,
+    "extra": 10.2
+   },
+   {
+    "pages": 21,
+    "one_page": 274.2,
+    "n_pages": 284.5,
+    "extra": 10.3
+   },
+   {
+    "pages": 22,
+    "one_page": 271.6,
+    "n_pages": 281.9,
+    "extra": 10.3
+   },
+   {
+    "pages": 23,
+    "one_page": 274.3,
+    "n_pages": 284.6,
+    "extra": 10.3
+   },
+   {
+    "pages": 24,
+    "one_page": 275.4,
+    "n_pages": 285.6,
+    "extra": 10.2
+   },
+   {
+    "pages": 25,
+    "one_page": 273.5,
+    "n_pages": 283.6,
+    "extra": 10.1
+   },
+   {
+    "pages": 26,
+    "one_page": 271.5,
+    "n_pages": 281.8,
+    "extra": 10.3
+   },
+   {
+    "pages": 27,
+    "one_page": 274.0,
+    "n_pages": 284.2,
+    "extra": 10.2
+   },
+   {
+    "pages": 28,
+    "one_page": 278.2,
+    "n_pages": 288.4,
+    "extra": 10.2
+   },
+   {
+    "pages": 29,
+    "one_page": 274.9,
+    "n_pages": 285.1,
+    "extra": 10.2
+   },
+   {
+    "pages": 30,
+    "one_page": 273.0,
+    "n_pages": 283.2,
+    "extra": 10.2
+   },
+   {
+    "pages": 31,
+    "one_page": 275.0,
+    "n_pages": 285.0,
+    "extra": 10.0
+   },
+   {
+    "pages": 32,
+    "one_page": 275.9,
+    "n_pages": 286.2,
+    "extra": 10.3
+   }
+  ],
+  "entries": 16,
+  "miss_penalty": 10.2,
+  "two_mib_pages": true
+ },
+ "l1_share": [
+  {
+   "sm_a": 0,
+   "alone": 281.3,
+   "partners": [],
+   "others_extra_max": 0.0,
+   "all_placed": true
+  },
+  {
+   "sm_a": 1,
+   "alone": 282.3,
+   "partners": [],
+   "others_extra_max": 0.1,
+   "all_placed": true
+  },
+  {
+   "sm_a": 10,
+   "alone": 277.0,
+   "partners": [],
+   "others_extra_max": 0.4,
+   "all_placed": true
+  },
+  {
+   "sm_a": 41,
+   "alone": 306.0,
+   "partners": [],
+   "others_extra_max": 2.1,
+   "all_placed": true
+  },
+  {
+   "sm_a": 81,
+   "alone": 291.8,
+   "partners": [],
+   "others_extra_max": 0.0,
+   "all_placed": true
+  }
+ ],
+ "subfill": {
+  "fwd": {
+   "walked_first": "0",
+   "walk_ref": 665,
+   "first_walk": 801,
+   "pages": [
+    {
+     "page": "0",
+     "first": 801,
+     "second": 370,
+     "extra": 431
+    },
+    {
+     "page": "1",
+     "first": 377,
+     "second": 368,
+     "extra": 9
+    },
+    {
+     "page": "2",
+     "first": 234,
+     "second": 222,
+     "extra": 12
+    },
+    {
+     "page": "3",
+     "first": 225,
+     "second": 219,
+     "extra": 6
+    },
+    {
+     "page": "4",
+     "first": 369,
+     "second": 358,
+     "extra": 11
+    },
+    {
+     "page": "5",
+     "first": 356,
+     "second": 346,
+     "extra": 10
+    },
+    {
+     "page": "6",
+     "first": 218,
+     "second": 205,
+     "extra": 13
+    },
+    {
+     "page": "7",
+     "first": 226,
+     "second": 211,
+     "extra": 15
+    },
+    {
+     "page": "8",
+     "first": 227,
+     "second": 212,
+     "extra": 15
+    },
+    {
+     "page": "9",
+     "first": 221,
+     "second": 208,
+     "extra": 13
+    },
+    {
+     "page": "10",
+     "first": 388,
+     "second": 378,
+     "extra": 10
+    },
+    {
+     "page": "11",
+     "first": 386,
+     "second": 376,
+     "extra": 10
+    },
+    {
+     "page": "12",
+     "first": 230,
+     "second": 224,
+     "extra": 6
+    },
+    {
+     "page": "13",
+     "first": 212,
+     "second": 201,
+     "extra": 11
+    },
+    {
+     "page": "14",
+     "first": 383,
+     "second": 371,
+     "extra": 12
+    },
+    {
+     "page": "15",
+     "first": 356,
+     "second": 345,
+     "extra": 11
+    }
+   ],
+   "others_level": [
+    "GPC"
+   ]
+  },
+  "mid": {
+   "walked_first": "5",
+   "walk_ref": 669,
+   "first_walk": 787,
+   "pages": [
+    {
+     "page": "5",
+     "first": 787,
+     "second": 360,
+     "extra": 427
+    },
+    {
+     "page": "0",
+     "first": 366,
+     "second": 357,
+     "extra": 9
+    },
+    {
+     "page": "1",
+     "first": 376,
+     "second": 366,
+     "extra": 10
+    },
+    {
+     "page": "2",
+     "first": 234,
+     "second": 222,
+     "extra": 12
+    },
+    {
+     "page": "3",
+     "first": 229,
+     "second": 214,
+     "extra": 15
+    },
+    {
+     "page": "4",
+     "first": 368,
+     "second": 358,
+     "extra": 10
+    },
+    {
+     "page": "6",
+     "first": 218,
+     "second": 205,
+     "extra": 13
+    },
+    {
+     "page": "7",
+     "first": 225,
+     "second": 211,
+     "extra": 14
+    },
+    {
+     "page": "8",
+     "first": 226,
+     "second": 213,
+     "extra": 13
+    },
+    {
+     "page": "9",
+     "first": 221,
+     "second": 208,
+     "extra": 13
+    },
+    {
+     "page": "10",
+     "first": 388,
+     "second": 377,
+     "extra": 11
+    },
+    {
+     "page": "11",
+     "first": 387,
+     "second": 376,
+     "extra": 11
+    },
+    {
+     "page": "12",
+     "first": 230,
+     "second": 224,
+     "extra": 6
+    },
+    {
+     "page": "13",
+     "first": 212,
+     "second": 200,
+     "extra": 12
+    },
+    {
+     "page": "14",
+     "first": 384,
+     "second": 373,
+     "extra": 11
+    },
+    {
+     "page": "15",
+     "first": 356,
+     "second": 346,
+     "extra": 10
+    }
+   ],
+   "others_level": [
+    "GPC"
+   ]
+  }
+ },
+ "l3fill": [
+  {
+   "sm_1": 0,
+   "sm_2": 0,
+   "extra": 12,
+   "level": "GPC",
+   "walk_extra": 318
+  },
+  {
+   "sm_1": 0,
+   "sm_2": 1,
+   "extra": 10,
+   "level": "GPC",
+   "walk_extra": 319
+  },
+  {
+   "sm_1": 0,
+   "sm_2": 14,
+   "extra": 123,
+   "level": "L3",
+   "walk_extra": 338
+  },
+  {
+   "sm_1": 0,
+   "sm_2": 2,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 629
+  },
+  {
+   "sm_1": 0,
+   "sm_2": 8,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 299
+  },
+  {
+   "sm_1": 0,
+   "sm_2": 12,
+   "extra": 159,
+   "level": "L3",
+   "walk_extra": 626
+  }
+ ],
+ "flush": [
+  {
+   "gap": "inkernel",
+   "reps": 25,
+   "again_extra": -5,
+   "walk_extra": 340,
+   "walked": 0
+  },
+  {
+   "gap": "none",
+   "reps": 25,
+   "again_extra": 1,
+   "walk_extra": 342,
+   "walked": 0
+  },
+  {
+   "gap": "sync",
+   "reps": 25,
+   "again_extra": 0,
+   "walk_extra": 343,
+   "walked": 0
+  },
+  {
+   "gap": "sleep10",
+   "reps": 25,
+   "again_extra": 0,
+   "walk_extra": 342,
+   "walked": 0
+  },
+  {
+   "gap": "sleep100",
+   "reps": 25,
+   "again_extra": 0,
+   "walk_extra": 342,
+   "walked": 0
+  },
+  {
+   "gap": "sleep1000",
+   "reps": 10,
+   "again_extra": -1,
+   "walk_extra": 308,
+   "walked": 0
+  },
+  {
+   "gap": "malloc",
+   "reps": 25,
+   "again_extra": 0,
+   "walk_extra": 337,
+   "walked": 0
+  },
+  {
+   "gap": "vmmmap",
+   "reps": 25,
+   "again_extra": 1,
+   "walk_extra": 342,
+   "walked": 3
+  },
+  {
+   "gap": "vmmunmap",
+   "reps": 25,
+   "again_extra": 0,
+   "walk_extra": 309,
+   "walked": 0
+  }
+ ],
+ "sweep": [
+  {
+   "sm_2": 0,
+   "placed": 0,
+   "extra": -1,
+   "level": "L1",
+   "walk_extra": 304
+  },
+  {
+   "sm_2": 1,
+   "placed": 1,
+   "extra": 10,
+   "level": "GPC",
+   "walk_extra": 302
+  },
+  {
+   "sm_2": 2,
+   "placed": 2,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 647
+  },
+  {
+   "sm_2": 3,
+   "placed": 3,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 643
+  },
+  {
+   "sm_2": 4,
+   "placed": 4,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 623
+  },
+  {
+   "sm_2": 5,
+   "placed": 5,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 615
+  },
+  {
+   "sm_2": 6,
+   "placed": 6,
+   "extra": 105,
+   "level": "L3",
+   "walk_extra": 292
+  },
+  {
+   "sm_2": 7,
+   "placed": 7,
+   "extra": 105,
+   "level": "L3",
+   "walk_extra": 335
+  },
+  {
+   "sm_2": 8,
+   "placed": 8,
+   "extra": 101,
+   "level": "L3",
+   "walk_extra": 282
+  },
+  {
+   "sm_2": 9,
+   "placed": 9,
+   "extra": 101,
+   "level": "L3",
+   "walk_extra": 283
+  },
+  {
+   "sm_2": 10,
+   "placed": 10,
+   "extra": 103,
+   "level": "L3",
+   "walk_extra": 313
+  },
+  {
+   "sm_2": 11,
+   "placed": 11,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 310
+  },
+  {
+   "sm_2": 12,
+   "placed": 12,
+   "extra": 158,
+   "level": "L3",
+   "walk_extra": 624
+  },
+  {
+   "sm_2": 13,
+   "placed": 13,
+   "extra": 158,
+   "level": "L3",
+   "walk_extra": 621
+  },
+  {
+   "sm_2": 14,
+   "placed": 14,
+   "extra": 121,
+   "level": "L3",
+   "walk_extra": 325
+  },
+  {
+   "sm_2": 15,
+   "placed": 15,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 323
+  },
+  {
+   "sm_2": 16,
+   "placed": 16,
+   "extra": 176,
+   "level": "L3",
+   "walk_extra": 665
+  },
+  {
+   "sm_2": 17,
+   "placed": 17,
+   "extra": 174,
+   "level": "L3",
+   "walk_extra": 656
+  },
+  {
+   "sm_2": 18,
+   "placed": 18,
+   "extra": 173,
+   "level": "L3",
+   "walk_extra": 631
+  },
+  {
+   "sm_2": 19,
+   "placed": 19,
+   "extra": 175,
+   "level": "L3",
+   "walk_extra": 638
+  },
+  {
+   "sm_2": 20,
+   "placed": 20,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 307
+  },
+  {
+   "sm_2": 21,
+   "placed": 21,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 312
+  },
+  {
+   "sm_2": 22,
+   "placed": 22,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 302
+  },
+  {
+   "sm_2": 23,
+   "placed": 23,
+   "extra": 120,
+   "level": "L3",
+   "walk_extra": 306
+  },
+  {
+   "sm_2": 24,
+   "placed": 24,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 332
+  },
+  {
+   "sm_2": 25,
+   "placed": 25,
+   "extra": 125,
+   "level": "L3",
+   "walk_extra": 332
+  },
+  {
+   "sm_2": 26,
+   "placed": 26,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 652
+  },
+  {
+   "sm_2": 27,
+   "placed": 27,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 643
+  },
+  {
+   "sm_2": 28,
+   "placed": 28,
+   "extra": 127,
+   "level": "L3",
+   "walk_extra": 326
+  },
+  {
+   "sm_2": 29,
+   "placed": 29,
+   "extra": 123,
+   "level": "L3",
+   "walk_extra": 325
+  },
+  {
+   "sm_2": 30,
+   "placed": 30,
+   "extra": 176,
+   "level": "L3",
+   "walk_extra": 660
+  },
+  {
+   "sm_2": 31,
+   "placed": 31,
+   "extra": 177,
+   "level": "L3",
+   "walk_extra": 667
+  },
+  {
+   "sm_2": 32,
+   "placed": 32,
+   "extra": 173,
+   "level": "L3",
+   "walk_extra": 637
+  },
+  {
+   "sm_2": 33,
+   "placed": 33,
+   "extra": 174,
+   "level": "L3",
+   "walk_extra": 634
+  },
+  {
+   "sm_2": 34,
+   "placed": 34,
+   "extra": 123,
+   "level": "L3",
+   "walk_extra": 312
+  },
+  {
+   "sm_2": 35,
+   "placed": 35,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 313
+  },
+  {
+   "sm_2": 36,
+   "placed": 36,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 308
+  },
+  {
+   "sm_2": 37,
+   "placed": 37,
+   "extra": 121,
+   "level": "L3",
+   "walk_extra": 309
+  },
+  {
+   "sm_2": 38,
+   "placed": 38,
+   "extra": 123,
+   "level": "L3",
+   "walk_extra": 332
+  },
+  {
+   "sm_2": 39,
+   "placed": 39,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 335
+  },
+  {
+   "sm_2": 40,
+   "placed": 40,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 651
+  },
+  {
+   "sm_2": 41,
+   "placed": 41,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 644
+  },
+  {
+   "sm_2": 42,
+   "placed": 42,
+   "extra": 11,
+   "level": "GPC",
+   "walk_extra": 305
+  },
+  {
+   "sm_2": 43,
+   "placed": 43,
+   "extra": 10,
+   "level": "GPC",
+   "walk_extra": 307
+  },
+  {
+   "sm_2": 44,
+   "placed": 44,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 635
+  },
+  {
+   "sm_2": 45,
+   "placed": 45,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 644
+  },
+  {
+   "sm_2": 46,
+   "placed": 46,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 616
+  },
+  {
+   "sm_2": 47,
+   "placed": 47,
+   "extra": 152,
+   "level": "L3",
+   "walk_extra": 616
+  },
+  {
+   "sm_2": 48,
+   "placed": 48,
+   "extra": 104,
+   "level": "L3",
+   "walk_extra": 336
+  },
+  {
+   "sm_2": 49,
+   "placed": 49,
+   "extra": 105,
+   "level": "L3",
+   "walk_extra": 292
+  },
+  {
+   "sm_2": 50,
+   "placed": 50,
+   "extra": 101,
+   "level": "L3",
+   "walk_extra": 283
+  },
+  {
+   "sm_2": 51,
+   "placed": 51,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 284
+  },
+  {
+   "sm_2": 52,
+   "placed": 52,
+   "extra": 125,
+   "level": "L3",
+   "walk_extra": 332
+  },
+  {
+   "sm_2": 53,
+   "placed": 53,
+   "extra": 125,
+   "level": "L3",
+   "walk_extra": 330
+  },
+  {
+   "sm_2": 54,
+   "placed": 54,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 641
+  },
+  {
+   "sm_2": 55,
+   "placed": 55,
+   "extra": 181,
+   "level": "L3",
+   "walk_extra": 651
+  },
+  {
+   "sm_2": 56,
+   "placed": 56,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 327
+  },
+  {
+   "sm_2": 57,
+   "placed": 57,
+   "extra": 123,
+   "level": "L3",
+   "walk_extra": 325
+  },
+  {
+   "sm_2": 58,
+   "placed": 58,
+   "extra": 174,
+   "level": "L3",
+   "walk_extra": 661
+  },
+  {
+   "sm_2": 59,
+   "placed": 59,
+   "extra": 176,
+   "level": "L3",
+   "walk_extra": 666
+  },
+  {
+   "sm_2": 60,
+   "placed": 60,
+   "extra": 176,
+   "level": "L3",
+   "walk_extra": 637
+  },
+  {
+   "sm_2": 61,
+   "placed": 61,
+   "extra": 175,
+   "level": "L3",
+   "walk_extra": 637
+  },
+  {
+   "sm_2": 62,
+   "placed": 62,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 312
+  },
+  {
+   "sm_2": 63,
+   "placed": 63,
+   "extra": 126,
+   "level": "L3",
+   "walk_extra": 313
+  },
+  {
+   "sm_2": 64,
+   "placed": 64,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 304
+  },
+  {
+   "sm_2": 65,
+   "placed": 65,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 310
+  },
+  {
+   "sm_2": 66,
+   "placed": 66,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 311
+  },
+  {
+   "sm_2": 67,
+   "placed": 67,
+   "extra": 103,
+   "level": "L3",
+   "walk_extra": 311
+  },
+  {
+   "sm_2": 68,
+   "placed": 68,
+   "extra": 160,
+   "level": "L3",
+   "walk_extra": 633
+  },
+  {
+   "sm_2": 69,
+   "placed": 69,
+   "extra": 160,
+   "level": "L3",
+   "walk_extra": 674
+  },
+  {
+   "sm_2": 70,
+   "placed": 70,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 327
+  },
+  {
+   "sm_2": 71,
+   "placed": 71,
+   "extra": 125,
+   "level": "L3",
+   "walk_extra": 329
+  },
+  {
+   "sm_2": 72,
+   "placed": 72,
+   "extra": 175,
+   "level": "L3",
+   "walk_extra": 666
+  },
+  {
+   "sm_2": 73,
+   "placed": 73,
+   "extra": 176,
+   "level": "L3",
+   "walk_extra": 658
+  },
+  {
+   "sm_2": 74,
+   "placed": 74,
+   "extra": 174,
+   "level": "L3",
+   "walk_extra": 633
+  },
+  {
+   "sm_2": 75,
+   "placed": 75,
+   "extra": 175,
+   "level": "L3",
+   "walk_extra": 641
+  },
+  {
+   "sm_2": 76,
+   "placed": 76,
+   "extra": 126,
+   "level": "L3",
+   "walk_extra": 313
+  },
+  {
+   "sm_2": 77,
+   "placed": 77,
+   "extra": 124,
+   "level": "L3",
+   "walk_extra": 314
+  },
+  {
+   "sm_2": 78,
+   "placed": 78,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 307
+  },
+  {
+   "sm_2": 79,
+   "placed": 79,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 307
+  },
+  {
+   "sm_2": 80,
+   "placed": 80,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 329
+  },
+  {
+   "sm_2": 81,
+   "placed": 81,
+   "extra": 122,
+   "level": "L3",
+   "walk_extra": 337
+  },
+  {
+   "sm_2": 82,
+   "placed": 82,
+   "extra": 181,
+   "level": "L3",
+   "walk_extra": 645
+  },
+  {
+   "sm_2": 83,
+   "placed": 83,
+   "extra": 182,
+   "level": "L3",
+   "walk_extra": 643
+  },
+  {
+   "sm_2": 84,
+   "placed": 84,
+   "extra": 11,
+   "level": "GPC",
+   "walk_extra": 305
+  },
+  {
+   "sm_2": 85,
+   "placed": 85,
+   "extra": 10,
+   "level": "GPC",
+   "walk_extra": 300
+  },
+  {
+   "sm_2": 86,
+   "placed": 86,
+   "extra": 156,
+   "level": "L3",
+   "walk_extra": 634
+  },
+  {
+   "sm_2": 87,
+   "placed": 87,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 641
+  },
+  {
+   "sm_2": 88,
+   "placed": 88,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 624
+  },
+  {
+   "sm_2": 89,
+   "placed": 89,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 623
+  },
+  {
+   "sm_2": 90,
+   "placed": 90,
+   "extra": 105,
+   "level": "L3",
+   "walk_extra": 292
+  },
+  {
+   "sm_2": 91,
+   "placed": 91,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 290
+  },
+  {
+   "sm_2": 92,
+   "placed": 92,
+   "extra": 100,
+   "level": "L3",
+   "walk_extra": 283
+  },
+  {
+   "sm_2": 93,
+   "placed": 93,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 287
+  },
+  {
+   "sm_2": 94,
+   "placed": 94,
+   "extra": 103,
+   "level": "L3",
+   "walk_extra": 316
+  },
+  {
+   "sm_2": 95,
+   "placed": 95,
+   "extra": 104,
+   "level": "L3",
+   "walk_extra": 311
+  },
+  {
+   "sm_2": 96,
+   "placed": 96,
+   "extra": 160,
+   "level": "L3",
+   "walk_extra": 633
+  },
+  {
+   "sm_2": 97,
+   "placed": 97,
+   "extra": 160,
+   "level": "L3",
+   "walk_extra": 638
+  },
+  {
+   "sm_2": 98,
+   "placed": 98,
+   "extra": 11,
+   "level": "GPC",
+   "walk_extra": 300
+  },
+  {
+   "sm_2": 99,
+   "placed": 99,
+   "extra": 12,
+   "level": "GPC",
+   "walk_extra": 304
+  },
+  {
+   "sm_2": 100,
+   "placed": 100,
+   "extra": 154,
+   "level": "L3",
+   "walk_extra": 643
+  },
+  {
+   "sm_2": 101,
+   "placed": 101,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 640
+  },
+  {
+   "sm_2": 102,
+   "placed": 102,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 616
+  },
+  {
+   "sm_2": 103,
+   "placed": 103,
+   "extra": 153,
+   "level": "L3",
+   "walk_extra": 617
+  },
+  {
+   "sm_2": 104,
+   "placed": 104,
+   "extra": 102,
+   "level": "L3",
+   "walk_extra": 288
+  },
+  {
+   "sm_2": 105,
+   "placed": 105,
+   "extra": 104,
+   "level": "L3",
+   "walk_extra": 289
+  },
+  {
+   "sm_2": 106,
+   "placed": 106,
+   "extra": 99,
+   "level": "L3",
+   "walk_extra": 283
+  },
+  {
+   "sm_2": 107,
+   "placed": 107,
+   "extra": 100,
+   "level": "L3",
+   "walk_extra": 279
+  }
+ ],
+ "sharing_of_sm0": {
+  "L1": [
+   0
+  ],
+  "GPC": [
+   1,
+   42,
+   43,
+   84,
+   85,
+   98,
+   99
+  ],
+  "L3": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "walk": []
+ },
+ "levels": [
+  5.0,
+  40.0,
+  250.0
+ ],
+ "reach2m": [
+  {
+   "ranges": 1,
+   "one_page": 355.0,
+   "n_ranges": 355.0,
+   "extra": 0.0
+  },
+  {
+   "ranges": 4,
+   "one_page": 361.2,
+   "n_ranges": 361.2,
+   "extra": 0.0
+  },
+  {
+   "ranges": 8,
+   "one_page": 333.1,
+   "n_ranges": 333.1,
+   "extra": 0.0
+  },
+  {
+   "ranges": 12,
+   "one_page": 340.6,
+   "n_ranges": 340.6,
+   "extra": 0.0
+  },
+  {
+   "ranges": 16,
+   "one_page": 336.3,
+   "n_ranges": 336.3,
+   "extra": 0.0
+  },
+  {
+   "ranges": 17,
+   "one_page": 335.8,
+   "n_ranges": 346.3,
+   "extra": 10.5
+  },
+  {
+   "ranges": 20,
+   "one_page": 337.6,
+   "n_ranges": 348.1,
+   "extra": 10.5
+  },
+  {
+   "ranges": 24,
+   "one_page": 333.9,
+   "n_ranges": 344.6,
+   "extra": 10.7
+  },
+  {
+   "ranges": 32,
+   "one_page": 337.2,
+   "n_ranges": 347.9,
+   "extra": 10.7
+  },
+  {
+   "ranges": 48,
+   "one_page": 345.7,
+   "n_ranges": 356.5,
+   "extra": 10.8
+  },
+  {
+   "ranges": 64,
+   "one_page": 351.5,
+   "n_ranges": 362.4,
+   "extra": 10.9
+  },
+  {
+   "ranges": 128,
+   "one_page": 288.8,
+   "n_ranges": 298.8,
+   "extra": 10.0
+  },
+  {
+   "ranges": 256,
+   "one_page": 288.7,
+   "n_ranges": 298.7,
+   "extra": 10.0
+  },
+  {
+   "ranges": 512,
+   "one_page": 288.2,
+   "n_ranges": 298.2,
+   "extra": 10.0
+  },
+  {
+   "ranges": 768,
+   "one_page": 275.1,
+   "n_ranges": 290.8,
+   "extra": 15.7
+  },
+  {
+   "ranges": 1024,
+   "one_page": 287.6,
+   "n_ranges": 297.5,
+   "extra": 9.9
+  },
+  {
+   "ranges": 1280,
+   "one_page": 287.3,
+   "n_ranges": 294.5,
+   "extra": 7.2
+  },
+  {
+   "ranges": 1536,
+   "one_page": 286.4,
+   "n_ranges": 297.0,
+   "extra": 10.6
+  },
+  {
+   "ranges": 1792,
+   "one_page": 286.9,
+   "n_ranges": 296.9,
+   "extra": 10.0
+  },
+  {
+   "ranges": 2048,
+   "one_page": 283.5,
+   "n_ranges": 288.6,
+   "extra": 5.1
+  },
+  {
+   "ranges": 2304,
+   "one_page": 286.9,
+   "n_ranges": 748.6,
+   "extra": 461.7
+  },
+  {
+   "ranges": 2560,
+   "one_page": 287.0,
+   "n_ranges": 747.8,
+   "extra": 460.8
+  },
+  {
+   "ranges": 3072,
+   "one_page": 287.1,
+   "n_ranges": 748.1,
+   "extra": 461.0
+  },
+  {
+   "ranges": 3584,
+   "one_page": 278.5,
+   "n_ranges": 748.3,
+   "extra": 469.8
+  },
+  {
+   "ranges": 4096,
+   "one_page": 286.7,
+   "n_ranges": 741.9,
+   "extra": 455.2
+  },
+  {
+   "ranges": 4608,
+   "one_page": 286.7,
+   "n_ranges": 744.8,
+   "extra": 458.1
+  },
+  {
+   "ranges": 5120,
+   "one_page": 286.7,
+   "n_ranges": 747.7,
+   "extra": 461.0
+  },
+  {
+   "ranges": 6144,
+   "one_page": 286.8,
+   "n_ranges": 749.1,
+   "extra": 462.3
+  },
+  {
+   "ranges": 7168,
+   "one_page": 280.4,
+   "n_ranges": 749.1,
+   "extra": 468.7
+  },
+  {
+   "ranges": 8192,
+   "one_page": 286.9,
+   "n_ranges": 749.2,
+   "extra": 462.3
+  }
+ ]
+}

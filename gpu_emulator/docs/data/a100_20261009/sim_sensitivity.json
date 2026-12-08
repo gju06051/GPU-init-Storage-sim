@@ -1,0 +1,400 @@
+{
+ "lowload": {
+  "baseline": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 511749.0,
+    "us_per_read": 22.683909574468085,
+    "queues_used": 128,
+    "lock_retries": 35191
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108129.0,
+    "us_per_read": 4.792952127659574,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t1024_r16_n1_pcie18": {
+    "cycles": 4562131.0,
+    "us_per_read": 202.22211879432624,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476208.0,
+    "us_per_read": 21.108510638297872,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "calibrated": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 504098.0,
+    "us_per_read": 22.3447695035461,
+    "queues_used": 128,
+    "lock_retries": 25310
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 76079.0,
+    "us_per_read": 3.37229609929078,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 444785.0,
+    "us_per_read": 19.71564716312057,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "cqpoll300": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 599215.0,
+    "us_per_read": 26.560948581560282,
+    "queues_used": 128,
+    "lock_retries": 125933
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108978.0,
+    "us_per_read": 4.830585106382979,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476208.0,
+    "us_per_read": 21.108510638297872,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "cqpoll30": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 508101.0,
+    "us_per_read": 22.522207446808512,
+    "queues_used": 128,
+    "lock_retries": 37871
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 107946.0,
+    "us_per_read": 4.784840425531915,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476284.0,
+    "us_per_read": 21.111879432624114,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "fence4": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 511749.0,
+    "us_per_read": 22.683909574468085,
+    "queues_used": 128,
+    "lock_retries": 35191
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108129.0,
+    "us_per_read": 4.792952127659574,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476208.0,
+    "us_per_read": 21.108510638297872,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "gpuside": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 505062.0,
+    "us_per_read": 22.3875,
+    "queues_used": 128,
+    "lock_retries": 27502
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108211.0,
+    "us_per_read": 4.796586879432624,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476277.0,
+    "us_per_read": 21.11156914893617,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "lockretry": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 504979.0,
+    "us_per_read": 22.383820921985816,
+    "queues_used": 128,
+    "lock_retries": 34559
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108129.0,
+    "us_per_read": 4.792952127659574,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476208.0,
+    "us_per_read": 21.108510638297872,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "q1": {
+   "blk_ideal512_t1024_r16_n1_pcie18_q1": {
+    "cycles": 6755145.0,
+    "us_per_read": 299.4301861702128,
+    "queues_used": 1,
+    "lock_retries": 0
+   },
+   "blk_ideal512_t32_r16_n1_pcie18_q1": {
+    "cycles": 293540.0,
+    "us_per_read": 13.011524822695035,
+    "queues_used": 1,
+    "lock_retries": 0
+   }
+  },
+  "sleepns": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 507442.0,
+    "us_per_read": 22.49299645390071,
+    "queues_used": 128,
+    "lock_retries": 27847
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108211.0,
+    "us_per_read": 4.796586879432624,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476277.0,
+    "us_per_read": 21.11156914893617,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "smmod": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 510888.0,
+    "us_per_read": 22.645744680851063,
+    "queues_used": 108,
+    "lock_retries": 75
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108732.0,
+    "us_per_read": 4.81968085106383,
+    "queues_used": 30,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 472474.0,
+    "us_per_read": 20.942996453900708,
+    "queues_used": 30,
+    "lock_retries": 0
+   }
+  },
+  "smmod_gpuside": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 512121.0,
+    "us_per_read": 22.700398936170213,
+    "queues_used": 108,
+    "lock_retries": 116
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108773.0,
+    "us_per_read": 4.821498226950355,
+    "queues_used": 30,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 472474.0,
+    "us_per_read": 20.942996453900708,
+    "queues_used": 30,
+    "lock_retries": 0
+   }
+  },
+  "sqdb200": {
+   "blk_ideal512_t1024_r16_n1_pcie18": {
+    "cycles": 507939.0,
+    "us_per_read": 22.51502659574468,
+    "queues_used": 128,
+    "lock_retries": 39199
+   },
+   "blk_ideal512_t32_r16_n1_pcie18": {
+    "cycles": 108129.0,
+    "us_per_read": 4.792952127659574,
+    "queues_used": 128,
+    "lock_retries": 0
+   },
+   "blk_optane512_t32_r16_n1_pcie18": {
+    "cycles": 476214.0,
+    "us_per_read": 21.10877659574468,
+    "queues_used": 128,
+    "lock_retries": 0
+   }
+  },
+  "t1": {
+   "blk_ideal512_t1_r16_n1_pcie18": {
+    "cycles": 87679.0,
+    "us_per_read": 3.886480496453901,
+    "queues_used": 16,
+    "lock_retries": 0
+   },
+   "blk_optane512_t1_r16_n1_pcie18": {
+    "cycles": 335762.0,
+    "us_per_read": 14.883067375886524,
+    "queues_used": 16,
+    "lock_retries": 0
+   }
+  },
+  "t1_gpuside": {
+   "blk_ideal512_t1_r16_n1_pcie18": {
+    "cycles": 87679.0,
+    "us_per_read": 3.886480496453901,
+    "queues_used": 16,
+    "lock_retries": 0
+   },
+   "blk_optane512_t1_r16_n1_pcie18": {
+    "cycles": 335761.0,
+    "us_per_read": 14.88302304964539,
+    "queues_used": 16,
+    "lock_retries": 0
+   }
+  }
+ },
+ "suite": {
+  "count_accesses": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 984.6652482269503,
+    "warm_us": 533.2553191489362
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 979.8914893617022,
+    "warm_us": 525.3510638297872
+   },
+   "cache_wave1_sm108_calibrated": {
+    "first_us": 4779.5404255319145,
+    "warm_us": 2528.714893617021
+   },
+   "pattern_wave1_sm108_calibrated": {
+    "first_us": 4756.976595744681,
+    "warm_us": 2519.118439716312,
+    "stopped": "stopped after 3 of 11 launches (2026-10-10, on request): P1 is launch 2 (3,551,957 cycles); the other passes repeat it at ~120 simulated cycles/s (~2.7 more days)",
+    "launches_done": 3
+   }
+  },
+  "count_unit4": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 984.9567375886525,
+    "warm_us": 532.7028368794327
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 979.9127659574468,
+    "warm_us": 526.0687943262411
+   }
+  },
+  "fence4": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 968.4609929078014,
+    "warm_us": 51.46595744680851
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 964.2432624113475,
+    "warm_us": 21.634751773049647
+   }
+  },
+  "nostat": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 968.7078014184398,
+    "warm_us": 26.470212765957445
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 964.0106382978723,
+    "warm_us": 19.48368794326241
+   }
+  },
+  "unit2": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 969.0524822695036,
+    "warm_us": 65.99219858156029
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 964.6368794326241,
+    "warm_us": 19.942553191489363
+   }
+  },
+  "unit4": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 968.9042553191489,
+    "warm_us": 132.78014184397162
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 963.9241134751773,
+    "warm_us": 20.990070921985815
+   }
+  },
+  "baseline": {
+   "cache_wave1_sm22_calibrated": {
+    "first_us": 968.4609929078014,
+    "warm_us": 51.46595744680851
+   },
+   "pattern_wave1_sm22_calibrated": {
+    "first_us": 964.2432624113475,
+    "warm_us": 21.634751773049643
+   },
+   "cache_wave1_sm108_calibrated": {
+    "first_us": 4637.790780141843,
+    "warm_us": 174.86241134751774
+   },
+   "pattern_wave1_sm108_calibrated": {
+    "first_us": 4633.506382978723,
+    "warm_us": 26.20851063829787
+   }
+  }
+ },
+ "hit": {
+  "baseline": {
+   "chase_p32_w352": 26985.015625,
+   "indep_p32_w352": 27017.609375,
+   "chase_p1_w352": 1095.296875,
+   "indep_p1_w352": 1235.53125,
+   "chase_p1_w1": 862.546875,
+   "chase_p32_w1": 1132.01171875,
+   "indep_p1_w1": 1041.32421875,
+   "indep_p32_w1": 1310.5390625
+  },
+  "count": {
+   "chase_p1_w1": 879.77734375,
+   "chase_p32_w352": 29275.984375,
+   "indep_p32_w352": 29251.703125,
+   "chase_p1_w352": 11659.578125
+  },
+  "unit4": {
+   "chase_p1_w1": 862.546875,
+   "chase_p1_w352": 2854.890625
+  },
+  "fence4": {
+   "chase_p1_w1": 862.546875,
+   "chase_p32_w352": 26985.015625,
+   "indep_p32_w352": 27017.609375,
+   "chase_p1_w352": 1095.296875
+  },
+  "nostat": {
+   "chase_p1_w1": 861.80078125,
+   "chase_p32_w352": 17674.71875,
+   "indep_p32_w352": 17918.5,
+   "chase_p1_w352": 1074.296875
+  },
+  "count_unit4": {
+   "chase_p1_w1": 879.77734375,
+   "chase_p1_w352": 11669.59375
+  }
+ }
+}

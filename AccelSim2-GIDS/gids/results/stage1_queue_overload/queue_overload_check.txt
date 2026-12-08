@@ -1,0 +1,4 @@
+PASS: integrated Stage 1 QD4 overload is observable and cleanly drained.
+  request-table peak=64, storage/SQ/CQ/CID depth=4
+  admission: events=1879, cycles=419104, backend_full=7414
+  full events: SQ=5535, CQ=3306, CID=7414

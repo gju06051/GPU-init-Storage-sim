@@ -1,0 +1,49 @@
+{
+  "label": "bam_a100_nostats",
+  "git_head": "a02a7f6d1ef44a6f596da3a0bfe6ef8dc22c1dac",
+  "git_dirty": true,
+  "cxx_flags": "",
+  "lto": "0",
+  "simulator_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+  "simdev_sha256": "cf122dec4c2561b6411cafbefc75f2674178d650b9aa3bf30800dd6b4284a986",
+  "bfs_settings": {
+    "ARCHS": "80 86",
+    "BAM_BENCH_ROOT": "../third_party/bam/include/../benchmarks",
+    "BAM_INC": "../third_party/bam/include",
+    "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch bam_emu/patches/experiments/no_stats.patch bam_emu/patches/simulator/sm80_coalesced_read_spills.patch",
+    "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+    "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+    "CCBIN": "-ccbin /usr/bin/g++-11",
+    "GENCODE": "-gencode arch=compute_80,code=sm_80 -gencode arch=compute_86,code=sm_86",
+    "HOST_CXX": "/usr/bin/g++-11",
+    "NVCC": "/usr/local/cuda-12.3/bin/nvcc",
+    "NVCCFLAGS": "-O3 -std=c++17 -lineinfo",
+    "SIM_BFS_ARCH": "80",
+    "SIM_BFS_FLAGS": "-DGDIO_BAM_SM80_COALESCE_SPILLS=1",
+    "SIM_BFS_SPILLS": "1",
+    "SIM_PTX_HOIST_MEM": "0"
+  },
+  "simbam_sha256": {
+    "array": "aeb8832a5baddfc2d30b84970025bbb4d9a00a80868469c7bedf14129bef04b2",
+    "bfs": "41ac307ad3d6a000132b8b571b98744cdd080381c82a4b25d925daf62caec5dc",
+    "block": "7803a558fbdfb3279140988051e88c8610cd8eb22cbdf5243f9e1f28e1dd01f9",
+    "cache": "203f1d2a87009951f28358816a753818d3016f4ee27d907dfc38b53725cedc65",
+    "cc": "5d0eebde5178628db4818f7e6af93bf2988691ea59e9295ee4c3497012c6a3c8",
+    "iodepth-block": "4834bd9d2945a2772ab7d2d8193d07a0394dc1acda20544584c90a3a71442cc6",
+    "pagerank": "fb577679b399de93505b39cd46d9a904c9fd6a6a57d5ff629ea9a40df5457f59",
+    "pattern": "c9d5f855b0ab8746f544dfcabe9a00b1bf4714019a2d4a0acf58abf4198ba28f",
+    "readwrite": "3ca2c5556abbd2d396cf149513371b2459fa981f1fa00d2a211e28ff42a99c0a",
+    "reduction": "31c9bce0d278e998b73d52baa8b2b7ca0a1528be6556a1f38c7b26d7fbde51dc",
+    "scan": "3144acdcb35e4ac56215f6735c28766f5e8b9c15221399272a7619f9035acb95",
+    "sssp": "c5627283713459b08165bdae9298ecd99ee1db689cf3363ca34e772c2e462e2f",
+    "sssp_float": "59f4089ad697af9acf8a6213f4202a9c1ea2cdf57458cf7ff695d8518a28c537",
+    "vectoradd": "cd2ed43b1af2194d79440957c8ab36e575bbaa9284444321dad2207ec8a96502"
+  },
+  "bam_range_statistics": "off",
+  "simbam_patches": [
+    "f0196be711c203d68198c9d7ebe7385015f1554a6edf5d1120536b7aaafb9a9b  bam_emu/patches/bam_ptr_page_state_index.patch",
+    "8e3f5dde7b056af889cd9cbf63968b04850689863020aadb604ba73816d380d9  bam_emu/patches/cq_poll_null_outputs.patch",
+    "4fce9f9ffec3c58e846cb6a4794ef74e11a8db466477d6a6482899d6c4100028  bam_emu/patches/flush_skip_unused_slots.patch",
+    "c086b4ae01cdbbdd0de57be49c42353a1afe38dc2941fc843d844cb3f5ac7b9e  bam_emu/patches/experiments/no_stats.patch"
+  ]
+}

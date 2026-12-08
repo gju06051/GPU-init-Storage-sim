@@ -1,0 +1,6 @@
+{
+  "schema_version": 3,
+  "manifest_digest": "c77e14c966a5a67a394bb106c053d9509790c349e33b92c134a71b40a22d4778",
+  "parent_manifest_digest": "c7f58b7ea61fdb26d7c57e4972990f229fdf1704ee5fd93f9a0bed20d853b04d",
+  "policy": "Additive bounded review only. All causal pairs hold physical queue-layout reserve fixed. Never overwrite prior frozen inputs or fit hardware observations into device service."
+}

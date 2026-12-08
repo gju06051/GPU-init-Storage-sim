@@ -1,0 +1,18 @@
+{
+  "seed": 20261001,
+  "onehot_rows": 65536,
+  "onehot_cardinalities": [
+    7,
+    50,
+    1000
+  ],
+  "tfidf_documents": 4096,
+  "tfidf_norm": "l2",
+  "tfidf_smooth_idf": true,
+  "tfidf_sublinear_tf": false,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

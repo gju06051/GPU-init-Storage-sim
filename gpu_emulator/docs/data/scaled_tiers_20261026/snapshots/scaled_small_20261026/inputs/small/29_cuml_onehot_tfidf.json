@@ -1,0 +1,45 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "onehot": {
+      "storage_bytes": {
+        "values": 1572864
+      },
+      "storage_total": 1572864,
+      "cache_ratio": 0.000366,
+      "params": {
+        "workload": "onehot",
+        "n_rows": 65536,
+        "n_cols": 3,
+        "n_categories": 1057,
+        "variant": "onehot",
+        "image_bytes": 1572864
+      },
+      "image_bytes": 1572864,
+      "image_sha256": "25ce83784d3ef6c70815ffab6b7a24fa55a7d134c9cb34ba318a6bfa14be19ff"
+    },
+    "tfidf": {
+      "storage_bytes": {
+        "chars": 163312
+      },
+      "storage_total": 163312,
+      "cache_ratio": 3.8e-05,
+      "params": {
+        "workload": "tfidf",
+        "n_docs": 4096,
+        "n_terms": 1657,
+        "n_bytes": 163307,
+        "n_vchars": 14592,
+        "variant": "tfidf",
+        "image_bytes": 196608
+      },
+      "image_bytes": 196608,
+      "image_sha256": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa"
+    }
+  },
+  "generate_s": 0.22,
+  "generate_wall_s": 0.22
+}

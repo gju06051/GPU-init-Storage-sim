@@ -1,0 +1,3 @@
+ssds,status,cycles,same_as_research_fixture,reference_cycles,cli_result
+1,PASS,213763,1,213763,/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_gpu2_final_smoke_20261123/4k-1ssd/fixture/bfs_ring512_impl4/record.json
+4,PASS,207574,1,207574,/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_gpu2_final_smoke_20261123/4k-4ssd/fixture/bfs_ring512_impl4/record.json

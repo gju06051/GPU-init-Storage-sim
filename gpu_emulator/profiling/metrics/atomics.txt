@@ -1,0 +1,21 @@
+# Nsight Compute kernel replay: contended atomics (atomic_probe).
+# .max over the L2 slices (LTS units) against .sum and .avg shows how many
+# slices carry the traffic: sum/avg = slices on the chip, sum/max = slices
+# the target set effectively uses (when they share it evenly). The simulator's
+# metadata RMW gate serializes per 32 B sector; F2 on the RTX 3090 pointed
+# at 128 B lines / slices.
+gpu__time_duration.sum
+sm__cycles_elapsed.avg.per_second
+lts__cycles_elapsed.avg.per_second
+lts__t_requests_op_atom.sum
+lts__t_requests_op_red.sum
+lts__t_sectors_op_atom.sum
+lts__t_sectors_op_atom.avg
+lts__t_sectors_op_atom.max
+lts__t_sectors_op_red.sum
+lts__t_sectors_op_red.avg
+lts__t_sectors_op_red.max
+lts__d_atomic_input_cycles_active.avg
+lts__d_atomic_input_cycles_active.max
+lts__t_sectors.max
+lts__throughput.avg.pct_of_peak_sustained_elapsed

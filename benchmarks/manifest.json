@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "created_date_kst": "2026-10-01",
+  "scope": "Ten operator workloads (seven shortlisted 2026-10-01 plus three added the same day); download/setup first, three execution stages follow",
+  "stage_order": [
+    "native",
+    "ubench",
+    "gids"
+  ],
+  "cases": [
+    {
+      "id": "01_cuvs_refine",
+      "title": "cuVS refinement / reranking",
+      "framework": "cuvs",
+      "api": "cuvs.neighbors.refine",
+      "source_paths": [
+        "python/cuvs/cuvs/tests/test_refine.py",
+        "cpp/src/neighbors/refine/refine_device.cuh",
+        "cpp/include/cuvs/neighbors/refine.hpp"
+      ],
+      "storage": "원본 vector table",
+      "native": "query vectors, candidate IDs, top-k state, distances, output IDs",
+      "oracle": "동일 candidate 집합에서 CPU squared-L2와 top-k 계산; 동률 허용 및 거리 오차 확인",
+      "metrics": [
+        "recall@k",
+        "candidate rows read",
+        "useful bytes / fetched bytes",
+        "latency",
+        "IOPS"
+      ],
+      "parameters": {
+        "rows": 4096,
+        "dim": 64,
+        "queries": 32,
+        "candidates": 64,
+        "k": 10,
+        "metric": "sqeuclidean"
+      },
+      "link": "https://docs.nvidia.com/cuvs/api-reference/cpp-api-neighbors-refine",
+      "risk": "원본 refine CUDA 커널의 dataset load를 BaM accessor로 연결. 단순 CuPy gather 대체는 cuVS 원본 이식과 구분."
+    },
+    {
+      "id": "02_cuvs_ivf_flat",
+      "title": "cuVS IVF-Flat search",
+      "framework": "cuvs",
+      "api": "cuvs.neighbors.ivf_flat.build / search",
+      "source_paths": [
+        "python/cuvs/cuvs/tests/test_ivf_flat.py",
+        "examples/cpp/src/ivf_flat_example.cu"
+      ],
+      "storage": "inverted list의 vector payload",
+      "native": "centroids, query vectors, list offsets, top-k state, output IDs",
+      "oracle": "CPU brute-force ground truth와 recall@k; n_probes=n_lists 전수 탐색 대조",
+      "metrics": [
+        "recall@k",
+        "n_probes",
+        "lists/bytes accessed",
+        "build time",
+        "search latency"
+      ],
+      "parameters": {
+        "rows": 4096,
+        "dim": 64,
+        "queries": 32,
+        "k": 10,
+        "n_lists": 32,
+        "n_probes": 8
+      },
+      "link": "https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/ivf-flat",
+      "risk": "index build와 search ROI 분리. inverted-list padding/layout 보존. 원본 vectors와 index payload 중 중복 resident copy를 메모리 예산에 포함."
+    },
+    {
+      "id": "03_cuvs_cagra",
+      "title": "cuVS CAGRA search",
+      "framework": "cuvs",
+      "api": "cuvs.neighbors.cagra.build / search",
+      "source_paths": [
+        "python/cuvs/cuvs/tests/test_cagra.py",
+        "examples/cpp/src/cagra_example.cu"
+      ],
+      "storage": "vector table 또는 adjacency (한 번에 한 배치부터)",
+      "native": "query vectors, visited/candidate queue, top-k, 선택하지 않은 index arrays",
+      "oracle": "CPU brute-force ground truth 대비 recall@k, 반환 ID 범위·중복·거리 검증",
+      "metrics": [
+        "recall@k",
+        "visited nodes",
+        "dependent reads",
+        "cache hit rate",
+        "query latency"
+      ],
+      "parameters": {
+        "rows": 4096,
+        "dim": 64,
+        "queries": 32,
+        "k": 10,
+        "graph_degree": 32,
+        "intermediate_graph_degree": 64
+      },
+      "link": "https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra",
+      "risk": "GPU 탐색 피드백에 따라 다음 주소가 바뀌므로 고정 trace/gather proxy를 원본 CAGRA로 주장하지 않는다. graph build는 별도 단계."
+    },
+    {
+      "id": "04_cudf_filter_gather",
+      "title": "cuDF filter → gather",
+      "framework": "cudf",
+      "api": "cudf boolean mask / take; libcudf apply_boolean_mask / gather",
+      "source_paths": [
+        "python/pylibcudf/tests/test_stream_compaction.py",
+        "python/pylibcudf/tests/test_copying.py",
+        "cpp/benchmarks/copying/gather.cpp"
+      ],
+      "storage": "fact table payload columns; predicate placement는 후속 별도 축",
+      "native": "predicate/control as budgeted, selection IDs/mask, output columns",
+      "oracle": "pandas/NumPy boolean mask와 row gather의 전체 결과·row order·null semantics",
+      "metrics": [
+        "selectivity",
+        "selected rows",
+        "useful bytes / fetched bytes",
+        "latency"
+      ],
+      "parameters": {
+        "rows": 65536,
+        "payload_columns": 4,
+        "predicate_modulus": 100,
+        "threshold": 10,
+        "dtype": "int64",
+        "nulls": false
+      },
+      "link": "https://docs.nvidia.com/cudf/latest/libcudf/api_docs/copy_gather/",
+      "risk": "첫 fixture는 numeric non-null slice. 문자열·Parquet decoding·null mask는 별도 확장. filter와 materialization ROI를 구분."
+    },
+    {
+      "id": "05_cudf_join_gather",
+      "title": "cuDF join → gather",
+      "framework": "cudf",
+      "api": "cudf.DataFrame.merge / take; libcudf join index maps / gather",
+      "source_paths": [
+        "python/pylibcudf/tests/test_join.py",
+        "cpp/benchmarks/join/join_on_int32.cu",
+        "cpp/benchmarks/copying/gather.cpp"
+      ],
+      "storage": "큰 fact table payload columns",
+      "native": "작은 dimension table, hash table, join result IDs, output columns",
+      "oracle": "pandas many-to-one inner join; row IDs로 canonical sort 후 full output 비교",
+      "metrics": [
+        "match rate",
+        "key skew",
+        "output rows",
+        "gather bytes",
+        "join/gather latency"
+      ],
+      "parameters": {
+        "fact_rows": 65536,
+        "dimension_rows": 4096,
+        "payload_columns": 4,
+        "join": "inner",
+        "key_distribution": "uniform",
+        "nulls": false
+      },
+      "link": "https://docs.nvidia.com/cudf/latest/cudf/api_docs/api/cudf.DataFrame.merge/",
+      "risk": "hash join 자체와 join 결과 payload gather를 분리. join index map만 재생하면 trace-driven gather라고 명시."
+    },
+    {
+      "id": "06_cugraph_sample_gather",
+      "title": "cuGraph neighbor sampling → feature gather",
+      "framework": "cugraph",
+      "api": "cugraph.homogeneous_neighbor_sample / pylibcugraph.homogeneous_uniform_neighbor_sample + feature gather",
+      "source_paths": [
+        "python/cugraph/cugraph/sampling/homogeneous_neighbor_sample.py",
+        "python/pylibcugraph/pylibcugraph/tests/test_neighbor_sample.py",
+        "datasets/karate.csv"
+      ],
+      "storage": "node feature table (초기); adjacency는 후속 배치 실험",
+      "native": "graph offsets/adjacency initially, seed IDs, RNG state, sampled IDs, output features",
+      "oracle": "sampled edges가 원본 graph에 존재·fanout 계약 확인; 선택된 node ID의 feature 전체 일치. 랜덤 결과는 CPU와 동일 RNG라고 가정하지 않는다.",
+      "metrics": [
+        "sampled nodes/edges",
+        "fanout",
+        "feature bytes",
+        "reuse",
+        "sampling/gather latency"
+      ],
+      "parameters": {
+        "graph": "karate",
+        "feature_dim": 64,
+        "fanout": [
+          4,
+          2
+        ],
+        "with_replacement": false,
+        "seed_nodes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "link": "https://docs.nvidia.com/cugraph/latest/",
+      "risk": "fixed sampled-ID replay와 online sampling을 구분. cuGraph sampling과 feature gather를 합친 local pipeline이며 full GNN training이 아니다."
+    },
+    {
+      "id": "07_nvcomp_decompress",
+      "title": "nvCOMP decompression",
+      "framework": "nvcomp_samples",
+      "api": "nvidia.nvcomp.Codec / nvCOMP batched decompression",
+      "source_paths": [
+        "nvCOMP/examples/low_level_quickstart_example.cpp",
+        "nvCOMP/examples/high_level_quickstart_example.cpp",
+        "nvCOMP/benchmarks/benchmark_template_chunked.cuh"
+      ],
+      "storage": "compressed input chunks",
+      "native": "chunk descriptors, compressed sizes, codec scratch, decompressed outputs",
+      "oracle": "압축 전 원본과 decompressed byte 배열의 전수 일치 / SHA-256",
+      "metrics": [
+        "compression ratio",
+        "compressed bytes",
+        "decompressed bytes",
+        "read/decode latency",
+        "end-to-end throughput"
+      ],
+      "parameters": {
+        "codec": "LZ4",
+        "input_bytes": 1048576,
+        "chunk_bytes": 65536,
+        "backend": "CUDA SM kernels"
+      },
+      "link": "https://docs.nvidia.com/cuda/nvcomp/",
+      "risk": "nvCOMP binary 내부 arbitrary load를 BaM으로 치환할 수 없음. 첫 adapter는 BaM으로 compressed chunks를 native staging buffer에 읽은 뒤 nvCOMP 호출. simulator는 library CUDA/PTX 호환성 사전 확인; 안 되면 별도 공개 decoder port/proxy로 명시. nvCOMP 전체 구현 소스가 다운로드된 것은 아님."
+    },
+    {
+      "id": "08_cuvs_bruteforce_knn",
+      "title": "cuVS brute-force kNN",
+      "framework": "cuvs",
+      "api": "cuvs.neighbors.brute_force.build / search",
+      "source_paths": [
+        "python/cuvs/cuvs/tests/test_brute_force.py",
+        "cpp/include/cuvs/neighbors/brute_force.hpp"
+      ],
+      "storage": "vector table",
+      "native": "queries, distance matrix, top-k",
+      "oracle": "CPU exact squared-L2 top-10 (fixture ground truth)",
+      "metrics": [
+        "recall@k",
+        "rows scanned",
+        "table bytes",
+        "latency"
+      ],
+      "parameters": {
+        "rows": 4096,
+        "dim": 64,
+        "queries": 32,
+        "k": 10,
+        "metric": "sqeuclidean"
+      },
+      "link": "https://docs.nvidia.com/cuvs/",
+      "risk": "Port streams the table once and scores every query per row; cuVS uses tiled GEMM distances, so only results (not kernels) are comparable."
+    },
+    {
+      "id": "09_cudf_groupby_agg",
+      "title": "cuDF groupby aggregation",
+      "framework": "cudf",
+      "api": "cudf.DataFrame.groupby(sort=True).agg(sum, count, min, max)",
+      "source_paths": [
+        "cpp/include/cudf/groupby.hpp",
+        "cpp/benchmarks/groupby/group_sum.cpp"
+      ],
+      "storage": "key and value columns",
+      "native": "group hash table, aggregates, output",
+      "oracle": "pandas groupby, exact, ascending key",
+      "metrics": [
+        "groups",
+        "scanned bytes",
+        "latency"
+      ],
+      "parameters": {
+        "rows": 65536,
+        "key": "fact_keys",
+        "value": "fact_payload[:,0]",
+        "aggregations": [
+          "sum",
+          "count",
+          "min",
+          "max"
+        ]
+      },
+      "link": "https://docs.rapids.ai/api/cudf/stable/",
+      "risk": "Hash aggregation with integer atomics is a port of the operation, not of libcudf's groupby implementation."
+    },
+    {
+      "id": "10_cuml_kmeans_assign",
+      "title": "cuML K-Means assignment",
+      "framework": "cuml",
+      "api": "cuml.cluster.KMeans fit / predict",
+      "source_paths": [
+        "python/cuml/cuml/cluster/kmeans.pyx",
+        "cpp/include/cuml/cluster/kmeans.hpp"
+      ],
+      "storage": "feature matrix",
+      "native": "centroids, labels",
+      "oracle": "CPU nearest centroid on cuML's centroids (near-tie mismatches only)",
+      "metrics": [
+        "labels",
+        "inertia",
+        "rows scanned",
+        "latency"
+      ],
+      "parameters": {
+        "rows": 4096,
+        "dim": 64,
+        "n_clusters": 32,
+        "max_iter": 50
+      },
+      "link": "https://docs.rapids.ai/api/cuml/stable/",
+      "risk": "Only the assignment (predict) step is ported; the Lloyd centroid update is not. Native stage runs in the rapids profile."
+    }
+  ]
+}

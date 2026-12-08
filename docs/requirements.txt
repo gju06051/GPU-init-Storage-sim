@@ -1,0 +1,3 @@
+# Version used to render the retained SVGs; the figures need no runtime library.
+matplotlib==3.8.0
+numpy==1.26.3

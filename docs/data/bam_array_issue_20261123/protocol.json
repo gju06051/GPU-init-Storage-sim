@@ -1,0 +1,9 @@
+{
+  "target": "Original array random-access kernel, range counters disabled, 4096 threads (64 blocks x 64), 131072 uint64 elements, 64 BaM cache pages x 4096 bytes, 16 queues per emulated controller; 1 and 4 controllers on GPU 2.",
+  "reference": "Previous uninstrumented held-out A100 process medians, plus new fresh-process unmodified measurements. Compare diagnostic binaries to their own uninstrumented controls.",
+  "decision": "Only adopt a default with a measured mechanism, improvement on the main applicable conditions and passing correctness/controller drain checks. Report improvements limited to a sensitivity or trace-driven replay separately. Do not tune the SSD base or add application-specific fixed time.",
+  "phases": "Compare fetch→post interval union, complement, number of active (controller, queue) pairs, SQ ticket/poster identity, active worker distribution, primary 4096-byte vs secondary 512-byte reads, and the duration of the GPU kernel. Intervals across commands overlap.",
+  "ablations": ["PTX load hoisting off", "no_second_read as a diagnostic of the BaM GPU-wide second-read barrier", "CTA issuing order and app block placement", "controller worker service/visit timing and PTX schedule on reduction/scan"],
+  "heldout": "Old validation 07–10 and fresh unmodified GPU repetitions. Label data-derived placement replay separately from any predictive model.",
+  "units": "GPU application kernel time in microseconds (simulator cycles / 1410). Physical controller timestamp intervals in ns and simulator controller timestamps in ps. Warp and queue statistics computed per run before comparing medians across repetitions."
+}

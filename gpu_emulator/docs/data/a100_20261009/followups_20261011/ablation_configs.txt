@@ -1,0 +1,15 @@
+# The 2026-10-11 ablations (bam/run_gids.py --gpgpusim-config <file> --modes direct): each file is
+# AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config at e21370e (the 2026-10-10
+# A100 configs, -gpgpu_l2_numa_copies 2) with these lines appended.
+
+== place_only.gpgpusim.config (label ablplace_20261011)
+-gpgpu_cta_issue_restart 1
+-gpgpu_cta_issue_stride 2
+
+== l1_only.gpgpusim.config (label abll1_20261011)
+-gpgpu_l1_latency 22
+-gpgpu_l1_bypass_latency 22
+-gpgpu_l2_rop_latency 170
+
+== fill_only.gpgpusim.config (label ablfill6_20261011)
+-gpgpu_l2_dram_fill_bytes 64

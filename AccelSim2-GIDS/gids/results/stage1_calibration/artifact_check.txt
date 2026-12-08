@@ -1,0 +1,42 @@
+scenario,kind,storage_only_error_pct,stack_overhead_us,elapsed_error_pct,status
+bam_fig4_block_1_optane_512b,direct_block,-3.81,0.000,-3.81,PASS
+bam_fig4_block_1_optane_512b_write,direct_block,0.01,0.000,0.01,PASS
+bam_fig4_block_10_optane_512b_read,direct_block,0.30,0.000,0.30,PASS
+bam_fig4_block_10_optane_512b_write,direct_block,0.06,0.000,0.06,PASS
+bam_aoe_block_1_samsung_4kb,direct_block,-0.09,0.000,-0.09,PASS
+bam_aoe_block_2_samsung_4kb,direct_block,-4.59,0.000,-4.59,PASS
+bam_aoe_array_1_intel_512b,array_cache_cold,-9.77,0.000,-9.77,DIAG
+bam_aoe_array_1_samsung_4kb,array_cache_cold,-37.58,0.000,-37.58,DIAG
+bam_aoe_array_2_samsung_4kb,array_cache_cold,-57.38,0.000,-57.38,DIAG
+bam_aoe_cache_cold_4kb,cache_cold,-2.56,0.000,-2.56,DIAG
+swarmio_paper_target_2p5miops_512b,swarmio_target,-0.00,0.000,-0.00,PASS
+swarmio_paper_target_40miops_512b,swarmio_target,0.36,0.000,0.36,PASS
+swarmio_block_size_2kb_target_15p1miops,swarmio_block_size,0.41,0.000,0.41,PASS
+swarmio_scalability_su4_target_10miops_512b,swarmio_scalability,1.55,0.000,1.55,PASS
+swarmio_scalability_su8_target_20miops_512b,swarmio_scalability,0.22,0.000,0.22,PASS
+swarmio_scalability_su12_target_30miops_512b,swarmio_scalability,0.34,0.000,0.34,PASS
+swarmio_noagg_timing_su16_target_40miops_512b,swarmio_scalability_noagg,0.14,0.000,0.14,PASS
+bam_aoe_cache_hot_4kb,cache_hot,-100.00,0.000,-100.00,DIAG
+bam_aoe_pattern_cold_4kb,pattern_cold,-2.26,0.000,-2.26,DIAG
+bam_aoe_bfs_1_intel_4kb,bfs_app,-72.19,0.000,-72.19,DIAG
+bam_aoe_bfs_1_samsung_4kb,bfs_app,-30.26,0.000,-30.26,DIAG
+bam_aoe_bfs_2_samsung_4kb,bfs_app,-37.59,0.000,-37.59,DIAG
+bam_aoe_cc_1_intel_4kb,cc_app,-70.06,0.000,-70.06,DIAG
+bam_aoe_cc_1_samsung_4kb,cc_app,-17.84,0.000,-17.84,DIAG
+bam_aoe_cc_2_samsung_4kb,cc_app,-41.32,0.000,-41.32,DIAG
+
+Notes:
+- bam_aoe_array_1_intel_512b: diagnostic row, residual gap 349.190 us (0.333014 ns/logical-op)
+- bam_aoe_array_1_samsung_4kb: diagnostic row, residual gap 197433.000 us (1.470990 ns/logical-op)
+- bam_aoe_array_2_samsung_4kb: diagnostic row, residual gap 221059.000 us (1.647018 ns/logical-op)
+- bam_aoe_cache_cold_4kb: diagnostic row, residual gap 547.400 us (0.032628 ns/logical-op)
+- bam_aoe_cache_hot_4kb: diagnostic row, residual gap 738.304 us (0.044006 ns/logical-op)
+- bam_aoe_pattern_cold_4kb: diagnostic row, residual gap 1898.082 us (0.028284 ns/logical-op)
+- bam_aoe_bfs_1_intel_4kb: diagnostic row, residual gap 8467520.429 us (13.390730 ns/logical-op)
+- bam_aoe_bfs_1_samsung_4kb: diagnostic row, residual gap 9023656.821 us (14.270216 ns/logical-op)
+- bam_aoe_bfs_2_samsung_4kb: diagnostic row, residual gap 6262218.442 us (9.903215 ns/logical-op)
+- bam_aoe_cc_1_intel_4kb: diagnostic row, residual gap 7575951.540 us (5.964353 ns/logical-op)
+- bam_aoe_cc_1_samsung_4kb: diagnostic row, residual gap 4482191.781 us (3.528715 ns/logical-op)
+- bam_aoe_cc_2_samsung_4kb: diagnostic row, residual gap 7267813.968 us (5.721764 ns/logical-op)
+
+PASS: GIDS artifact calibration summary is within thresholds.

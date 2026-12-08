@@ -1,0 +1,107 @@
+ssds,code_region,next_pc_state,resident_warp_samples,share_all_pct
+1,page state acquisition and fill,nanosleep,1304218,57.25040318792816
+1,page state acquisition and fill,mem_order,384499,16.878100728064776
+1,page state acquisition and fill,long_scoreboard,214197,9.402465394316478
+1,cache slot selection and eviction,long_scoreboard,97180,4.265846800000351
+1,BaM SQ/CQ and CID,long_scoreboard,44636,1.9593572521590417
+1,page state acquisition and fill,short_scoreboard,38457,1.688121736855459
+1,cache slot selection and eviction,atomic,19052,0.836313163548124
+1,cache slot selection and eviction,membar,18366,0.8062002709282409
+1,other page cache API,membar,17865,0.7842082021198423
+1,cache slot selection and eviction,mem_order,15268,0.6702093943445705
+1,other page cache API,atomic,14464,0.6349167330233081
+1,page state acquisition and fill,eligible,13654,0.599360693632484
+1,BaM SQ/CQ and CID,membar,12470,0.5473874212389831
+1,BaM SQ/CQ and CID,mem_order,12254,0.5379058107347634
+1,other page cache API,long_scoreboard,11287,0.4954580451904092
+1,secondary read barrier,long_scoreboard,11085,0.4865909835151666
+1,BaM SQ/CQ and CID,atomic,7992,0.35081958865613094
+1,BaM SQ/CQ and CID,nanosleep,5585,0.2451610864169784
+1,cache slot selection and eviction,short_scoreboard,5546,0.24344912896482762
+1,BaM SQ/CQ and CID,short_scoreboard,4766,0.20920997992181184
+1,other page cache API,short_scoreboard,3185,0.13980985859231446
+1,primary read and completion,membar,3028,0.13291813243878436
+1,cache slot selection and eviction,eligible,2706,0.11878350937230861
+1,page state acquisition and fill,atomic,2300,0.10096159333196962
+1,primary read and completion,long_scoreboard,1992,0.08744151909447108
+1,other/unmapped,short_scoreboard,1959,0.08599293971188195
+1,BaM SQ/CQ and CID,eligible,1812,0.07954017700762128
+1,other page cache API,nanosleep,1517,0.066590755254173
+1,primary read and completion,mem_order,1254,0.055046016538386915
+1,page state acquisition and fill,branch,1085,0.047627534245733495
+1,page state acquisition and fill,membar,888,0.038979954295125664
+1,other page cache API,eligible,848,0.03722410049804793
+1,secondary read barrier,nanosleep,604,0.02651339233587376
+1,secondary read barrier,short_scoreboard,404,0.0177341233504851
+1,other/unmapped,eligible,331,0.014529690170818236
+1,secondary read barrier,membar,252,0.011061878921589715
+1,secondary read barrier,eligible,228,0.010008366643343076
+1,primary read and completion,short_scoreboard,177,0.007769653052068967
+1,cache slot selection and eviction,branch,171,0.007506274982507307
+1,secondary read barrier,mem_order,153,0.006716140773822327
+1,primary read and completion,eligible,105,0.004609116217329048
+1,application,short_scoreboard,84,0.0036872929738632383
+1,BaM SQ/CQ and CID,branch,57,0.002502091660835769
+1,application,eligible,38,0.0016680611072238459
+1,secondary read barrier,atomic,25,0.0010974086231735829
+1,other/unmapped,atomic,16,0.000702341518831093
+1,secondary read barrier,branch,12,0.0005267561391233197
+1,other/unmapped,branch,6,0.00026337806956165986
+1,other/unmapped,drain,6,0.00026337806956165986
+1,other page cache API,branch,5,0.00021948172463471657
+1,application,no_instruction,2,8.779268985388662e-05
+1,primary read and completion,branch,2,8.779268985388662e-05
+1,application,long_scoreboard,1,4.389634492694331e-05
+4,page state acquisition and fill,nanosleep,740793,54.02992825358714
+4,page state acquisition and fill,mem_order,223997,16.3372788876498
+4,page state acquisition and fill,long_scoreboard,126635,9.236156341100695
+4,cache slot selection and eviction,long_scoreboard,71112,5.1865720356011575
+4,BaM SQ/CQ and CID,long_scoreboard,31360,2.287249677079147
+4,page state acquisition and fill,short_scoreboard,23065,1.682251715619596
+4,cache slot selection and eviction,atomic,16765,1.2227595929920887
+4,other page cache API,membar,16191,1.1808947551526936
+4,cache slot selection and eviction,membar,12966,0.9456785495219459
+4,other page cache API,atomic,12744,0.9294869223436433
+4,cache slot selection and eviction,mem_order,12666,0.9237979722539693
+4,other page cache API,long_scoreboard,12219,0.8911959121246843
+4,BaM SQ/CQ and CID,membar,10749,0.7839810835115992
+4,BaM SQ/CQ and CID,mem_order,8621,0.6287748554240857
+4,page state acquisition and fill,eligible,8184,0.5969021478703999
+4,secondary read barrier,long_scoreboard,6489,0.47327688630633247
+4,BaM SQ/CQ and CID,atomic,6476,0.4723287279580535
+4,cache slot selection and eviction,short_scoreboard,4019,0.29312680013332565
+4,BaM SQ/CQ and CID,nanosleep,2903,0.21173105269645293
+4,other page cache API,short_scoreboard,2835,0.20677145518237827
+4,BaM SQ/CQ and CID,short_scoreboard,2654,0.19357017356403242
+4,primary read and completion,membar,2054,0.14980901902807933
+4,cache slot selection and eviction,eligible,2037,0.14856911964956068
+4,other page cache API,nanosleep,2026,0.14776683181640154
+4,page state acquisition and fill,atomic,1899,0.13850405410629146
+4,other/unmapped,short_scoreboard,1525,0.11122626777888073
+4,primary read and completion,long_scoreboard,1342,0.09787911564541503
+4,BaM SQ/CQ and CID,eligible,1073,0.07825953136179607
+4,secondary read barrier,nanosleep,1004,0.07322699859016148
+4,primary read and completion,mem_order,852,0.06214083944105336
+4,page state acquisition and fill,membar,827,0.06031745800205532
+4,other page cache API,eligible,781,0.05696243615429891
+4,page state acquisition and fill,branch,650,0.04740791741394916
+4,secondary read barrier,short_scoreboard,288,0.021005354177257473
+4,other/unmapped,eligible,268,0.01954664902605904
+4,secondary read barrier,membar,193,0.014076504709064904
+4,secondary read barrier,eligible,171,0.012471929042746625
+4,primary read and completion,short_scoreboard,139,0.010138000800829128
+4,secondary read barrier,mem_order,107,0.007804072558911631
+4,cache slot selection and eviction,branch,107,0.007804072558911631
+4,application,short_scoreboard,77,0.0056160148321139775
+4,primary read and completion,eligible,65,0.004740791741394916
+4,secondary read barrier,atomic,37,0.002698604529717106
+4,application,eligible,34,0.002479798757037341
+4,BaM SQ/CQ and CID,branch,33,0.002406863499477419
+4,secondary read barrier,branch,14,0.001021093605838905
+4,other/unmapped,drain,11,0.0008022878331591396
+4,other/unmapped,atomic,8,0.0005834820604793743
+4,other page cache API,branch,5,0.00036467628779960894
+4,application,long_scoreboard,4,0.00029174103023968715
+4,application,no_instruction,2,0.00014587051511984357
+4,other/unmapped,branch,2,0.00014587051511984357
+4,primary read and completion,branch,1,7.293525755992179e-05

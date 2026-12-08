@@ -1,0 +1,76 @@
+{
+  "parameters": {
+    "rows": 126320640,
+    "lists": 64,
+    "storage_bytes": 32338083840,
+    "note": "capped at 30.1 GiB of storage by GPU memory (target 32 GiB)",
+    "list_sizes_min_max": [
+      1669637,
+      2383864
+    ],
+    "padded_rows": 126321600,
+    "fill_page_reads_over_pages": 14.25
+  },
+  "files": {
+    "generated/25_cuvs_ivf_build/vectors.npy": {
+      "bytes": 32338083968,
+      "sha256": "93cceec5c677de7c0871ab179b193131775a49c057d2c1a40a071a64beadc3ea"
+    },
+    "derived/25_cuvs_ivf_build/expected_labels.npy": {
+      "bytes": 505282688,
+      "sha256": "e9d5f14c32a5fc2246148b5517ece37a98f1990a2d62fd8a51286583e772978d"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_data.npy": {
+      "bytes": 32338329728,
+      "sha256": "a569a2b299b11b89fcb953e25551fcf5b5fdd25ec2a46791f2969b88d52fa121"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_indices.npy": {
+      "bytes": 1010572928,
+      "sha256": "c6f2875c0d9b958155fc2db1f37ccc78a322fbacaba632b92f5ac075b01d5b02"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_sizes.npy": {
+      "bytes": 640,
+      "sha256": "74a941233f22aabd72c3105ffee2a4e33dc9e2492b7de02f60d60df4fb8d6b69"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_offsets.npy": {
+      "bytes": 648,
+      "sha256": "a627c82c9e66e20a7533c9e0af647cc35d34acea1f1d37c8357e5675def0e218"
+    },
+    "derived/25_cuvs_ivf_build/ivf_centers.npy": {
+      "bytes": 16512,
+      "sha256": "33ab4f70b0a40d2433d753386ce285696f5bd2bd06d5c602a471f3ed1a6fa1ac"
+    },
+    "derived/25_cuvs_ivf_build/export.lock.json": {
+      "bytes": 408,
+      "sha256": "151b51ef98f5142d0842bb1d7a1b6e7d110a4428fbf7fe0ea577d0d90235da86"
+    },
+    "config/25_cuvs_ivf_build.json": {
+      "bytes": 24,
+      "sha256": "bb7d62e3ae6ffc47be33298818380448c16d174d9211e8ded94592c6a6c09e81"
+    }
+  },
+  "variants": {
+    "ivf_build": {
+      "storage_bytes": {
+        "vectors": 32338083840
+      },
+      "storage_total": 32338083840,
+      "cache_ratio": 7.5293,
+      "params": {
+        "workload": "ivf_build",
+        "n_rows": 126320640,
+        "dim": 64,
+        "n_lists": 64,
+        "veclen": 4,
+        "group": 32,
+        "variant": "ivf_build",
+        "tier": "xlarge"
+      },
+      "image_bytes": 32338083840,
+      "image_sha256": "634aa1c76dfde6bbbf53a75550250c65f350ce132c569f54ef4ea469b6b62f00",
+      "build_s": 59.95
+    }
+  },
+  "generate_s": 171.02,
+  "generate_wall_s": 243.5
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 20261001,
+  "rows": 65536,
+  "null_fraction": 0.05,
+  "window": 16,
+  "min_periods": 1,
+  "ts_start": "2020-01-01",
+  "ts_end": "2025-12-31",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

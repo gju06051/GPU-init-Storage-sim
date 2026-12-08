@@ -1,0 +1,11 @@
+{
+  "seed": 20261001,
+  "rows": 4096,
+  "dim": 64,
+  "n_components": 8,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

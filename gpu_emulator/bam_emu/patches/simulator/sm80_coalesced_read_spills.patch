@@ -1,0 +1,137 @@
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -891,6 +891,18 @@
+ 
+ 
+ 
++#if defined(GDIO_BAM_SM80_COALESCE_SPILLS) && GDIO_BAM_SM80_COALESCE_SPILLS && defined(GPU_UBENCH_SIM_DEVICE) && defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 800
++#define GDIO_BAM_LOCAL_COALESCE 1
++#else
++#define GDIO_BAM_LOCAL_COALESCE 0
++#endif
++
++// The sm_80 BFS cache-read kernel is launch-bounded to 32 registers per thread.
++struct gdio_bam_hit_locals {
++    uint64_t page;
++    uint32_t write;
++};
++
+ template <typename T>
+ struct range_d_t {
+     uint64_t index_start;
+@@ -943,7 +955,7 @@
+     void release_page(const size_t pg, const uint32_t count) const;
+     __forceinline__
+     __device__
+-    uint64_t acquire_page(const size_t pg, const uint32_t count, const bool write, const uint32_t ctrl, const uint32_t queue) ;
++    uint64_t acquire_page(const size_t pg, const uint32_t count, const bool write, const uint32_t ctrl, const uint32_t queue, const volatile gdio_bam_hit_locals* locals = nullptr) ;
+     __forceinline__
+     __device__
+     void write_done(const size_t pg, const uint32_t count) const;
+@@ -1122,7 +1134,7 @@
+ template <typename T>
+ __forceinline__
+ __device__
+-uint64_t range_d_t<T>::acquire_page(const size_t pg, const uint32_t count, const bool write, const uint32_t ctrl_, const uint32_t queue) {
++uint64_t range_d_t<T>::acquire_page(const size_t pg, const uint32_t count, const bool write, const uint32_t ctrl_, const uint32_t queue, const volatile gdio_bam_hit_locals* locals) {
+     uint64_t index = pg;
+     //uint32_t global_address = (index << cache.n_ranges_bits) | range_id;
+     //access_cnt.fetch_add(count, simt::memory_order_relaxed);
+@@ -1186,11 +1198,13 @@
+ 
+             break;
+             //valid
+-        case V_NB:
+-            if (write && ((read_state & DIRTY) == 0))
+-                pages[index].state.fetch_or(DIRTY, simt::memory_order_relaxed);
++        case V_NB: {
++            const size_t hit_index = locals ? static_cast<size_t>(locals->page) : index;
++            const bool hit_write = locals ? locals->write != 0 : write;
++            if (hit_write && ((read_state & DIRTY) == 0))
++                pages[hit_index].state.fetch_or(DIRTY, simt::memory_order_relaxed);
+             //uint32_t page_trans = pages[index].offset.load(simt::memory_order_acquire);
+-            uint32_t page_trans = pages[index].offset;
++            uint32_t page_trans = pages[hit_index].offset;
+             // while (cache.page_translation[global_page].load(simt::memory_order_acquire) != page_trans)
+             //     __nanosleep(100);
+             //hit_cnt.fetch_add(count, simt::memory_order_relaxed);
+@@ -1201,6 +1215,7 @@
+             fail = false;
+ 
+             break;
++        }
+         case NV_B:
+         case V_B:
+         default:
+@@ -1330,6 +1345,7 @@
+         }
+         return range;
+     }
++    template <bool ModelSpills = false>
+     __forceinline__
+     __device__
+     void coalesce_page(const uint32_t lane, const uint32_t mask, const int64_t r, const uint64_t page, const uint64_t gaddr, const bool write,
+@@ -1351,6 +1367,10 @@
+         uint32_t active_cnt = __popc(mask);
+         eq_mask = __match_any_sync(mask, gaddr);
+         eq_mask &= __match_any_sync(mask, (uint64_t)this);
++        // The compiled sm_80 cache-read kernel saves this mask across acquisition.
++        volatile uint32_t saved_mask;
++        volatile uint32_t saved_slot;
++        if constexpr (ModelSpills) saved_mask = eq_mask;
+         master = __ffs(eq_mask) - 1;
+ 
+         uint32_t dirty = __any_sync(eq_mask, write);
+@@ -1361,9 +1381,27 @@
+         count = __popc(eq_mask);
+         if (master == lane) {
+             //std::pair<uint64_t, bool> base_memcpyflag;
+-            base = r_->acquire_page(page, count, dirty, ctrl, queue);
+-            base_master = base;
++            if constexpr (ModelSpills) {
++                const volatile gdio_bam_hit_locals locals{page, dirty};
++                base = r_->acquire_page(page, count, dirty, ctrl, queue, &locals);
++                saved_slot = static_cast<uint32_t>(base);
++            } else {
++                base = r_->acquire_page(page, count, dirty, ctrl, queue);
++                base_master = base;
++            }
+ //                //printf("++tid: %llu\tbase: %p  page:%llu\n", (unsigned long long) threadIdx.x, base_master, (unsigned long long) page);
++        } else if constexpr (ModelSpills) {
++            // The shuffle selects the elected lane's slot.
++            saved_slot = 0;
++        }
++        if constexpr (ModelSpills) {
++            uint32_t restored_mask = saved_mask;
++            uint32_t restored_slot = saved_slot;
++            // Keep both LDLs independent until the SASS BREV/SHFL consumes them.
++            asm volatile("" : "+r"(restored_mask), "+r"(restored_slot));
++            eq_mask = restored_mask;
++            master = __ffs(eq_mask) - 1;
++            base_master = restored_slot;
+         }
+         base_master = __shfl_sync(eq_mask,  base_master, master);
+     }
+@@ -1542,6 +1580,13 @@
+     __forceinline__
+     __device__
+     T seq_read(const size_t i) const {
++        return seq_read<false>(i);
++    }
++
++    template <bool ModelSpills>
++    __forceinline__
++    __device__
++    T seq_read(const size_t i) const {
+         uint32_t lane = lane_id();
+         int64_t r = find_range(i);
+         auto r_ = d_ranges+r;
+@@ -1561,7 +1606,7 @@
+             uint64_t subindex = r_->get_subindex(i);
+             uint64_t gaddr = r_->get_global_address(page);
+ 
+-            coalesce_page(lane, mask, r, page, gaddr, false, eq_mask, master, count, base_master);
++            coalesce_page<ModelSpills && GDIO_BAM_LOCAL_COALESCE>(lane, mask, r, page, gaddr, false, eq_mask, master, count, base_master);
+ 
+             //if (threadIdx.x == 63) {
+             ////printf("--tid: %llu\tpage: %llu\tsubindex: %llu\tbase_master: %llu\teq_mask: %x\tmaster: %llu\n", (unsigned long long) threadIdx.x, (unsigned long long) page, (unsigned long long) subindex, (unsigned long long) base_master, (unsigned) eq_mask, (unsigned long long) master);

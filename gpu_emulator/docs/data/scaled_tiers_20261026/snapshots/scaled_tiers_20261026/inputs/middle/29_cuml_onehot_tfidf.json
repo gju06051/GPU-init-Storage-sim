@@ -1,0 +1,112 @@
+{
+  "parameters": {
+    "onehot_rows": 89478144,
+    "tfidf_copies": 13149,
+    "tfidf_docs": 53858304,
+    "storage_bytes": {
+      "onehot": 2147475456,
+      "tfidf": 2147323743
+    },
+    "note": null
+  },
+  "files": {
+    "derived/29_cuml_onehot_tfidf/expected_columns.npy": {
+      "bytes": 2147475584,
+      "sha256": "f4f21bdb3c4e2f17d14968c78051b38ed37fb988f5a358f58b64becea657d42f"
+    },
+    "derived/29_cuml_onehot_tfidf/onehot_values.npy": {
+      "bytes": 2147475584,
+      "sha256": "a9b59f7da8ff5a77353c54031be85d59bb0645bf997a0bdb603e5b0ce4722b76"
+    },
+    "derived/29_cuml_onehot_tfidf/onehot_categories.npy": {
+      "bytes": 8584,
+      "sha256": "ee552218bea012c6be7dbc2df9394a90fa1d457666be9cc4459c9547ede8900f"
+    },
+    "derived/29_cuml_onehot_tfidf/onehot_cat_offsets.npy": {
+      "bytes": 160,
+      "sha256": "53424d955ef1a0051ef80f3a9357319a59bba6fd9c0a741d3e13b3f2d669e756"
+    },
+    "derived/29_cuml_onehot_tfidf/tfidf_chars_words.npy": {
+      "bytes": 2147323872,
+      "sha256": "0f48b4f9c350f18ad7fd9a0861a180e1a76d4d30437b41ea4cbad33702f79c2b"
+    },
+    "derived/29_cuml_onehot_tfidf/tfidf_doc_offsets.npy": {
+      "bytes": 430866568,
+      "sha256": "f70c630831ad4185ed7fd2f47049b5bfaa4558a3db27508d11ff6cbf39f880aa"
+    },
+    "derived/29_cuml_onehot_tfidf/expected_indptr.npy": {
+      "bytes": 430866568,
+      "sha256": "39dd71804cd1411822f73125357e8d9ccf206cc20ca3aeced1ae8c9c6adf0150"
+    },
+    "derived/29_cuml_onehot_tfidf/expected_indices.npy": {
+      "bytes": 1872628112,
+      "sha256": "5ea1de21d12bd2785f8c1a726489866d095c51a7be80d685269041f4f0383b93"
+    },
+    "derived/29_cuml_onehot_tfidf/expected_counts.npy": {
+      "bytes": 1872628112,
+      "sha256": "83172066fb9f16f54fb18322d2f9261ee60d33372538caa4380d421049e5e55b"
+    },
+    "derived/29_cuml_onehot_tfidf/expected_data.npy": {
+      "bytes": 936314120,
+      "sha256": "db9ca1bc9d049123f1b1d48cba75319e019381a72c28e605909182f40e3caf91"
+    },
+    "derived/29_cuml_onehot_tfidf/vocab_chars.npy": {
+      "bytes": 14720,
+      "sha256": "493eaf4a63fe9491392e81b3fc4f38bcaaeddc99b27d822d896c96ac94e32385"
+    },
+    "derived/29_cuml_onehot_tfidf/vocab_offsets.npy": {
+      "bytes": 13392,
+      "sha256": "420d252b5b0a8bb49c8360fcd8e6ab38e20880baeba6ae0c6c10aa3df9c6818d"
+    },
+    "derived/29_cuml_onehot_tfidf/idf.npy": {
+      "bytes": 6756,
+      "sha256": "f19894f28e1d0f4de01413a4bca813efb95b3b371cdcc80021bad3a121b4302b"
+    },
+    "derived/29_cuml_onehot_tfidf/export.lock.json": {
+      "bytes": 611,
+      "sha256": "bb82f70f6096b33e532a0501b65a334b0f64ab96389b00e30204ff133f6de26f"
+    }
+  },
+  "variants": {
+    "onehot": {
+      "storage_bytes": {
+        "values": 2147475456
+      },
+      "storage_total": 2147475456,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "onehot",
+        "n_rows": 89478144,
+        "n_cols": 3,
+        "n_categories": 1057,
+        "variant": "onehot",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "3299e2138f7a60a382cff42ea9077512ea30b67de463d866cf458358dc35c29a",
+      "build_s": 4.35
+    },
+    "tfidf": {
+      "storage_bytes": {
+        "chars": 2147323744
+      },
+      "storage_total": 2147323744,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "tfidf",
+        "n_docs": 53858304,
+        "n_terms": 1657,
+        "n_bytes": 2147323743,
+        "n_vchars": 14592,
+        "max_nnz": 234078498,
+        "variant": "tfidf",
+        "tier": "middle"
+      },
+      "image_bytes": 2147352576,
+      "image_sha256": "3921c4092d79c4485139fbb0ef285ea277dd7a286d74b77ac160a2f4df386c6f",
+      "build_s": 4.29
+    }
+  },
+  "generate_s": 29.03,
+  "generate_wall_s": 40.9
+}

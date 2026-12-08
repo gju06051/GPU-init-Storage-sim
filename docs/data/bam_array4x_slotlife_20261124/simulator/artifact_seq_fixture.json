@@ -1,0 +1,117 @@
+{
+  "fixture": "scaled sequential Optane, stats-on original repository copy",
+  "physical_artifact": "nvm_array_bench_1_intel.log",
+  "public_request_count": 1048576,
+  "scaled_request_count": 16384,
+  "timing": "GPU application kernel on CUDA emulator vs simulated 1.41 GHz kernel cycles. Application event time is kept separately.",
+  "data": "pattern",
+  "lat_model": "sum",
+  "ssd_latency_ns": 11000,
+  "page_bytes": 512,
+  "cache_slots": 1024,
+  "ssd_count": 1,
+  "queues": 128,
+  "queue_depth": 1024,
+  "grid_ctas": 256,
+  "cta_threads": 64,
+  "expected_unique_pages": 256,
+  "expected_range_reads": 256,
+  "range_counter_unit": "scalar requests participating in winning/matching GPU access groups",
+  "logical_indices": "lane global tid 0..16383; no assignment array or H2D; deterministic sequential index",
+  "indices_u64le_sha256": "08063881d584e95e1734c94e92def2197295bb9d20f96d44852ce6fe37aa3687",
+  "patches": [
+    "bam_ptr_page_state_index.patch",
+    "cq_poll_null_outputs.patch",
+    "flush_skip_unused_slots.patch"
+  ],
+  "range_header_sha256": "887c6c5728d98f3a9de31022ab068754bf37952a96a5a6d36d0f48302b5bd488",
+  "queue_header_sha256": "dc8d0c2c464580dc12aebe8ea6a7e3585b1f22e82bfe5b14cd50c8ac9345b9e5",
+  "main_sha256": "f610093054162b4937280c9f61df828f563036ca27e06b6030ccdf2a5246eabf",
+  "compile": [
+    "/usr/local/cuda-12.3/bin/nvcc",
+    "-ccbin",
+    "/usr/bin/g++-11",
+    "-O3",
+    "-std=c++17",
+    "-gencode",
+    "arch=compute_90,code=sm_90",
+    "-gencode",
+    "arch=compute_90,code=compute_90",
+    "--cudart",
+    "shared",
+    "-DGPU_UBENCH_SIM_DEVICE",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/inc",
+    "-I/workspace/GPU-init-Storage-sim/gpu_emulator/include",
+    "-I/workspace/GPU-init-Storage-sim/third_party/bam/benchmarks/array",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/include",
+    "/workspace/GPU-init-Storage-sim/third_party/bam/benchmarks/array/main.cu",
+    "/workspace/GPU-init-Storage-sim/gpu_emulator/src/sim_device.cu",
+    "-o",
+    "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/array",
+    "-ldl"
+  ],
+  "candidate_arms": {
+    "artifact_base": {
+      "diagnostic": false,
+      "lib": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/recovery/frozen/lib/libcudart.so",
+      "runtime_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+      "program": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/array",
+      "program_sha256": "9b15eee90f317e1d714ecff6e0ab89d39324eeac9aa919dff557b80447b3008a",
+      "options": "",
+      "ssds": [
+        1
+      ],
+      "fixture": "artifact_seq",
+      "priority": 0
+    },
+    "artifact_worker130": {
+      "diagnostic": false,
+      "lib": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/recovery/frozen/lib/libcudart.so",
+      "runtime_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+      "program": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/array",
+      "program_sha256": "9b15eee90f317e1d714ecff6e0ab89d39324eeac9aa919dff557b80447b3008a",
+      "options": "-gpgpu_nvme_emu_warps 16;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1300;-gpgpu_nvme_emu_visit_ns 2000;-gpgpu_nvme_emu_post_work_ns 200;-gpgpu_nvme_emu_payload_ps_per_byte 130",
+      "ssds": [
+        1
+      ],
+      "fixture": "artifact_seq",
+      "after": "artifact_base",
+      "priority": 1
+    },
+    "artifact_timedmmio": {
+      "diagnostic": false,
+      "lib": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/build/mmio_timed/libcudart.so",
+      "runtime_sha256": "ca6155f4f0d05268f039eff0404702955a634a92c7a92855ab2bc85913caad31",
+      "program": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/array",
+      "program_sha256": "9b15eee90f317e1d714ecff6e0ab89d39324eeac9aa919dff557b80447b3008a",
+      "options": "",
+      "ssds": [
+        1
+      ],
+      "fixture": "artifact_seq",
+      "after": "artifact_base",
+      "environment": {
+        "GDIO_DIAG_TIMED_MMIO": "1"
+      },
+      "priority": 1
+    },
+    "artifact_atomicor": {
+      "diagnostic": false,
+      "lib": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/build/atomic_or/libcudart.so",
+      "runtime_sha256": "89e74de364eece4ab9778640e2358895f449964600fe96dce2abccb779faa3c4",
+      "program": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_build/array",
+      "program_sha256": "9b15eee90f317e1d714ecff6e0ab89d39324eeac9aa919dff557b80447b3008a",
+      "options": "",
+      "ssds": [
+        1
+      ],
+      "fixture": "artifact_seq",
+      "after": "artifact_base",
+      "environment": {
+        "GDIO_DIAG_ATOMIC_OR_LANE": "1"
+      },
+      "priority": 1
+    }
+  },
+  "simulation_event": "The simulator cudaEventElapsedTime uses coarse host time; comparison uses sequential kernel cycles/1410 only."
+}

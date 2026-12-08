@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "a72b35dc5a6525a90e6db486af9a79ab10dc9f7a5dcbb1da6b708b45d39008a1",
+  "patch_sha256": "d451a1cd13a95c38c0625734f6ac6af76c123a126eca06bb39c33ef992e969d4",
+  "physical_gpu": 2,
+  "ssd_counts": [
+    1,
+    4
+  ],
+  "cold_and_scratch_warmup_excluded": 2,
+  "warm_repetitions": 3,
+  "calibration_target": "previous stock stats-off 4x array",
+  "markers": "primary only, absolute SQ ticket+doorbell address verified against actual 4KiB ring. ticket_pre before fetch_add; ticket_post after returned ticket used; sqe_ready after release-store tail_mark; enqueue_return_poll_enter shared marker between sq_enqueue return and cq_poll call; primary_poll_return unchanged; Nvme clocks may precede enqueue_return.",
+  "full_runs": 10,
+  "owners": 10240,
+  "input_sha256": "dd4de877b2c288baea60e3dcfd391f5827e621a9eb0f8719edae15b2f429573d",
+  "released": true
+}

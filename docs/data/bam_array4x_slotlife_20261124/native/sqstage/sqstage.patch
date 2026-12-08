@@ -1,0 +1,127 @@
+--- a/cqheaders/nvm_parallel_queue.h
++++ b/cqheaders/nvm_parallel_queue.h
+@@ -26,6 +26,9 @@
+ #define UNLOCKED 0
+ #ifdef GDIO_SLOT_PUBLISH
+ #include "slot_publish.h"
++#ifdef GDIO_SQ_STAGE
++#include "slot_sqstage.h"
++#endif
+ #endif
+ 
+ 
+@@ -169,14 +172,27 @@
+ typedef ulonglong4 copy_type;
+ 
+ inline __device__
+-uint16_t sq_enqueue(nvm_queue_t* sq, nvm_cmd_t* cmd, simt::atomic<uint64_t, simt::thread_scope_device>* pc_tail =NULL, uint64_t * cur_pc_tail=NULL) {
++uint16_t sq_enqueue(nvm_queue_t* sq, nvm_cmd_t* cmd, simt::atomic<uint64_t, simt::thread_scope_device>* pc_tail =NULL, uint64_t * cur_pc_tail=NULL
++#ifdef GDIO_SQ_STAGE
++                    , GdSqStage* stage=NULL
++#endif
++                    ) {
+ 
+     //uint32_t mask = __activemask();
+     //uint32_t active_count = __popc(mask);
+     //uint32_t leader = __ffs(mask) - 1;
+     //uint32_t lane = lane_id();
+     uint32_t ticket;
++#ifdef GDIO_SQ_STAGE
++    if (stage) stage->ticket_pre = gd_pub_tick();
++#endif
+     ticket = sq->in_ticket.fetch_add(1, simt::memory_order_relaxed);
++#ifdef GDIO_SQ_STAGE
++    if (stage) {
++        stage->ticket_post = gd_sq_ticket_ready(ticket);
++        stage->ticket = ticket;
++    }
++#endif
+     /* if (lane == leader) { */
+     /*     ticket = sq->in_ticket.fetch_add(active_count, simt::memory_order_acquire); */
+     /* } */
+@@ -280,6 +296,9 @@
+         *cur_pc_tail = pc_tail->load(simt::memory_order_relaxed);
+     }
+     sq->tail_mark[pos].val.store(LOCKED, simt::memory_order_release);
++#ifdef GDIO_SQ_STAGE
++    if (stage) stage->sqe_ready = gd_pub_tick();
++#endif
+     /*     while (((pos+1) & sq->qs_minus_1) == (sq->head.load(simt::memory_order_acquire) & (sq->qs_minus_1))) { */
+ /* #if defined(__CUDACC__) && (__CUDA_ARCH__ >= 700 || !defined(__CUDA_ARCH__)) */
+ /*         __nanosleep(100); */
+--- a/cqheaders/page_cache.h
++++ b/cqheaders/page_cache.h
+@@ -2089,14 +2089,28 @@
+     ////printf("tid: %llu\tstart_lba: %llu\tn_blocks: %llu\tprp1: %p\n", (unsigned long long) (threadIdx.x+blockIdx.x*blockDim.x), (unsigned long long) starting_lba, (unsigned long long) n_blocks, (void*) prp1);
+     nvm_cmd_data_ptr(&cmd, prp1, prp2);
+     nvm_cmd_rw_blks(&cmd, starting_lba, n_blocks);
++#ifdef GDIO_SQ_STAGE
++    GdSqStage primary_stage;
++    uint16_t sq_pos = sq_enqueue(&qp->sq, &cmd, NULL, NULL, n_blocks == 8 ? &primary_stage : NULL);
++#else
+     uint16_t sq_pos = sq_enqueue(&qp->sq, &cmd);
++#endif
+     uint32_t head, head_;
+     uint64_t pc_pos;
+     uint64_t pc_prev_head;
+ 
++#ifdef GDIO_SQ_STAGE
++    if (n_blocks == 8) primary_stage.enqueue_return_poll_enter = gd_pub_tick();
++#endif
+     uint32_t cq_pos = cq_poll(&qp->cq, cid, &head, &head_);
+ #ifdef GDIO_SLOT_CQ
+     if (n_blocks == 8) gd_times[gd_tid()].primary_poll_return = gd_tick();
++#endif
++#ifdef GDIO_SQ_STAGE
++    if (n_blocks == 8) {
++        primary_stage.sq_db = (unsigned long long)qp->sq.db;
++        gd_sqstages[gd_tid()] = primary_stage;
++    }
+ #endif
+ 
+     qp->cq.tail.fetch_add(1, simt::memory_order_acq_rel);
+--- /dev/null
++++ b/cqheaders/slot_sqstage.h
+@@ -0,0 +1,30 @@
++#pragma once
++// Only 4 KiB primary read_data calls populate this secondary diagnostic.
++// Timestamps stay in function-local state until cq_poll returns.
++struct GdSqStage {
++    unsigned long long ticket_pre, ticket_post, sqe_ready, enqueue_return_poll_enter, sq_db;
++    unsigned ticket;
++};
++// The clock read depends on the returned ticket via the PTX predicate. For
++// this bounded fixture UINT32_MAX is impossible; a zero sentinel fails validation.
++static __device__ __forceinline__ unsigned long long gd_sq_ticket_ready(unsigned ticket) {
++    unsigned long long t;
++    asm volatile("{ .reg .pred valid; setp.ne.u32 valid, %1, 0xffffffff; "
++                 "@valid mov.u64 %0, %%globaltimer; @!valid mov.u64 %0, 0; }"
++                 : "=l"(t) : "r"(ticket) : "memory");
++    return t;
++}
++static __device__ GdSqStage gd_sqstages[16384];
++static void gd_sqstage_dump() {
++    GdSqStage* rows = new GdSqStage[16384];
++    if(cudaMemcpyFromSymbol(rows,gd_sqstages,16384*sizeof(*rows))!=cudaSuccess) std::abort();
++    auto* f=std::fopen("slot_sqstage.csv","w");
++    if(!f) std::abort();
++    std::fprintf(f,"tid,sq_db,ticket,ticket_pre,ticket_post,sqe_ready,enqueue_return_poll_enter\n");
++    for(unsigned tid=0;tid<16384;++tid) {
++        const auto& v=rows[tid];
++        if(v.ticket_pre) std::fprintf(f,"%u,%llu,%u,%llu,%llu,%llu,%llu\n",tid,v.sq_db,v.ticket,v.ticket_pre,v.ticket_post,v.sqe_ready,v.enqueue_return_poll_enter);
++    }
++    std::fclose(f);
++    delete[] rows;
++}
+--- a/src/array/main.cu
++++ b/src/array/main.cu
+@@ -184,6 +184,9 @@
+         gd_slot_dump();
+ #ifdef GDIO_SLOT_PUBLISH
+         gd_pub_dump();
++#ifdef GDIO_SQ_STAGE
++        gd_sqstage_dump();
++#endif
+ #endif
+ #endif
+ 

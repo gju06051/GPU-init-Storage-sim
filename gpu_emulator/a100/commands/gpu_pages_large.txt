@@ -1,0 +1,19 @@
+# Q9 on the 80 GB A100: the hit path at footprints past the RTX 3090's 24 GB
+# (a100/commands/gpu_pages.txt stops at 16 GiB), 2 MiB and 64 KiB
+# GPU pages interleaved, elem (direct) and bam_ptr rows; 2 rounds.
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=2m --passes=5 --label=elem_32g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=64k --passes=5 --label=elem_32g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=2m --passes=5 --label=bamptr512_32g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=64k --passes=5 --label=bamptr512_32g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=2m --passes=5 --label=elem_64g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=64k --passes=5 --label=elem_64g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=2m --passes=5 --label=bamptr512_64g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=64k --passes=5 --label=bamptr512_64g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=2m --passes=5 --label=elem_32g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=64k --passes=5 --label=elem_32g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=2m --passes=5 --label=bamptr512_32g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=34359738368 --working-set=34359738368 --dataset=34359738368 --gpu-pages=64k --passes=5 --label=bamptr512_32g_64k
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=2m --passes=5 --label=elem_64g_2m
+tlb cache_bench --preload=1 --mode=elem --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=64k --passes=5 --label=elem_64g_64k
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=2m --passes=5 --label=bamptr512_64g_2m
+tlb cache_bench --preload=1 --mode=row --api=bam_ptr --row=512 --dist=uniform --cache=68719476736 --working-set=68719476736 --dataset=68719476736 --gpu-pages=64k --passes=5 --label=bamptr512_64g_64k

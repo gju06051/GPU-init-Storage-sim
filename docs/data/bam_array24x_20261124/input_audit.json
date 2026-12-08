@@ -1,0 +1,1354 @@
+{
+  "generator": "Unseeded BaM rand() modulo element count, glibc seed 1 reproduced independently",
+  "encoding": "little-endian uint64",
+  "implementation": "random_access_kernel, uint64 array operator[]",
+  "captured_native_sources": {
+    "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/src/postonly/main.cu": "8bcdae275e5913deea39eb2213df13cb9e57a60a02b73f22633cc061c3dee1d5",
+    "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/headers/page_cache.h": "2967ff8589efcf22d6026cb1f87d678a2679de86f2006125ff14ca13b8679fe7"
+  },
+  "range": {
+    "count": 1,
+    "element_offset": 0,
+    "backing_page_offset": 0,
+    "subpage_offset": 0,
+    "distribution": "REPLICATE. A fill takes one round-robin controller; page LBA = 8 * page index."
+  },
+  "data": "Emulated pattern returns its uint64 word offset; no input SSD image. Host assignment is a separate array.",
+  "verification": "Source updates a local pointer, not an exported sum. No original numerical payload result.",
+  "fixture_argv_environment_file": "protocol.json",
+  "fixtures": {
+    "1": {
+      "threads": 4096,
+      "u64_elements": 131072,
+      "domain_bytes": 1048576,
+      "grid_ctas": 64,
+      "threads_per_cta": 64,
+      "warps": 128,
+      "requests_per_thread": 1,
+      "logical_reads": 4096,
+      "data_pages": 256,
+      "unique_pages": 256,
+      "index_bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578",
+      "unique_element_indices": 4032,
+      "warp_page_groups": 3847,
+      "min_requested_lanes_per_page": 7,
+      "max_requested_lanes_per_page": 28,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.25,
+      "first_indices": [
+        83303,
+        74694,
+        39017,
+        84083,
+        56401,
+        89343,
+        37962,
+        88300
+      ],
+      "last_indices": [
+        108841,
+        130534,
+        81601,
+        129437,
+        116031,
+        116622,
+        12491,
+        114165
+      ]
+    },
+    "24": {
+      "threads": 98304,
+      "u64_elements": 3145728,
+      "domain_bytes": 25165824,
+      "grid_ctas": 1536,
+      "threads_per_cta": 64,
+      "warps": 3072,
+      "requests_per_thread": 1,
+      "logical_reads": 98304,
+      "data_pages": 6144,
+      "unique_pages": 6144,
+      "index_bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43",
+      "unique_element_indices": 96789,
+      "warp_page_groups": 98071,
+      "min_requested_lanes_per_page": 2,
+      "max_requested_lanes_per_page": 33,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.010416666666666666,
+      "first_indices": [
+        1787239,
+        730054,
+        1874025,
+        215155,
+        1104977,
+        2710783,
+        2659402,
+        1399020
+      ],
+      "last_indices": [
+        1530860,
+        2470062,
+        2791764,
+        618935,
+        1177138,
+        169150,
+        2797409,
+        2995413
+      ]
+    }
+  },
+  "captures": [
+    {
+      "scale": 1,
+      "capture": "model_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/input/1/h2d-32768-0.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/hw/runs/64/1/stock/02/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 24,
+      "capture": "model_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/1/assignment-0.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 1,
+      "capture": "model_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/input/4/h2d-32768-0.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/hw/runs/64/4/stock/02/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 24,
+      "capture": "model_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/4/assignment-0.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/00/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/01/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/02/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/03/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/04/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/05/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/06/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/07/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/08/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/09/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1/10/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/00/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/01/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/02/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/03/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/04/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/05/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/06/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/07/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/08/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/09/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 1,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4/10/assignment.bin",
+      "bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/00/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/01/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/02/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/03/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/04/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/05/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/06/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/07/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/08/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/09/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1/10/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/00/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/01/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/02/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/03/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/04/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/05/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/06/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/07/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/08/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/09/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    },
+    {
+      "scale": 24,
+      "capture": "native_host_buffer_before_H2D",
+      "path": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4/10/assignment.bin",
+      "bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    }
+  ],
+  "completed_run_audits": [
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 0,
+      "total_commands": 276,
+      "total_bytes": 1058816,
+      "primary_4k": 256,
+      "secondary_512": 20,
+      "observed": 276,
+      "observed_primary": 256,
+      "observed_secondary": 20,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 1,
+      "total_commands": 278,
+      "total_bytes": 1059840,
+      "primary_4k": 256,
+      "secondary_512": 22,
+      "observed": 278,
+      "observed_primary": 256,
+      "observed_secondary": 22,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 2,
+      "total_commands": 279,
+      "total_bytes": 1060352,
+      "primary_4k": 256,
+      "secondary_512": 23,
+      "observed": 279,
+      "observed_primary": 256,
+      "observed_secondary": 23,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 3,
+      "total_commands": 271,
+      "total_bytes": 1056256,
+      "primary_4k": 256,
+      "secondary_512": 15,
+      "observed": 271,
+      "observed_primary": 256,
+      "observed_secondary": 15,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 4,
+      "total_commands": 274,
+      "total_bytes": 1057792,
+      "primary_4k": 256,
+      "secondary_512": 18,
+      "observed": 274,
+      "observed_primary": 256,
+      "observed_secondary": 18,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 5,
+      "total_commands": 274,
+      "total_bytes": 1057792,
+      "primary_4k": 256,
+      "secondary_512": 18,
+      "observed": 274,
+      "observed_primary": 256,
+      "observed_secondary": 18,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 6,
+      "total_commands": 277,
+      "total_bytes": 1059328,
+      "primary_4k": 256,
+      "secondary_512": 21,
+      "observed": 277,
+      "observed_primary": 256,
+      "observed_secondary": 21,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 7,
+      "total_commands": 269,
+      "total_bytes": 1055232,
+      "primary_4k": 256,
+      "secondary_512": 13,
+      "observed": 269,
+      "observed_primary": 256,
+      "observed_secondary": 13,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 8,
+      "total_commands": 277,
+      "total_bytes": 1059328,
+      "primary_4k": 256,
+      "secondary_512": 21,
+      "observed": 277,
+      "observed_primary": 256,
+      "observed_secondary": 21,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 9,
+      "total_commands": 279,
+      "total_bytes": 1060352,
+      "primary_4k": 256,
+      "secondary_512": 23,
+      "observed": 279,
+      "observed_primary": 256,
+      "observed_secondary": 23,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 1,
+      "rep": 10,
+      "total_commands": 280,
+      "total_bytes": 1060864,
+      "primary_4k": 256,
+      "secondary_512": 24,
+      "observed": 280,
+      "observed_primary": 256,
+      "observed_secondary": 24,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 256
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 0,
+      "total_commands": 269,
+      "total_bytes": 1055232,
+      "primary_4k": 256,
+      "secondary_512": 13,
+      "observed": 269,
+      "observed_primary": 256,
+      "observed_secondary": 13,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 1,
+      "total_commands": 273,
+      "total_bytes": 1057280,
+      "primary_4k": 256,
+      "secondary_512": 17,
+      "observed": 273,
+      "observed_primary": 256,
+      "observed_secondary": 17,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 2,
+      "total_commands": 270,
+      "total_bytes": 1055744,
+      "primary_4k": 256,
+      "secondary_512": 14,
+      "observed": 270,
+      "observed_primary": 256,
+      "observed_secondary": 14,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 3,
+      "total_commands": 270,
+      "total_bytes": 1055744,
+      "primary_4k": 256,
+      "secondary_512": 14,
+      "observed": 270,
+      "observed_primary": 256,
+      "observed_secondary": 14,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 4,
+      "total_commands": 271,
+      "total_bytes": 1056256,
+      "primary_4k": 256,
+      "secondary_512": 15,
+      "observed": 271,
+      "observed_primary": 256,
+      "observed_secondary": 15,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 5,
+      "total_commands": 269,
+      "total_bytes": 1055232,
+      "primary_4k": 256,
+      "secondary_512": 13,
+      "observed": 269,
+      "observed_primary": 256,
+      "observed_secondary": 13,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 6,
+      "total_commands": 269,
+      "total_bytes": 1055232,
+      "primary_4k": 256,
+      "secondary_512": 13,
+      "observed": 269,
+      "observed_primary": 256,
+      "observed_secondary": 13,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 7,
+      "total_commands": 271,
+      "total_bytes": 1056256,
+      "primary_4k": 256,
+      "secondary_512": 15,
+      "observed": 271,
+      "observed_primary": 256,
+      "observed_secondary": 15,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 8,
+      "total_commands": 272,
+      "total_bytes": 1056768,
+      "primary_4k": 256,
+      "secondary_512": 16,
+      "observed": 272,
+      "observed_primary": 256,
+      "observed_secondary": 16,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 9,
+      "total_commands": 269,
+      "total_bytes": 1055232,
+      "primary_4k": 256,
+      "secondary_512": 13,
+      "observed": 269,
+      "observed_primary": 256,
+      "observed_secondary": 13,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 1,
+      "ssds": 4,
+      "rep": 10,
+      "total_commands": 271,
+      "total_bytes": 1056256,
+      "primary_4k": 256,
+      "secondary_512": 15,
+      "observed": 271,
+      "observed_primary": 256,
+      "observed_secondary": 15,
+      "fully_captured": true,
+      "observed_unique_pages": 256,
+      "observed_primary_by_controller": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 0,
+      "total_commands": 6518,
+      "total_bytes": 25357312,
+      "primary_4k": 6144,
+      "secondary_512": 374,
+      "observed": 6518,
+      "observed_primary": 6144,
+      "observed_secondary": 374,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 1,
+      "total_commands": 6489,
+      "total_bytes": 25342464,
+      "primary_4k": 6144,
+      "secondary_512": 345,
+      "observed": 6489,
+      "observed_primary": 6144,
+      "observed_secondary": 345,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 2,
+      "total_commands": 6509,
+      "total_bytes": 25352704,
+      "primary_4k": 6144,
+      "secondary_512": 365,
+      "observed": 6509,
+      "observed_primary": 6144,
+      "observed_secondary": 365,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 3,
+      "total_commands": 6510,
+      "total_bytes": 25353216,
+      "primary_4k": 6144,
+      "secondary_512": 366,
+      "observed": 6510,
+      "observed_primary": 6144,
+      "observed_secondary": 366,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 4,
+      "total_commands": 6522,
+      "total_bytes": 25359360,
+      "primary_4k": 6144,
+      "secondary_512": 378,
+      "observed": 6522,
+      "observed_primary": 6144,
+      "observed_secondary": 378,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 5,
+      "total_commands": 6531,
+      "total_bytes": 25363968,
+      "primary_4k": 6144,
+      "secondary_512": 387,
+      "observed": 6531,
+      "observed_primary": 6144,
+      "observed_secondary": 387,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 6,
+      "total_commands": 6513,
+      "total_bytes": 25354752,
+      "primary_4k": 6144,
+      "secondary_512": 369,
+      "observed": 6513,
+      "observed_primary": 6144,
+      "observed_secondary": 369,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 7,
+      "total_commands": 6525,
+      "total_bytes": 25360896,
+      "primary_4k": 6144,
+      "secondary_512": 381,
+      "observed": 6525,
+      "observed_primary": 6144,
+      "observed_secondary": 381,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 8,
+      "total_commands": 6547,
+      "total_bytes": 25372160,
+      "primary_4k": 6144,
+      "secondary_512": 403,
+      "observed": 6547,
+      "observed_primary": 6144,
+      "observed_secondary": 403,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 9,
+      "total_commands": 6543,
+      "total_bytes": 25370112,
+      "primary_4k": 6144,
+      "secondary_512": 399,
+      "observed": 6543,
+      "observed_primary": 6144,
+      "observed_secondary": 399,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 10,
+      "total_commands": 6494,
+      "total_bytes": 25345024,
+      "primary_4k": 6144,
+      "secondary_512": 350,
+      "observed": 6494,
+      "observed_primary": 6144,
+      "observed_secondary": 350,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 6144
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 0,
+      "total_commands": 6508,
+      "total_bytes": 25352192,
+      "primary_4k": 6144,
+      "secondary_512": 364,
+      "observed": 6508,
+      "observed_primary": 6144,
+      "observed_secondary": 364,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 1,
+      "total_commands": 6485,
+      "total_bytes": 25340416,
+      "primary_4k": 6144,
+      "secondary_512": 341,
+      "observed": 6485,
+      "observed_primary": 6144,
+      "observed_secondary": 341,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 2,
+      "total_commands": 6527,
+      "total_bytes": 25361920,
+      "primary_4k": 6144,
+      "secondary_512": 383,
+      "observed": 6527,
+      "observed_primary": 6144,
+      "observed_secondary": 383,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 3,
+      "total_commands": 6501,
+      "total_bytes": 25348608,
+      "primary_4k": 6144,
+      "secondary_512": 357,
+      "observed": 6501,
+      "observed_primary": 6144,
+      "observed_secondary": 357,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 4,
+      "total_commands": 6513,
+      "total_bytes": 25354752,
+      "primary_4k": 6144,
+      "secondary_512": 369,
+      "observed": 6513,
+      "observed_primary": 6144,
+      "observed_secondary": 369,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 5,
+      "total_commands": 6480,
+      "total_bytes": 25337856,
+      "primary_4k": 6144,
+      "secondary_512": 336,
+      "observed": 6480,
+      "observed_primary": 6144,
+      "observed_secondary": 336,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 6,
+      "total_commands": 6493,
+      "total_bytes": 25344512,
+      "primary_4k": 6144,
+      "secondary_512": 349,
+      "observed": 6493,
+      "observed_primary": 6144,
+      "observed_secondary": 349,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 7,
+      "total_commands": 6502,
+      "total_bytes": 25349120,
+      "primary_4k": 6144,
+      "secondary_512": 358,
+      "observed": 6502,
+      "observed_primary": 6144,
+      "observed_secondary": 358,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 8,
+      "total_commands": 6514,
+      "total_bytes": 25355264,
+      "primary_4k": 6144,
+      "secondary_512": 370,
+      "observed": 6514,
+      "observed_primary": 6144,
+      "observed_secondary": 370,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 9,
+      "total_commands": 6525,
+      "total_bytes": 25360896,
+      "primary_4k": 6144,
+      "secondary_512": 381,
+      "observed": 6525,
+      "observed_primary": 6144,
+      "observed_secondary": 381,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU2",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 10,
+      "total_commands": 6521,
+      "total_bytes": 25358848,
+      "primary_4k": 6144,
+      "secondary_512": 377,
+      "observed": 6521,
+      "observed_primary": 6144,
+      "observed_secondary": 377,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "0": 1536,
+        "1": 1536,
+        "2": 1536,
+        "3": 1536
+      }
+    },
+    {
+      "platform": "GPU-init-Storage-sim",
+      "scale": 24,
+      "ssds": 1,
+      "rep": 0,
+      "total_commands": 6489,
+      "total_bytes": 25342464,
+      "primary_4k": 6144,
+      "secondary_512": 345,
+      "observed": 6489,
+      "observed_primary": 6144,
+      "observed_secondary": 345,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "1": 6144
+      }
+    },
+    {
+      "platform": "GPU-init-Storage-sim",
+      "scale": 24,
+      "ssds": 4,
+      "rep": 0,
+      "total_commands": 6452,
+      "total_bytes": 25323520,
+      "primary_4k": 6144,
+      "secondary_512": 308,
+      "observed": 6452,
+      "observed_primary": 6144,
+      "observed_secondary": 308,
+      "fully_captured": true,
+      "observed_unique_pages": 6144,
+      "observed_primary_by_controller": {
+        "1": 1536,
+        "2": 1536,
+        "3": 1536,
+        "4": 1536
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "pybind11": {
+    "url": "https://github.com/pybind/pybind11.git",
+    "commit": "5e9611aacc0bdd2054aa36800055014ebcd8e805",
+    "path": "AccelSim2-GIDS/gpu-simulator/extern/pybind11"
+  },
+  "agile": {
+    "url": "https://github.com/arc-research-lab/AGILE.git",
+    "commit": "c644255b45f345fcd3c178159ab277ece2cb1d3d",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "simulator_patch": "gpu_emulator/agile/simulator.patch",
+    "patch_sha256": "55c76fdbaa605357a6e2d5ad3802d288eaa22fdf149b7ccb2f57be844cd3ba63"
+  },
+  "bam": {
+    "source": "SwarmIO vendored BaM",
+    "preserved_from_gids_sim_commit": "ee085c8a3f5e239fb67033df120efa6394783c1b",
+    "original_path": "SwarmIO/bam",
+    "path": "third_party/bam",
+    "file_hashes": "third_party/bam.SHA256"
+  }
+}

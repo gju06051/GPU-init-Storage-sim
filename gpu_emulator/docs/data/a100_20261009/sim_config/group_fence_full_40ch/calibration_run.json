@@ -1,0 +1,11 @@
+{
+ "build": "/workspace/worktrees/launch0/AccelSim2-GIDS/gpu-simulator/build/groupfence/gpgpu-sim",
+ "config": "/workspace/worktrees/launch0/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config",
+ "vm_profile": "/workspace/worktrees/launch0/AccelSim2-GIDS/gids/configs/vm/ampere_a100.vm.config",
+ "opts": "",
+ "groups": [
+  "l2",
+  "tlb",
+  "mo"
+ ]
+}

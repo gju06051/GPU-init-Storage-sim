@@ -1,0 +1,22 @@
+# Warm hit path against concurrency: 128-thread CTAs x 1..16 per SM (4..64 warps per SM), preloaded
+# cache (no emulator); run on build (BaM's statistics counters) and build/exp_no_stats.
+sens cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=1 --label=elem_seq_cps1
+sens cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=2 --label=elem_seq_cps2
+sens cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=4 --label=elem_seq_cps4
+sens cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=8 --label=elem_seq_cps8
+sens cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=16 --label=elem_seq_cps16
+sens cache_bench --mode=row --row=4096 --api=seq_read --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=1 --label=seqread4k_cps1
+sens cache_bench --mode=row --row=4096 --api=seq_read --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=2 --label=seqread4k_cps2
+sens cache_bench --mode=row --row=4096 --api=seq_read --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=4 --label=seqread4k_cps4
+sens cache_bench --mode=row --row=4096 --api=seq_read --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=8 --label=seqread4k_cps8
+sens cache_bench --mode=row --row=4096 --api=seq_read --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=16 --label=seqread4k_cps16
+sens cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=1 --label=bamptr4k_cps1
+sens cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=2 --label=bamptr4k_cps2
+sens cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=4 --label=bamptr4k_cps4
+sens cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=8 --label=bamptr4k_cps8
+sens cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=16 --label=bamptr4k_cps16
+sens cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=1 --label=elem_uni_cps1
+sens cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=2 --label=elem_uni_cps2
+sens cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=4 --label=elem_uni_cps4
+sens cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=8 --label=elem_uni_cps8
+sens cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --preload=1 --direct=0 --ctas-per-sm=16 --label=elem_uni_cps16

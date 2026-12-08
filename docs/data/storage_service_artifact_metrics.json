@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "evidence_scope": "FULL_262K_PRODUCTION_SSD_SERVICE_DESCRIPTIVE_ARTIFACT_COMPARISON",
+  "status": "PASS",
+  "integrated_run": false,
+  "new_physical_measurement": false,
+  "hardware_accuracy_established": false,
+  "independent_holdout": false,
+  "report_relative_path": "AccelSim2-GIDS/gids/results/storage_profiles_full_20260903/component_artifact_comparison/report.json",
+  "report_sha256": "58a602622de5d76245fc6bfda50139b365a22b0095eef4407d11640e9b714e3e",
+  "requests_per_scenario": 262144,
+  "total_completed": 786432,
+  "metrics": {
+    "n": 3,
+    "mse_us_squared": 21829778.18543907,
+    "rmse_us": 4672.234817026972,
+    "relative_mse": 0.0011377033660150788,
+    "relative_rmse_percent": 3.3729858671732957,
+    "weighting": "one equal weight per each of the exact three raw observations",
+    "meaning": "descriptive production SSD-service envelope residual against BaM kernel elapsed",
+    "hardware_accuracy_established": false,
+    "independent_holdout": false
+  },
+  "rows": [
+    {
+      "scenario": "bam_one_optane",
+      "profile_id": "intel_optane_p5800x",
+      "reference_elapsed_us": 53459.9,
+      "service_elapsed_us": 51510.01489361702,
+      "signed_elapsed_error_percent": -3.6473788884434533,
+      "reference_url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_1_intel.log",
+      "reference_sha256": "378c11aa846b4ab135f1cf36bb8ea845eda06919fdded6cccc340989e9f6b5c8",
+      "request_bytes": 512,
+      "ssd_count": 1,
+      "model_cycles": 72629121,
+      "model_clock_mhz": "1410"
+    },
+    {
+      "scenario": "bam_one_samsung",
+      "profile_id": "samsung_980pro",
+      "reference_elapsed_us": 328288,
+      "service_elapsed_us": 328095.7085106383,
+      "signed_elapsed_error_percent": -0.05857402322403393,
+      "reference_url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_1_sam.log",
+      "reference_sha256": "7a443ece99345b9b68f3807fac6516a7f7b51725ede1047f1f04585d570c168c",
+      "request_bytes": 4096,
+      "ssd_count": 1,
+      "model_cycles": 462614949,
+      "model_clock_mhz": "1410"
+    },
+    {
+      "scenario": "bam_two_samsung",
+      "profile_id": "samsung_980pro",
+      "reference_elapsed_us": 172061,
+      "service_elapsed_us": 164209.22907801418,
+      "signed_elapsed_error_percent": -4.563364691583693,
+      "reference_url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_2_sam.log",
+      "reference_sha256": "e5654f8e6856bd62c38f4b001afc6ad5523320622bd0885061cb74923d6dba7e",
+      "request_bytes": 4096,
+      "ssd_count": 2,
+      "model_cycles": 231535013,
+      "model_clock_mhz": "1410"
+    }
+  ],
+  "qualifications": [
+    "Measured elapsed references are the three retained BaM AoE raw logs, not elapsed times derived from configured throughput.",
+    "The model executes production SSD service only. GPU instructions, PCIe, cache API, SQ/CQ/CID work, and producer occupancy are absent.",
+    "Hardware elapsed is a CUDA-event interval around the BaM kernel; model elapsed starts at controller admission cycle zero and ends at final SSD retirement. Timing boundaries differ.",
+    "AoE logs do not identify the GPU model/clock or prove that the mini-prototype is the paper's A100 platform. Simulator clock is a numerical model setting, not a measured clock match.",
+    "BaM --num_queues=128 means per controller: two Samsung SSDs use 256 total QPs. Service queue labels match 128 per SSD, but this component has no SQ/CQ/CID timing or capacity model.",
+    "The separate fixed-total-QP128 integrated scaling campaign is deliberately not equated to the two-Samsung hardware QP256 condition.",
+    "The integrated proxy is not the original BaM kernel: raw launches use 64-thread blocks, warp-level controller/QP assignment and random pages with replacement, unlike the proxy's 256-thread default, request mapping and unique pages.",
+    "Controller admission QD1024 is a model experiment setting; hardware --queue_depth=1024 is per NVMe queue, not a measured aggregate controller limit.",
+    "The profile's 11/324 us input is measured loaded mean latency. Queueing in the model can double-count parts of observed latency.",
+    "Single-device envelopes come from the same paper family as the retained observations. These are calibration-family residuals, not unseen holdout prediction accuracy.",
+    "Each hardware point has one retained observation, without repeat variance, latency CDF, capacity/firmware, thermal state, or full PCIe-topology provenance.",
+    "No new physical device benchmark was run. PASS means exact source population, profile execution, work conservation, and clean service drain, not an accuracy threshold."
+  ]
+}

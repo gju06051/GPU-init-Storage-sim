@@ -1,0 +1,151 @@
+{
+  "comparison": "A100 GPU 2 with the resident SSD emulator against the calibrated stock GPU-init-Storage-sim profile on simhost; original random_access_kernel, range counters disabled",
+  "primary_measurement": "The full app random_access_kernel from launch to finish, in microseconds. Native CUPTI end minus start. Model kernel cycles / 1410. Count device registration, host setup, scratch and teardown outside this scope.",
+  "scale": "Scale app threads and uint64 address domain together. Each thread uses one precomputed random index, one access per thread, 64 threads per CTA. Hold 4 KiB pages, 64 physical BaM cache slots (256 KiB), 16 queue pairs per emulated SSD, queue depth 1024, same A100/VM and Optane timing fixed.",
+  "statistics": "Native per cell: one cold, one discarded scratch warmup, nine measured fresh processes with 50 ms scratch before each. The large cells were planned for nine. The 1x same-session controls were extended from three to nine due to observed small-input run-to-run variability. 1.5\u00d7IQR on kernel time within each cell, retaining the same sample set for all metrics. One full deterministic baseline model per SSD. Signed error 100 \u00d7 (model/kernel_median - 1). Compare input scale and SSD speedup using ratios of medians.",
+  "checks": [
+    "actual host-to-device index array digest",
+    "actual app grid/CTA and full kernel stop, no cycle/timeout truncation",
+    "controller registers, completed/fetched, bytes, no writes, full-page vs 512 B ordering reads",
+    "account for 1024-entry queue-ring wrap before reporting LBA coverage",
+    "original array does not export a result vector and compiler removes final payload load"
+  ],
+  "fixtures": [
+    {
+      "scale": 1,
+      "ssds": 1,
+      "argv": [
+        "--threads",
+        "4096",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "131072",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "controller_environment": {
+        "GPU_UBENCH_SSD_BACKING": "gpu",
+        "GPU_UBENCH_SSD_DATA": "pattern",
+        "GPU_UBENCH_SSD_PROFILE": "optane",
+        "GPU_UBENCH_SSD_QUEUES": "1024"
+      }
+    },
+    {
+      "scale": 1,
+      "ssds": 4,
+      "argv": [
+        "--threads",
+        "4096",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "131072",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "controller_environment": {
+        "GPU_UBENCH_SSD_BACKING": "gpu",
+        "GPU_UBENCH_SSD_DATA": "pattern",
+        "GPU_UBENCH_SSD_PROFILE": "optane",
+        "GPU_UBENCH_SSD_QUEUES": "1024"
+      }
+    },
+    {
+      "scale": 24,
+      "ssds": 1,
+      "argv": [
+        "--threads",
+        "98304",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "3145728",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "controller_environment": {
+        "GPU_UBENCH_SSD_BACKING": "gpu",
+        "GPU_UBENCH_SSD_DATA": "pattern",
+        "GPU_UBENCH_SSD_PROFILE": "optane",
+        "GPU_UBENCH_SSD_QUEUES": "1024"
+      }
+    },
+    {
+      "scale": 24,
+      "ssds": 4,
+      "argv": [
+        "--threads",
+        "98304",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "3145728",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "controller_environment": {
+        "GPU_UBENCH_SSD_BACKING": "gpu",
+        "GPU_UBENCH_SSD_DATA": "pattern",
+        "GPU_UBENCH_SSD_PROFILE": "optane",
+        "GPU_UBENCH_SSD_QUEUES": "1024"
+      }
+    }
+  ]
+}

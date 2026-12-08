@@ -1,0 +1,2 @@
+build_label,simulator_sha256,ssds,cycles,status,check,raw_path
+bam_a100_gpu2_copy_service_20261124,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201,4,137962,PASS,32768 read-back bytes,AccelSim2-GIDS/gids/results/bam_slotcal_20261124_cli_final/4k-4ssd/fixture/readwrite_read/record.json

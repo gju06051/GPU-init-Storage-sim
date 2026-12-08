@@ -1,0 +1,143 @@
+MO_UBENCH_SM 2 (single-thread tests)
+gpu_tot_sim_cycle = 15455
+MO_UBENCH ld_ca warps=1 iters=256 cyc=184.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 119807
+MO_UBENCH ld_cg warps=1 iters=256 cyc=1544.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 224159
+MO_UBENCH ld_volatile warps=1 iters=256 cyc=1544.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 239141
+MO_UBENCH ld_relaxed_cta warps=1 iters=256 cyc=184.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 343493
+MO_UBENCH ld_relaxed_gpu warps=1 iters=256 cyc=1544.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 447845
+MO_UBENCH ld_relaxed_sys warps=1 iters=256 cyc=1544.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 462827
+MO_UBENCH ld_acquire_cta warps=1 iters=256 cyc=184.4 ns=0.00 sink=0
+gpu_tot_sim_cycle = 571717
+MO_UBENCH ld_acquire_gpu warps=1 iters=256 cyc=1612.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 680607
+MO_UBENCH ld_acquire_sys warps=1 iters=256 cyc=1612.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 784493
+MO_UBENCH atom_plain warps=1 iters=256 cyc=1536.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 889220
+MO_UBENCH atom_relaxed_cta warps=1 iters=256 cyc=1549.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 993947
+MO_UBENCH atom_relaxed_gpu warps=1 iters=256 cyc=1549.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1098674
+MO_UBENCH atom_relaxed_sys warps=1 iters=256 cyc=1549.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1203401
+MO_UBENCH atom_acquire_cta warps=1 iters=256 cyc=1549.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1311560
+MO_UBENCH atom_acquire_gpu warps=1 iters=256 cyc=1601.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1419719
+MO_UBENCH atom_acquire_sys warps=1 iters=256 cyc=1601.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1526294
+MO_UBENCH atom_release_cta warps=1 iters=256 cyc=1577.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 1733189
+MO_UBENCH atom_release_gpu warps=1 iters=256 cyc=3097.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 2493164
+MO_UBENCH atom_release_sys warps=1 iters=256 cyc=11477.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 2599739
+MO_UBENCH atom_acq_rel_cta warps=1 iters=256 cyc=1577.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 2810066
+MO_UBENCH atom_acq_rel_gpu warps=1 iters=256 cyc=3149.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 3573473
+MO_UBENCH atom_acq_rel_sys warps=1 iters=256 cyc=11529.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 3678667
+MO_UBENCH atom_seq_cst_cta warps=1 iters=256 cyc=1556.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 3869893
+MO_UBENCH atom_seq_cst_gpu warps=1 iters=256 cyc=2854.0 ns=0.00 sink=0
+gpu_tot_sim_cycle = 4476119
+MO_UBENCH atom_seq_cst_sys warps=1 iters=256 cyc=9111.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 4480623
+MO_UBENCH fence_sc_cta warps=1 iters=256 cyc=31.0 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4485296
+MO_UBENCH fence_sc_gpu warps=1 iters=256 cyc=33.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4492304
+MO_UBENCH fence_sc_sys warps=1 iters=256 cyc=70.1 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4496808
+MO_UBENCH fence_acq_rel_cta warps=1 iters=256 cyc=31.0 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4501481
+MO_UBENCH fence_acq_rel_gpu warps=1 iters=256 cyc=33.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4508489
+MO_UBENCH fence_acq_rel_sys warps=1 iters=256 cyc=70.1 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4513162
+MO_UBENCH membar_gl warps=1 iters=256 cyc=33.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4517835
+MO_UBENCH threadfence warps=1 iters=256 cyc=33.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4523893
+MO_UBENCH st_plain warps=1 iters=256 cyc=54.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4529951
+MO_UBENCH st_relaxed_gpu warps=1 iters=256 cyc=54.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4537857
+MO_UBENCH st_release_cta warps=1 iters=256 cyc=82.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 4646083
+MO_UBENCH st_release_gpu warps=1 iters=256 cyc=1602.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5307389
+MO_UBENCH st_release_sys warps=1 iters=256 cyc=9982.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5312129
+MO_UBENCH red_relaxed_gpu warps=1 iters=256 cyc=34.5 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5419037
+MO_UBENCH red_release_gpu warps=1 iters=256 cyc=1582.5 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5478178
+MO_UBENCH st1_f_sc_gpu warps=1 iters=256 cyc=860.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5608295
+MO_UBENCH st4_f_sc_gpu warps=1 iters=256 cyc=1942.7 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5838213
+MO_UBENCH st16_f_sc_gpu warps=1 iters=256 cyc=3490.2 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 5897354
+MO_UBENCH st1_f_ar_gpu warps=1 iters=256 cyc=860.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 6027471
+MO_UBENCH st4_f_ar_gpu warps=1 iters=256 cyc=1942.7 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 6257389
+MO_UBENCH st16_f_ar_gpu warps=1 iters=256 cyc=3490.2 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 6296395
+MO_UBENCH st4_f_sc_cta warps=1 iters=256 cyc=564.7 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 6992233
+MO_UBENCH st4_f_sc_sys warps=1 iters=256 cyc=10516.7 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 7029391
+MO_UBENCH st4_nofence warps=1 iters=256 cyc=536.7 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 7168981
+MO_UBENCH st4_release_gpu warps=1 iters=256 cyc=2088.6 ns=0.00 sink=6542527545970968272
+gpu_tot_sim_cycle = 7300469
+MO_UBENCH ldcg_fence_sc_gpu warps=1 iters=256 cyc=1938.8 ns=0.00 sink=17979702450659804968
+gpu_tot_sim_cycle = 7336200
+MO_UBENCH ldcg_nofence warps=1 iters=256 cyc=506.6 ns=0.00 sink=17979702450659804968
+gpu_tot_sim_cycle = 7456121
+MO_UBENCH l1_after_relaxed_gpu warps=1 iters=256 cyc=1770.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 7626149
+MO_UBENCH l1_after_acquire_gpu warps=1 iters=256 cyc=2538.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 7656250
+MO_UBENCH l1_after_acquire_cta warps=1 iters=256 cyc=410.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 7826999
+MO_UBENCH l1_after_atom_acquire_gpu warps=1 iters=256 cyc=2549.7 ns=0.00 sink=0
+gpu_tot_sim_cycle = 7947239
+MO_UBENCH l1_after_atom_relaxed_gpu warps=1 iters=256 cyc=1781.7 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8063686
+MO_UBENCH l1_after_fence_acq_rel_gpu warps=1 iters=256 cyc=1726.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8081292
+MO_UBENCH l1_after_fence_sc_cta warps=1 iters=256 cyc=226.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8098898
+MO_UBENCH l1_only warps=1 iters=256 cyc=226.6 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8263633
+MO_UBENCH acq_then_indep_l1 warps=1 iters=256 cyc=2458.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8372400
+MO_UBENCH rlx_then_indep_l1 warps=1 iters=256 cyc=1610.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8375670
+MO_UBENCH tp_fence_sc_gpu warps=108 iters=64 cyc=43.9 ns=0.00 sink=10318815037356309328
+gpu_tot_sim_cycle = 8378975
+MO_UBENCH tp_fence_acq_rel_gpu warps=108 iters=64 cyc=43.9 ns=0.00 sink=10318815037356309328
+gpu_tot_sim_cycle = 8381782
+MO_UBENCH tp_fence_sc_cta warps=108 iters=64 cyc=33.4 ns=0.00 sink=10318815037356309328
+gpu_tot_sim_cycle = 8413461
+MO_UBENCH tp_atom_relaxed_gpu warps=108 iters=64 cyc=1332.7 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8445872
+MO_UBENCH tp_atom_acquire_gpu warps=108 iters=64 cyc=1386.8 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8505211
+MO_UBENCH tp_atom_release_gpu warps=108 iters=64 cyc=2881.5 ns=0.00 sink=0
+gpu_tot_sim_cycle = 8536698
+MO_UBENCH tp_st_release_gpu warps=108 iters=64 cyc=1629.4 ns=0.00 sink=10318815037356309328
+gpu_tot_sim_cycle = 8567258
+MO_UBENCH tp_ld_relaxed_gpu warps=108 iters=64 cyc=1287.7 ns=0.00 sink=3439605012452103109
+gpu_tot_sim_cycle = 8599161
+MO_UBENCH tp_ld_acquire_gpu warps=108 iters=64 cyc=1358.8 ns=0.00 sink=3439605012452103109

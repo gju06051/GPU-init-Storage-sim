@@ -1,0 +1,113 @@
+{
+ "bam_range_statistics": "off",
+ "command": [
+  "nice",
+  "-n",
+  "10",
+  "bash",
+  "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+  "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_nostats/gpgpu-sim",
+  "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bfs_nostats_verified_20261123/config/a100.gpgpusim.config",
+  "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bfs_nostats_verified_20261123/4k-1ssd/fixture/bfs_ring512_impl4",
+  "-o",
+  "-gpgpu_ptx_hoist_mem 0",
+  "--",
+  "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/bfs",
+  "--input",
+  "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/uarch_20261121/inputs/ring_v512_d4_s1.bel",
+  "--loffset",
+  "0",
+  "--impl_type",
+  "4",
+  "--memalloc",
+  "6",
+  "--repeat",
+  "1",
+  "--threads",
+  "128",
+  "--gpu",
+  "0",
+  "--queue_depth",
+  "1024",
+  "--num_queues",
+  "16",
+  "--maxPCSize",
+  "1048576",
+  "--page_size",
+  "4096",
+  "--n_ctrls",
+  "1"
+ ],
+ "config": "4k-1ssd",
+ "controllers": {
+  "1": {
+   "bytes": "17408",
+   "completed": "6",
+   "cq_doorbells": "6",
+   "cq_full_waits": "0",
+   "max_inflight_per_queue": "1",
+   "max_post_lag_ns": "1700.0",
+   "mean_post_lag_ns": "1700.0",
+   "mean_service_ns": "12700.0",
+   "name": "/dev/libnvm0",
+   "queues": "16",
+   "reads": "6",
+   "sq_doorbells": "6",
+   "writes": "0"
+  }
+ },
+ "errors": [],
+ "est_hours": 0.5,
+ "git_head": "a02a7f6d1ef44a6f596da3a0bfe6ef8dc22c1dac",
+ "kernels": [
+  {
+   "cycles": 89608,
+   "kernel": "_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm",
+   "uid": "1"
+  },
+  {
+   "cycles": 86214,
+   "kernel": "_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm",
+   "uid": "2"
+  },
+  {
+   "cycles": 8834,
+   "kernel": "_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm",
+   "uid": "3"
+  },
+  {
+   "cycles": 9061,
+   "kernel": "_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm",
+   "uid": "4"
+  },
+  {
+   "cycles": 8117,
+   "kernel": "_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm",
+   "uid": "5"
+  }
+ ],
+ "kind": "bam",
+ "name": "bfs_ring512_impl4",
+ "numa_node": null,
+ "page": 4096,
+ "page_label": "4k",
+ "program": "bfs",
+ "qdepth": 1024,
+ "queues": 16,
+ "rc": 0,
+ "simulator_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+ "ssd_env": {
+  "GPU_UBENCH_SSD_BACKING": "gpu",
+  "GPU_UBENCH_SSD_DATA": "copy",
+  "GPU_UBENCH_SSD_IMAGE": "0=/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/uarch_20261121/inputs/ring_v512_d4_s1.bel.dst:16",
+  "GPU_UBENCH_SSD_PROFILE": "optane",
+  "GPU_UBENCH_SSD_QUEUES": "1024"
+ },
+ "ssds": 1,
+ "status": "PASS",
+ "tier": "fixture",
+ "timeout_s": 1814400,
+ "verified": true,
+ "wall_s": 73.7,
+ "workload_sha256": "41ac307ad3d6a000132b8b571b98744cdd080381c82a4b25d925daf62caec5dc"
+}

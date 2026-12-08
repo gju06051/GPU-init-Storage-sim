@@ -1,0 +1,148 @@
+--- a/cqheaders/slot_probe.h
++++ b/cqheaders/slot_probe.h
+@@ -1,12 +1,12 @@
+ #pragma once
+ #include <cstdio>
+ #include <cstdlib>
+-// Diagnostic for the 4096-thread array fixture (one logical read per lane).
++// Diagnostic for the 16384-thread array fixture (one logical read per lane).
+ struct GdSlotRow {
+     uint32_t attempts, locked, free_cas_failed, assigned_cas_failed, has_ref, has_busy,
+         has_both, lost_busy_claim, ref_after_claim, free_success, address, slot;
+ };
+-static __device__ GdSlotRow gd_slots[4096];
++static __device__ GdSlotRow gd_slots[16384];
+ static __device__ __forceinline__ unsigned gd_tid() {return blockIdx.x * blockDim.x + threadIdx.x;}
+ #ifdef GDIO_SLOT_TIMES
+ struct GdSlotTimes {
+@@ -15,7 +15,7 @@
+     unsigned long long primary_poll_return, primary_dequeue_return, enqueue_second_return;
+ #endif
+ };
+-static __device__ GdSlotTimes gd_times[4096];
++static __device__ GdSlotTimes gd_times[16384];
+ static __device__ __forceinline__ unsigned long long gd_tick() {
+     unsigned long long v;
+     asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(v) :: "memory");
+@@ -23,21 +23,21 @@
+ }
+ #endif
+ static void gd_slot_dump() {
+-    GdSlotRow* rows=new GdSlotRow[4096];
+-    if (cudaMemcpyFromSymbol(rows,gd_slots,4096*sizeof(*rows))!=cudaSuccess)std::abort();
++    GdSlotRow* rows=new GdSlotRow[16384];
++    if (cudaMemcpyFromSymbol(rows,gd_slots,16384*sizeof(*rows))!=cudaSuccess)std::abort();
+     auto f=std::fopen("slot_reasons.csv","w"); if(!f)std::abort();
+     std::fprintf(f,"tid,attempts,locked,free_cas_failed,assigned_cas_failed,has_ref,has_busy,has_both,lost_busy_claim,ref_after_claim,free_success,address,slot\n");
+-    for(int i=0;i<4096;++i) {
++    for(int i=0;i<16384;++i) {
+         const auto& a=rows[i];
+         if(a.attempts)std::fprintf(f,"%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",i,a.attempts,a.locked,a.free_cas_failed,a.assigned_cas_failed,a.has_ref,a.has_busy,a.has_both,a.lost_busy_claim,a.ref_after_claim,a.free_success,a.address,a.slot);
+     }
+     std::fclose(f);delete[] rows;
+ #ifdef GDIO_SLOT_TIMES
+-    GdSlotTimes* times=new GdSlotTimes[4096];
+-    if(cudaMemcpyFromSymbol(times,gd_times,4096*sizeof(*times))!=cudaSuccess)std::abort();
++    GdSlotTimes* times=new GdSlotTimes[16384];
++    if(cudaMemcpyFromSymbol(times,gd_times,16384*sizeof(*times))!=cudaSuccess)std::abort();
+     f=std::fopen("slot_times.csv","w");if(!f)std::abort();
+     std::fprintf(f,"tid,ref_add,slot_enter,slot_exit,valid,ref_sub\n");
+-    for(int i=0;i<4096;++i){
++    for(int i=0;i<16384;++i){
+         const auto& t=times[i];
+         if(t.ref_add)std::fprintf(f,"%d,%llu,%llu,%llu,%llu,%llu\n",i,t.ref_add,t.slot_enter,t.slot_exit,t.valid,t.ref_sub);
+     }
+@@ -45,7 +45,7 @@
+ #ifdef GDIO_SLOT_CQ
+     f=std::fopen("slot_cq.csv","w");if(!f)std::abort();
+     std::fprintf(f,"tid,primary_poll_return,primary_dequeue_return,enqueue_second_return\n");
+-    for(int i=0;i<4096;++i) {
++    for(int i=0;i<16384;++i) {
+         const auto& t=times[i];
+         if(t.primary_poll_return)std::fprintf(f,"%d,%llu,%llu,%llu\n",i,t.primary_poll_return,t.primary_dequeue_return,t.enqueue_second_return);
+     }
+--- /dev/null
++++ b/cqheaders/slot_publish.h
+@@ -0,0 +1,42 @@
++#pragma once
++#include <cstdio>
++#include <cstdlib>
++// 4x array launches 16,384 logical threads, with one lookup per thread.
++static constexpr unsigned gd_pub_lanes = 16384;
++static constexpr unsigned gd_pub_capacity = 16;
++struct GdPublication {
++    unsigned long long pre, post, db;
++    unsigned first, end;
++};
++static __device__ GdPublication gd_publications[gd_pub_lanes][gd_pub_capacity];
++static __device__ unsigned gd_pub_counts[gd_pub_lanes];
++static __device__ __forceinline__ unsigned long long gd_pub_tick() {
++    unsigned long long t;
++    asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(t) :: "memory");
++    return t;
++}
++static __device__ __forceinline__ void gd_pub_record(unsigned long long pre, unsigned long long post,
++        unsigned long long db,unsigned first,unsigned end) {
++    const unsigned tid=blockIdx.x*blockDim.x+threadIdx.x;
++    const unsigned seq=gd_pub_counts[tid]++;
++    if(seq<gd_pub_capacity) gd_publications[tid][seq]={pre,post,db,first,end};
++}
++static void gd_pub_dump() {
++    const size_t n=gd_pub_lanes*gd_pub_capacity;
++    unsigned* counts=new unsigned[gd_pub_lanes];
++    GdPublication* rows=new GdPublication[n];
++    if(cudaMemcpyFromSymbol(counts,gd_pub_counts,gd_pub_lanes*sizeof(*counts))!=cudaSuccess ||
++       cudaMemcpyFromSymbol(rows,gd_publications,n*sizeof(*rows))!=cudaSuccess)std::abort();
++    FILE* f=std::fopen("slot_publish.csv","w");if(!f)std::abort();
++    std::fprintf(f,"tid,seq,sq_db,tail_begin,tail_end,pre_ns,post_ns\n");
++    for(unsigned t=0;t<gd_pub_lanes;++t) {
++        if(counts[t]>gd_pub_capacity)std::abort();
++        for(unsigned i=0;i<counts[t];++i) {
++            const auto& x=rows[t*gd_pub_capacity+i];
++            std::fprintf(f,"%u,%u,%llu,%u,%u,%llu,%llu\n",t,i,x.db,x.first,x.end,x.pre,x.post);
++        }
++    }
++    std::fclose(f);
++    delete[] rows;
++    delete[] counts;
++}
+--- a/cqheaders/nvm_parallel_queue.h
++++ b/cqheaders/nvm_parallel_queue.h
+@@ -24,6 +24,10 @@
+ #include <simt/atomic>
+ #define LOCKED   1
+ #define UNLOCKED 0
++#ifdef GDIO_SLOT_PUBLISH
++#include "slot_publish.h"
++#endif
++
+ 
+ __forceinline__ __device__ uint64_t get_id(uint64_t x, uint64_t y) {
+     //return (x >> y);
+@@ -300,7 +304,14 @@
+                         *cur_pc_tail = pc_tail->load(simt::memory_order_acquire);
+                     }
+ //                    *(sq->db) = new_db;
++#ifdef GDIO_SLOT_PUBLISH
++                    const unsigned long long pre_publish = gd_pub_tick();
++#endif
+ 		    asm volatile ("st.mmio.relaxed.sys.global.u32 [%0], %1;" :: "l"(sq->db),"r"(new_db) : "memory");
++#ifdef GDIO_SLOT_PUBLISH
++                    const unsigned long long post_publish = gd_pub_tick();
++                    gd_pub_record(pre_publish,post_publish,(unsigned long long)sq->db,cur_tail,new_tail);
++#endif
+ 
+                     //sq->tail_copy.store(new_tail, simt::memory_order_release);
+ //	            printf("wrote SQ_db: %llu\tcur_tail: %llu\tmove_count: %llu\tsq_tail: %llu\tsq_head: %llu\n", (unsigned long long) new_db, (unsigned long long) cur_tail, (unsigned long long) tail_move_count, (unsigned long long) (new_tail),  (unsigned long long)(sq->head.load(simt::memory_order_acquire)));
+--- a/src/array/main.cu
++++ b/src/array/main.cu
+@@ -182,6 +182,9 @@
+         cuda_err_chk(cudaDeviceSynchronize());
+ #ifdef GDIO_SLOT_DIAG
+         gd_slot_dump();
++#ifdef GDIO_SLOT_PUBLISH
++        gd_pub_dump();
++#endif
+ #endif
+ 
+         cuda_err_chk(cudaMemcpy(&after_ticket,h_pc.page_ticket_buf.get(),sizeof(after_ticket),cudaMemcpyDeviceToHost));

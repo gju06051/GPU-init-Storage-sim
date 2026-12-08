@@ -1,0 +1,75 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "pip_join": {
+      "storage_bytes": {
+        "ring_x": 1752,
+        "ring_y": 1752
+      },
+      "storage_total": 3504,
+      "cache_ratio": 1e-06,
+      "params": {
+        "workload": "pip_join",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "max_pairs": 1974,
+        "variant": "pip_join",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "fd4d7d95d2173ede8f704d7b312d396c4f8855ec0f106d2a1bb3f30bbbb198d0"
+    },
+    "grid_join": {
+      "storage_bytes": {
+        "sorted_x": 65536,
+        "sorted_y": 65536
+      },
+      "storage_total": 131072,
+      "cache_ratio": 3.1e-05,
+      "params": {
+        "workload": "grid_join",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "n_items": 666,
+        "n_cells": 1024,
+        "ring_len": 219,
+        "max_pairs": 1974,
+        "variant": "grid_join",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "7c8f5c2a859f1f8483eccd3519727d9d09bf5ce36f0060ae8d460d95db6cead7"
+    },
+    "grid_build": {
+      "storage_bytes": {
+        "points_x": 65536,
+        "points_y": 65536
+      },
+      "storage_total": 131072,
+      "cache_ratio": 3.1e-05,
+      "params": {
+        "workload": "grid_build",
+        "n_points": 8192,
+        "n_polygons": 24,
+        "n_items": 666,
+        "n_cells": 1024,
+        "ring_len": 219,
+        "max_pairs": 1974,
+        "grid": 32,
+        "x0": "0.051011783731302884",
+        "y0": "0.010749057273384821",
+        "x1": "99.99509288846089",
+        "y1": "99.99749395084791",
+        "variant": "grid_build",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33"
+    }
+  },
+  "generate_s": 0.32,
+  "generate_wall_s": 0.32
+}

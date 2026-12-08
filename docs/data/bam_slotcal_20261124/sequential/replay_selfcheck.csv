@@ -1,0 +1,15 @@
+program,ssds,mode,commands,max_fetch_delta_ns,max_post_delta_ns,mean_fetch_delta_ns,mean_post_delta_ns
+readwrite,1,copy,9,0.0,0.0,0.0,0.0
+reduction,1,copy,131,0.0,0.0,0.0,0.0
+scan,1,copy,130,0.0,0.0,0.0,0.0
+readwrite,4,copy,9,0.0,0.0,0.0,0.0
+vectoradd,4,copy,1928,0.0,0.0,0.0,0.0
+vectoradd,4,current,1928,0.0,0.0,0.0,0.0
+scan,4,disabled,131,0.0,0.0,0.0,0.0
+readwrite,1,phase,9,0.0,0.0,0.0,0.0
+reduction,1,phase,130,0.0,0.0,0.0,0.0
+scan,1,phase,131,0.0,0.0,0.0,0.0
+readwrite,4,phase,9,0.0,0.0,0.0,0.0
+reduction,4,phase,131,0.0,0.0,0.0,0.0
+scan,4,phase,131,0.0,0.0,0.0,0.0
+vectoradd,4,phase,1930,0.0,0.0,0.0,0.0

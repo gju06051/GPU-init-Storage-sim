@@ -1,0 +1,4 @@
+PASS: QD saturation requirements were met.
+
+Row diagnostics:
+- su16/scale2/async1/cmds1/res128: scale=large_qp_holdout, qd=single_batch_qd_window_complete, reference=scaled_qd_proxy, poll_async_stage_drain=yes, budget=producer_budget_complete, gap=0, effective=0.666778, dominant=cid, diagnosis=avg SQ/CID pressure 0.333/0.667; native control rejection partitions 20 balance 1.446; top scoreboard CQ_POLL:19114366; top scoreboard edge CQ_CONSUME->CQ_POLL:10962341

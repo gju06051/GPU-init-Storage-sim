@@ -1,0 +1,72 @@
+envon · _Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm
+/*0c80*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x50], R2 ;
+/*0c90*/                   STL.64 [R1+0x10], R2 ;
+/*0ca0*/                   BSSY B0, 0xe00 ;
+/*0cb0*/               @P0 BRA 0xdf0 ;
+/*10b0*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x60], R2 ;
+/*10c0*/                   BSSY B0, 0x1220 ;
+/*10d0*/               @P0 BRA 0x1210 ;
+/*10e0*/                   QSPC.E.S P0, RZ, [R16+0x60] ;
+/*bc90*/                   ERRBAR;
+/*bca0*/                   ATOM.E.XOR.STRONG.GPU PT, RZ, [R2.64], R5 ;
+/*bcb0*/                   BSYNC B7 ;
+/*bcc0*/                   LDL R3, [R1+0x38] ;
+/*bcd0*/                   LDL R2, [R1+0x18] ;
+/*bce0*/                   BREV R0, R3 ;
+/*bcf0*/                   REDUX.OR UR4, R3 ;
+/*bd00*/                   FLO.U32.SH R0, R0 ;
+/*bd10*/                   BRA.DIV UR4, 0xc570 ;
+/*bd20*/                   LDL R3, [R1+0x38] ;
+/*bd30*/                   SHFL.IDX PT, R0, R2, R0, 0x1f ;
+/*bd40*/                   LDL.64 R4, [R1+0x40] ;
+
+envoff · _Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm
+/*b580*/                   ERRBAR;
+/*b590*/                   ATOM.E.XOR.STRONG.GPU PT, RZ, [R2.64], R5 ;
+/*b5a0*/                   BSYNC B7 ;
+/*b5b0*/                   LDL R3, [R1+0x30] ;
+/*b5c0*/                   LDL R2, [R1+0x10] ;
+/*b5d0*/                   BREV R0, R3 ;
+/*b5e0*/                   REDUX.OR UR4, R3 ;
+/*b5f0*/                   FLO.U32.SH R0, R0 ;
+/*b600*/                   BRA.DIV UR4, 0xbe80 ;
+/*b610*/                   LDL R3, [R1+0x30] ;
+/*b620*/                   SHFL.IDX PT, R0, R2, R0, 0x1f ;
+/*b630*/                   LDL.64 R4, [R1+0x38] ;
+
+deepon · _Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm
+/*0d60*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x50], R2 ;
+/*0d70*/                   BSSY B0, 0xed0 ;
+/*0d80*/               @P0 BRA 0xec0 ;
+/*0d90*/                   QSPC.E.S P0, RZ, [R16+0x50] ;
+/*1250*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x60], R2 ;
+/*1260*/                   BSSY B0, 0x13c0 ;
+/*1270*/               @P0 BRA 0x13b0 ;
+/*1280*/                   QSPC.E.S P0, RZ, [R16+0x60] ;
+/*be30*/                   IMAD.MOV.U32 R0, RZ, RZ, RZ ;
+/*be40*/                   BSYNC B7 ;
+/*be50*/                   LDL R2, [R1+0x30] ;
+/*be60*/                   LDL R6, [R1+0xc] ;
+/*be70*/                   BREV R5, R2 ;
+/*be80*/                   REDUX.OR UR4, R2 ;
+/*be90*/                   FLO.U32.SH R5, R5 ;
+/*bea0*/                   BRA.DIV UR4, 0xc820 ;
+/*beb0*/                   LDL R2, [R1+0x30] ;
+/*bec0*/                   IMAD.MOV.U32 R4, RZ, RZ, RZ ;
+/*bed0*/                   SHFL.IDX PT, R6, R6, R5, 0x1f ;
+/*bee0*/                   ISETP.NE.U32.AND P0, PT, R6, -0x1, PT ;
+
+deepoff · _Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm
+/*b7b0*/                   IMAD.MOV.U32 R0, RZ, RZ, RZ ;
+/*b7c0*/                   BSYNC B7 ;
+/*b7d0*/                   LDL R2, [R1+0x30] ;
+/*b7e0*/                   LDL R3, [R1+0x10] ;
+/*b7f0*/                   BREV R11, R2 ;
+/*b800*/                   REDUX.OR UR4, R2 ;
+/*b810*/                   FLO.U32.SH R11, R11 ;
+/*b820*/                   BRA.DIV UR4, 0xc1a0 ;
+/*b830*/                   LDL R4, [R1+0x30] ;
+/*b840*/                   IMAD.MOV.U32 R2, RZ, RZ, RZ ;
+/*b850*/                   SHFL.IDX PT, R6, R3, R11, 0x1f ;
+/*b860*/                   ISETP.NE.U32.AND P0, PT, R6, -0x1, PT ;
+

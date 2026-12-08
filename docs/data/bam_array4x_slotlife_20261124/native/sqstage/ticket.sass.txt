@@ -1,0 +1,13 @@
+/*76f0*/               @P0 CS2R R12, SR_GLOBALTIMERLO ;
+/*7700*/                   UMOV UR4, URZ ;
+/*7710*/                   IMAD.MOV.U32 R32, RZ, RZ, R20 ;
+/*7720*/                   IADD3 R33, R21, UR4, RZ ;
+/*7730*/               @P0 ST.E.64 [R8.64], R12 ;
+/*7740*/                   ATOM.E.ADD.STRONG.GPU PT, R57, [R32.64+0xd8], R43 ;
+/*7750*/               @P0 ISETP.NE.U32.AND P1, PT, R57, -0x1, PT ;
+/*7760*/               @P0 CS2R R12, SR_GLOBALTIMERLO ;
+/*7770*/               @P0 SEL R3, R12, R25, P1 ;
+/*7780*/               @P0 ST.E [R8.64+0x28], R57 ;
+/*7790*/               @P0 SEL R12, R13, R24, P1 ;
+/*77a0*/               @P0 SEL R25, R3, RZ, P1 ;
+/*77b0*/               @P0 SEL R24, R12, RZ, P1 ;

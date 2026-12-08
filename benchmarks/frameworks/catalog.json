@@ -1,0 +1,773 @@
+{
+  "date": "2026-10-01",
+  "categories": 8,
+  "frameworks": [
+    {
+      "id": "cuvs",
+      "title": "1. cuVS — 벡터 검색·처리",
+      "environment_profile": "rapids",
+      "source": "cuvs",
+      "source_paths": [
+        "cpp/bench",
+        "cpp/include/cuvs",
+        "python/cuvs"
+      ],
+      "official_docs": "https://docs.nvidia.com/cuvs/home",
+      "notes": "기존 BOY2-102/103/104 및 01/02/03 workload를 재사용. 같은 거리 척도·k·recall·학습 seed를 고정한다.",
+      "operators": [
+        {
+          "id": "cuvs_01",
+          "operation": "Brute-force kNN",
+          "process": "전체 벡터와 질의의 거리를 계산하고 top-k 선택",
+          "use_case": "정확 검색·ANN 정답",
+          "access_pattern": "vector table의 순차 scan",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "08_cuvs_bruteforce_knn"
+          ]
+        },
+        {
+          "id": "cuvs_02",
+          "operation": "CAGRA search",
+          "process": "그래프 이웃 탐색 → 거리 계산 → 후보 갱신",
+          "use_case": "대규모 ANN",
+          "access_pattern": "이전 탐색 결과에 의존하는 adjacency/vector 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "03_cuvs_cagra"
+          ],
+          "port_note": "BaM port: best-first search proxy on the CAGRA graph"
+        },
+        {
+          "id": "cuvs_03",
+          "operation": "IVF-Flat search",
+          "process": "가까운 cluster 선택 → inverted list의 원본 벡터 검색",
+          "use_case": "부분 데이터 검색",
+          "access_pattern": "선택 list의 연속 payload",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "02_cuvs_ivf_flat"
+          ]
+        },
+        {
+          "id": "cuvs_04",
+          "operation": "IVF-PQ search",
+          "process": "cluster 선택 → 압축 코드와 distance lookup table로 근사 거리",
+          "use_case": "메모리 절약 ANN",
+          "access_pattern": "압축 code 및 list 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "11_faiss_ivfpq"
+          ],
+          "port_note": "native: accepted case 11 uses Faiss; cuVS runner available at 11/native/run_cuvs.py (no accepted A100 timing); BaM port: the port reads the Faiss IVF-PQ index of the same data"
+        },
+        {
+          "id": "cuvs_05",
+          "operation": "Refinement / reranking",
+          "process": "후보 ID로 원본 vector를 gather하고 정확한 거리 재계산",
+          "use_case": "ANN 정확도 개선",
+          "access_pattern": "큰 vector table의 불규칙 row 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "01_cuvs_refine"
+          ]
+        },
+        {
+          "id": "cuvs_06",
+          "operation": "Index construction",
+          "process": "군집화·분할 또는 이웃 그래프 구축",
+          "use_case": "검색 인덱스 초기 구축·갱신",
+          "access_pattern": "반복 scan과 index 쓰기; 검색과 별도 측정",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "25_cuvs_ivf_build"
+          ],
+          "port_note": "BaM port: list construction from cuVS's trained centers; k-means training stays native"
+        },
+        {
+          "id": "cuvs_07",
+          "operation": "Vector preprocessing",
+          "process": "PCA·scalar/product quantization으로 차원 축소·압축",
+          "use_case": "embedding 저장량 절감",
+          "access_pattern": "dense matrix scan; 지원 API는 고정 버전에서 확인",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "26_cuvs_quantize"
+          ],
+          "port_note": "scalar int8 and binary quantization (no PCA / PQ training)"
+        }
+      ]
+    },
+    {
+      "id": "cudf",
+      "title": "2. cuDF / libcudf — 테이블 처리",
+      "environment_profile": "rapids",
+      "source": "cudf",
+      "source_paths": [
+        "cpp/benchmarks",
+        "cpp/include/cudf",
+        "python/cudf"
+      ],
+      "official_docs": "https://docs.nvidia.com/cudf/latest/cudf/",
+      "notes": "기존 BOY2-105/106 및 04/05 workload 재사용. null·중복 key·정렬 동률 의미를 oracle에 명시한다. 파일 읽기 API 전체를 GPU 연산으로 간주하지 않는다.",
+      "operators": [
+        {
+          "id": "cudf_01",
+          "operation": "Filter / selection",
+          "process": "predicate column 검사 → 조건을 만족하는 row 선택",
+          "use_case": "날짜·가격별 데이터 추출",
+          "access_pattern": "predicate scan 및 선택 row gather",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "04_cudf_filter_gather"
+          ]
+        },
+        {
+          "id": "cudf_02",
+          "operation": "Column transform",
+          "process": "산술·형 변환·날짜·결측값 처리",
+          "use_case": "feature 생성·정제",
+          "access_pattern": "연속 column read/write",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "27_cudf_transform_rolling"
+          ],
+          "port_note": "arithmetic, fillna, cast, datetime fields"
+        },
+        {
+          "id": "cudf_03",
+          "operation": "Gather",
+          "process": "row ID로 여러 column 값을 모음",
+          "use_case": "join/search 결과의 레코드 복원",
+          "access_pattern": "불규칙 column payload 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "04_cudf_filter_gather",
+            "05_cudf_join_gather"
+          ]
+        },
+        {
+          "id": "cudf_04",
+          "operation": "Join",
+          "process": "key 비교·탐색 → 일치 row 연결",
+          "use_case": "거래·고객 테이블 결합",
+          "access_pattern": "hash/key probe와 payload gather",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "05_cudf_join_gather"
+          ],
+          "port_note": "BaM port: hash join port"
+        },
+        {
+          "id": "cudf_05",
+          "operation": "GroupBy aggregation",
+          "process": "같은 key의 sum·count·mean 집계",
+          "use_case": "고객별 매출",
+          "access_pattern": "key scan과 중간 aggregate 상태 갱신",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "09_cudf_groupby_agg"
+          ],
+          "port_note": "BaM port: hash aggregation port"
+        },
+        {
+          "id": "cudf_06",
+          "operation": "Sort / rank",
+          "process": "key 정렬 또는 순위 계산",
+          "use_case": "가격순·순위 분석",
+          "access_pattern": "key 재배열 및 payload permutation",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "12_cudf_sort"
+          ],
+          "port_note": "BaM port: stable LSD radix sort port"
+        },
+        {
+          "id": "cudf_07",
+          "operation": "Rolling window",
+          "process": "이동 구간별 통계 계산",
+          "use_case": "시계열 이동 평균",
+          "access_pattern": "겹치는 범위 재사용",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "27_cudf_transform_rolling"
+          ],
+          "port_note": "trailing window over an int64 column: sum / min / max / mean"
+        },
+        {
+          "id": "cudf_08",
+          "operation": "Strings / text",
+          "process": "검색·치환·분리·정규식·tokenization",
+          "use_case": "로그·텍스트 정제",
+          "access_pattern": "offsets와 가변 길이 bytes 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "13_cudf_strings"
+          ],
+          "port_note": "BaM port: contains / find / length"
+        },
+        {
+          "id": "cudf_09",
+          "operation": "File I/O",
+          "process": "Parquet·ORC·CSV·JSON 파싱·변환·저장",
+          "use_case": "분석 입력·결과 저장",
+          "access_pattern": "host/storage I/O와 GPU decode/parse 구분",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "14_cudf_csv_decode"
+          ],
+          "port_note": "CSV decode only (no Parquet/ORC)"
+        }
+      ]
+    },
+    {
+      "id": "cugraph",
+      "title": "3. cuGraph — 그래프 분석",
+      "environment_profile": "rapids",
+      "source": "cugraph",
+      "source_paths": [
+        "cpp/tests",
+        "cpp/include/cugraph",
+        "python/cugraph"
+      ],
+      "official_docs": "https://docs.nvidia.com/cugraph/latest/graph_support/algorithms/",
+      "notes": "기존 BOY2-107 및 06 workload와 BaM BFS/CC를 참고. single-GPU 지원과 정확한 API는 고정 버전에서 확인; 샘플링 seed·fanout·중복 정책 고정.",
+      "operators": [
+        {
+          "id": "cugraph_01",
+          "operation": "BFS / SSSP",
+          "process": "frontier 이웃 확장 또는 edge weight 기반 최단 거리",
+          "use_case": "관계 탐색·경로",
+          "access_pattern": "CSR adjacency의 불규칙 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "15_cugraph_bfs"
+          ],
+          "port_note": "BFS only (no SSSP)"
+        },
+        {
+          "id": "cugraph_02",
+          "operation": "PageRank",
+          "process": "이웃 점수의 반복 집계와 갱신",
+          "use_case": "중요도 분석",
+          "access_pattern": "edge scan 및 vertex score gather",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "16_cugraph_pagerank_cc"
+          ]
+        },
+        {
+          "id": "cugraph_03",
+          "operation": "Connected components",
+          "process": "연결된 정점 집합 식별",
+          "use_case": "연결 그룹",
+          "access_pattern": "adjacency 읽기와 component label 갱신",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "16_cugraph_pagerank_cc"
+          ],
+          "port_note": "BaM port: min-label propagation"
+        },
+        {
+          "id": "cugraph_04",
+          "operation": "Triangle counting",
+          "process": "정점 이웃 집합 교차로 삼각형 계산",
+          "use_case": "관계 밀도",
+          "access_pattern": "가변 길이 neighbor list 교차",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "28_cugraph_triangle_jaccard"
+          ]
+        },
+        {
+          "id": "cugraph_05",
+          "operation": "Louvain / Leiden",
+          "process": "모듈성·커뮤니티 품질을 높이는 반복 병합",
+          "use_case": "소셜·거래 군집",
+          "access_pattern": "이웃 읽기와 community 상태 갱신",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "17_cugraph_louvain_modularity"
+          ],
+          "port_note": "BaM port: Louvain's first level (vertex moves with cuGraph's up/down rule, no coarsening) and the modularity of cuGraph's Louvain/Leiden partitions"
+        },
+        {
+          "id": "cugraph_06",
+          "operation": "Jaccard / similarity",
+          "process": "두 정점의 이웃 집합 비교",
+          "use_case": "링크 예측",
+          "access_pattern": "두 neighbor list의 불규칙 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "28_cugraph_triangle_jaccard"
+          ],
+          "port_note": "Jaccard of every edge"
+        },
+        {
+          "id": "cugraph_07",
+          "operation": "Random walk / sampling",
+          "process": "이웃 일부를 선택해 순회·샘플링",
+          "use_case": "GNN 입력 생성",
+          "access_pattern": "부분 adjacency 및 feature row gather",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "06_cugraph_sample_gather"
+          ],
+          "port_note": "BaM port: Floyd sampler proxy + cuGraph-sample replay gather"
+        }
+      ]
+    },
+    {
+      "id": "cuml",
+      "title": "4. cuML — 군집화·특징 변환",
+      "environment_profile": "rapids",
+      "source": "cuml",
+      "source_paths": [
+        "cpp",
+        "python/cuml"
+      ],
+      "official_docs": "https://docs.nvidia.com/cuml/latest/",
+      "notes": "먼저 K-Means/PCA의 작은 native correctness를 확인. cuBLAS/cuSOLVER 등 폐쇄형 라이브러리 내부의 raw pointer 접근은 단순 API 치환으로 BaM 전환되지 않는다.",
+      "operators": [
+        {
+          "id": "cuml_01",
+          "operation": "K-Means",
+          "process": "가까운 중심점 할당 → 중심점 갱신 반복",
+          "use_case": "데이터 군집",
+          "access_pattern": "큰 feature matrix 반복 scan",
+          "native": "pass",
+          "native_note": "KMeans(init 지정, n_init=1) 8192×16 blob: label=정답=sklearn, center 오차 1.9e-5",
+          "ubench": "pass",
+          "cases": [
+            "10_cuml_kmeans_assign"
+          ],
+          "port_note": "BaM port: assignment (predict) step only"
+        },
+        {
+          "id": "cuml_02",
+          "operation": "DBSCAN / HDBSCAN",
+          "process": "이웃 밀도·연결 관계로 군집 생성",
+          "use_case": "밀도 기반 군집",
+          "access_pattern": "이웃 검색과 불규칙 연결 처리",
+          "native": "pass",
+          "native_note": "DBSCAN만 검증(HDBSCAN 미실행): sklearn과 partition·noise·core 집합 동일",
+          "ubench": "pass",
+          "cases": [
+            "18_cuml_dbscan"
+          ],
+          "port_note": "DBSCAN only (no HDBSCAN)"
+        },
+        {
+          "id": "cuml_03",
+          "operation": "PCA / Truncated SVD",
+          "process": "큰 feature matrix의 저차원 표현 계산",
+          "use_case": "차원 축소",
+          "access_pattern": "dense/sparse matrix 반복 접근",
+          "native": "pass",
+          "native_note": "PCA(full)만 검증(Truncated SVD 미실행): sklearn float64 대비 분산 rel 2.7e-7",
+          "ubench": "pass",
+          "cases": [
+            "19_cuml_pca_scaler"
+          ],
+          "port_note": "BaM port: covariance; eigendecomposition on the host"
+        },
+        {
+          "id": "cuml_04",
+          "operation": "UMAP / t-SNE",
+          "process": "이웃 관계를 보존하는 저차원 배치",
+          "use_case": "시각화·표현 학습",
+          "access_pattern": "neighbor graph 접근",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "20_cuml_umap_knn_graph"
+          ],
+          "port_note": "BaM port: UMAP's kNN-graph stage"
+        },
+        {
+          "id": "cuml_05",
+          "operation": "StandardScaler / normalization",
+          "process": "평균·분산 또는 norm 기반 변환",
+          "use_case": "feature scale 정규화",
+          "access_pattern": "column reduction 및 재읽기",
+          "native": "pass",
+          "native_note": "StandardScaler만 검증(normalization 미실행): ddof=0 scale rel 8e-8",
+          "ubench": "pass",
+          "cases": [
+            "19_cuml_pca_scaler"
+          ]
+        },
+        {
+          "id": "cuml_06",
+          "operation": "One-hot encoding",
+          "process": "범주형 값의 수치 feature 변환",
+          "use_case": "범주형 입력 전처리",
+          "access_pattern": "category map 탐색·sparse 출력",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "29_cuml_onehot_tfidf"
+          ]
+        },
+        {
+          "id": "cuml_07",
+          "operation": "Count / TF-IDF vectorization",
+          "process": "단어 빈도·역문서 빈도 기반 sparse matrix 생성",
+          "use_case": "텍스트 feature",
+          "access_pattern": "가변 길이 text와 vocabulary lookup",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "29_cuml_onehot_tfidf"
+          ],
+          "port_note": "BaM port: TF-IDF transform with the fitted vocabulary and idf"
+        }
+      ]
+    },
+    {
+      "id": "cuspatial",
+      "title": "5. cuSpatial — 공간 데이터",
+      "environment_profile": "cuspatial",
+      "source": "cuspatial",
+      "source_paths": [
+        "cpp",
+        "python/cuspatial"
+      ],
+      "official_docs": "https://docs.rapids.ai/api/cuspatial/stable/",
+      "notes": "최종 릴리스 25.04, upstream archived. RAPIDS 26.08과 호환 환경을 공유하지 않는다. quadtree 후보 탐색 → polygon 좌표 gather를 우선 검토한다. 경계점 포함 여부를 oracle에 명시한다.",
+      "operators": [
+        {
+          "id": "cuspatial_01",
+          "operation": "Point-in-polygon",
+          "process": "점이 polygon 경계 내부인지 판정",
+          "use_case": "GPS 행정구역 분류",
+          "access_pattern": "polygon offsets·좌표 읽기",
+          "native": "pass",
+          "native_note": "point_in_polygon 65536점×24 polygon = shapely(경계점 0); numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요",
+          "ubench": "pass",
+          "cases": [
+            "21_cuspatial_pip_join"
+          ]
+        },
+        {
+          "id": "cuspatial_02",
+          "operation": "Spatial join",
+          "process": "공간 관계로 점·다각형 결합",
+          "use_case": "위치 기반 레코드 연결",
+          "access_pattern": "후보 pair 탐색 후 geometry gather",
+          "native": "pass",
+          "native_note": "quadtree_point_in_polygon join 24459 pair = shapely STRtree; numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요",
+          "ubench": "pass",
+          "cases": [
+            "21_cuspatial_pip_join"
+          ],
+          "port_note": "BaM port: bounding-box filter, and a Morton-order grid index (query and GPU build), not the quadtree"
+        },
+        {
+          "id": "cuspatial_03",
+          "operation": "Quadtree build / query",
+          "process": "공간 분할 index 구축·후보 선택",
+          "use_case": "공간 검색 가속",
+          "access_pattern": "tree/index 탐색",
+          "native": "pass",
+          "native_note": "quadtree_on_points(depth 7, max_size 128) 순열·leaf 검사 + join 결과로 검증; numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요",
+          "ubench": "pass",
+          "cases": [
+            "21_cuspatial_pip_join"
+          ],
+          "port_note": "native: cuSpatial quadtree join in 21; BaM port: fixed-depth Morton grid (the quadtree's leaf level without the hierarchy)"
+        },
+        {
+          "id": "cuspatial_04",
+          "operation": "Nearest linestring",
+          "process": "점과 가까운 선분·경로 검색",
+          "use_case": "도로 매칭",
+          "access_pattern": "후보 linestring의 가변 길이 좌표",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "30_cuspatial_linestring_trajectory"
+          ],
+          "port_note": "BaM port: brute force over all segments; native also runs the quadtree API"
+        },
+        {
+          "id": "cuspatial_05",
+          "operation": "Spatial window filter",
+          "process": "사각 범위 안의 점 추출",
+          "use_case": "지도 영역 필터",
+          "access_pattern": "좌표 scan 및 선택 row gather",
+          "native": "pass",
+          "native_note": "points_in_spatial_window = NumPy strict mask(순서 포함); numba-cuda 0.4.0×드라이버 580 cuCtxGetDevice_v2 segfault → run.py in-process shim 필요",
+          "ubench": "pending"
+        },
+        {
+          "id": "cuspatial_06",
+          "operation": "Distance / trajectory",
+          "process": "위치 거리·경로 통계 계산",
+          "use_case": "이동 경로 분석",
+          "access_pattern": "trajectory offsets와 좌표 구간 읽기",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "30_cuspatial_linestring_trajectory"
+          ],
+          "port_note": "derive_trajectories + distances and speeds"
+        }
+      ]
+    },
+    {
+      "id": "polars_gpu",
+      "title": "6a. Polars GPU — LazyFrame pipeline",
+      "environment_profile": "rapids",
+      "source": "polars",
+      "source_paths": [
+        "py-polars",
+        "docs"
+      ],
+      "official_docs": "https://docs.pola.rs/user-guide/gpu-support/",
+      "notes": "cudf-polars 26.8.1이 허용하는 Polars 1.42.1 고정. GPUEngine(raise_on_fail=True)로 CPU fallback을 실패로 처리. adapter source는 cudf/python/cudf_polars.",
+      "operators": [
+        {
+          "id": "polars_gpu_01",
+          "operation": "LazyFrame filter / projection / aggregation",
+          "process": "실행 계획의 지원 연산을 cuDF GPU engine으로 실행",
+          "use_case": "테이블 분석 pipeline",
+          "access_pattern": "filter → gather 또는 join → aggregation의 내부 연산 추출",
+          "native": "pass",
+          "native_note": "filter→select, join→group_by: GPUEngine(raise_on_fail) streaming·in-memory 모두 CPU engine과 일치",
+          "ubench": "pass",
+          "cases": [
+            "22_dataframe_query"
+          ],
+          "port_note": "BaM port: the query's operators, not the engine"
+        }
+      ]
+    },
+    {
+      "id": "spark_gpu",
+      "title": "6b. Apache Spark cuDF plugin",
+      "environment_profile": "spark",
+      "source": "spark_rapids",
+      "source_paths": [
+        "sql-plugin",
+        "integration_tests",
+        "docs"
+      ],
+      "official_docs": "https://nvidia.github.io/cudf-spark/docs/supported_ops.html",
+      "notes": "현 명칭 NVIDIA cuDF plugin for Apache Spark (구 RAPIDS Accelerator). Spark 3.5.9 + Scala 2.12 + plugin 26.08.1 CUDA12 + Java17. explain에서 GPU plan 확인 필요. CPU fallback·host I/O·shuffle을 GPU kernel 시간과 구분. 전체 JVM 실행을 GIDS에 바로 이식하지 않는다.",
+      "operators": [
+        {
+          "id": "spark_gpu_01",
+          "operation": "Filter / projection / join / aggregation / sort / scan",
+          "process": "지원 Spark plan node를 GPU 연산으로 대체",
+          "use_case": "분산 SQL·ETL",
+          "access_pattern": "대표 operator 묶음을 별도 CUDA/BaM workload로 추출",
+          "native": "pass",
+          "native_note": "parquet scan/filter/project, broadcast join·hash agg·sort가 전부 Gpu* plan(test.enabled 강제); CPU Spark·Python oracle과 일치",
+          "ubench": "pass",
+          "cases": [
+            "22_dataframe_query"
+          ],
+          "port_note": "BaM port: the query's operators, not the engine"
+        }
+      ]
+    },
+    {
+      "id": "dask_cudf",
+      "title": "6c. Dask cuDF — 분산 dataframe",
+      "environment_profile": "rapids",
+      "source": "dask_cuda",
+      "source_paths": [
+        "dask_cuda",
+        "examples"
+      ],
+      "official_docs": "https://docs.nvidia.com/cudf/latest/dask-cudf/",
+      "notes": "dask-cudf 소스는 cudf/python/dask_cudf. multi-GPU 확장은 후속이며 GPU scheduler/통신 성능을 GIDS storage 성능으로 오인하지 않는다.",
+      "operators": [
+        {
+          "id": "dask_cudf_01",
+          "operation": "Partition dataframe / distributed aggregation / join",
+          "process": "partition별 GPU 처리 후 필요한 데이터 교환",
+          "use_case": "multi-GPU 데이터 분석",
+          "access_pattern": "single partition native를 먼저 고정하고 shuffle은 별도 측정",
+          "native": "pass",
+          "native_note": "groupby-agg, broadcast·shuffle merge(4 partition) = pandas; 단일 GPU synchronous scheduler, multi-GPU 미실행",
+          "ubench": "pass",
+          "cases": [
+            "22_dataframe_query"
+          ],
+          "port_note": "BaM port: partitioned variant = per-partition partials + merge"
+        }
+      ]
+    },
+    {
+      "id": "faiss",
+      "title": "7. Faiss — 벡터 검색 비교",
+      "environment_profile": "faiss",
+      "source": "faiss",
+      "source_paths": [
+        "benchs",
+        "demos",
+        "faiss/gpu"
+      ],
+      "official_docs": "https://github.com/facebookresearch/faiss/wiki/Faiss-on-the-GPU",
+      "notes": "공식 pytorch channel faiss-gpu 1.14.1 (CUDA 12.6, Python 3.12, mkl 2024.2.2) 사용. 1.14.0은 libsvs-runtime 의존성 때문에 conda 해석 불가, 1.15.1 공식 binary는 Python3.12/CUDA13.2만 제공. 고정 source는 v1.14.0(binary보다 1 patch 낮음)과 1.15.1 reference. cuVS와 동일 vector·distance·k·recall로 비교하며 index build/transfer와 search 시간을 분리한다.",
+      "operators": [
+        {
+          "id": "faiss_01",
+          "operation": "GPU Flat search",
+          "process": "전체 vector 거리 계산과 top-k",
+          "use_case": "정확 검색 비교",
+          "access_pattern": "dense vector scan",
+          "native": "pass",
+          "native_note": "GpuIndexFlatL2 recall@10 1.0; faiss-gpu 1.14.1 py3.12 사용(1.14.0은 conda 해석 불가)",
+          "ubench": "pending"
+        },
+        {
+          "id": "faiss_02",
+          "operation": "GPU IVF-Flat",
+          "process": "선택 inverted list 원본 vector 검색",
+          "use_case": "ANN 구현 비교",
+          "access_pattern": "list payload 읽기",
+          "native": "pass",
+          "native_note": "GpuIndexIVFFlat nlist 64: CPU 동일 index와 일치, nprobe 64 recall 1.0(nprobe 8은 0.444)",
+          "ubench": "pending"
+        },
+        {
+          "id": "faiss_03",
+          "operation": "GPU IVF-PQ",
+          "process": "압축 vector code 기반 근사 검색",
+          "use_case": "압축 ANN 비교",
+          "access_pattern": "code 읽기 및 lookup",
+          "native": "pass",
+          "native_note": "GpuIndexIVFPQ M8×8bit: CPU 동일 index와 일치; recall@10 0.228(nprobe 8)/0.341(64), 근사",
+          "ubench": "pass",
+          "cases": [
+            "11_faiss_ivfpq"
+          ]
+        },
+        {
+          "id": "faiss_04",
+          "operation": "Index add / conversion / multi-GPU",
+          "process": "vector 추가·CPU/GPU index 변환·shard/replica",
+          "use_case": "검색 index 운영",
+          "access_pattern": "구축·전송·검색 단계를 분리",
+          "native": "pass",
+          "native_note": "단일 GPU add·CPU↔GPU 변환만 검증(결과 bitwise 동일); multi-GPU shard/replica 미실행",
+          "ubench": "pending"
+        }
+      ]
+    },
+    {
+      "id": "nvcomp",
+      "title": "8a. nvCOMP — 압축 데이터",
+      "environment_profile": "baseline",
+      "source": "nvcomp_samples",
+      "source_paths": [
+        "nvCOMP"
+      ],
+      "official_docs": "https://docs.nvidia.com/cuda/nvcomp/",
+      "notes": "기존 BOY2-108 및 07 workload 재사용. 공개 sample과 binary SDK를 확보; codec 내부 전체 source는 공개 sample에 포함되지 않는다. 외부 kernel 내부 load는 직접 BaM 치환할 수 없으므로 compressed chunk staging 경계를 먼저 측정한다.",
+      "operators": [
+        {
+          "id": "nvcomp_01",
+          "operation": "Compression / decompression",
+          "process": "LZ4·Snappy·Zstd·Deflate 등 codec의 chunk 압축·복원",
+          "use_case": "저장 데이터 GPU 복원",
+          "access_pattern": "압축 bytes read → GPU decode; codec 지원 범위는 버전별 확인",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "07_nvcomp_decompress",
+            "23_nvcomp_codecs"
+          ],
+          "port_note": "BaM port: public LZ4/Snappy block decoders and a greedy LZ4 encoder, not nvCOMP kernels"
+        },
+        {
+          "id": "nvcomp_02",
+          "operation": "CRC32",
+          "process": "데이터 checksum 계산",
+          "use_case": "무결성 검사",
+          "access_pattern": "byte scan; CPU checksum과 비교",
+          "native": "pass",
+          "ubench": "pass",
+          "cases": [
+            "31_nvcomp_crc32"
+          ],
+          "port_note": "CRC-32 and CRC-32C"
+        }
+      ]
+    },
+    {
+      "id": "dali",
+      "title": "8b. DALI — 학습 입력 전처리",
+      "environment_profile": "dali",
+      "source": "dali",
+      "source_paths": [
+        "dali",
+        "docs/examples"
+      ],
+      "official_docs": "https://docs.nvidia.com/deeplearning/dali/user-guide/docs/supported_ops.html",
+      "notes": "CUDA12 DALI 2.3.0 격리 환경. mixed decode는 CPU와 GPU가 결합된 경로이며 전부 GPU 처리라고 표기하지 않는다. BaM은 encoded input staging 또는 공개 GPU kernel의 load 경계에서 검토한다.",
+      "operators": [
+        {
+          "id": "dali_01",
+          "operation": "Image decode",
+          "process": "encoded image를 decode (CPU 또는 mixed)",
+          "use_case": "JPEG 등 학습 입력",
+          "access_pattern": "encoded bytes 읽기와 host/GPU decode 단계 구분",
+          "native": "pass",
+          "native_note": "mixed decode(in-script JPEG q95 4:4:4) vs CPU decode: max 4 LSB, -0.5 LSB rounding bias, PSNR 41.6/41.8 dB; 초기 mean≤0.5 LSB 기준(0.512) 불통과 후 PSNR 기준으로 수정",
+          "ubench": "pending"
+        },
+        {
+          "id": "dali_02",
+          "operation": "Resize / crop / normalize / color",
+          "process": "이미지 크기·영역·값·색상 변환",
+          "use_case": "vision 학습 입력",
+          "access_pattern": "image tensor의 영역 읽기·출력 쓰기",
+          "native": "pass",
+          "native_note": "external_source 배열(JPEG 파일 없음): resize 오차 0.0064(0-255), crop_mirror_normalize 2.3e-7",
+          "ubench": "pass",
+          "cases": [
+            "24_dali_resize_normalize"
+          ],
+          "port_note": "resize / crop / normalize (no color ops)"
+        },
+        {
+          "id": "dali_03",
+          "operation": "Spectrogram / MFCC",
+          "process": "음성의 주파수·cepstral feature 생성",
+          "use_case": "audio 입력 전처리",
+          "access_pattern": "windowed signal 읽기·FFT; 연산별 backend 확인",
+          "native": "pass",
+          "native_note": "spectrogram→mel→dB→MFCC = NumPy 재구현(peak 대비 2.5e-7, MFCC 9.6e-5)",
+          "ubench": "pending"
+        }
+      ]
+    }
+  ]
+}

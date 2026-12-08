@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "knn_graph": {
+      "storage_bytes": {
+        "vectors": 131072
+      },
+      "storage_total": 131072,
+      "cache_ratio": 3.1e-05,
+      "params": {
+        "workload": "knn",
+        "n_rows": 512,
+        "dim": 64,
+        "n_queries": 512,
+        "k": 15,
+        "variant": "knn_graph",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "0a7710afac6c7b14dadc19d5c58f0ee6fe8ace463af308de3d8b0d6f9b1aad01"
+    }
+  },
+  "generate_s": 0.15,
+  "generate_wall_s": 0.15
+}

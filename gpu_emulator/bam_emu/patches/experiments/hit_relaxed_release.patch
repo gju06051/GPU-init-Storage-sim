@@ -1,0 +1,18 @@
+Experiment, not a fix: BaM's release of a page group as a relaxed atomic.
+
+Why: release_page's fetch_sub(count, memory_order_release) compiles on sm_80 to
+MEMBAR.ALL.GPU, ERRBAR and the ATOM: the master waits for all its earlier memory
+operations before it drops the page's reference count. This drops the ordering
+(the hit path's data load is not ordered before the release), to measure what
+the fence costs the hit path on the A100 (2026-10-13 gap analysis).
+Build (on top of no_stats): BAM_PATCHES="$(echo bam_emu/patches/*.patch) bam_emu/patches/experiments/no_stats.patch bam_emu/patches/experiments/hit_relaxed_release.patch"
+
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -1093,5 +1093,5 @@
+ __device__
+ void range_d_t<T>::release_page(const size_t pg, const uint32_t count) const {
+     uint64_t index = pg;
+-    pages[index].state.fetch_sub(count, simt::memory_order_release);
++    pages[index].state.fetch_sub(count, simt::memory_order_relaxed);  // hit_relaxed_release experiment
+ }

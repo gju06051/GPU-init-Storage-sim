@@ -1,0 +1,7 @@
+cuvs-cu12==26.8.1
+cudf-cu12==26.8.1
+cugraph-cu12==26.8.0
+cuml-cu12==26.8.0
+cudf-polars-cu12==26.8.1
+polars==1.42.1
+cupy-cuda12x[ctk]==14.2.0

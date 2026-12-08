@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "images": 34952,
+    "storage_bytes": 2147450880,
+    "note": null
+  },
+  "files": {
+    "derived/24_dali_resize_normalize/expected_normalized.npy": {
+      "bytes": 2684313728,
+      "sha256": "acc7573855be1e80b8be4176b32f455ffe230b63ea22ef3fff8c477b8c2fb84f"
+    },
+    "derived/24_dali_resize_normalize/expected_resized.npy": {
+      "bytes": 966353024,
+      "sha256": "60e3c06e2b504fc19a9b917caeb5d47e203278ea18ede83acc066f0422e9910f"
+    },
+    "derived/24_dali_resize_normalize/images.npy": {
+      "bytes": 2147451008,
+      "sha256": "eea6747df76d2331b2fd6c8aab55fa580d7b1001daa86e054f3fe71d8422fd23"
+    },
+    "derived/24_dali_resize_normalize/export.lock.json": {
+      "bytes": 433,
+      "sha256": "093205bf4abd813e9dffa1252d0e95d662d02bd06d710051047d11411a1c2505"
+    }
+  },
+  "variants": {
+    "resize_normalize": {
+      "storage_bytes": {
+        "images": 2147450880
+      },
+      "storage_total": 2147450880,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "resize_normalize",
+        "n_images": 34952,
+        "height": 128,
+        "width": 160,
+        "resize_h": 96,
+        "resize_w": 96,
+        "crop_h": 80,
+        "crop_w": 80,
+        "crop_y0": 8,
+        "crop_x0": 8,
+        "variant": "resize_normalize",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "75a38c2681698ec2ba7f1238ba5896e59db4bf63747de04b9dcb6c62dc30a05c",
+      "build_s": 4.16
+    }
+  },
+  "generate_s": 16.13,
+  "generate_wall_s": 23.7
+}

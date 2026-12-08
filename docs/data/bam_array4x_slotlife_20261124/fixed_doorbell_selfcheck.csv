@@ -1,0 +1,5 @@
+arm,ssds,commands,sim_fetch_MAE_ns,sim_post_MAE_ns
+base,1,1079,0.0,0.0
+base,4,1075,0.0,0.0
+worker130,1,1078,0.0,0.0
+worker130,4,1075,257.08383255813953,270.4438344186047

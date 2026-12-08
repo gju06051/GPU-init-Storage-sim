@@ -1,0 +1,183 @@
+{
+  "case": "12_cudf_sort",
+  "stage": "native",
+  "run_id": "20261014T062509Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "pylibcudf.sorting.stable_sorted_order(ASCENDING, nulls AFTER) + pylibcudf.copying.gather; cudf.DataFrame.sort_values([key, row_id])",
+  "config": {
+    "seed": 20261001,
+    "rows": 65536,
+    "payload_columns": 4,
+    "sort_keys": [
+      "key",
+      "row_id"
+    ],
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_keys.npy": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de"
+  },
+  "oracle": {
+    "row_id_increasing": true,
+    "numpy_stable_argsort_equals_lexsort": true,
+    "stable_sorted_order_equals_lexsort": true,
+    "gather_equal_lexsort": true,
+    "sort_values_equal_lexsort": true,
+    "sort_values_index_equals_permutation": true
+  },
+  "access": {
+    "rows": 65536,
+    "distinct_keys": 8191,
+    "rows_with_duplicate_key": 65510,
+    "max_rows_per_key": 21,
+    "key_bytes_scanned": 524288,
+    "permuted_bytes": 3145728,
+    "permutation_dtype": "int32 (cudf size_type)"
+  },
+  "phases_ms": {
+    "load_inputs_host": 8.1893,
+    "h2d": 6.8006,
+    "first_pipeline": 4.8559,
+    "d2h": 13.5895
+  },
+  "timing": {
+    "stable_sorted_order": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.33791,
+      "min": 0.33268,
+      "max": 0.35003,
+      "samples": [
+        0.34647,
+        0.34857,
+        0.35003,
+        0.33946,
+        0.33925,
+        0.3475,
+        0.33872,
+        0.34099,
+        0.33984,
+        0.33774,
+        0.33392,
+        0.33512,
+        0.33563,
+        0.33806,
+        0.33526,
+        0.33571,
+        0.33374,
+        0.33576,
+        0.33776,
+        0.33268
+      ]
+    },
+    "gather": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.45117,
+      "min": 0.44433,
+      "max": 0.4574,
+      "samples": [
+        0.45015,
+        0.45485,
+        0.44626,
+        0.44547,
+        0.44777,
+        0.44711,
+        0.45099,
+        0.44433,
+        0.45697,
+        0.44725,
+        0.45591,
+        0.45589,
+        0.4574,
+        0.45229,
+        0.45252,
+        0.45135,
+        0.44749,
+        0.45583,
+        0.44807,
+        0.4551
+      ]
+    },
+    "cudf_sort_values": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 2.10629,
+      "min": 2.08455,
+      "max": 2.18983,
+      "samples": [
+        2.18983,
+        2.16811,
+        2.18536,
+        2.1554,
+        2.18209,
+        2.1113,
+        2.10431,
+        2.0935,
+        2.10862,
+        2.10507,
+        2.11341,
+        2.10311,
+        2.10619,
+        2.0959,
+        2.08455,
+        2.11229,
+        2.09579,
+        2.10639,
+        2.09267,
+        2.10161
+      ]
+    }
+  },
+  "outputs": {
+    "permutation_sha256": "a88ec2e926a1db0e74f2e414a855e5d73a2c5b2ad5a26ea0deebb7b0ba88e897",
+    "output_sha256": "1751e98f4d8fa88439767305918f292d2febdc0354809fc3648cea1ebbf35837"
+  }
+}

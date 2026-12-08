@@ -1,0 +1,95 @@
+# The copies off (-gpgpu_l2_numa_copies 0) give the previous commit's (791d09b) output and cycles; mode 1 on the final
+# build repeats the build the mode-1 workloads ran. Pairs: same program, args and config; NUMA_/L2MAP lines and cycles identical.
+== bitid/l2map_head
+   2026-10-10 23:35:26 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build <scratch: git archive 791d09b>/AccelSim2-GIDS/gpu-simulator/build/head/gpgpu-sim, config /workspace/GPU-init-Storage-sim/benchmarks/results/_ablation_configs_20261010/a100_far_average_ba9b922.gpgpusim.config)
+gpu_tot_sim_cycle = 690066
+   result lines: 3
+== bitid/l2map_final
+   2026-10-10 22:21:59 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/numa_room_v2/gpgpu-sim, config /workspace/GPU-init-Storage-sim/benchmarks/results/_ablation_configs_20261010/a100_far_average_ba9b922.gpgpusim.config)
+gpu_tot_sim_cycle = 690066
+   result lines: 3
+   md5 of result and cycle lines: 21a7bea7b1e0 / 21a7bea7b1e0 identical
+== bitid/numa_head_far_average
+   2026-10-10 23:35:26 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 70 --chunks 8 --lines 8 (build <scratch: git archive 791d09b>/AccelSim2-GIDS/gpu-simulator/build/head/gpgpu-sim, config /workspace/GPU-init-Storage-sim/benchmarks/results/_ablation_configs_20261010/a100_far_average_ba9b922.gpgpusim.config)
+gpu_tot_sim_cycle = 3225892
+   result lines: 107
+== probe107_far_average
+   2026-10-10 22:55:14 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 70 --chunks 8 --lines 8 (build /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/numa_room_v2/gpgpu-sim, config /workspace/GPU-init-Storage-sim/benchmarks/results/_ablation_configs_20261010/a100_far_average_ba9b922.gpgpusim.config)
+gpu_tot_sim_cycle = 3225892
+   result lines: 107
+   md5 of result and cycle lines: a00c7389becd / a00c7389becd identical
+== final_a0_b2
+   2026-10-10 21:29:55 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+gpu_tot_sim_cycle = 3109138
+   result lines: 107
+== mode1_final_a0_b2
+   2026-10-10 23:13:00 /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config, extra: -gpgpu_l2_numa_copies 1)
+gpu_tot_sim_cycle = 3109138
+   result lines: 107
+   md5 of result and cycle lines: 7b9f9a0bb6a4 / 7b9f9a0bb6a4 identical
+
+# 2026-10-11: with the four new options off (-gpgpu_cta_issue_restart 0, -gpgpu_cta_issue_stride 1,
+# -gpgpu_l1_bypass_latency 0, -gpgpu_l2_dram_fill_bytes 0: the 2026-10-10 configs) this commit's build gives the
+# output of the previous commit (e21370e, built from git archive). Pairs: same program, args and config
+# (copies_room_v2.gpgpusim.config, not in git: e21370e's canonical a100_hbm2e_full_40ch except that it sets
+# -gpgpu_l2_numa_copies 1 and then 2; the last value counts, 2 as in e21370e). build/fix6 is this commit's source.
+== head_l2map
+   2026-10-11 03:20:32 AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build <scratch: git archive e21370e>/AccelSim2-GIDS/gpu-simulator/build/head/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 765284
+   result lines: 3
+== bitid_l2map
+   2026-10-11 03:12:00 AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 765284
+   result lines: 3
+   md5 of result and cycle lines: 203307289e96 / 203307289e96 identical
+== head_numa_a0_b2
+   2026-10-11 03:20:32 AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build <scratch: git archive e21370e>/AccelSim2-GIDS/gpu-simulator/build/head/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 3108834
+   result lines: 284
+== bitid_numa_a0_b2
+   2026-10-11 03:12:00 AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 3108834
+   result lines: 284
+   md5 of result and cycle lines: 596792c919d5 / 596792c919d5 identical
+
+# 2026-10-11, the kernel launch and fences by access kind: with -gpgpu_kernel_start_latency,
+# -gpgpu_cta_issue_rate, -gpgpu_fence_latency_gpu_store and _atomic off as well, this commit's build (build/release)
+# still gives e21370e's output. Same pairs as above.
+== bitid_l2map_final
+   2026-10-11 06:18:38 AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 765284
+   result lines: 3
+   md5 of result and cycle lines: 203307289e96 / 203307289e96 identical
+== bitid_numa_final
+   2026-10-11 06:18:38 AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 3108834
+   result lines: 284
+   md5 of result and cycle lines: 596792c919d5 / 596792c919d5 identical
+
+# 2026-10-11, the L2's sector split of partial-line requests fixed (l2cache.cc) and the per-kind fence prices
+# limited to explicit fences (shader.cc): this commit's build gives the same output again (the fixed branch is not
+# reached; the fence options are off in these configs). Same pairs as above.
+== bitid_l2map_halffix
+   2026-10-11 07:31:28 AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 765284
+   result lines: 3
+   md5 of result and cycle lines: 203307289e96 / 203307289e96 identical
+== bitid_numa_halffix
+   2026-10-11 07:31:28 AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build AccelSim2-GIDS/gpu-simulator/build/release/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 3108834
+   result lines: 284
+   md5 of result and cycle lines: 596792c919d5 / 596792c919d5 identical
+
+# 2026-10-11, independent thread scheduling, the nanosleep fix and BaM's device code (its_simt_stack, nanosleep,
+# gids_nvme_device, match/mmio/%globaltimer): with -gpgpu_simt_its and the new options off, the build of this commit
+# (build/its6) gives the same output again (neither probe sleeps). Same programs, args and config as above.
+== bitid_l2map_its
+   2026-10-11 16:31:00 AccelSim2-GIDS/gids/ubench/memory_order/l2map_sim --sm 0 --lines 256 --reps 8 --dump (build AccelSim2-GIDS/gpu-simulator/build/its6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 765284
+   result lines: 3
+   md5 of result and cycle lines: 203307289e96 / 203307289e96 identical
+== bitid_numa_its
+   2026-10-11 16:31:00 AccelSim2-GIDS/gids/ubench/memory_order/numa_sim --a 0 --b 2 --chunks 8 --lines 8 (build AccelSim2-GIDS/gpu-simulator/build/its6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+gpu_tot_sim_cycle = 3108834
+   result lines: 284
+   md5 of result and cycle lines: 596792c919d5 / 596792c919d5 identical

@@ -1,0 +1,5 @@
+Summary check: AccelSim2-GIDS/gids/results/stage1_resource_accounting_smoke/summary.csv
+  rows: 1  gids_rows: 1  bounded_rows: 1
+  status: OK=1
+  backend: gids=1
+  issues: none

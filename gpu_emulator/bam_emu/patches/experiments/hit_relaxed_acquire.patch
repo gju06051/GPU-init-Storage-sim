@@ -1,0 +1,19 @@
+Experiment, not a fix: BaM's acquire of a page as a relaxed atomic.
+
+Why: acquire_page's fetch_add(count, memory_order_acquire) compiles on sm_80 to
+the ATOM followed by CCTL.IVALL: every acquire invalidates the SM's L1, so the
+descriptor loads of the next access go to the L2. This drops the ordering, to
+measure what the invalidation costs the hit path on the A100 (2026-10-13 gap
+analysis). Apply after hit_relaxed_release.patch.
+Build: BAM_PATCHES="$(echo bam_emu/patches/*.patch) bam_emu/patches/experiments/no_stats.patch bam_emu/patches/experiments/hit_relaxed_release.patch bam_emu/patches/experiments/hit_relaxed_acquire.patch"
+
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -1132,6 +1132,6 @@
+     //bool miss = false;
+     //T ret;
+     uint64_t read_state,st,st_new;
+-    read_state = pages[index].state.fetch_add(count, simt::memory_order_acquire);
++    read_state = pages[index].state.fetch_add(count, simt::memory_order_relaxed);  // hit_relaxed_acquire experiment
+     do {
+         st = (read_state >> (CNT_SHIFT+1)) & 0x03;

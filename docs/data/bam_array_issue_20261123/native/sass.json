@@ -1,0 +1,48 @@
+{
+  "array": {
+    "reference_binary": "/workspace/measurement/tmp/bam14_accuracy_20261123/hw/bin/array",
+    "kernels": 6,
+    "changed": [],
+    "machine_code": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    }
+  },
+  "reduction": {
+    "reference_binary": "/workspace/measurement/tmp/bam14_accuracy_20261123/hw/bin/reduction",
+    "kernels": 9,
+    "changed": [],
+    "machine_code": {
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm": "956abac6ad99e291eaf8310e44fb94756ba1163830c3379d4fe58f0c077c5d23",
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm": "206c23099d991ff9e7dd4709a99bd853762e698aebe808e90c72f8844bcad83b",
+      "_Z23kernel_reduce_optimizedPmS_mmm": "02e1aa100b81996869e16fae63c179431b93fcbcb02fe5835d3853997b5ef760",
+      "_Z22kernel_reduce_baselinePmS_m": "bedba4f0a3457f620ca279e38bc743a4fd0e97313c932494ad029e1aee3522d1",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    }
+  },
+  "scan": {
+    "reference_binary": "/workspace/measurement/tmp/bam14_accuracy_20261123/hw/bin/scan",
+    "kernels": 10,
+    "changed": [],
+    "machine_code": {
+      "_ZN3cub17CUB_200200_800_NS16DeviceScanKernelINS0_16DeviceScanPolicyImN4cuda3std3__44plusIvEEE9Policy900EPmSA_NS0_13ScanTileStateImLb1EEES7_NS0_8NullTypeEimEEvT0_T1_T2_iT3_T4_T5_": "524251bca1b8c5ea0693914f26e886bf21ae20e1fee52e3683017fb3085ada44",
+      "_ZN3cub17CUB_200200_800_NS20DeviceScanInitKernelINS0_13ScanTileStateImLb1EEEEEvT_i": "9fa83f34e4d9aad0b814dec189e5ed295cd62d2421765b73744a173484e336d1",
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m": "e017a33413038bc5b8e685eb312d410817c03e4fe7fa29940432f8ddb2644da1",
+      "_Z20kernel_scan_baselinePmS_S_m": "6639429c0c71169f8e206d2d38bc125fc14a785db339e562cd909feae5f06afa",
+      "_Z8finalsumPmS_m": "468bd3a35c1dd9d9cf50d6374dde982f48c4ad386267f89826c830898a701c67",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    }
+  }
+}

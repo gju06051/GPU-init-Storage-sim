@@ -1,0 +1,87 @@
+{
+  "raw_root": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_slotcal_20261124/hw",
+  "platform": "Only physical GPU2 GPU-fixture-A. NVIDIA A100 80GB PCIe, SM80, 1 or 4 software SSDs running concurrently on this GPU. BaM range stats off.",
+  "fixture": "Exactly same random_access_kernel, 4096 thread-to-index assignments (indices may repeat; uint64 vector SHA256 da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578), one access per thread, 64 CTAs ×64, 131072 u64s, 4KiB pages, 16 SQ/CQ pairs per SSD, QD1024. 256 unique 4KiB primary read commands per run. No arithmetic array output is exported; validate logical address stream, nominal reads, NVMe CID/phase/completions and byte accounting.",
+  "protocol": "Serial GPU2 process guard. Cold rep0 and fresh 50ms scratch rep1 excluded. Fresh app contexts, 50ms scratch and EAGER loading in every measured case; fixed controller/page resets. Count vs stock order alternates. 64 slots: five fresh measured reps on stock/count, three on times; 128: independent stock, three; 256: stock and count, three. Separate CQ follow-up has one scratch discard then 3 fresh reps per SSD, after other runs. CQ vs times groups are independent rather than adjacent pairs.",
+  "filter": "Inside each (slots, SSDs, arm) use linearly interpolated Q1/Q3 of measured kernel times, exclude only strictly outside Q1−1.5IQR, Q3+1.5IQR, retain boundaries and zero-IQR. Keep/removed lists and unfiltered range in summary.csv. Count fields show median per run. sum_*/pooled_* give exact cross-run numerator/denominator for retained repeats. A zero failure denominator leaves proportions missing.",
+  "builds": {
+    "stock": "Previous warm-calibration postonly executable copied byte for byte, dcc1cfc783f5fb6a2392d7461a2f310c3810d24486253964bae60b22f2119ded. Includes only host-side readback after the kernel; initial slot ticket zero from createBuffer cudaMemset. No device instructions added.",
+    "count": "-DGDIO_SLOT_DIAG; 9 extra per-lane software counters recording pre-existing state and branch outcomes in registers; one private 48-byte result per allocation owner on successful exit, no new global atomics and no output stores per unsuccessful iteration. Full ticket sum crosschecks native ending atomic.",
+    "times": "Also -DGDIO_SLOT_TIMES. Writes %globaltimer to that logical lane’s private record at ref-add, allocator entry, allocator exit (after result record), publish VALID, and ref-sub. No per-iteration timing. Matches exactly 3847 warp/group leaders and 256 fill owners against host assignment.",
+    "cq": "Also -DGDIO_SLOT_CQ; only owners of 4KiB reads are timed at return of cq_poll, cq_dequeue, enqueue_second. Primary poll→dequeue interval includes CQ tail, cache queue-head load and ticket increment before cq_dequeue. Enqueue_second returns for all primary fills, even if another command already covered the order barrier. Auxiliary actual issue joined from SQ/CQ by (dev,qid,cid,slba); unobserved lanes are left absent."
+  },
+  "CQ_phases": "CQE dword1 post is the native emulator timestamp just before release fence and final phase write. post-to-poll includes CQ visibility/detection/warp scheduling, poll-to-dequeue includes intervening queue metadata operations, dequeue-to-second-return covers GPU-wide ordering and any auxiliary read, then second-return-to-valid covers CID release through publication. Each owner partition sums exactly. Pooled means (or their ratios) are additive across the same page-owner denominator. Concurrent page intervals overlap, so these percentages are not fractions of application kernel runtime. Per-run medians do not add. All CQ and app stamps use the same device globaltimer; low 32-bit CQE values unwrapped near the owner slot_exit. No fill owner with unexecuted auxiliary is assigned a made-up auxiliary duration.",
+  "registers_per_thread": {
+    "stock": 62,
+    "count": 72,
+    "times": 72,
+    "cq": 72
+  },
+  "application_stack_local_shared_bytes": {
+    "stock": [
+      0,
+      0,
+      0
+    ],
+    "count": [
+      0,
+      0,
+      0
+    ],
+    "times": [
+      0,
+      0,
+      0
+    ],
+    "cq": [
+      0,
+      0,
+      0
+    ]
+  },
+  "profiler": "CUPTI kernel activity records and post-stop NVMe rings are used on all builds. NVIDIA SASS metric APIs patch kernels for instruction-level counts. The installed setup’s kernel replay serializes the resident emulator and the app, and concurrent range replay counts both kernels together. More fundamentally, stock SASS PC 0x1280 tests combined mask 0x5fffffff (CNT_MASK | BUSY), then has a single conditional branch at PC 0x1290. Even that original branch count cannot disambiguate ref-only, BUSY-only, overlap. Original SASS with line info supplied. See gpu_emulator/profiling/README.md and https://docs.nvidia.com/cupti/12.8.1/main/main.html#sass-metrics-usage .",
+  "semantics": {
+    "slot_locked": "Initial acquire-ready slot-lock word was already LOCKED. Victim state is not observed by this attempt.",
+    "free_cas_failed": "Observed FREE but compare_exchange_weak did not acquire.",
+    "assigned_cas_failed": "Observed UNLOCKED assigned slot but compare_exchange_weak did not acquire.",
+    "refs_only": "After acquiring assigned-slot lock, victim had nonzero read-reference count, BUSY clear.",
+    "busy_only": "Victim initial state indicated BUSY, reference count zero.",
+    "busy_and_refs": "Both bits nonzero in same state load. Reference count includes coalesced active readers. State bits alone do not distinguish a device still servicing its request from waiting for GPU completion handling.",
+    "lost_busy_claim": "Initial gate saw no refs and no BUSY, subsequent fetch_or(BUSY) returned BUSY already set.",
+    "ref_after_claim": "Similarly passed precheck; fetch_or acquired BUSY but returned a nonzero refcount.",
+    "success": "Exactly 256 successes; free_success replaced a previously unused slot, evicted_success an assigned one.",
+    "bound": "These disjoint immediate outcomes partition failed attempts, not elapsed cycles. A held-lock rejection cannot say what its lock owner is doing. Count/timestamp builds change register allocation/arbitration; exact runtime and total attempts are taken from the stock arm."
+  },
+  "coverage": {
+    "processes": 76,
+    "warmup": 26,
+    "measured": 50,
+    "retained": 48,
+    "total_nvme": 20455,
+    "matched_owner_rows": 10752,
+    "groups": {
+      "128/1/stock": 5,
+      "128/4/stock": 5,
+      "256/1/count": 5,
+      "256/1/stock": 5,
+      "256/4/count": 5,
+      "256/4/stock": 5,
+      "64/1/count": 7,
+      "64/1/cq": 4,
+      "64/1/stock": 7,
+      "64/1/times": 5,
+      "64/4/count": 7,
+      "64/4/cq": 4,
+      "64/4/stock": 7,
+      "64/4/times": 5
+    }
+  },
+  "measured_emu_clock_GHz": {
+    "min": 1.40681,
+    "median": 1.4084699999999999,
+    "max": 1.40914
+  },
+  "clock_source": "Before/after application cohorts: nvidia-smi idle clock, files before.csv, released.csv, before_cq.csv, released_final.csv. During each run use concurrent resident kernel clock64/globaltimer ratio averaged over its loop, not an independent application-clock sample.",
+  "reproduction": "Apply slot_probe.patch to the captured stats-off production headers and last native postonly array main.cu, add slot_cq.patch for the CQ arm. CUDA 12.3 SM80 -O3 -std=c++17 -lineinfo with original emu runtime/trace objects. build.sh and build_cq.sh in raw_root pin toolchain, application headers, CUDA wrap/link libraries; run.py and run_cq.py pin fixtures/sweeps and launch.sh/launch_cq.sh enforce the GPU guard.",
+  "raw_sass": "nvcc 12.3 + lineinfo, cuobjdump -xelf main.sm_80.cubin bin/stock, nvdisasm -fun 30 -gi -g main.sm_80.cubin, then select only .text._Z20random_access_kernel... up to the next ELF section. full elf source hashes: dcc1cfc783f5fb6a2392d7461a2f310c3810d24486253964bae60b22f2119ded  bin/stock\n80b4c7691b68e3b5cf4b7ef38b20eba7514be0730eaed2f6397ae7970809f7c6  sass-stock/main.sm_80.cubin\n03ba5c2174bb51b7f3835641c714e8a509be74bbbdfed5814acc52356af2891b  sass-stock/array.sass"
+}

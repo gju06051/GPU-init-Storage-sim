@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1008pt" height="381.6pt" viewBox="0 0 1008 381.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>GPU-init-Storage-sim docs/scripts/render_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 381.6
+L 1008 381.6
+L 1008 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.12 286.92
+L 278.28 286.92
+Q 286.92 286.92 286.92 278.28
+L 286.92 96.12
+Q 286.92 87.48 278.28 87.48
+L 24.12 87.48
+Q 15.48 87.48 15.48 96.12
+L 15.48 278.28
+Q 15.48 286.92 24.12 286.92
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #f1f6fc; stroke: #2463a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 376.92 286.92
+L 631.08 286.92
+Q 639.72 286.92 639.72 278.28
+L 639.72 96.12
+Q 639.72 87.48 631.08 87.48
+L 376.92 87.48
+Q 368.28 87.48 368.28 96.12
+L 368.28 278.28
+Q 368.28 286.92 376.92 286.92
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #f0faf8; stroke: #15958b; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 393.12 163.44
+L 614.88 163.44
+Q 619.2 163.44 619.2 159.12
+L 619.2 138.96
+Q 619.2 134.64 614.88 134.64
+L 393.12 134.64
+Q 388.8 134.64 388.8 138.96
+L 388.8 159.12
+Q 388.8 163.44 393.12 163.44
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #ffffff; stroke: #15958b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 393.12 199.44
+L 614.88 199.44
+Q 619.2 199.44 619.2 195.12
+L 619.2 174.96
+Q 619.2 170.64 614.88 170.64
+L 393.12 170.64
+Q 388.8 170.64 388.8 174.96
+L 388.8 195.12
+Q 388.8 199.44 393.12 199.44
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #ffffff; stroke: #15958b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 393.12 235.44
+L 614.88 235.44
+Q 619.2 235.44 619.2 231.12
+L 619.2 210.96
+Q 619.2 206.64 614.88 206.64
+L 393.12 206.64
+Q 388.8 206.64 388.8 210.96
+L 388.8 231.12
+Q 388.8 235.44 393.12 235.44
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #ffffff; stroke: #15958b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 393.12 271.44
+L 614.88 271.44
+Q 619.2 271.44 619.2 267.12
+L 619.2 246.96
+Q 619.2 242.64 614.88 242.64
+L 393.12 242.64
+Q 388.8 242.64 388.8 246.96
+L 388.8 267.12
+Q 388.8 271.44 393.12 271.44
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #ffffff; stroke: #15958b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 729.72 286.92
+L 983.88 286.92
+Q 992.52 286.92 992.52 278.28
+L 992.52 96.12
+Q 992.52 87.48 983.88 87.48
+L 729.72 87.48
+Q 721.08 87.48 721.08 96.12
+L 721.08 278.28
+Q 721.08 286.92 729.72 286.92
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #fdf8ee; stroke: #d0922e; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 289.996436 151.2
+Q 327.59689 151.2 363.520293 151.2
+" clip-path="url(#p89591e2d6a)" style="fill: none; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 358.720293 148.8
+L 363.520293 151.2
+L 358.720293 153.6
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #52657b; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 642.796436 151.2
+Q 680.39689 151.2 716.320293 151.2
+" clip-path="url(#p89591e2d6a)" style="fill: none; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 711.520293 148.8
+L 716.320293 151.2
+L 711.520293 153.6
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #52657b; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 718.003564 255.6
+Q 680.40311 255.6 644.479707 255.6
+" clip-path="url(#p89591e2d6a)" style="fill: none; stroke: #d0922e; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 649.279707 258
+L 644.479707 255.6
+L 649.279707 253.2
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #d0922e; stroke: #d0922e; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 365.203564 255.6
+Q 327.60311 255.6 291.679707 255.6
+" clip-path="url(#p89591e2d6a)" style="fill: none; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 296.479707 258
+L 291.679707 255.6
+L 296.479707 253.2
+z
+" clip-path="url(#p89591e2d6a)" style="fill: #52657b; stroke: #52657b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #172b45; font: 700 18px 'DejaVu Sans'; text-anchor: start" x="18" y="23.04" transform="rotate(-0 18 23.04)">GPU GIDS emulator: BaM's GPU code against an emulated SSD on the same GPU</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #52657b; font: 11px 'DejaVu Sans'; text-anchor: start" x="18" y="51.84" transform="rotate(-0 18 51.84)">One physical GPU · workload kernels on most SMs · a persistent emulator kernel on 2–6 reserved SMs</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #2463a6; font: 700 11.5px 'DejaVu Sans'; text-anchor: middle" x="151.2" y="113.76" transform="rotate(-0 151.2 113.76)">Workload kernels (BaM code)</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 142.502531)">array_d_t / page cache</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 156.146925)">   acquire_page · find_slot</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 169.791319)">sq_enqueue: 64 B SQE, tail lock</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 183.435712)">st.mmio SQ tail doorbell</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 196.818669)">cq_poll: CID + phase bit</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(33.84 210.463062)">cq_dequeue: CQ head doorbell</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #15958b; font: 700 11.5px 'DejaVu Sans'; text-anchor: middle" x="504" y="113.76" transform="rotate(-0 504 113.76)">GPU memory</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #172b45; font: 700 9.4px 'DejaVu Sans'; text-anchor: start" x="399.6" y="151.597094" transform="rotate(-0 399.6 151.597094)">SQ rings</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'; text-anchor: end" x="608.4" y="151.413062" transform="rotate(-0 608.4 151.413062)">64 B commands</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #172b45; font: 700 9.4px 'DejaVu Sans'; text-anchor: start" x="399.6" y="187.633812" transform="rotate(-0 399.6 187.633812)">Doorbells</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'; text-anchor: end" x="608.4" y="187.413062" transform="rotate(-0 608.4 187.413062)">NVMe BAR0 layout</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #172b45; font: 700 9.4px 'DejaVu Sans'; text-anchor: start" x="399.6" y="223.597094" transform="rotate(-0 399.6 223.597094)">CQ rings</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'; text-anchor: end" x="608.4" y="223.413062" transform="rotate(-0 608.4 223.413062)">16 B completions</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #172b45; font: 700 9.4px 'DejaVu Sans'; text-anchor: start" x="399.6" y="259.597094" transform="rotate(-0 399.6 259.597094)">Page cache / PRP pages</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'; text-anchor: end" x="608.4" y="259.413062" transform="rotate(-0 608.4 259.413062)">payload target</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #d0922e; font: 700 11.5px 'DejaVu Sans'; text-anchor: middle" x="856.8" y="113.76" transform="rotate(-0 856.8 113.76)">Emulator kernel (persistent)</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 142.502531)">one lane per queue pair</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 155.885487)">poll SQ tail doorbells</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 169.268444)">fetch ≤ 32 SQEs per queue visit</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 182.6514)">due = max(fetch + latency,</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 196.034356)">           rate-limited slot)</text>
+    <text style="fill: #172b45; font: 9.4px 'DejaVu Sans'" transform="translate(739.44 209.417312)">write payload, fence, post CQE</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(308.576531 130.487884)">① SQE +</text>
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(310.075484 140.771469)">doorbell</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(666.061516 130.487884)">② poll,</text>
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(669.465234 140.771469)">fetch</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(656.711031 234.887884)">③ payload,</text>
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(671.295422 245.171469)">CQE</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(305.507406 234.887884)">④ poll CQ,</text>
+    <text style="fill: #52657b; font: 8.6px 'DejaVu Sans'" transform="translate(306.865937 245.171469)">read data</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #172b45; font: 10px 'DejaVu Sans'; text-anchor: start" x="18" y="325.44" transform="rotate(-0 18 325.44)">Replaced: host side only (bam_emu/: Controller, QueuePair and DMA buffers in cudaMalloc memory) — no SSD, kernel module or root.</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #52657b; font: 10px 'DejaVu Sans'; text-anchor: start" x="18" y="354.24" transform="rotate(-0 18 354.24)">Device envelopes match the simulator (Optane: 11 µs, 5.1 MIOPS at 512 B). Each run reports post lag, emulator warp busy fraction and SM clock.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p89591e2d6a">
+   <rect x="0" y="0" width="1008" height="381.6"/>
+  </clipPath>
+ </defs>
+</svg>

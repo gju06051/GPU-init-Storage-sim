@@ -1,0 +1,30 @@
+[
+  {
+    "ssds": 1,
+    "cycles": 958087,
+    "controllers": 1,
+    "completed": 273,
+    "verified_host_pages": 256,
+    "unique_sq_buffers": 14,
+    "multi_lane_pairs_ascending": 241,
+    "multi_lane_pairs_descending": 0,
+    "normal_result": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/1/array/sim/result.json",
+    "runtime_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+    "workload_sha256": "a83df8dcc7d1473fadfa37df4860c6a7498ed3dd190056bbb3e300510e6282ee",
+    "input_sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+  },
+  {
+    "ssds": 4,
+    "cycles": 777403,
+    "controllers": 4,
+    "completed": 275,
+    "verified_host_pages": 256,
+    "unique_sq_buffers": 31,
+    "multi_lane_pairs_ascending": 193,
+    "multi_lane_pairs_descending": 0,
+    "normal_result": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/4/array/sim/result.json",
+    "runtime_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+    "workload_sha256": "a83df8dcc7d1473fadfa37df4860c6a7498ed3dd190056bbb3e300510e6282ee",
+    "input_sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+  }
+]

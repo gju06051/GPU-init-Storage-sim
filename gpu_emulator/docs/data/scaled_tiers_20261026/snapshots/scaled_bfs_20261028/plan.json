@@ -1,0 +1,394 @@
+{
+  "generators": [
+    "01_cuvs_refine",
+    "02_cuvs_ivf_flat",
+    "03_cuvs_cagra",
+    "04_cudf_filter_gather",
+    "05_cudf_join_gather",
+    "06_cugraph_sample_gather",
+    "07_nvcomp_decompress",
+    "08_cuvs_bruteforce_knn",
+    "09_cudf_groupby_agg",
+    "10_cuml_kmeans_assign",
+    "11_faiss_ivfpq",
+    "12_cudf_sort",
+    "13_cudf_strings",
+    "14_cudf_csv_decode",
+    "15_cugraph_bfs",
+    "16_cugraph_pagerank_cc",
+    "17_cugraph_louvain_modularity",
+    "19_cuml_pca_scaler",
+    "21_cuspatial_pip_join",
+    "22_dataframe_query",
+    "23_nvcomp_codecs",
+    "24_dali_resize_normalize",
+    "25_cuvs_ivf_build",
+    "26_cuvs_quantize",
+    "27_cudf_transform_rolling",
+    "28_cugraph_triangle_jaccard",
+    "29_cuml_onehot_tfidf",
+    "30_cuspatial_linestring_trajectory",
+    "31_nvcomp_crc32"
+  ],
+  "skipped": {
+    "07_nvcomp_decompress/fixture": "the fixture input is 1 MiB of a repeated 0..255 run (16:1); its decoded output would be 16x the storage",
+    "18_cuml_dbscan": "the neighbor search tests every pair of points (n^2); the points stay far below the cache",
+    "20_cuml_umap_knn_graph": "a kNN graph queries every row (n^2 distances); 08's exhaustive scan covers the scaled tiers",
+    "21_cuspatial_pip_join/pip_join": "every point tests every polygon's bounding box (points x polygons); grid_join and grid_build cover the scaled tiers"
+  },
+  "variants": {
+    "01_cuvs_refine": [
+      "refine"
+    ],
+    "02_cuvs_ivf_flat": [
+      "ivf_flat"
+    ],
+    "03_cuvs_cagra": [
+      "graph_search"
+    ],
+    "04_cudf_filter_gather": [
+      "filter_gather"
+    ],
+    "05_cudf_join_gather": [
+      "join_gather"
+    ],
+    "06_cugraph_sample_gather": [
+      "online",
+      "replay"
+    ],
+    "07_nvcomp_decompress": [
+      "text"
+    ],
+    "08_cuvs_bruteforce_knn": [
+      "knn"
+    ],
+    "09_cudf_groupby_agg": [
+      "groupby"
+    ],
+    "10_cuml_kmeans_assign": [
+      "kmeans_assign"
+    ],
+    "11_faiss_ivfpq": [
+      "ivf_pq"
+    ],
+    "12_cudf_sort": [
+      "sort_gather"
+    ],
+    "13_cudf_strings": [
+      "strings_match"
+    ],
+    "14_cudf_csv_decode": [
+      "csv_decode"
+    ],
+    "15_cugraph_bfs": [
+      "bfs"
+    ],
+    "16_cugraph_pagerank_cc": [
+      "pagerank",
+      "components"
+    ],
+    "17_cugraph_louvain_modularity": [
+      "louvain",
+      "leiden",
+      "louvain_level0"
+    ],
+    "19_cuml_pca_scaler": [
+      "scaler",
+      "pca"
+    ],
+    "21_cuspatial_pip_join": [
+      "grid_join",
+      "grid_build"
+    ],
+    "22_dataframe_query": [
+      "single",
+      "partitioned"
+    ],
+    "23_nvcomp_codecs": [
+      "snappy_decode",
+      "lz4_encode"
+    ],
+    "24_dali_resize_normalize": [
+      "resize_normalize"
+    ],
+    "25_cuvs_ivf_build": [
+      "ivf_build"
+    ],
+    "26_cuvs_quantize": [
+      "scalar",
+      "binary"
+    ],
+    "27_cudf_transform_rolling": [
+      "transform",
+      "rolling"
+    ],
+    "28_cugraph_triangle_jaccard": [
+      "triangles",
+      "jaccard"
+    ],
+    "29_cuml_onehot_tfidf": [
+      "onehot",
+      "tfidf"
+    ],
+    "30_cuspatial_linestring_trajectory": [
+      "nearest_linestring",
+      "trajectory"
+    ],
+    "31_nvcomp_crc32": [
+      "crc32",
+      "crc32c"
+    ]
+  },
+  "plans": {
+    "xlarge": {
+      "01_cuvs_refine": {
+        "rows": 134217728,
+        "queries": 131072,
+        "candidates": 64,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "02_cuvs_ivf_flat": {
+        "rows": 130150496,
+        "lists": 8192,
+        "probes": 32,
+        "queries": 512,
+        "padded_rows": 130277728,
+        "buffer_stride": 634336,
+        "storage_bytes": 34393320192,
+        "gpu_buffer_bytes": 3897360384,
+        "note": null
+      },
+      "03_cuvs_cagra": {
+        "rows": 89478144,
+        "queries": 2048,
+        "degree": 32,
+        "clusters": 64,
+        "storage_bytes": 34359607296,
+        "gpu_buffer_bytes": 22906404864,
+        "note": null
+      },
+      "04_cudf_filter_gather": {
+        "rows": 1073741824,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "05_cudf_join_gather": {
+        "rows": 858992640,
+        "storage_bytes": 34359705600,
+        "note": null
+      },
+      "06_cugraph_sample_gather": {
+        "graph": {
+          "vertices": 67108864,
+          "mean_degree": 32,
+          "cap": 2048,
+          "community_sizes": [
+            1024,
+            32768
+          ]
+        },
+        "seeds": 65536,
+        "fanout": [
+          10,
+          5
+        ],
+        "storage_bytes": 34359738368,
+        "gpu_bytes_at_most": 1786773512,
+        "note": null
+      },
+      "07_nvcomp_decompress": {
+        "copies": 39738,
+        "storage_bytes": 14587342944,
+        "note": "capped at 13.6 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "08_cuvs_bruteforce_knn": {
+        "rows": 134217728,
+        "queries": 32,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "09_cudf_groupby_agg": {
+        "rows": 2147483648,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "10_cuml_kmeans_assign": {
+        "rows": 134217728,
+        "clusters": 32,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "11_faiss_ivfpq": {
+        "vectors": 2147483648,
+        "lists": 8192,
+        "probes": 32,
+        "queries": 256,
+        "buffer_stride": 10475916,
+        "storage_bytes": 34359738368,
+        "gpu_buffer_bytes": 32249122816,
+        "note": null
+      },
+      "12_cudf_sort": {
+        "rows": 585676800,
+        "storage_bytes": 23427072000,
+        "note": "capped at 21.8 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "13_cudf_strings": {
+        "copies": 210399,
+        "rows": 861794304,
+        "storage_bytes": 34359629493,
+        "note": null
+      },
+      "14_cudf_csv_decode": {
+        "rows": 1042160640,
+        "storage_bytes": 29180497920,
+        "note": "capped at 27.2 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "15_cugraph_bfs": {
+        "graph": {
+          "vertices": 134217728,
+          "mean_degree": 32,
+          "cap": 2048,
+          "community_sizes": [
+            1024,
+            32768
+          ]
+        },
+        "storage_bytes": 34359738368,
+        "gpu_bytes": {
+          "bfs": 1610612744
+        },
+        "note": null
+      },
+      "16_cugraph_pagerank_cc": {
+        "graph": {
+          "vertices": 134217728,
+          "mean_degree": 32,
+          "cap": 2048,
+          "community_sizes": [
+            1024,
+            32768
+          ]
+        },
+        "storage_bytes": 34359738368,
+        "gpu_bytes": {
+          "pagerank": 3221225480,
+          "components": 2147483656
+        },
+        "note": null
+      },
+      "17_cugraph_louvain_modularity": {
+        "graph": {
+          "vertices": 134217728,
+          "mean_degree": 32,
+          "cap": 2048,
+          "community_sizes": [
+            1024,
+            32768
+          ]
+        },
+        "storage_bytes": 34359738368,
+        "gpu_bytes": {
+          "modularity": 1612709896,
+          "louvain_level0": 22548578312
+        },
+        "note": null
+      },
+      "19_cuml_pca_scaler": {
+        "rows": 134217728,
+        "pca_rows": 92274688,
+        "storage_bytes": {
+          "scaler": 34359738368,
+          "pca": 23622320128
+        },
+        "note": "pca: capped at 22.0 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "21_cuspatial_pip_join": {
+        "points": 1012366286,
+        "grid": 256,
+        "storage_bytes": 16197860576,
+        "note": "capped at 15.1 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "22_dataframe_query": {
+        "rows": 613566464,
+        "storage_bytes": 34359721984,
+        "note": null
+      },
+      "23_nvcomp_codecs": {
+        "snappy_copies": 41474,
+        "lz4_copies": 20766,
+        "storage_bytes": {
+          "snappy_decode": 13677129824,
+          "lz4_encode": 21774729216
+        },
+        "note": "snappy_decode: capped at 12.7 GiB of storage by GPU memory (target 32 GiB); lz4_encode: capped at 20.3 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "24_dali_resize_normalize": {
+        "images": 427197,
+        "storage_bytes": 26246983680,
+        "note": "capped at 24.4 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "25_cuvs_ivf_build": {
+        "rows": 126320640,
+        "lists": 64,
+        "storage_bytes": 32338083840,
+        "note": "capped at 30.1 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "26_cuvs_quantize": {
+        "rows": 134217728,
+        "storage_bytes": 34359738368,
+        "note": null
+      },
+      "27_cudf_transform_rolling": {
+        "transform_rows": 1041203200,
+        "rolling_rows": 1771673600,
+        "storage_bytes": {
+          "transform": 34359705600,
+          "rolling": 14173388800
+        },
+        "note": "rolling: capped at 13.2 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "28_cugraph_triangle_jaccard": {
+        "graph": {
+          "vertices": 134217728,
+          "mean_degree": 32,
+          "cap": 2048,
+          "community_sizes": [
+            1024,
+            32768
+          ]
+        },
+        "storage_bytes": 34359738368,
+        "gpu_bytes": {
+          "triangles": 2147483656,
+          "jaccard": 2952790024
+        },
+        "note": null
+      },
+      "29_cuml_onehot_tfidf": {
+        "onehot_rows": 1431655424,
+        "tfidf_copies": 49412,
+        "storage_bytes": {
+          "onehot": 34359730176,
+          "tfidf": 8069325484
+        },
+        "note": "tfidf: capped at 7.5 GiB of storage by GPU memory (target 32 GiB)"
+      },
+      "30_cuspatial_linestring_trajectory": {
+        "points_nearest": 2147483648,
+        "points_trajectory": 268435456,
+        "storage_bytes": {
+          "nearest_linestring": 34359738368,
+          "trajectory": 8589934592
+        },
+        "note": "trajectory: capped at 8.0 GiB of storage by kernel / reference cost (target 32 GiB): the GPU sort's 7 radix passes each scan n / 4 histogram entries in one thread"
+      },
+      "31_nvcomp_crc32": {
+        "copies": 32768,
+        "storage_bytes": 34359738368,
+        "note": null
+      }
+    }
+  }
+}

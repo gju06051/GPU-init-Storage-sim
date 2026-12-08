@@ -1,0 +1,239 @@
+{
+  "case": "frameworks/dask_cudf",
+  "stage": "native",
+  "run_id": "20261009T082258Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "dask_cudf",
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "dask": "2026.7.1",
+      "distributed": "2026.7.1",
+      "rapids-dask-dependency": "26.8.0"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_keys.npy": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+    "fact_predicate.npy": "1a4bbaf8cb426b8a97226468c7407cf8b929e8ee5bfb8ac0b057c8ddc30678a2",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de",
+    "dimension_keys.npy": "d6f654147cde165cd29348ff442421bd5f7428648f32a823ae7b0744da17991c",
+    "dimension_values.npy": "eba8d07846346ad93ae7cb0ff37181fe8a265bb011a0bf3c1ae0b39ad0533a2f"
+  },
+  "operators": {
+    "Partition dataframe / distributed aggregation / join": {
+      "catalog_id": "dask_cudf_01",
+      "status": "PASS",
+      "api": "dask_cudf.from_cudf -> groupby().agg / merge(broadcast | tasks shuffle) -> compute()",
+      "input": "fact fixture 65536 rows in 4 cuDF partitions; dimension 4096 rows in 1 or 2 partitions",
+      "oracle": "pandas on the same host arrays",
+      "tolerance": "integer columns exact; float mean rel <= 1e-12; merge rows compared after sort by row_id",
+      "scheduler": "dask synchronous scheduler, single process, single GPU (no LocalCUDACluster)",
+      "runs": {
+        "groupby_agg": {
+          "status": "PASS",
+          "checks": {
+            "columns_equal": true,
+            "rows_equal": true,
+            "index_equal": true,
+            "c0_equal": true,
+            "c1_equal": true,
+            "pred_equal": true,
+            "c2_close": true,
+            "partitions_are_cudf": true,
+            "result_is_cudf": true
+          },
+          "metrics": {
+            "rows": 8191,
+            "float_max_rel_err": 0.0,
+            "npartitions": 1
+          },
+          "timing": {
+            "warmup": 2,
+            "repeats": 10,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 26.95438,
+            "min": 26.78258,
+            "max": 27.21818,
+            "samples": [
+              27.17019,
+              27.01664,
+              27.21818,
+              26.96966,
+              26.93909,
+              27.06559,
+              26.83931,
+              26.80782,
+              26.78258,
+              26.913
+            ]
+          }
+        },
+        "merge_broadcast": {
+          "status": "PASS",
+          "checks": {
+            "columns_equal": true,
+            "rows_equal": true,
+            "index_equal": true,
+            "row_id_equal": true,
+            "key_equal": true,
+            "pred_equal": true,
+            "c0_equal": true,
+            "c1_equal": true,
+            "c2_equal": true,
+            "c3_equal": true,
+            "value_equal": true,
+            "partitions_are_cudf": true,
+            "result_is_cudf": true
+          },
+          "metrics": {
+            "rows": 32842,
+            "float_max_rel_err": 0.0,
+            "npartitions": 4
+          },
+          "timing": {
+            "warmup": 2,
+            "repeats": 10,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 21.35785,
+            "min": 21.31733,
+            "max": 21.90931,
+            "samples": [
+              21.90931,
+              21.3765,
+              21.35349,
+              21.31733,
+              21.32275,
+              21.50617,
+              21.37575,
+              21.33993,
+              21.36221,
+              21.32516
+            ]
+          }
+        },
+        "merge_shuffle": {
+          "status": "PASS",
+          "checks": {
+            "columns_equal": true,
+            "rows_equal": true,
+            "index_equal": true,
+            "row_id_equal": true,
+            "key_equal": true,
+            "pred_equal": true,
+            "c0_equal": true,
+            "c1_equal": true,
+            "c2_equal": true,
+            "c3_equal": true,
+            "value_equal": true,
+            "partitions_are_cudf": true,
+            "result_is_cudf": true
+          },
+          "metrics": {
+            "rows": 32842,
+            "float_max_rel_err": 0.0,
+            "npartitions": 4
+          },
+          "timing": {
+            "warmup": 2,
+            "repeats": 10,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 76.77267,
+            "min": 76.44121,
+            "max": 145.52962,
+            "samples": [
+              76.44121,
+              76.48078,
+              145.52962,
+              77.30895,
+              76.72388,
+              76.82146,
+              76.70654,
+              76.64516,
+              76.90326,
+              77.09766
+            ]
+          }
+        },
+        "merge_groupby": {
+          "status": "PASS",
+          "checks": {
+            "columns_equal": true,
+            "rows_equal": true,
+            "index_equal": true,
+            "value_equal": true,
+            "row_id_equal": true,
+            "partitions_are_cudf": true,
+            "result_is_cudf": true
+          },
+          "metrics": {
+            "rows": 4096,
+            "float_max_rel_err": 0.0,
+            "npartitions": 1
+          },
+          "timing": {
+            "warmup": 2,
+            "repeats": 10,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 42.55486,
+            "min": 42.49533,
+            "max": 42.75829,
+            "samples": [
+              42.54462,
+              42.75829,
+              42.52527,
+              42.66894,
+              42.52524,
+              42.6932,
+              42.58502,
+              42.5651,
+              42.50577,
+              42.49533
+            ]
+          }
+        }
+      }
+    }
+  },
+  "phases_ms": {
+    "load_inputs_host": 5.0422,
+    "h2d_partition": 73.5887
+  },
+  "timing_note": "host wall of compute() between device syncs; includes Dask graph optimisation and scheduling overhead, partitions already device-resident"
+}

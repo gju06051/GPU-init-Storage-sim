@@ -1,0 +1,35 @@
+# Emulator-vs-simulator validation, per kernel (kernel or application replay; no emulator running: the
+# workloads' direct mode, cache_bench, the hit probe's direct and software-path kernels). The first
+# block is Accel-Sim's hardware correlation set (AccelSim2-GIDS/util/plotting/correl_mappings.py), with
+# the simulator stat each one is compared with:
+gpc__cycles_elapsed.avg                                   # gpu_sim_cycle (per kernel)
+gpc__cycles_elapsed.max
+smsp__inst_executed.sum                                   # gpgpu_n_tot_w_icount (warp instructions)
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum            # L1D GLOBAL_ACC_R TOTAL_ACCESS
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld_lookup_hit.sum # L1D GLOBAL_ACC_R HIT
+lts__t_sectors_srcunit_tex_op_read.sum                    # L2 GLOBAL_ACC_R TOTAL_ACCESS
+lts__t_sectors_srcunit_tex_op_read_lookup_hit.sum         # L2 GLOBAL_ACC_R HIT
+dram__sectors_read.sum                                    # total dram reads
+dram__sectors_write.sum                                   # total dram writes
+sm__warps_active.avg.pct_of_peak_sustained_active         # gpu_occupancy
+# More of the same pairs:
+gpu__time_duration.sum
+sm__cycles_elapsed.avg.per_second
+sm__cycles_active.avg
+smsp__thread_inst_executed.sum                            # gpu_sim_insn (thread instructions)
+l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum
+l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum            # L1D GLOBAL_ACC_W
+lts__t_sectors_srcunit_tex_op_write.sum                   # L2 GLOBAL_ACC_W TOTAL_ACCESS
+lts__t_sectors_srcunit_tex_op_write_lookup_hit.sum
+lts__t_sectors_srcunit_tex_op_atom.sum
+lts__t_sectors_srcunit_tex_op_red.sum
+lts__t_requests_srcunit_tex_op_atom.sum
+lts__t_requests_srcunit_tex_op_red.sum
+smsp__sass_inst_executed_op_global_ld.sum                 # gpgpu_n_load_insn (global)
+smsp__sass_inst_executed_op_global_st.sum                 # gpgpu_n_store_insn (global)
+smsp__sass_inst_executed_op_global_atom.sum
+smsp__sass_inst_executed_op_global_red.sum
+smsp__sass_inst_executed_op_shared_ld.sum
+smsp__sass_inst_executed_op_shared_st.sum
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared.sum        # gpgpu_n_shmem_bkconflict
+l1tex__t_bytes_pipe_lsu_mem_local_op_ld.sum               # spills (local loads)

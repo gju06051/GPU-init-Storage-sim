@@ -1,0 +1,4 @@
+PASS: QD saturation requirements were met.
+
+Row diagnostics:
+- su16/scale1/async1/cmds1/res256: scale=artifact_qp256_qd1024, qd=single_batch_qd_window_complete, reference=swarmio_paper26_exact_shape, poll_async_stage_drain=yes, budget=producer_budget_complete, gap=0, effective=0.666702, dominant=cid, diagnosis=avg SQ/CID pressure 0.333/0.667; native control rejection partitions 40 balance 2.574; top scoreboard SQ_COMMIT:27708172749; top scoreboard edge MMIO_DOORBELL->SQ_COMMIT:27708172749

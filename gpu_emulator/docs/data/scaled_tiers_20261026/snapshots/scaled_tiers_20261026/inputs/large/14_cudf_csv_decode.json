@@ -1,0 +1,44 @@
+{
+  "parameters": {
+    "rows": 318145536,
+    "storage_bytes": 8488768237,
+    "note": null
+  },
+  "files": {
+    "derived/14_cudf_csv_decode/expected_columns.npy": {
+      "bytes": 10180657280,
+      "sha256": "0c780c771a318c3296fd79b5e0a680239639e81aaea094f2f9a3665163c4ee95"
+    },
+    "derived/14_cudf_csv_decode/csv_words.npy": {
+      "bytes": 8488768368,
+      "sha256": "37999a21ee01654a962c0ecb57532a944ce99c651bde3dca44c430bedd655b6d"
+    },
+    "derived/14_cudf_csv_decode/export.lock.json": {
+      "bytes": 413,
+      "sha256": "e442f0c232ad4d6e283aacbb55ad3c62db0c010aecbe077b0b6704ebbfc4d898"
+    }
+  },
+  "variants": {
+    "csv_decode": {
+      "storage_bytes": {
+        "csv": 8488768240
+      },
+      "storage_total": 8488768240,
+      "cache_ratio": 1.9764,
+      "params": {
+        "workload": "csv_decode",
+        "n_bytes": 8488768237,
+        "header_bytes": 13,
+        "n_cols": 4,
+        "max_rows": 318145537,
+        "variant": "csv_decode",
+        "tier": "large"
+      },
+      "image_bytes": 8488812544,
+      "image_sha256": "335036429f96546777242b28b693493d832c4febffb6db6e47419def6fd171d0",
+      "build_s": 18.72
+    }
+  },
+  "generate_s": 110.16,
+  "generate_wall_s": 133.8
+}

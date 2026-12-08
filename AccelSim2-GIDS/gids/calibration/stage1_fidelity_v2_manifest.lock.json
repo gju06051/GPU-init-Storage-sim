@@ -1,0 +1,6 @@
+{
+  "schema_version": 2,
+  "manifest_digest": "c7f58b7ea61fdb26d7c57e4972990f229fdf1704ee5fd93f9a0bed20d853b04d",
+  "base_manifest_digest": "e3cd9515bcd6213443c1938ad27157169510eab0863e7bd5a0f88431fc83d19f",
+  "policy": "Additive Stage-1 v2 only; system observations are analysis-only and never set service input or caps. Preserve all v1 frozen manifests, locks, results and MSE."
+}

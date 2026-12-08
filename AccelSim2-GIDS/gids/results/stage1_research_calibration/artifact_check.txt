@@ -1,0 +1,11 @@
+scenario,kind,storage_only_error_pct,stack_overhead_us,elapsed_error_pct,status
+gids_vldb24_fig8_optane_4kb_read,direct_block,0.05,0.000,0.05,PASS
+gids_vldb24_fig8_samsung980pro_4kb_read,direct_block,0.03,0.000,0.03,PASS
+agile_sc25_fig5_read_1ssd_4kb,direct_block,0.09,0.000,0.09,PASS
+agile_sc25_fig5_read_2ssd_4kb,direct_block,0.09,0.000,0.09,PASS
+agile_sc25_fig5_read_3ssd_4kb,direct_block,0.27,0.000,0.27,PASS
+agile_sc25_fig6_write_1ssd_4kb,direct_block,0.01,0.000,0.01,PASS
+agile_sc25_fig6_write_2ssd_4kb,direct_block,0.01,0.000,0.01,PASS
+agile_sc25_fig6_write_3ssd_4kb,direct_block,0.11,0.000,0.11,PASS
+
+PASS: GIDS artifact calibration summary is within thresholds.

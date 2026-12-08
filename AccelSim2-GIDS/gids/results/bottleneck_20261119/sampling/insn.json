@@ -1,0 +1,812 @@
+[
+ {
+  "config": "4k",
+  "run": "01_cuvs_refine__refine",
+  "insn": 45095585,
+  "shares": {
+   "application": 0.5617011066604414,
+   "cache: coalesce": 0.12280120104883882,
+   "cache: lookup": 0.11066329442228102,
+   "cache: other": 0.1047597453276191,
+   "cache: data access": 0.04650459684689754,
+   "cache: acquire page": 0.03978695475399643,
+   "queue: command": 0.0058810191729412094,
+   "queue: completion": 0.0044283048994707575,
+   "queue: second-read barrier": 0.0014005583916917809,
+   "queue: submit": 0.0009327298891898176,
+   "cache: release": 0.0009082929071659676,
+   "queue: other": 0.00015130084242171379,
+   "cache: write-back": 8.089483704446899e-05
+  },
+  "waiting": 0.04654854793434878
+ },
+ {
+  "config": "4k",
+  "run": "02_cuvs_ivf_flat__ivf_flat",
+  "insn": 483251988,
+  "shares": {
+   "application": 0.2806908639142525,
+   "cache: coalesce": 0.20719333698840367,
+   "cache: lookup": 0.1863770791150889,
+   "cache: other": 0.1765553026550612,
+   "cache: data access": 0.07846361099708503,
+   "cache: acquire page": 0.05881458267275664,
+   "queue: command": 0.00981537607249326,
+   "cache: release": 0.0015352032033440904,
+   "queue: completion": 0.00032158377794402367,
+   "queue: second-read barrier": 0.00011771912255433909,
+   "queue: submit": 9.586509967963132e-05,
+   "queue: other": 1.408581892890216e-05,
+   "cache: write-back": 5.390562407784653e-06
+  },
+  "waiting": 0.05934975067293464
+ },
+ {
+  "config": "4k",
+  "run": "03_cuvs_cagra__graph_search",
+  "insn": 718811319,
+  "shares": {
+   "application": 0.397324923037279,
+   "cache: coalesce": 0.18401618965045818,
+   "cache: lookup": 0.17442262897921895,
+   "cache: other": 0.1395704232086529,
+   "cache: data access": 0.06987206610751771,
+   "cache: acquire page": 0.02418560829590943,
+   "queue: command": 0.008717369682933443,
+   "cache: release": 0.0013610664914974718,
+   "queue: completion": 0.0002500489283474959,
+   "queue: second-read barrier": 0.00017271848219184763,
+   "queue: submit": 8.769338814487978e-05,
+   "queue: other": 1.4881513016352488e-05,
+   "cache: write-back": 4.3822348323371355e-06
+  },
+  "waiting": 0.024696069094593653
+ },
+ {
+  "config": "4k",
+  "run": "04_cudf_filter_gather__filter_gather",
+  "insn": 25880354,
+  "shares": {
+   "application": 0.7591815011494819,
+   "cache: acquire page": 0.0637303492834758,
+   "cache: lookup": 0.043076381412711744,
+   "cache: coalesce": 0.04253697611709639,
+   "cache: other": 0.03466598640806845,
+   "queue: completion": 0.02365272901599414,
+   "cache: data access": 0.01610858955020476,
+   "queue: second-read barrier": 0.00941540444153121,
+   "queue: submit": 0.0036627010588804157,
+   "queue: command": 0.0022510897648463386,
+   "queue: other": 0.000737277395819238,
+   "cache: release": 0.0005065618499654216,
+   "cache: write-back": 0.0004744525519241352
+  },
+  "waiting": 0.10046118379988157
+ },
+ {
+  "config": "4k",
+  "run": "05_cudf_join_gather__join_gather",
+  "insn": 75511533,
+  "shares": {
+   "application": 0.5129073064905199,
+   "cache: acquire page": 0.1220614074938725,
+   "cache: coalesce": 0.11017125026451258,
+   "cache: lookup": 0.10984473060558841,
+   "cache: other": 0.08884491856363186,
+   "cache: data access": 0.0417216268142775,
+   "queue: command": 0.005317055343056007,
+   "queue: completion": 0.004943364081881373,
+   "queue: second-read barrier": 0.0016985219992818846,
+   "queue: submit": 0.0013334916667630096,
+   "cache: release": 0.0008797331660582232,
+   "queue: other": 0.00019154689920015264,
+   "cache: write-back": 8.504661135670494e-05
+  },
+  "waiting": 0.13003678524179876
+ },
+ {
+  "config": "4k",
+  "run": "06_cugraph_sample_gather__online",
+  "insn": 464241,
+  "shares": {
+   "application": 0.5638536880628812,
+   "cache: coalesce": 0.11511262469277811,
+   "cache: lookup": 0.10421742155475282,
+   "cache: other": 0.0980008228484774,
+   "cache: acquire page": 0.05413782927401931,
+   "cache: data access": 0.049009027638661815,
+   "queue: command": 0.00555315019569577,
+   "queue: completion": 0.0040410045644395905,
+   "queue: second-read barrier": 0.0033387830889559517,
+   "queue: submit": 0.0014345997014481703,
+   "cache: release": 0.0009477835865423347,
+   "queue: other": 0.0002843350759627004,
+   "cache: write-back": 6.892971538489706e-05
+  },
+  "waiting": 0.06295221662886302
+ },
+ {
+  "config": "4k",
+  "run": "06_cugraph_sample_gather__replay",
+  "insn": 305818,
+  "shares": {
+   "application": 0.26963095697440964,
+   "cache: coalesce": 0.19452092420982414,
+   "cache: lookup": 0.17534612089543453,
+   "cache: other": 0.16596145419824862,
+   "cache: acquire page": 0.09115879379238633,
+   "cache: data access": 0.08287281978170023,
+   "queue: command": 0.009329078079118954,
+   "queue: completion": 0.004522297575682268,
+   "queue: second-read barrier": 0.0032241398478833816,
+   "queue: submit": 0.0016218796800711534,
+   "cache: release": 0.0014387642323211846,
+   "queue: other": 0.00029429268388387865,
+   "cache: write-back": 7.847804903570097e-05
+  },
+  "waiting": 0.10052711089602313
+ },
+ {
+  "config": "4k",
+  "run": "11_faiss_ivfpq__ivf_pq",
+  "insn": 162907108,
+  "shares": {
+   "application": 0.9792049221081256,
+   "cache: coalesce": 0.005070349662090865,
+   "cache: lookup": 0.005042996650581999,
+   "cache: acquire page": 0.0042824712105256945,
+   "cache: other": 0.00408151619756211,
+   "cache: data access": 0.001927577033655278,
+   "queue: command": 0.00024124791411802608,
+   "cache: release": 6.113913703507645e-05,
+   "queue: completion": 3.978954681339012e-05,
+   "queue: second-read barrier": 2.816328922860751e-05,
+   "queue: submit": 1.527250732362151e-05,
+   "queue: other": 4.1864348853335485e-06,
+   "cache: write-back": 3.683080544281714e-07
+  },
+  "waiting": 0.0043656965538913135
+ },
+ {
+  "config": "4k",
+  "run": "12_cudf_sort__sort_gather",
+  "insn": 246979436,
+  "shares": {
+   "cache: acquire page": 0.6757827117234165,
+   "application": 0.1311278077418559,
+   "cache: coalesce": 0.05605519319430303,
+   "cache: lookup": 0.055823011920717154,
+   "cache: other": 0.045165302750144756,
+   "cache: data access": 0.02175870221033301,
+   "cache: release": 0.00950443501701089,
+   "queue: command": 0.00268467290531832,
+   "queue: completion": 0.0013342892239821941,
+   "queue: submit": 0.00046553268507747343,
+   "queue: second-read barrier": 0.00022540743027690775,
+   "queue: other": 5.5794118826961774e-05,
+   "cache: write-back": 1.7139078736903424e-05
+  },
+  "waiting": 0.6778079410627531
+ },
+ {
+  "config": "4k",
+  "run": "15_cugraph_bfs__bfs",
+  "insn": 17327174,
+  "shares": {
+   "application": 0.7245456183449188,
+   "cache: coalesce": 0.07861085714265927,
+   "cache: lookup": 0.07060493534606394,
+   "cache: other": 0.06683109432617229,
+   "cache: data access": 0.029667157494926755,
+   "cache: acquire page": 0.021927868906955052,
+   "queue: command": 0.0037522564268125894,
+   "queue: completion": 0.0016425067353741584,
+   "cache: release": 0.000951684331212926,
+   "queue: second-read barrier": 0.0007792961506590746,
+   "queue: submit": 0.0005735499626194092,
+   "queue: other": 8.408757250316756e-05,
+   "cache: write-back": 2.908725912257821e-05
+  },
+  "waiting": 0.024923221755607697
+ },
+ {
+  "config": "4k",
+  "run": "25_cuvs_ivf_build__ivf_build",
+  "insn": 1143555141,
+  "shares": {
+   "application": 0.9333501689010377,
+   "cache: coalesce": 0.019370441534309887,
+   "cache: lookup": 0.01743044238563744,
+   "cache: other": 0.016509916595268053,
+   "cache: data access": 0.00779402381262173,
+   "cache: acquire page": 0.0042820864726452225,
+   "queue: command": 0.0009196355840614422,
+   "cache: release": 0.0001432724965555465,
+   "queue: completion": 0.00011822254577228122,
+   "queue: second-read barrier": 3.9839792911219135e-05,
+   "queue: submit": 3.5153530038653376e-05,
+   "queue: other": 4.840168874725036e-06,
+   "cache: write-back": 1.9561802660812836e-06
+  },
+  "waiting": 0.004475302341367376
+ },
+ {
+  "config": "4k",
+  "run": "28_cugraph_triangle_jaccard__jaccard",
+  "insn": 421109754,
+  "shares": {
+   "cache: coalesce": 0.2440583411421052,
+   "cache: lookup": 0.22241044552010067,
+   "cache: other": 0.17786582544939103,
+   "cache: acquire page": 0.14758833394298437,
+   "cache: data access": 0.09375190107802632,
+   "application": 0.07517321956878728,
+   "cache: release": 0.02791019416757561,
+   "queue: command": 0.011118208389920125,
+   "queue: completion": 6.665008286652035e-05,
+   "queue: second-read barrier": 2.9241782891592677e-05,
+   "queue: submit": 2.3343083143118075e-05,
+   "queue: other": 3.139324101241312e-06,
+   "cache: write-back": 1.1564681068869282e-06
+  },
+  "waiting": 0.1477075688918856
+ },
+ {
+  "config": "4k",
+  "run": "28_cugraph_triangle_jaccard__triangles",
+  "insn": 184802018,
+  "shares": {
+   "cache: coalesce": 0.23524204156688375,
+   "cache: lookup": 0.21318628674282117,
+   "cache: other": 0.17140845832105578,
+   "cache: acquire page": 0.15978576597578062,
+   "application": 0.0898919296433224,
+   "cache: data access": 0.08925321367432254,
+   "cache: release": 0.030298586890972153,
+   "queue: command": 0.010646020110018495,
+   "queue: completion": 0.00016283371970537682,
+   "queue: second-read barrier": 6.252096229814979e-05,
+   "queue: submit": 5.207735339773184e-05,
+   "queue: other": 7.456628530971994e-06,
+   "cache: write-back": 2.808410890837783e-06
+  },
+  "waiting": 0.16006319801118188
+ },
+ {
+  "config": "4k",
+  "run": "bam_bfs",
+  "insn": 569825743,
+  "shares": {
+   "application": 0.8764505678010409,
+   "cache: acquire page": 0.03639315045827966,
+   "cache: other": 0.0210929273513008,
+   "cache: write-back": 0.0207387927716,
+   "cache: lookup": 0.015037539292077929,
+   "cache: data access": 0.009071011732090174,
+   "cache: coalesce": 0.00813365323861825,
+   "cache: release": 0.004891221630890762,
+   "queue: completion": 0.003417220130751446,
+   "queue: second-read barrier": 0.0016308424310693174,
+   "queue: submit": 0.0013573693528268695,
+   "queue: command": 0.0012370536232512754,
+   "queue: other": 0.0005486501862026265
+  },
+  "waiting": 0.042798582372927295
+ },
+ {
+  "config": "4k",
+  "run": "bam_block",
+  "insn": 910008368,
+  "shares": {
+   "queue: completion": 0.687276075685493,
+   "queue: second-read barrier": 0.23793644499761346,
+   "queue: submit": 0.04056529401057112,
+   "queue: other": 0.017465245989913798,
+   "cache: write-back": 0.01531890858392634,
+   "application": 0.0012231623786562807,
+   "queue: command": 0.000162038070401568,
+   "cache: other": 5.283028342438275e-05
+  },
+  "waiting": 0.9657778146936775
+ },
+ {
+  "config": "4k",
+  "run": "bam_block_1t",
+  "insn": 10262,
+  "shares": {
+   "queue: second-read barrier": 0.416293120249464,
+   "queue: completion": 0.3835509647242253,
+   "queue: submit": 0.12707074644318847,
+   "queue: other": 0.03352173065679205,
+   "application": 0.017637887351393492,
+   "cache: write-back": 0.013252777236406159,
+   "queue: command": 0.006334047943870591,
+   "cache: other": 0.0023387253946599105
+  },
+  "waiting": 0.9269148314168778
+ },
+ {
+  "config": "4k",
+  "run": "bam_block_2w",
+  "insn": 857033,
+  "shares": {
+   "queue: completion": 0.6816843692133209,
+   "queue: submit": 0.14571084193957526,
+   "queue: second-read barrier": 0.12682825515470234,
+   "queue: other": 0.019329477394686087,
+   "application": 0.011346120861157038,
+   "cache: write-back": 0.008664777202278092,
+   "queue: command": 0.004853955448623332,
+   "cache: other": 0.0015822027856570284
+  },
+  "waiting": 0.9542234663075985
+ },
+ {
+  "config": "4k",
+  "run": "bam_cc",
+  "insn": 809307377,
+  "shares": {
+   "application": 0.5558740606907875,
+   "cache: acquire page": 0.16502304043621735,
+   "cache: lookup": 0.0684973603051687,
+   "cache: write-back": 0.057831732825042566,
+   "cache: other": 0.04897629396006358,
+   "cache: data access": 0.038799470871498064,
+   "cache: coalesce": 0.026138591592252347,
+   "cache: release": 0.015560602013392991,
+   "queue: completion": 0.010226341974886014,
+   "queue: second-read barrier": 0.004665614211990557,
+   "queue: submit": 0.004085372373913256,
+   "queue: command": 0.0026712211718786794,
+   "queue: other": 0.001650297572908445
+  },
+  "waiting": 0.1840003689970072
+ },
+ {
+  "config": "4k",
+  "run": "bam_pagerank",
+  "insn": 3053611583,
+  "shares": {
+   "application": 0.5580677495091884,
+   "cache: acquire page": 0.1552019790723986,
+   "cache: coalesce": 0.0875808362428523,
+   "cache: lookup": 0.08305963777843058,
+   "cache: other": 0.07020966687235676,
+   "cache: data access": 0.03295652156949524,
+   "queue: command": 0.004216383338234148,
+   "queue: completion": 0.003760812954710357,
+   "queue: second-read barrier": 0.0020748064473136364,
+   "cache: release": 0.0013737896539803634,
+   "queue: submit": 0.0012588284054855185,
+   "queue: other": 0.00017477337424679268,
+   "cache: write-back": 6.4214781307371e-05
+  },
+  "waiting": 0.1622964268799081
+ },
+ {
+  "config": "4k",
+  "run": "bam_sssp",
+  "insn": 2054901485,
+  "shares": {
+   "application": 0.7079666235191805,
+   "cache: acquire page": 0.0781934332000349,
+   "cache: coalesce": 0.06250158118893957,
+   "cache: lookup": 0.060975501217276115,
+   "cache: other": 0.04754709980658756,
+   "cache: data access": 0.023612211268609795,
+   "queue: completion": 0.007363253718219003,
+   "queue: command": 0.0060210117566779605,
+   "queue: second-read barrier": 0.0032483163055381215,
+   "queue: submit": 0.0015551305127408576,
+   "cache: release": 0.0006627933309416047,
+   "queue: other": 0.0002578035997672171,
+   "cache: write-back": 9.524057548676111e-05
+  },
+  "waiting": 0.09036013373653287
+ },
+ {
+  "config": "512",
+  "run": "01_cuvs_refine__refine",
+  "insn": 45230730,
+  "shares": {
+   "application": 0.5600227986592301,
+   "cache: coalesce": 0.12243428306374891,
+   "cache: lookup": 0.11099131055368773,
+   "cache: other": 0.1048280671127793,
+   "cache: data access": 0.046365645657277695,
+   "cache: acquire page": 0.02663819487326426,
+   "queue: completion": 0.013904396413677161,
+   "queue: command": 0.006071425334059389,
+   "queue: submit": 0.0036824300646927433,
+   "queue: second-read barrier": 0.0034584230676798717,
+   "cache: release": 0.000905579016743705,
+   "queue: other": 0.0004841177668368386,
+   "cache: write-back": 0.00021332841632226585
+  },
+  "waiting": 0.04768344441931404
+ },
+ {
+  "config": "512",
+  "run": "02_cuvs_ivf_flat__ivf_flat",
+  "insn": 492584873,
+  "shares": {
+   "application": 0.2753726828310458,
+   "cache: coalesce": 0.20326769555507646,
+   "cache: lookup": 0.18300591216084705,
+   "cache: other": 0.1733027071661618,
+   "cache: data access": 0.07697698016804506,
+   "cache: acquire page": 0.07280150480788312,
+   "queue: command": 0.009680260725343061,
+   "queue: completion": 0.0021879173703330513,
+   "cache: release": 0.001508105588942842,
+   "queue: second-read barrier": 0.0009962628308319975,
+   "queue: submit": 0.0007531209753572762,
+   "queue: other": 0.00010917509438013133,
+   "cache: write-back": 3.767472575228675e-05
+  },
+  "waiting": 0.07673880598440545
+ },
+ {
+  "config": "512",
+  "run": "03_cuvs_cagra__graph_search",
+  "insn": 721439786,
+  "shares": {
+   "application": 0.3958773241263963,
+   "cache: coalesce": 0.18334575187956156,
+   "cache: lookup": 0.17391784932692914,
+   "cache: other": 0.13913653772346843,
+   "cache: data access": 0.0696174968093595,
+   "cache: acquire page": 0.024210795327553505,
+   "queue: command": 0.00872694592421605,
+   "queue: completion": 0.0018088411885839632,
+   "cache: release": 0.001356107632245278,
+   "queue: second-read barrier": 0.0012205925110983552,
+   "queue: submit": 0.0006435727679704096,
+   "queue: other": 0.00010585360203574911,
+   "cache: write-back": 3.2331180581715243e-05
+  },
+  "waiting": 0.02788380179520623
+ },
+ {
+  "config": "512",
+  "run": "04_cudf_filter_gather__filter_gather",
+  "insn": 32375947,
+  "shares": {
+   "application": 0.6068667582140531,
+   "queue: completion": 0.1755763931785532,
+   "cache: acquire page": 0.049835793220195226,
+   "cache: lookup": 0.038861936609916,
+   "queue: submit": 0.03543602909900983,
+   "cache: coalesce": 0.03400277372581565,
+   "cache: other": 0.030050209805446,
+   "cache: data access": 0.012876719868611101,
+   "queue: other": 0.00569274467863442,
+   "queue: second-read barrier": 0.003967235305889276,
+   "queue: command": 0.0031278776185295833,
+   "cache: write-back": 0.0022294328564350565,
+   "cache: release": 0.00147609581891149
+  },
+  "waiting": 0.26481545080364755
+ },
+ {
+  "config": "512",
+  "run": "05_cudf_join_gather__join_gather",
+  "insn": 80398694,
+  "shares": {
+   "application": 0.48173354656731115,
+   "cache: acquire page": 0.11381105270192574,
+   "cache: lookup": 0.10530738223185565,
+   "cache: coalesce": 0.10347431763008488,
+   "cache: other": 0.08466152447700208,
+   "queue: completion": 0.043689092760636136,
+   "cache: data access": 0.03918551214277187,
+   "queue: submit": 0.01073029867873227,
+   "queue: second-read barrier": 0.008508085964679973,
+   "queue: command": 0.005662542229852639,
+   "queue: other": 0.0014184185628686953,
+   "cache: release": 0.001259597575055137,
+   "cache: write-back": 0.0005586284772237718
+  },
+  "waiting": 0.17673853010597412
+ },
+ {
+  "config": "512",
+  "run": "06_cugraph_sample_gather__online",
+  "insn": 469427,
+  "shares": {
+   "application": 0.5576245081769903,
+   "cache: coalesce": 0.11384091669205222,
+   "cache: lookup": 0.10391392058829169,
+   "cache: other": 0.09738681413723539,
+   "cache: data access": 0.04846759986110726,
+   "cache: acquire page": 0.044232649591949336,
+   "queue: completion": 0.013412096023449865,
+   "queue: second-read barrier": 0.008448597971569594,
+   "queue: command": 0.005749562764817533,
+   "queue: submit": 0.004891069324942963,
+   "cache: release": 0.000979918070328294,
+   "queue: other": 0.0008158883063820359,
+   "cache: write-back": 0.00023645849088356656
+  },
+  "waiting": 0.07098441291191175
+ },
+ {
+  "config": "512",
+  "run": "06_cugraph_sample_gather__replay",
+  "insn": 311900,
+  "shares": {
+   "application": 0.2643731965373517,
+   "cache: coalesce": 0.19072779737095222,
+   "cache: lookup": 0.1734658544405258,
+   "cache: other": 0.1635716575825585,
+   "cache: data access": 0.08125681308111574,
+   "cache: acquire page": 0.07336325745431228,
+   "queue: completion": 0.021263225392754086,
+   "queue: second-read barrier": 0.01158384097467137,
+   "queue: command": 0.009608848990060917,
+   "queue: submit": 0.007819814042962487,
+   "cache: release": 0.001410708560436037,
+   "queue: other": 0.0011702468739980764,
+   "cache: write-back": 0.0003847386983007374
+  },
+  "waiting": 0.11403013786470023
+ },
+ {
+  "config": "512",
+  "run": "11_faiss_ivfpq__ivf_pq",
+  "insn": 163125645,
+  "shares": {
+   "application": 0.977893095840326,
+   "cache: coalesce": 0.0050635569900735105,
+   "cache: lookup": 0.005062097992011004,
+   "cache: acquire page": 0.005026309627771893,
+   "cache: other": 0.004090681143360383,
+   "cache: data access": 0.001924994687377328,
+   "queue: completion": 0.00029700418962328085,
+   "queue: command": 0.0002497706599106474,
+   "queue: second-read barrier": 0.00015920243564400925,
+   "queue: submit": 0.00011906772843718105,
+   "cache: release": 8.2513083703056e-05,
+   "queue: other": 2.8971532955471226e-05,
+   "cache: write-back": 2.7340888062082452e-06
+  },
+  "waiting": 0.005601583981476364
+ },
+ {
+  "config": "512",
+  "run": "12_cudf_sort__sort_gather",
+  "insn": 269838352,
+  "shares": {
+   "cache: acquire page": 0.687898260659404,
+   "application": 0.12001952932176224,
+   "cache: lookup": 0.05173159373579335,
+   "cache: coalesce": 0.05130656890463073,
+   "cache: other": 0.041695218328342,
+   "cache: data access": 0.019915449231619975,
+   "queue: completion": 0.01003598999151907,
+   "cache: release": 0.009649036101436019,
+   "queue: submit": 0.0032496084915312556,
+   "queue: command": 0.002656490430982176,
+   "queue: second-read barrier": 0.0013498266547373517,
+   "queue: other": 0.0003834480874683077,
+   "cache: write-back": 0.0001089800607735701
+  },
+  "waiting": 0.7025336857971916
+ },
+ {
+  "config": "512",
+  "run": "15_cugraph_bfs__bfs",
+  "insn": 17789507,
+  "shares": {
+   "application": 0.7057387256431559,
+   "cache: coalesce": 0.07656783293657322,
+   "cache: lookup": 0.06975707646085977,
+   "cache: other": 0.06563711967959539,
+   "cache: data access": 0.02889613523297751,
+   "cache: acquire page": 0.02458005160008088,
+   "queue: completion": 0.013408859503526433,
+   "queue: second-read barrier": 0.005048537882471954,
+   "queue: submit": 0.004419571604766788,
+   "queue: command": 0.003951486682570798,
+   "cache: release": 0.0011602345135253045,
+   "queue: other": 0.0006096852487255549,
+   "cache: write-back": 0.00022468301117057376
+  },
+  "waiting": 0.047457020590846055
+ },
+ {
+  "config": "512",
+  "run": "25_cuvs_ivf_build__ivf_build",
+  "insn": 1144567518,
+  "shares": {
+   "application": 0.9325246149436857,
+   "cache: coalesce": 0.01935330825979285,
+   "cache: lookup": 0.017474520013418728,
+   "cache: other": 0.016529757923813455,
+   "cache: data access": 0.00778712995068588,
+   "cache: acquire page": 0.003597678542542739,
+   "queue: completion": 0.0010395201517504535,
+   "queue: command": 0.0009376100432023618,
+   "queue: submit": 0.0002807042790812451,
+   "queue: second-read barrier": 0.0002789761154134028,
+   "cache: release": 0.00014314577115231397,
+   "queue: other": 3.674488340669475e-05,
+   "cache: write-back": 1.6289122054222055e-05
+  },
+  "waiting": 0.0051968790887878405
+ },
+ {
+  "config": "512",
+  "run": "28_cugraph_triangle_jaccard__jaccard",
+  "insn": 431623778,
+  "shares": {
+   "cache: coalesce": 0.23815701830958905,
+   "cache: lookup": 0.21703338132590091,
+   "cache: other": 0.17355486610841908,
+   "cache: acquire page": 0.1633339973220845,
+   "cache: data access": 0.09146817671384175,
+   "application": 0.07334205762871572,
+   "cache: release": 0.0313800135450369,
+   "queue: command": 0.01085965426121635,
+   "queue: completion": 0.0004755345058862814,
+   "queue: second-read barrier": 0.0001864864822160006,
+   "queue: submit": 0.00017932515293446135,
+   "queue: other": 2.2825433866620757e-05,
+   "cache: write-back": 6.663210292367164e-06
+  },
+  "waiting": 0.16417534346312124
+ },
+ {
+  "config": "512",
+  "run": "28_cugraph_triangle_jaccard__triangles",
+  "insn": 190181938,
+  "shares": {
+   "cache: coalesce": 0.2285692976795725,
+   "cache: lookup": 0.20724759887555674,
+   "cache: acquire page": 0.17713568046614395,
+   "cache: other": 0.16660815602793994,
+   "application": 0.08734904152675109,
+   "cache: data access": 0.08672839373421465,
+   "cache: release": 0.03380708003932529,
+   "queue: command": 0.010376821378274103,
+   "queue: completion": 0.0013025790072661895,
+   "queue: second-read barrier": 0.00039991179393702466,
+   "queue: submit": 0.00039990653581414235,
+   "queue: other": 5.482118917097164e-05,
+   "cache: write-back": 2.0711746033421954e-05
+  },
+  "waiting": 0.1792380778031613
+ },
+ {
+  "config": "512",
+  "run": "bam_bfs",
+  "insn": 892743170,
+  "shares": {
+   "application": 0.559426778924559,
+   "cache: write-back": 0.23074715430194778,
+   "cache: lookup": 0.09690651791824965,
+   "cache: acquire page": 0.03869286616888931,
+   "cache: other": 0.026071390722597183,
+   "queue: completion": 0.012403019560485689,
+   "queue: submit": 0.00903249587448538,
+   "cache: coalesce": 0.007639965478537349,
+   "cache: data access": 0.006030538435819117,
+   "cache: release": 0.004710938309390818,
+   "queue: other": 0.004078431650168772,
+   "queue: second-read barrier": 0.002960757459505403,
+   "queue: command": 0.0012991451953645301
+  },
+  "waiting": 0.06308913906336577
+ },
+ {
+  "config": "512",
+  "run": "bam_block",
+  "insn": 119872883,
+  "shares": {
+   "queue: completion": 0.8192383426700433,
+   "queue: submit": 0.10110145594813132,
+   "queue: second-read barrier": 0.03266272489667242,
+   "queue: other": 0.021955624442602253,
+   "cache: write-back": 0.014206423983312389,
+   "application": 0.009285569614605832,
+   "queue: command": 0.0012301030584206437,
+   "cache: other": 0.00031975538621190915
+  },
+  "waiting": 0.953002523514847
+ },
+ {
+  "config": "512",
+  "run": "bam_block_1t",
+  "insn": 10262,
+  "shares": {
+   "queue: second-read barrier": 0.416293120249464,
+   "queue: completion": 0.3835509647242253,
+   "queue: submit": 0.12707074644318847,
+   "queue: other": 0.03352173065679205,
+   "application": 0.017637887351393492,
+   "cache: write-back": 0.013252777236406159,
+   "queue: command": 0.006334047943870591,
+   "cache: other": 0.0023387253946599105
+  },
+  "waiting": 0.9269148314168778
+ },
+ {
+  "config": "512",
+  "run": "bam_block_2w",
+  "insn": 825854,
+  "shares": {
+   "queue: completion": 0.7053922364001385,
+   "queue: submit": 0.15122890971043307,
+   "queue: second-read barrier": 0.0962082886321311,
+   "queue: other": 0.019855809864697635,
+   "application": 0.01177447829761677,
+   "cache: write-back": 0.008827226119871067,
+   "queue: command": 0.005037209966894875,
+   "cache: other": 0.0016758410082169488
+  },
+  "waiting": 0.9528294347427027
+ },
+ {
+  "config": "512",
+  "run": "bam_cc",
+  "insn": 1151872787,
+  "shares": {
+   "cache: write-back": 0.6526203036342763,
+   "application": 0.15139323540595112,
+   "cache: acquire page": 0.03560038092991253,
+   "cache: other": 0.027999490363860815,
+   "queue: completion": 0.024100167408503938,
+   "queue: submit": 0.023507022047565745,
+   "cache: lookup": 0.02331069915275288,
+   "cache: coalesce": 0.01700602811445705,
+   "cache: data access": 0.014391801062663702,
+   "queue: other": 0.010853782762384159,
+   "cache: release": 0.010496789347277114,
+   "queue: second-read barrier": 0.006702917272756093,
+   "queue: command": 0.0020173824976386042
+  },
+  "waiting": 0.0899104876587383
+ },
+ {
+  "config": "512",
+  "run": "bam_pagerank",
+  "insn": 3239354057,
+  "shares": {
+   "application": 0.5260685044036852,
+   "cache: acquire page": 0.14948179651854585,
+   "cache: lookup": 0.0827058911393334,
+   "cache: coalesce": 0.08255900753487781,
+   "cache: other": 0.0673516519531227,
+   "queue: completion": 0.032500200394118266,
+   "cache: data access": 0.03106681586180192,
+   "queue: second-read barrier": 0.011142802967770806,
+   "queue: submit": 0.009297342454715193,
+   "queue: command": 0.004611733616372642,
+   "cache: release": 0.0015331945544105122,
+   "queue: other": 0.0012023687227345275,
+   "cache: write-back": 0.00047868987851117133
+  },
+  "waiting": 0.2024221423351501
+ },
+ {
+  "config": "512",
+  "run": "bam_sssp",
+  "insn": 2115696168,
+  "shares": {
+   "application": 0.687483862285844,
+   "cache: acquire page": 0.06436977532966823,
+   "cache: lookup": 0.06109059984836159,
+   "cache: coalesce": 0.06058938515787868,
+   "cache: other": 0.04690386762566562,
+   "queue: completion": 0.03366388902019319,
+   "cache: data access": 0.022889706344639937,
+   "queue: submit": 0.007638884185945172,
+   "queue: second-read barrier": 0.00699634012855101,
+   "queue: command": 0.006286827570602283,
+   "queue: other": 0.001058504540430779,
+   "cache: release": 0.0007325437477466756,
+   "cache: write-back": 0.00029581421447278435
+  },
+  "waiting": 0.1126688886643576
+ }
+]

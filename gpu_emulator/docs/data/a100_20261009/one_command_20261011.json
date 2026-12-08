@@ -1,0 +1,41 @@
+{
+ "source": "gpu_emulator/a100/analyze_design_gaps.py (ONE_COMMAND)",
+ "sim": {
+  "blk_ideal512_t1_r16_n1_pcie18": {
+   "cycles": 89191.0,
+   "us_per_read": 3.9535017730496453
+  },
+  "blk_optane512_t1_r16_n1_pcie18": {
+   "cycles": 337169.0,
+   "us_per_read": 14.94543439716312
+  }
+ },
+ "sim_note": "AccelSim2-GIDS/gids/scripts/run_bam_block_future_sweep.py --low-load --low-threads 1 on the fixed build of 2026-10-11 (a100_hbm2e_full_40ch): BaM's block, one thread, 16 reads; us per read = cycles / 1410 / 16",
+ "a100_us_per_command": {
+  "default": {
+   "one_raw_lat0_lane1": 16.432,
+   "one_raw_lat0_lane1_untraced": 16.368,
+   "one_bam_lat0_lane1": 32.896,
+   "one_raw_lat11000_lane1": 27.072,
+   "one_raw_lat11000_lane1_untraced": 27.008,
+   "one_bam_lat11000_lane1": 53.984,
+   "one_raw_lat0_warps_nq32": 18.904,
+   "one_raw_lat0_warp1q32": 173.684,
+   "one_bam_lat0_warps_nq32": 27.112,
+   "one_bam_lat0_warp1q32": 280.624
+  },
+  "no_stats": {
+   "one_raw_lat0_lane1": 16.464,
+   "one_raw_lat0_lane1_untraced": 16.336,
+   "one_bam_lat0_lane1": 33.056,
+   "one_raw_lat11000_lane1": 27.056,
+   "one_raw_lat11000_lane1_untraced": 26.928,
+   "one_bam_lat11000_lane1": 54.048,
+   "one_raw_lat0_warps_nq32": 18.72,
+   "one_raw_lat0_warp1q32": 172.456,
+   "one_bam_lat0_warps_nq32": 27.172,
+   "one_bam_lat0_warp1q32": 232.444
+  }
+ },
+ "a100_note": "campaign step 30 (v1011_single_default, v1011_single_no_stats; a100/commands/sens_single.txt), the emulator of 2026-10-11; one lane alone: raw = access_data, bam = read_data"
+}

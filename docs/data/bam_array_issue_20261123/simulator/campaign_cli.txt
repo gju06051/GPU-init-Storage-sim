@@ -1,0 +1,2 @@
+2026-11-23 23:17:21 PASS 4k-1ssd/fixture/bfs_ring512_impl4 wall=76.2s cycles=213687
+2026-11-23 23:18:37 PASS 4k-4ssd/fixture/bfs_ring512_impl4 wall=76.6s cycles=207669

@@ -1,0 +1,3 @@
+ssds,diag_kept,stock_kept,stock_kernel_us,diag_kernel_us,kernel_us_change_percent,stock_attempts,diag_attempts,attempts_change_percent,stock_active_queues,diag_active_queues,active_queues_change_percent,stock_completed,diag_completed,completed_change_percent,stock_primary,diag_primary,primary_change_percent,stock_auxiliary,diag_auxiliary,auxiliary_change_percent
+1,9,6,3685.6565,3403.207,-7.663478677407953,782441.5,714162.0,-8.726467090510926,16.0,16.0,0.0,1089.5,1084.0,-0.5048187241854074,1024.0,1024.0,0.0,65.5,60.0,-8.3969465648855
+4,7,9,2587.559,2457.51,-5.025933708178243,558213.0,537228.0,-3.759317679810392,63.0,64.0,1.5873015873015817,1079.0,1080.0,0.0926784059314123,1024.0,1024.0,0.0,55.0,56.0,1.8181818181818077

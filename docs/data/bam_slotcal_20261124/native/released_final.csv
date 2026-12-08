@@ -1,0 +1,2 @@
+index, uuid, pci.bus_id, name, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu
+2, GPU-fixture-A, 00000000:05:00.0, NVIDIA A100 80GB PCIe, 0 MiB, 0 %, 1410 MHz, 1512 MHz, 35

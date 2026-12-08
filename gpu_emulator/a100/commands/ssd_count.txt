@@ -1,0 +1,24 @@
+# E3: emulated Optane SSDs 1..12, 131072 threads, 6 emulator SMs, no payload
+ssds queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x1_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=2 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x2_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=3 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x3_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=4 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x4_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=6 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x6_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x8_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=10 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x10_raw
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=12 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane512_x12_raw
+ssds queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=1 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=1 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x1_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=2 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x2_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=3 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x3_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=4 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x4_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=6 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x6_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=8 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x8_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=10 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x10_bam
+ssds queue_bench --ssd=optane --io=512 --threads=131072 --ctrls=12 --path=bam --emu-sms=6 --data=none --verify=0 --label=optane512_x12_bam
+ssds queue_bench --ssd=optane --io=4096 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane4k_x1_raw
+ssds queue_bench --ssd=optane --io=4096 --threads=131072 --ctrls=2 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane4k_x2_raw
+ssds queue_bench --ssd=optane --io=4096 --threads=131072 --ctrls=4 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane4k_x4_raw
+ssds queue_bench --ssd=optane --io=4096 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane4k_x8_raw
+ssds queue_bench --ssd=optane --io=4096 --threads=131072 --ctrls=12 --path=raw --emu-sms=6 --data=none --verify=0 --label=optane4k_x12_raw

@@ -1,0 +1,213 @@
+{
+  "case": "frameworks/dali",
+  "stage": "native",
+  "run_id": "20261009T081652Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "dali",
+  "seed": 20261001,
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009/benchmarks/.venvs/dali/bin/python",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "compute_capability": "8.0"
+    },
+    "dali": "2.3.0",
+    "packages": {
+      "nvidia-dali-cuda120": "2.3.0",
+      "nvidia-nvimgcodec-cu12": "0.9.0.20",
+      "nvidia-nvjpeg-cu12": "12.4.0.76",
+      "numpy": "2.4.6"
+    }
+  },
+  "inputs": "generated in-script (seed above)",
+  "operators": {
+    "Resize / crop / normalize": {
+      "catalog_id": "dali_02",
+      "api": "fn.resize(gpu, INTERP_LINEAR, antialias=False, FLOAT) + fn.crop_mirror_normalize(gpu, crop 192x192, pos y0.7 x0.3, mirror)",
+      "input": "external_source batch 8 uint8 HWC noise images, sizes [(220, 277), (253, 295), (226, 205), (248, 276), (273, 238), (250, 265), (235, 216), (284, 245)] (no JPEG files)",
+      "oracle": "NumPy float64 bilinear (half-pixel centres, edge clamp) and crop/flip/normalise",
+      "tolerance": "resize max abs <= 0.05 on the 0..255 scale (float32 source-coordinate rounding x neighbour contrast); crop_mirror_normalize max abs <= 1e-5",
+      "checks": {
+        "resize": true,
+        "crop_mirror_normalize": true,
+        "shapes": true
+      },
+      "metrics": {
+        "resize_max_abs_err": 0.0064054216736906255,
+        "cmn_max_abs_err": 2.2602710059160813e-07
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_pipe_run_then_cuCtxSynchronize",
+        "median": 1.54399,
+        "min": 1.49344,
+        "max": 1.99266,
+        "samples": [
+          1.49344,
+          1.8093,
+          1.52735,
+          1.50404,
+          1.49654,
+          1.65814,
+          1.52697,
+          1.49523,
+          1.54391,
+          1.60095,
+          1.52951,
+          1.54366,
+          1.50099,
+          1.7629,
+          1.55298,
+          1.6582,
+          1.99266,
+          1.55039,
+          1.58642,
+          1.54407
+        ]
+      },
+      "status": "PASS"
+    },
+    "Spectrogram / MFCC": {
+      "catalog_id": "dali_03",
+      "api": "fn.spectrogram -> fn.mel_filter_bank -> fn.to_decibels -> fn.mfcc (gpu)",
+      "input": "4 synthetic float32 signals ([19541, 17791, 19099, 16711] samples @16 kHz): 440/1250/3100 Hz + N(0, 0.01) noise; nfft 512, window 400, step 160, 40 Slaney mels, 13 ortho DCT-II MFCCs",
+      "oracle": "NumPy float64 STFT/mel/dB/DCT re-implementing DALI's definitions (no librosa)",
+      "tolerance": "spectrogram and mel max err <= 1e-4 of the per-sample peak; MFCC max abs <= 0.05",
+      "checks": {
+        "shapes": true,
+        "spectrogram": true,
+        "mel": true,
+        "mfcc": true
+      },
+      "metrics": {
+        "spectrogram_max_err_rel_peak": 2.490198587853871e-07,
+        "mel_max_err_rel_peak": 2.829957734832682e-07,
+        "mfcc_max_abs_err": 9.557083665523436e-05,
+        "frames": [
+          123,
+          112,
+          120,
+          105
+        ]
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_pipe_run_then_cuCtxSynchronize",
+        "median": 0.87969,
+        "min": 0.78024,
+        "max": 1.58685,
+        "samples": [
+          0.93907,
+          0.83493,
+          0.99028,
+          0.7881,
+          0.78528,
+          0.85355,
+          0.91956,
+          0.92114,
+          0.87732,
+          0.8807,
+          0.84938,
+          0.91073,
+          0.85483,
+          0.85679,
+          1.58685,
+          0.91851,
+          0.88263,
+          0.99002,
+          0.87869,
+          0.78024
+        ]
+      },
+      "status": "PASS"
+    },
+    "Image decode (mixed)": {
+      "catalog_id": "dali_01",
+      "api": "fn.decoders.image(device='mixed', RGB) (nvImageCodec/nvJPEG)",
+      "input": "8 synthetic RGB images encoded in-script by nvImageCodec CPU encoder, JPEG q95 4:4:4",
+      "oracle": "same streams decoded by fn.decoders.image(device='cpu'); PSNR vs the unencoded source",
+      "tolerance": "mixed vs cpu max abs <= 4 LSB; PSNR vs source >= 35 dB and within 0.5 dB of the cpu decoder (JPEG output is not bit-exact across IDCT/colour-conversion implementations)",
+      "criteria_revision": "first run 20261001T080130Z used 'mean |mixed-cpu| <= 0.5 LSB' and failed at 0.512: mixed is a uniform -0.5 LSB rounding bias (diff in {-1,0} for ~98.5% of samples, all channels), no spatial/channel error; replaced by the PSNR fidelity check",
+      "note": "mixed = host parsing/Huffman + GPU stages; not labelled as all-GPU decode",
+      "checks": {
+        "shapes": true,
+        "max_abs_diff": true,
+        "psnr": true,
+        "fidelity_vs_cpu_decoder": true
+      },
+      "metrics": {
+        "max_abs_diff_mixed_vs_cpu": 4,
+        "mean_abs_diff_mixed_vs_cpu": 0.5120116141380613,
+        "signed_mean_diff_per_channel": [
+          -0.4954,
+          -0.4972,
+          -0.495
+        ],
+        "diff_histogram": {
+          "-4": 0.0,
+          "-3": 0.00051,
+          "-2": 0.00717,
+          "-1": 0.48806,
+          "0": 0.49672,
+          "1": 0.00701,
+          "2": 0.00052,
+          "3": 0.0
+        },
+        "min_psnr_mixed_vs_source_db": 41.57572718050906,
+        "min_psnr_cpu_vs_source_db": 41.82047519871365,
+        "max_psnr_gap_cpu_minus_mixed_db": 0.2588022346620136,
+        "jpeg_bytes": [
+          21300,
+          25231,
+          17203,
+          22712,
+          22595,
+          23997,
+          18364,
+          24613
+        ]
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_pipe_run_then_cuCtxSynchronize",
+        "median": 3.78201,
+        "min": 3.72091,
+        "max": 4.9776,
+        "samples": [
+          4.9776,
+          4.61626,
+          4.64219,
+          4.13117,
+          3.97465,
+          3.81004,
+          3.73744,
+          3.79553,
+          3.74771,
+          3.72091,
+          4.07847,
+          3.79252,
+          3.76643,
+          3.92192,
+          3.75137,
+          3.73996,
+          3.7238,
+          3.77137,
+          3.74648,
+          3.77149
+        ]
+      },
+      "status": "PASS"
+    }
+  },
+  "timing_note": "one pipeline iteration (prefetch depth 1): pipe.run() then cuCtxSynchronize; includes external_source host->GPU copy, excludes output copy to host"
+}

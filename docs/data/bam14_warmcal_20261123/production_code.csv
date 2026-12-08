@@ -1,0 +1,15 @@
+program,launched_kernels,identical_launched_bodies,all_entry_count,identical_all_entries,compared_path,production_path
+array,1,1,3,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/array,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/array
+cache,1,1,3,1,/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/arch/spill_bin/cache,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/cache
+pattern,1,1,9,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/pattern,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/pattern
+block,1,1,5,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/block,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/block
+iodepth-block,1,1,11,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/iodepth-block,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/iodepth-block
+readwrite,1,1,3,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/readwrite,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/readwrite
+reduction,1,1,6,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/reduction,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/reduction
+scan,4,4,7,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/scan,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/scan
+vectoradd,2,2,5,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/vectoradd,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/vectoradd
+bfs,1,1,27,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/bfs,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/bfs
+cc,1,1,28,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/cc,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/cc
+pagerank,3,3,14,1,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_nostats/simbam/pagerank,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/pagerank
+sssp,2,2,9,1,/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/arch/spill_bin/sssp,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/sssp
+sssp_float,2,2,9,1,/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/arch/spill_bin/sssp_float,/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/sssp_float

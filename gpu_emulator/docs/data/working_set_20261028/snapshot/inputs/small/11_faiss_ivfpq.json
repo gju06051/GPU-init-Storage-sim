@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "ivf_pq": {
+      "storage_bytes": {
+        "codes": 32768,
+        "ids": 32768
+      },
+      "storage_total": 65536,
+      "cache_ratio": 1.5e-05,
+      "params": {
+        "workload": "ivf_pq",
+        "n_lists": 64,
+        "n_probes": 8,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "m": 8,
+        "buffer_stride": 790,
+        "variant": "ivf_pq",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "e49a6d17c0c0edbcc512116d670cd601fed92c2fa9f958089cf6288d26fe65cb"
+    }
+  },
+  "generate_s": 0.05,
+  "generate_wall_s": 0.05
+}

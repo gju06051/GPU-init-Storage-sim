@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "rows": 214748160,
+    "key_bits": 13,
+    "storage_bytes": 8589926400,
+    "note": null
+  },
+  "files": {
+    "generated/12_cudf_sort/fact_payload.npy": {
+      "bytes": 6871941248,
+      "sha256": "c80a5e5a8b0b75bcdf63bc852cec37e24a2a8e4701bd60ed63a6e3bb4e816a50"
+    },
+    "generated/12_cudf_sort/fact_keys.npy": {
+      "bytes": 1717985408,
+      "sha256": "4c2f1b24bfdbbcf8cd13f57a577fe57008da9c4a2a3ad7b52fcd6dfd6bac5d91"
+    },
+    "derived/12_cudf_sort/expected_columns.npy": {
+      "bytes": 10307911808,
+      "sha256": "f4df5d75b5ff1e8e3ba5e29140e73de2b08fae58602ebb9d8738b2dd19644ed1"
+    },
+    "derived/12_cudf_sort/export.lock.json": {
+      "bytes": 254,
+      "sha256": "1595217fb8f37fc2ebdf9e93d0539e517af82f24176c7fc58da0102f3dc653dc"
+    }
+  },
+  "variants": {
+    "sort_gather": {
+      "storage_bytes": {
+        "keys": 1717985280,
+        "payload": 6871941120
+      },
+      "storage_total": 8589926400,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "sort_gather",
+        "n_rows": 214748160,
+        "n_cols": 4,
+        "key_bits": 13,
+        "variant": "sort_gather",
+        "tier": "large"
+      },
+      "image_bytes": 8590000128,
+      "image_sha256": "8e4f6ba176bf55c497632bebe5a77317ee84eb1f2c3ec15e7dba102e7174a890",
+      "build_s": 18.19
+    }
+  },
+  "generate_s": 70.67,
+  "generate_wall_s": 94.1
+}

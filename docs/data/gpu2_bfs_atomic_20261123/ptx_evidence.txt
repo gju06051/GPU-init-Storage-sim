@@ -1,0 +1,26 @@
+on · counter and shuffle excerpts
+line 17391
+atom.add.relaxed.gpu.u64 %rd211,[%rd212],%rd213;
+ld.u64 %rd219, [%rd20+96];
+shl.b64 %rd220, %rd16, 5;
+add.s64 %rd215, %rd219, %rd220;
+line 17495
+atom.add.relaxed.gpu.u64 %rd224,[%rd225],%rd902;
+{ .reg .pred a,b; .reg .u32 ts; mov.u32 ts,0; setp.ne.u32 a,%r284,0xffffffff; @a mov.u32 ts,%clock; setp.ne.u32 b,ts,0; selp.u32 %r983,%r284,0xffffffff,b; mov.u32 %r984,ts; }
+line 17510
+shfl.sync.idx.b32 %r847|%p283, %r845, %r866, %r266, %r8;
+shfl.sync.idx.b32 %r846|%p284, %r844, %r866, %r266, %r8;
+mov.b64 %rd865, {%r846,%r847};
+line 17511
+shfl.sync.idx.b32 %r847|%p283, %r845, %r866, %r266, %r8;
+shfl.sync.idx.b32 %r846|%p284, %r844, %r866, %r266, %r8;
+mov.b64 %rd865, {%r846,%r847};
+off · counter and shuffle excerpts
+line 17408
+shfl.sync.idx.b32 %r847|%p283, %r845, %r866, %r266, %r8;
+shfl.sync.idx.b32 %r846|%p284, %r844, %r866, %r266, %r8;
+mov.b64 %rd845, {%r846,%r847};
+line 17409
+shfl.sync.idx.b32 %r847|%p283, %r845, %r866, %r266, %r8;
+shfl.sync.idx.b32 %r846|%p284, %r844, %r866, %r266, %r8;
+mov.b64 %rd845, {%r846,%r847};

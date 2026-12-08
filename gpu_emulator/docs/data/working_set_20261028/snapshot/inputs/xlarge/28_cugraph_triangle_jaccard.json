@@ -1,0 +1,103 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 134217728,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 36549,
+      "entries": 4276551542,
+      "storage_bytes": 34212412336,
+      "entries_generated": 4461455442,
+      "duplicates_dropped": 184903900,
+      "max_degree": 1910,
+      "min_degree": 4,
+      "buckets": 34,
+      "generate_s": 178.4,
+      "sort_s": 156.2
+    },
+    "triangles": 2699816693,
+    "pairs": 66717905,
+    "adjacent_pairs": 34829001,
+    "triangle_reads": 87116034982,
+    "triangle_reads_per_entry": 20.37,
+    "jaccard_reads": 9938538734,
+    "storage_bytes": 34212412336,
+    "note": null
+  },
+  "files": {
+    "derived/28_cugraph_triangle_jaccard/csr_offsets.npy": {
+      "bytes": 1073741960,
+      "sha256": "67ef289f559cd399237edd32a9abf54dd7e9280c2404086455769ba800ca3708"
+    },
+    "derived/28_cugraph_triangle_jaccard/csr_indices.npy": {
+      "bytes": 34212412464,
+      "sha256": "ed8d2b1040f3ae77d3673bc52a3b54f264629cc1425c3487e23fb219502bb3cc"
+    },
+    "derived/28_cugraph_triangle_jaccard/expected_triangles.npy": {
+      "bytes": 1073741952,
+      "sha256": "668d23596295578a4de63fd52c188a1c138ebefce4b28dada5f0fe128adbfb81"
+    },
+    "derived/28_cugraph_triangle_jaccard/pairs.npy": {
+      "bytes": 1067486608,
+      "sha256": "37f1e32a5012cbc01fc4860efbfa7f9a6a7640787f876ce54646d06a6c207381"
+    },
+    "derived/28_cugraph_triangle_jaccard/expected_intersections.npy": {
+      "bytes": 533743368,
+      "sha256": "5ad6a50ca456138cf733ac8b70de1ab3bb1a3387af576f4b17230150f59881a2"
+    },
+    "derived/28_cugraph_triangle_jaccard/expected_jaccard.npy": {
+      "bytes": 266871748,
+      "sha256": "4cf9600c8543c1d51419fe0783d1028099c2c9e0d6b3d3725831978e369baa39"
+    },
+    "derived/28_cugraph_triangle_jaccard/export.lock.json": {
+      "bytes": 510,
+      "sha256": "102b444ff4897f7e5faac8070075e688c75fed968c98b436e1076afa9ba4076e"
+    }
+  },
+  "variants": {
+    "triangles": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "triangles",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "variant": "triangles",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "build_s": 46.32
+    },
+    "jaccard": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "jaccard",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "n_pairs": 66717905,
+        "variant": "jaccard",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "image_linked_to": "triangles",
+      "build_s": 64.14
+    }
+  },
+  "generate_s": 110.16,
+  "generate_wall_s": 226.7
+}

@@ -1,0 +1,40 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "fixture": {
+      "storage_bytes": {
+        "blob": 8448
+      },
+      "storage_total": 8448,
+      "cache_ratio": 2e-06,
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 16,
+        "variant": "fixture",
+        "image_bytes": 65536
+      },
+      "image_bytes": 65536,
+      "image_sha256": "6879c44bea3a3115c5563c9461e86ed4f0458599011cd86d70dcb2f133c48149"
+    },
+    "text": {
+      "storage_bytes": {
+        "blob": 367088
+      },
+      "storage_total": 367088,
+      "cache_ratio": 8.5e-05,
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 16,
+        "variant": "text",
+        "image_bytes": 393216
+      },
+      "image_bytes": 393216,
+      "image_sha256": "a11591ce8f272a39e8d428d20e8db03a4b5fafbf10af8c497bf9b4ec0e5ca6f0"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

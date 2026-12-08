@@ -1,0 +1,22 @@
+# Back-off sensitivity (run on build, build/exp_backoff_exact, build/exp_backoff_none): ideal device,
+# threads 32..131072, raw and bam paths, traced and untraced.
+sens queue_bench --ssd=ideal --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=4 --label=bo_raw_t32
+sens queue_bench --ssd=ideal --io=4096 --threads=32 --path=raw --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_raw_t32_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=4 --label=bo_raw_t1024
+sens queue_bench --ssd=ideal --io=4096 --threads=1024 --path=raw --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_raw_t1024_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=4 --label=bo_raw_t4096
+sens queue_bench --ssd=ideal --io=4096 --threads=4096 --path=raw --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_raw_t4096_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=4 --label=bo_raw_t16384
+sens queue_bench --ssd=ideal --io=4096 --threads=16384 --path=raw --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_raw_t16384_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=4 --label=bo_raw_t131072
+sens queue_bench --ssd=ideal --io=4096 --threads=131072 --path=raw --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_raw_t131072_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=4 --label=bo_bam_t32
+sens queue_bench --ssd=ideal --io=4096 --threads=32 --path=bam --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_bam_t32_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=4 --label=bo_bam_t1024
+sens queue_bench --ssd=ideal --io=4096 --threads=1024 --path=bam --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_bam_t1024_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=4 --label=bo_bam_t4096
+sens queue_bench --ssd=ideal --io=4096 --threads=4096 --path=bam --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_bam_t4096_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=4 --label=bo_bam_t16384
+sens queue_bench --ssd=ideal --io=4096 --threads=16384 --path=bam --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_bam_t16384_untraced
+sens queue_bench --ssd=ideal --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=4 --label=bo_bam_t131072
+sens queue_bench --ssd=ideal --io=4096 --threads=131072 --path=bam --data=none --verify=0 --emu-sms=4 --trace-every=0 --emu-series-cap=0 --label=bo_bam_t131072_untraced

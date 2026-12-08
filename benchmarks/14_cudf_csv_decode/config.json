@@ -1,0 +1,15 @@
+{
+  "seed": 20261001,
+  "rows": 4096,
+  "columns": [
+    "id",
+    "key",
+    "c0",
+    "c1"
+  ],
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

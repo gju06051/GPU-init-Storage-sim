@@ -1,0 +1,164 @@
+{
+  "date": "2026-09-27",
+  "branch": "codex/address-translation-refactor",
+  "base_commit": "49ad088dcdff774264541a7ef5ddb4adb154a3b1",
+  "evidence_class": "SIMULATOR_SELF_CONSISTENCY_NOT_HARDWARE_ACCURACY",
+  "raw_artifacts": "validation/refactor",
+  "runtime_sha256": {
+    "before": "7a49a553cf2bab8c4d6629aa72cf8ccba41dfc18496302f9f9074e5b522c193a",
+    "after": "f5e2bc51c2406d19dc7caf5f6ecd9ed219f7e0d0b00af83ad4477b01d6b59999"
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "tests": 122
+  },
+  "sm90": {
+    "before": {
+      "status": "FAIL",
+      "passed": 104,
+      "total": 112,
+      "wall_timeout_seconds": 180,
+      "timeouts": [
+        "tiny/atomic",
+        "tiny/gather",
+        "tiny/gather_cg",
+        "tiny/local",
+        "tiny/mixed",
+        "tiny/multi_kernel",
+        "tiny/scatter",
+        "tiny/stream"
+      ]
+    },
+    "after": {
+      "status": "FAIL",
+      "passed": 140,
+      "total": 145,
+      "wall_timeout_seconds": 240,
+      "timeouts": [
+        "tiny/atomic",
+        "tiny/local",
+        "tiny/mixed",
+        "tiny/multi_kernel",
+        "tiny/stream"
+      ]
+    },
+    "equivalence_checks": [
+      {
+        "check": "off == unmodified reference (cycles, insn, L2 accesses, checksum)",
+        "detail": "differs=[]",
+        "status": "PASS"
+      },
+      {
+        "check": "ideal+identity == off",
+        "detail": "differs=[]",
+        "status": "PASS"
+      }
+    ]
+  },
+  "profiles": {
+    "a100-profile": {
+      "status": "PASS",
+      "runs": 22
+    },
+    "h100-profile": {
+      "status": "PASS",
+      "runs": 22
+    }
+  },
+  "native": {
+    "native": {
+      "status": "PASS",
+      "runs": 4,
+      "vm_gate_errors": []
+    },
+    "native-sm-tlb-valid": {
+      "status": "PASS",
+      "runs": 4,
+      "vm_gate_errors": []
+    },
+    "native-sm-ldst-valid": {
+      "status": "PASS",
+      "runs": 4,
+      "vm_gate_errors": []
+    },
+    "writeback": {
+      "status": "PASS",
+      "runs": 4
+    }
+  },
+  "equivalence": {
+    "status": "PASS",
+    "completed_pairs": 104,
+    "metrics": [
+      "cycles",
+      "instructions",
+      "L2 accesses",
+      "checksum",
+      "all VM counters",
+      "drain"
+    ],
+    "differences": []
+  },
+  "bounded_minimum_capacity": {
+    "status": "PASS",
+    "pairs": 11,
+    "errors": [],
+    "cases": {
+      "gather": {
+        "args": "--mode gather --bytes 16777216 --threads 32 --blocks 1",
+        "cycles": 50932,
+        "walks": 34
+      },
+      "gather_cg": {
+        "args": "--mode gather_cg --bytes 16777216 --threads 32 --blocks 1",
+        "cycles": 50889,
+        "walks": 34
+      },
+      "same_page": {
+        "args": "--mode same_page --bytes 1048576 --threads 32 --blocks 1",
+        "cycles": 8951,
+        "walks": 3
+      },
+      "stride": {
+        "args": "--mode stride --bytes 16777216 --stride 65536 --threads 32 --blocks 1",
+        "cycles": 54157,
+        "walks": 34
+      },
+      "scatter": {
+        "args": "--mode scatter --bytes 4194304 --threads 32 --blocks 1",
+        "cycles": 52407,
+        "walks": 33
+      },
+      "boundary": {
+        "args": "--mode boundary --bytes 2097152 --threads 32 --blocks 1",
+        "cycles": 13544,
+        "walks": 7
+      },
+      "atomic": {
+        "args": "--mode atomic --bytes 4194304 --stride 4096 --threads 32 --blocks 1 --iters 2",
+        "cycles": 29241,
+        "walks": 19
+      },
+      "local": {
+        "args": "--mode local --bytes 65536 --threads 1 --blocks 1",
+        "cycles": 183877,
+        "walks": 129
+      },
+      "multi_kernel": {
+        "args": "--mode multi_kernel --bytes 8388608 --threads 32 --blocks 1 --iters 3",
+        "cycles": 145319,
+        "walks": 100
+      },
+      "mixed": {
+        "args": "--mode mixed --bytes 4194304 --threads 32 --blocks 1",
+        "cycles": 99982,
+        "walks": 72
+      },
+      "stream": {
+        "args": "--mode stream --bytes 16384 --threads 32 --blocks 1",
+        "cycles": 451881,
+        "walks": 384
+      }
+    }
+  }
+}

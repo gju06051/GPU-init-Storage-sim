@@ -1,0 +1,14 @@
+--- a/main.cu
++++ b/main.cu
+@@ -573,7 +573,11 @@
+             if (i >= start) {
+                 //const EdgeT next = edgeList[i];
+                 //EdgeT next = da->seq_read(i);
++#if defined(GDIO_BAM_SM80_COALESCE_SPILLS) && GDIO_BAM_SM80_COALESCE_SPILLS && defined(GPU_UBENCH_SIM_DEVICE) && defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 800
++                EdgeT next = da->seq_read<true>(i);
++#else
+                 EdgeT next = da->seq_read(i);
++#endif
+ //                printf("tid: %llu, idx: %llu next: %llu\n", (unsigned long long) tid, (unsigned long long) i, (unsigned long long) next);
+ 
+                 if(label[next] == MYINFINITY) {

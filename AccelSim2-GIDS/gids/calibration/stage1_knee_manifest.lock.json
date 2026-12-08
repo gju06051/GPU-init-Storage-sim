@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "manifest_digest": "4535edd4e2c5bb84765f54d4b7adc57c88f97213fa50ef26d6c0daf99e675707",
+  "policy": "Independent synthetic mechanism-validation extension; never replace product calibration anchors with these projections."
+}

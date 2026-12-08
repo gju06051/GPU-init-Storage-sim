@@ -1,0 +1,7 @@
+{
+  "file": "evidence.tar.gz",
+  "sha256": "27f687a438cd51c15600ca77f2afdc03c9ddb1bf16d850b448bc437a3cf92d80",
+  "files": 3265,
+  "bytes": 4172150,
+  "detail": "GPU times, queue events, numerical outputs and invocation paths; baseline and selected simulation records; diagnostic summaries; measurement and analysis source. Full simulator instruction logs and native vector images remain in the original experiment directory."
+}

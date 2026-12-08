@@ -1,0 +1,16 @@
+Support ten configured controllers and the measured SM80 spills on the coalesced read path.
+
+--- a/main.cu
++++ b/main.cu
+@@ -53,3 +53,3 @@
+ using std::string;
+-const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7"};
++const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7", "/dev/libnvm8", "/dev/libnvm9"};
+ //const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7"};
+@@ -191,0 +192,4 @@
++#if GDIO_BAM_LOCAL_COALESCE
++            EdgeT next = de->seq_read<true>(i);
++            WeightT weight = dw->seq_read<true>(i);
++#else
+@@ -194,0 +199 @@
++#endif

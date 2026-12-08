@@ -1,0 +1,2 @@
+warmed_n,kernel_us,read_ios,accesses,misses,hits,event_us,completed,primary,auxiliary,bytes,inflight_at_stop,active_queues,first_fetch_last_post_us
+3,116.864,256,16384,8192,8192,135.36,258,256,2,132096,0,106,86.08

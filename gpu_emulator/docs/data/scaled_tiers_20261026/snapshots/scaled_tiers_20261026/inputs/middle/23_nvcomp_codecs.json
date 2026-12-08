@@ -1,0 +1,89 @@
+{
+  "parameters": {
+    "snappy_copies": 6511,
+    "lz4_copies": 2048,
+    "storage_bytes": {
+      "snappy_decode": 2147171536,
+      "lz4_encode": 2147483648
+    },
+    "note": null
+  },
+  "files": {
+    "derived/23_nvcomp_codecs/snappy_words.npy": {
+      "bytes": 2147171664,
+      "sha256": "23f7800b3e7afea21bf23b101533ce472a6742a432f70981c5951313425d4b92"
+    },
+    "derived/23_nvcomp_codecs/snappy_comp_offsets.npy": {
+      "bytes": 833536,
+      "sha256": "3292f00e196c4498cc85b594cd801994e1f841b175c6d06949a017e81a610ec6"
+    },
+    "derived/23_nvcomp_codecs/snappy_comp_sizes.npy": {
+      "bytes": 833536,
+      "sha256": "ca8b0680bf86edb16b1cad5cbe97cb79707677b186f135a5c6d79f98dccab1a6"
+    },
+    "derived/23_nvcomp_codecs/snappy_raw_sizes.npy": {
+      "bytes": 833536,
+      "sha256": "c39abd28f968f67da461a0ff5cf6e85e3096062dfb5910f248b1b8e04b10f507"
+    },
+    "derived/23_nvcomp_codecs/expected_decoded.npy": {
+      "bytes": 6827278464,
+      "sha256": "b70a365c51ef27a8704e7d2a279e8db735cc4c54aa48332163ed9d2ad73619d6"
+    },
+    "derived/23_nvcomp_codecs/raw_words.npy": {
+      "bytes": 2147483776,
+      "sha256": "ffbda1ea5fff07e46d372e1e5b5501ac0b21f37265eccf81aa1734b19b073c6d"
+    },
+    "derived/23_nvcomp_codecs/raw_sizes.npy": {
+      "bytes": 262272,
+      "sha256": "ba0c1a8e97f57307f48cd9b6860c33d9e0f7eddd1e9f808ed76336774810f427"
+    },
+    "derived/23_nvcomp_codecs/expected_compressed.npy": {
+      "bytes": 670587008,
+      "sha256": "d533cd355209b8bc5d74a3d6be94a4f8340c53635ff44c1919d8572d4255ae70"
+    },
+    "derived/23_nvcomp_codecs/expected_compressed_sizes.npy": {
+      "bytes": 262272,
+      "sha256": "a26b734468b2139600ae646ea7ca403022afda10c8c40f7565f7b0e1b4c10411"
+    },
+    "derived/23_nvcomp_codecs/export.lock.json": {
+      "bytes": 555,
+      "sha256": "586659c28a740454c1b9afbc488fd99bd469e96e9e90e57b77706a3f8ee5ef85"
+    }
+  },
+  "variants": {
+    "snappy_decode": {
+      "storage_bytes": {
+        "blob": 2147171536
+      },
+      "storage_total": 2147171536,
+      "cache_ratio": 0.4999,
+      "params": {
+        "workload": "snappy",
+        "n_chunks": 104176,
+        "variant": "snappy_decode",
+        "tier": "middle"
+      },
+      "image_bytes": 2147221504,
+      "image_sha256": "2ad86ef193ea2661237d01b951792ca69d300a5ffa6d9c3573e9cb96db561291",
+      "build_s": 4.4
+    },
+    "lz4_encode": {
+      "storage_bytes": {
+        "raw": 2147483648
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "lz4_encode",
+        "n_chunks": 32768,
+        "variant": "lz4_encode",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "368f8f451865b1938a91ff7ba3686bac60fd38a9c18d3850eb25a7b248568f6c",
+      "build_s": 4.89
+    }
+  },
+  "generate_s": 28.98,
+  "generate_wall_s": 42.2
+}

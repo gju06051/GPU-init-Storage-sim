@@ -1,0 +1,6 @@
+# page_probe: page size per allocation method, 5 runs
+pages page_probe --alloc=2m,64k,managed --reps=7 --label=run0
+pages page_probe --alloc=2m,64k,managed --reps=7 --label=run1
+pages page_probe --alloc=2m,64k,managed --reps=7 --label=run2
+pages page_probe --alloc=2m,64k,managed --reps=7 --label=run3
+pages page_probe --alloc=2m,64k,managed --reps=7 --label=run4

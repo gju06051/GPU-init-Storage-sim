@@ -1,0 +1,170 @@
+{
+  "prepared_date_kst": "2026-10-01",
+  "preparation": "complete",
+  "workloads": 31,
+  "stage_pass_counts": {
+    "native": 31,
+    "ubench": 31
+  },
+  "cases": {
+    "01_cuvs_refine": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "02_cuvs_ivf_flat": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "03_cuvs_cagra": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "04_cudf_filter_gather": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "05_cudf_join_gather": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "06_cugraph_sample_gather": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "07_nvcomp_decompress": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "08_cuvs_bruteforce_knn": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "09_cudf_groupby_agg": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "10_cuml_kmeans_assign": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "11_faiss_ivfpq": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "12_cudf_sort": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "13_cudf_strings": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "14_cudf_csv_decode": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "15_cugraph_bfs": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "16_cugraph_pagerank_cc": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "17_cugraph_louvain_modularity": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "18_cuml_dbscan": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "19_cuml_pca_scaler": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "20_cuml_umap_knn_graph": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "21_cuspatial_pip_join": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "22_dataframe_query": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "23_nvcomp_codecs": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "24_dali_resize_normalize": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "25_cuvs_ivf_build": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "26_cuvs_quantize": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "27_cudf_transform_rolling": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "28_cugraph_triangle_jaccard": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "29_cuml_onehot_tfidf": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "30_cuspatial_linestring_trajectory": {
+      "native": "pass",
+      "ubench": "pass"
+    },
+    "31_nvcomp_crc32": {
+      "native": "pass",
+      "ubench": "pass"
+    }
+  },
+  "accepted_runs": {
+    "native": "<case>/native/result.json: A100 memory_resident_20261014/native/r3 (all three runs retained in the campaign archive)",
+    "ubench": "<case>/ubench/result.json: A100 memory_resident_20261014/port/r3, direct/BaM, six passes (all three runs retained in the campaign archive)",
+    "gids": "<case>/gids/result.json: main's simulator (bench-main, c6bd985), 2026-10-05: *_main_c6bd985 (26 cases) and *_main_noworkaround (16, 17, 24, 27, 30), 94 rows"
+  },
+  "gids_binary_note": "Since 2026-10-05 every accepted GIDS row ran on main's simulator (c6bd985) with the workloads built without the simulator workarounds (BW_SIM_WORKAROUNDS=0 for 16, 17, 24, 27, 30; the other cases have none); the earlier bench-sim batches (5eca991, shfl24 config) are history: bam/main_switch_20261005.md. Later validation runs on the 108-SM A100 config use their own labels (--no-current) and do not replace these.",
+  "simulator_config": "AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_1stack_8ch.gpgpusim.config (main's canonical config of 2026-10-05, SHFL 24/4 included)",
+  "simulator_findings": [
+    "bam/shfl_latency_note.md",
+    "bam/sim_addr_note.md",
+    "bam/fma_note.md",
+    "bam/sim_int_note.md",
+    "bam/README.md#simulator-제약 (mul.hi.u64)",
+    "bam/README.md#simulator-제약 (memory-order 한정자)",
+    "bam/gids_hotspot_stall_note.md",
+    "bam/hit_cost_analysis.md"
+  ],
+  "extended_frameworks_native": {
+    "cuml": "pass",
+    "cuspatial": "pass (numba shim)",
+    "polars_gpu": "pass",
+    "dask_cudf": "pass",
+    "spark_gpu": "pass",
+    "faiss": "pass (1.14.1, py3.12)",
+    "dali": "pass"
+  },
+  "environment_check": "RETIRED_LOCAL_PREFLIGHT",
+  "environment_check_scope": "Use per-run A100 environments in gpu_emulator/docs/data/memory_resident_20261014/manifest.json",
+  "source_snapshots": 4,
+  "downloaded_wheels": 87,
+  "input_files": 15,
+  "input_bytes": 6659226,
+  "updated_utc": "2026-10-21T17:31:21.305520+00:00",
+  "variants": 47,
+  "simulator_calibration": "../docs/readme_calibration.md"
+}

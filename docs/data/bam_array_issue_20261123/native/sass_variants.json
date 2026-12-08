@@ -1,0 +1,162 @@
+{
+  "array.ring.before_counter": {
+    "binary_sha256": "f341a7f04c0b43ba4b11088445cdc4f94a71f6162ff0158457077977ccf161a2",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": []
+  },
+  "array.ring": {
+    "binary_sha256": "3691391521b88fb73835ed94a2e33678ac56257e7f3498ecac15680cde8bf829",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": []
+  },
+  "postonly.postonly": {
+    "binary_sha256": "dcc1cfc783f5fb6a2392d7461a2f310c3810d24486253964bae60b22f2119ded",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": []
+  },
+  "array.nosecond": {
+    "binary_sha256": "1e2bc819ffaefb2d486c9025b797d24e7a33718f83c246f5c585f18d417f1bc6",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "026201ce58b2b33b270e65856b479a051aa85d1d15263931a8109851f76ebb2a",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "2dce43338a7fde6eed4bfff7600aed5b27180d2a3cf72d64890a6fc4bc2f39e6",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": [
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym"
+    ]
+  },
+  "placement.placement": {
+    "binary_sha256": "9b3ca3310ddb8925eac38586635544e8dcad77e6057526c019dcfac918ce77af",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "8fe4582a5a902aae48e48cc775fc58148b1c691479eb99d00e868c9392286336",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": [
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm"
+    ]
+  },
+  "array.traced": {
+    "binary_sha256": "cd08c58630037c3d6272c4c679f8b477d0d7c828d49807b89591d3f0b9962c83",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "546abf84aea469c571a2dc87210d13d581803abded117ae7ba954128b5269627",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "aa98ff773e39e9dc6c12a7fcc37bd2e6a68df9fd9391a180a614265060ba7de5",
+      "_Z7__flushP14page_cache_d_t": "d1783e6a20137c1c1bc7166ff2bb373baadf6293078ccc291b6c3a0e3d5596fc",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": [
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym",
+      "_Z7__flushP14page_cache_d_t"
+    ]
+  },
+  "reduction.ring": {
+    "binary_sha256": "9b5e40ec223c7ea532e9230fa717adfcaedd90cbfad950a9e327fb286660ba7d",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm": "956abac6ad99e291eaf8310e44fb94756ba1163830c3379d4fe58f0c077c5d23",
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm": "206c23099d991ff9e7dd4709a99bd853762e698aebe808e90c72f8844bcad83b",
+      "_Z23kernel_reduce_optimizedPmS_mmm": "02e1aa100b81996869e16fae63c179431b93fcbcb02fe5835d3853997b5ef760",
+      "_Z22kernel_reduce_baselinePmS_m": "bedba4f0a3457f620ca279e38bc743a4fd0e97313c932494ad029e1aee3522d1",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": []
+  },
+  "reduction.traced": {
+    "binary_sha256": "e8df021c33f552f13ea94dd057f518314f1e60a43f2dc1072b60a3c0a3d3f696",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm": "ff76b804dc39a0abbb248c432758a422b339797bc40b5791a15d4296f9e98621",
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm": "649ca1275004f703aabca91ce30bc470dcce57c57d2572dbc62b696e0543674d",
+      "_Z23kernel_reduce_optimizedPmS_mmm": "02e1aa100b81996869e16fae63c179431b93fcbcb02fe5835d3853997b5ef760",
+      "_Z22kernel_reduce_baselinePmS_m": "bedba4f0a3457f620ca279e38bc743a4fd0e97313c932494ad029e1aee3522d1",
+      "_Z7__flushP14page_cache_d_t": "d1783e6a20137c1c1bc7166ff2bb373baadf6293078ccc291b6c3a0e3d5596fc",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": [
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm",
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm",
+      "_Z7__flushP14page_cache_d_t"
+    ]
+  },
+  "scan.ring": {
+    "binary_sha256": "76d696813796c082ca738b775452ce14326d77b8b5bd8277470a4e115a43a2b5",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_ZN3cub17CUB_200200_800_NS16DeviceScanKernelINS0_16DeviceScanPolicyImN4cuda3std3__44plusIvEEE9Policy900EPmSA_NS0_13ScanTileStateImLb1EEES7_NS0_8NullTypeEimEEvT0_T1_T2_iT3_T4_T5_": "524251bca1b8c5ea0693914f26e886bf21ae20e1fee52e3683017fb3085ada44",
+      "_ZN3cub17CUB_200200_800_NS20DeviceScanInitKernelINS0_13ScanTileStateImLb1EEEEEvT_i": "9fa83f34e4d9aad0b814dec189e5ed295cd62d2421765b73744a173484e336d1",
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m": "e017a33413038bc5b8e685eb312d410817c03e4fe7fa29940432f8ddb2644da1",
+      "_Z20kernel_scan_baselinePmS_S_m": "6639429c0c71169f8e206d2d38bc125fc14a785db339e562cd909feae5f06afa",
+      "_Z8finalsumPmS_m": "468bd3a35c1dd9d9cf50d6374dde982f48c4ad386267f89826c830898a701c67",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": []
+  },
+  "scan.traced": {
+    "binary_sha256": "2b8f022d8914b0be8f579eb77a6efad97618328797735add5ac9a87744b31bce",
+    "original_app_and_resident_names": true,
+    "machine_code_sha": {
+      "_ZN3cub17CUB_200200_800_NS16DeviceScanKernelINS0_16DeviceScanPolicyImN4cuda3std3__44plusIvEEE9Policy900EPmSA_NS0_13ScanTileStateImLb1EEES7_NS0_8NullTypeEimEEvT0_T1_T2_iT3_T4_T5_": "524251bca1b8c5ea0693914f26e886bf21ae20e1fee52e3683017fb3085ada44",
+      "_ZN3cub17CUB_200200_800_NS20DeviceScanInitKernelINS0_13ScanTileStateImLb1EEEEEvT_i": "9fa83f34e4d9aad0b814dec189e5ed295cd62d2421765b73744a173484e336d1",
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": "aece5cba42a2fe2a0bb90825bda262e72b42fe93c66bfc0d5ef41443f6d7159a",
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m": "248840ac3280581f2c303abee3f3fc4ef25b8ffc8331d4a608cd8a1d1b40056f",
+      "_Z20kernel_scan_baselinePmS_S_m": "6639429c0c71169f8e206d2d38bc125fc14a785db339e562cd909feae5f06afa",
+      "_Z8finalsumPmS_m": "468bd3a35c1dd9d9cf50d6374dde982f48c4ad386267f89826c830898a701c67",
+      "_Z7__flushP14page_cache_d_t": "d1783e6a20137c1c1bc7166ff2bb373baadf6293078ccc291b6c3a0e3d5596fc",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "different": [
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m",
+      "_Z7__flushP14page_cache_d_t"
+    ]
+  }
+}

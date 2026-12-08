@@ -1,0 +1,73 @@
+run	name	selection_set	access_pattern	intensity_class	suite	status	dram_requests	req_per_kinst	l2_miss_rate	row_hit_rate	queue_avg_sum	note
+1	polybench_bicg	active	Streaming	memory-intensive	polybench	OK	4166716	27.759227	0.495789	0.488538	133.153158	Dense matrix-vector style access
+1	polybench_atax	active	Streaming	memory-intensive	polybench	OK	4160588	27.719915	0.494938	0.473279	132.624850	Dense matrix-vector style access
+1	coral2_rajaperf_stream_triad	active	Streaming	memory-intensive	prepare-coral2	OK	3511168	12.683753	1.000000	0.933472	1354.249420	CORAL2 RAJAPerf STREAM TRIAD-style CUDA streaming bandwidth proxy
+1	coral2_rajaperf_reduce3	active	Streaming	memory-intensive	prepare-coral2	OK	3148479	3.608651	0.973485	0.965143	497.957651	CORAL2 RAJAPerf REDUCE3_INT-style multi-array reduction proxy
+1	cudf_tpch_q6	active	Streaming	compute-intensive	prepare-cudf-query	MAX_CYCLE_OK	136504	1.361363	0.726880	0.968496	162.869279	cuDF TPC-H q6 profiler-scoped 128MiB trace replay through AccelSim native GIDS
+1	cudf_filter	active	Streaming	compute-intensive	prepare-cudf	MAX_CYCLE_OK	136282	1.360537	0.726648	0.968488	160.544402	cuDF filter profiler-scoped 64MiB trace replay through AccelSim native GIDS
+1	cudf_project	active	Streaming	compute-intensive	prepare-cudf	MAX_CYCLE_OK	118025	0.999148	0.999894	0.968569	146.625106	cuDF project profiler-scoped 64MiB trace replay through AccelSim native GIDS
+0	nvcomp_deflate	optional	Streaming	compute-intensive	prepare-nvcomp	OK	16	4.807692	0.970588	0.812500	1.429894	nvCOMP Deflate optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	parboil_sgemm	optional	Streaming	compute-intensive	parboil	OK	6016	1.235866	0.268571	0.968085	2.911868	Dense matrix multiply from Parboil small dataset
+0	nvcomp_snappy	optional	Streaming	compute-intensive	prepare-nvcomp	MAX_CYCLE_OK	3627	0.191618	0.247427	0.850289	2.681477	nvCOMP Snappy optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	nvcomp_lz4	optional	Streaming	compute-intensive	prepare-nvcomp	MAX_CYCLE_OK	2929	0.130093	0.553199	0.866507	2.081833	nvCOMP LZ4 optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	rodinia_gaussian	optional	Streaming	compute-intensive	rodinia	OK	800	0.118798	0.014052	0.958750	0.247646	Dense matrix elimination
+0	parboil_mri_q	optional	Streaming	compute-intensive	parboil	OK	21248	0.013161	0.248164	0.967620	4.710488	Regular numerical kernel over dense arrays
+0	nvcomp_gdeflate	optional	Streaming	compute-intensive	prepare-nvcomp	OK	0	0.000000	1.000000		0.000000	nvCOMP GDeflate optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	nvcomp_zstd	optional	Streaming	compute-intensive	prepare-nvcomp	OK	0	0.000000	0.400000		0.000000	nvCOMP Zstandard optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+1	pannotia_pagerank_spmv	active	Mixed-locality	memory-intensive	pannotia	OK	11919709	15.909292	0.354130	0.678991	383.182169	PageRank expressed through SpMV-like traversal
+1	parboil_lbm	active	Mixed-locality	memory-intensive	parboil	ESTIMATED_FROM_T10	47344045	14.039519	0.952000	0.772859	1204.736443	Lattice Boltzmann short dataset reduced to 7 timesteps; runtime estimated at about 3.4h from completed t10 and first-kernel t7 probe
+1	coral2_rajaperf_energy	active	Mixed-locality	memory-intensive	prepare-coral2	OK	3636869	12.043016	1.000000	0.938497	1289.607811	CORAL2 RAJAPerf ENERGY-style hydro array update proxy
+1	cudf_sort	active	Mixed-locality	memory-intensive	prepare-cudf	MAX_CYCLE_OK	133779	6.774570	1.000000	0.759960	401.214114	cuDF sort profiler-scoped 64MiB trace replay through AccelSim native GIDS
+1	nvcomp_ans	active	Mixed-locality	memory-intensive	prepare-nvcomp	OK	133170	5.620649	0.987985	0.872238	663.434395	nvCOMP ANS 4MiB trace replay through AccelSim native GIDS
+1	gsuite_gcn_mp_pubmed	active	Mixed-locality	memory-intensive	prepare-gnn	OK	3102053	4.825078	0.922404	0.750102	995.498398	gSuite PubMed-scale GCN message-passing feature fetch proxy using local gSuite PubMed dimensions
+1	gsuite_gin_wl_pubmed	active	Mixed-locality	memory-intensive	prepare-gnn	OK	1411816	4.289079	0.879330	0.796930	893.002510	gSuite PubMed-scale GIN workload proxy emphasizing gathered feature transforms
+1	polybench_2dconv	active	Mixed-locality	memory-intensive	polybench	OK	2580224	3.419707	0.706446	0.903999	384.194054	Structured sliding-window stencil access
+1	cudf_tpch_q3	active	Mixed-locality	memory-intensive	prepare-cudf-query	MAX_CYCLE_OK	114009	2.490361	0.748219	0.964857	264.033799	cuDF TPC-H q3 profiler-scoped 128MiB trace replay through AccelSim native GIDS
+0	tango_lstm	optional	Mixed-locality	memory-intensive	prepare-tango	OK	10226	89.699394	0.978286	0.967534	13.698929	Tango LSTM optional SM86 trace replay below the H100 1/5 100k-request cutoff
+0	tango_gru	optional	Mixed-locality	memory-intensive	prepare-tango	OK	3842	18.123496	0.494721	0.966684	5.896018	Tango GRU optional SM86 trace replay below the H100 1/5 100k-request cutoff
+0	rodinia_nw	optional	Mixed-locality	memory-intensive	rodinia	OK	761	7.367463	0.685811	0.952694	0.351986	Dynamic-programming sequence alignment access
+1	polybench_3dconv	active	Mixed-locality	compute-intensive	polybench	OK	2574528	2.440334	0.351752	0.931195	205.417451	Structured 3D sliding-window stencil access
+1	ispass_lib	active	Mixed-locality	compute-intensive	ispass-2009	OK	1539266	2.339601	0.369713	0.850465	38.044677	Structured library benchmark
+1	rodinia_backprop	active	Mixed-locality	compute-intensive	rodinia	OK	286730	2.113595	0.301580	0.968277	193.914344	Neural-network layer access
+1	cudf_groupby	active	Mixed-locality	compute-intensive	prepare-cudf	MAX_CYCLE_OK	117769	2.030243	1.000000	0.874740	60.588140	cuDF groupby profiler-scoped 64MiB trace replay through AccelSim native GIDS
+1	cudf_tpch_q1	active	Mixed-locality	compute-intensive	prepare-cudf-query	MAX_CYCLE_OK	136211	1.361476	0.727056	0.968525	159.753747	cuDF TPC-H q1 profiler-scoped 128MiB trace replay through AccelSim native GIDS
+1	cudf_tpch_q10	active	Mixed-locality	compute-intensive	prepare-cudf-query	MAX_CYCLE_OK	136400	1.361086	0.727020	0.968528	161.288012	cuDF TPC-H q10 profiler-scoped 128MiB trace replay through AccelSim native GIDS
+1	tango_alexnet	active	Mixed-locality	compute-intensive	prepare-tango	OK	7687736	1.039253	0.739596	0.575262	26.998437	Tango AlexNet SM86 trace replay through AccelSim native GIDS
+1	coral2_rajaperf_planckian	active	Mixed-locality	compute-intensive	prepare-coral2	OK	578200	0.717988	1.000000	0.891479	64.451284	CORAL2 RAJAPerf PLANCKIAN-style grouped physics table computation proxy
+1	coral2_rajaperf_ltimes	active	Mixed-locality	compute-intensive	prepare-coral2	OK	507937	0.688077	0.138880	0.903573	58.771868	CORAL2 RAJAPerf/Kripke LTimes-style direction-group-zone tensor contraction proxy
+0	rodinia_pathfinder	optional	Mixed-locality	compute-intensive	rodinia	OK	1252	1.902921	0.914678	0.961661	0.992774	Grid dynamic-programming access
+0	nvcomp_bitcomp	optional	Mixed-locality	compute-intensive	prepare-nvcomp	MAX_CYCLE_OK	93439	1.524898	0.941924	0.903741	225.064825	nvCOMP Bitcomp optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	nvcomp_cascaded	optional	Mixed-locality	compute-intensive	prepare-nvcomp	MAX_CYCLE_OK	32723	0.668515	0.758972	0.874675	63.048114	nvCOMP Cascaded optional 4MiB trace replay below the H100 1/5 100k-request cutoff
+0	cudf_join	optional	Mixed-locality	compute-intensive	prepare-cudf	MAX_CYCLE_OK	22340	0.497391	0.145153	0.967681	29.524284	cuDF join optional profiler-scoped 64MiB trace replay below the H100 1/5 100k-request cutoff
+0	rodinia_lavamd	optional	Mixed-locality	compute-intensive	rodinia	OK	226	0.358789	0.361022	0.929204	0.230165	Structured particle neighborhood access
+0	rodinia_srad_v2	optional	Mixed-locality	compute-intensive	rodinia	OK	2080	0.238777	0.204521	0.967308	5.805662	Structured image/stencil access
+0	tango_cifarnet	optional	Mixed-locality	compute-intensive	prepare-tango	OK	36712	0.232483	0.263047	0.967586	0.085581	Tango CifarNet optional SM86 trace replay below the H100 1/5 100k-request cutoff
+0	dragon_join	optional	Mixed-locality	compute-intensive	dragon-li	OK	744	0.120627	0.383686	0.461022	1.874802	Join kernel over generated input arrays
+0	parboil_stencil	optional	Mixed-locality	compute-intensive	parboil	OK	78152	0.044071	0.008488	0.947589	1.146490	Structured stencil reuse
+0	rodinia_srad_v1	optional	Mixed-locality	compute-intensive	rodinia	OK	28989	0.041042	0.037652	0.968298	2.215689	Structured image diffusion stencil
+0	pannotia_fw_block	optional	Mixed-locality	compute-intensive	pannotia	OK	8192	0.013660	0.007470	0.968750	1.582785	Blocked Floyd-Warshall matrix-style graph dynamic programming
+0	ispass_nqu	optional	Mixed-locality	compute-intensive	ispass-2009	OK	9	0.007334	0.154717	0.666667	0.013350	Structured combinatorial search benchmark
+0	parboil_cutcp	optional	Mixed-locality	compute-intensive	parboil	OK	19620	0.002790	0.070865	0.968196	0.098815	Cutoff Coulomb potential with spatially structured neighbor access
+0	rodinia_myocyte	optional	Mixed-locality	compute-intensive	rodinia	OK	104	0.002224	0.000577	0.576923	0.000006	Structured cardiac cell simulation access
+0	dragon_amr	optional	Mixed-locality	compute-intensive	dragon-li	OK	3	0.000479	0.393443	0.333333	0.001223	Adaptive mesh refinement over hierarchical grid data
+0	ispass_ray	optional	Mixed-locality	compute-intensive	ispass-2009	OK	0	0.000000	0.354657	0.000000	0.000000	Ray-style structured traversal
+0	rodinia_streamcluster	optional	Irregular	compute-intensive	rodinia	OK	1093586	1.083000	0.046630	0.942303	8.868688	Reduced streamcluster args 5 10 64 4096 4096 512 none output.txt 1; H100 1/5 q64 OK in 1915.544s
+1	graphbig_bfs_topo_atomic	active	Irregular	memory-intensive	graphBIG	OK	4546572	17.394720	0.220821	0.185848	245.953993	Topology-driven graph traversal with atomics on the medium LDBC graph
+1	dlrm_v2_embeddingbag_quantile	active	Irregular	memory-intensive	prepare-dlrm	OK	11410618	14.280857	0.858837	0.839615	950.342926	MLCommons DLRM-v2-style high-fanout embedding bag gather/reduce proxy using the local dist_quantile leading value
+1	dlrm_v2_embeddingbag_fixed	active	Irregular	memory-intensive	prepare-dlrm	OK	7370370	13.064930	0.865078	0.845162	1205.653442	MLCommons DLRM-v2-style fixed multi-hot embedding bag gather/reduce proxy derived from local DLRM-v2 debug multihot settings
+1	graphbig_sssp_data_warp	active	Irregular	memory-intensive	graphBIG	OK	2122279	12.268768	0.314865	0.665326	274.662279	Data-dependent graph traversal on the medium LDBC graph
+1	pannotia_mis	active	Irregular	memory-intensive	pannotia	OK	5757061	10.360600	0.705612	0.894440	1116.797401	Maximal independent set graph traversal
+1	graphbig_bfs_data_warp	active	Irregular	memory-intensive	graphBIG	OK	843514	9.828591	0.263646	0.710358	171.091489	Frontier-driven graph traversal on the medium LDBC graph
+1	dlrm_v3_sequence_gather	active	Irregular	memory-intensive	prepare-dlrm	OK	7476056	9.405966	0.865724	0.707928	1084.906868	MLCommons DLRM-v3-style sequential recommendation embedding gather proxy with long per-query item sequences
+1	pannotia_color_maxmin	active	Irregular	memory-intensive	pannotia	OK	4689771	8.439874	0.610308	0.908095	587.636875	Graph coloring over sparse adjacency
+1	mlperf_rgat_relation_agg	active	Irregular	memory-intensive	prepare-gnn	OK	493824	7.015974	0.115584	0.249437	114.442221	MLCommons R-GAT-style relation-aware neighbor aggregation proxy scaled to a 32MiB feature working set after H100 1/5 cache-sensitivity ablation
+1	graphbig_triangle_count	active	Irregular	memory-intensive	graphBIG	OK	22900823	6.633852	0.377420	0.106226	307.032387	Graph triangle counting on the medium LDBC graph
+1	mlperf_rgat_feature_fetch	active	Irregular	memory-intensive	prepare-gnn	OK	2042717	4.198463	0.862554	0.795850	881.472664	MLCommons R-GAT-style irregular neighbor feature fetch proxy for IGBH/R-GAT graph inference
+1	gsuite_sage_mp_pubmed	active	Irregular	compute-intensive	prepare-gnn	OK	442579	4.988394	0.091507	0.177177	70.544174	gSuite SAGE-style aggregation proxy scaled to a 128MiB feature working set after H100 1/5 cache-sensitivity ablation
+1	proxy_xsbench	active	Irregular	compute-intensive	proxy-apps	OK	180857	3.624730	0.055331	0.609410	36.781766	Randomized cross-section lookup
+1	lonestar_sssp_wln	active	Irregular	compute-intensive	lonestar	OK	284733	2.409883	0.233978	0.549227	0.207811	Worklist SSSP graph traversal variant on a medium RMAT graph
+1	ispass_lps	active	Irregular	compute-intensive	ispass-2009	OK	125000	2.223682	0.618812	0.968696	52.416909	Data-dependent search/access benchmark
+1	lonestar_bfs_wlw	active	Irregular	compute-intensive	lonestar	OK	153676	2.156563	0.220331	0.679898	0.198891	Worklist BFS graph traversal variant on a medium RMAT graph
+0	graphbig_kcore	optional	Irregular	compute-intensive	graphBIG	OK	43743	2.557738	0.323013	0.669913	117.409143	Graph k-core traversal on the medium LDBC graph
+0	ispass_nn	optional	Irregular	compute-intensive	ispass-2009	OK	19704	0.275730	0.051536	0.966758	1.061064	Nearest-neighbor style lookup
+0	rodinia_particlefilter_naive	optional	Irregular	compute-intensive	rodinia	OK	580	0.012603	0.059817	0.944828	0.029907	Particle filter gather/scatter access

@@ -1,0 +1,2885 @@
+{
+  "generator": "glibc default seed 1; little-endian uint64 assignment",
+  "native_capture": "host buffer immediately before H2D",
+  "model_capture": "H2D host API argument",
+  "io_interval": "time from first to Nth primary 4KiB CQE; not kernel execution time",
+  "old_model": {
+    "scope": "Archived 1x H2D capture uses ref. Canonical stock trace uses islip. Host .text and embedded kernels match.",
+    "files": [
+      "gpu_emulator/build/bam_a100_gpu2_ref_20261123/simbam/array",
+      "gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array"
+    ],
+    "sha256": [
+      "29c4561690cbe2ee3b71a56ff7d8430a3a5297da8f191414a90f041930113ed0",
+      "a83df8dcc7d1473fadfa37df4860c6a7498ed3dd190056bbb3e300510e6282ee"
+    ],
+    "matching_section_sha256": {
+      ".text": "5106e1698d291513ce5851edb82cb4fec154e523e1d75591210912e979cbbbf9",
+      ".nv_fatbin": "547cf71487b7093c8f046ddd999041f6b7d0be8235d94fd1ceb6821240c0dc8f"
+    }
+  },
+  "fixtures": {
+    "1": {
+      "threads": 4096,
+      "u64_elements": 131072,
+      "domain_bytes": 1048576,
+      "grid_ctas": 64,
+      "threads_per_cta": 64,
+      "warps": 128,
+      "requests_per_thread": 1,
+      "logical_reads": 4096,
+      "data_pages": 256,
+      "unique_pages": 256,
+      "index_bytes": 32768,
+      "sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578",
+      "unique_element_indices": 4032,
+      "warp_page_groups": 3847,
+      "min_requested_lanes_per_page": 7,
+      "max_requested_lanes_per_page": 28,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.25,
+      "first_indices": [
+        83303,
+        74694,
+        39017,
+        84083,
+        56401,
+        89343,
+        37962,
+        88300
+      ],
+      "last_indices": [
+        108841,
+        130534,
+        81601,
+        129437,
+        116031,
+        116622,
+        12491,
+        114165
+      ]
+    },
+    "4": {
+      "threads": 16384,
+      "u64_elements": 524288,
+      "domain_bytes": 4194304,
+      "grid_ctas": 256,
+      "threads_per_cta": 64,
+      "warps": 512,
+      "requests_per_thread": 1,
+      "logical_reads": 16384,
+      "data_pages": 1024,
+      "unique_pages": 1024,
+      "index_bytes": 131072,
+      "sha256": "dd4de877b2c288baea60e3dcfd391f5827e621a9eb0f8719edae15b2f429573d",
+      "unique_element_indices": 16124,
+      "warp_page_groups": 16132,
+      "min_requested_lanes_per_page": 4,
+      "max_requested_lanes_per_page": 29,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.0625,
+      "first_indices": [
+        214375,
+        205766,
+        301161,
+        215155,
+        56401,
+        89343,
+        37962,
+        350444
+      ],
+      "last_indices": [
+        135190,
+        202247,
+        274687,
+        348394,
+        203856,
+        358774,
+        291585,
+        171412
+      ]
+    },
+    "8": {
+      "threads": 32768,
+      "u64_elements": 1048576,
+      "domain_bytes": 8388608,
+      "grid_ctas": 512,
+      "threads_per_cta": 64,
+      "warps": 1024,
+      "requests_per_thread": 1,
+      "logical_reads": 32768,
+      "data_pages": 2048,
+      "unique_pages": 2048,
+      "index_bytes": 262144,
+      "sha256": "5895852a2fe38b11013d1536fe0532f7744efb8dd716a9baef9baa5e5b222003",
+      "unique_element_indices": 32265,
+      "warp_page_groups": 32526,
+      "min_requested_lanes_per_page": 5,
+      "max_requested_lanes_per_page": 30,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.03125,
+      "first_indices": [
+        738663,
+        730054,
+        825449,
+        215155,
+        56401,
+        613631,
+        562250,
+        350444
+      ],
+      "last_indices": [
+        715787,
+        79744,
+        256137,
+        659876,
+        617330,
+        906486,
+        204607,
+        989914
+      ]
+    },
+    "12": {
+      "threads": 49152,
+      "u64_elements": 1572864,
+      "domain_bytes": 12582912,
+      "grid_ctas": 768,
+      "threads_per_cta": 64,
+      "warps": 1536,
+      "requests_per_thread": 1,
+      "logical_reads": 49152,
+      "data_pages": 3072,
+      "unique_pages": 3072,
+      "index_bytes": 393216,
+      "sha256": "9671216f51d86a92696581999eed136538423af5b609f827d7e87345087f032c",
+      "unique_element_indices": 48359,
+      "warp_page_groups": 48940,
+      "min_requested_lanes_per_page": 5,
+      "max_requested_lanes_per_page": 33,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.020833333333333332,
+      "first_indices": [
+        214375,
+        730054,
+        301161,
+        215155,
+        1104977,
+        1137919,
+        1086538,
+        1399020
+      ],
+      "last_indices": [
+        455818,
+        600422,
+        643982,
+        871810,
+        576464,
+        182008,
+        570922,
+        390649
+      ]
+    },
+    "24": {
+      "threads": 98304,
+      "u64_elements": 3145728,
+      "domain_bytes": 25165824,
+      "grid_ctas": 1536,
+      "threads_per_cta": 64,
+      "warps": 3072,
+      "requests_per_thread": 1,
+      "logical_reads": 98304,
+      "data_pages": 6144,
+      "unique_pages": 6144,
+      "index_bytes": 786432,
+      "sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43",
+      "unique_element_indices": 96789,
+      "warp_page_groups": 98071,
+      "min_requested_lanes_per_page": 2,
+      "max_requested_lanes_per_page": 33,
+      "cache_slots": 64,
+      "cache_bytes": 262144,
+      "cache_coverage_fraction": 0.010416666666666666,
+      "first_indices": [
+        1787239,
+        730054,
+        1874025,
+        215155,
+        1104977,
+        2710783,
+        2659402,
+        1399020
+      ],
+      "last_indices": [
+        1530860,
+        2470062,
+        2791764,
+        618935,
+        1177138,
+        169150,
+        2797409,
+        2995413
+      ]
+    }
+  },
+  "cells": [
+    {
+      "scale": 1,
+      "ssds": 1,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/control/passive/stock/1",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/input/1/h2d-32768-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 256,
+        "io": {
+          "total_commands": 273,
+          "total_bytes": 1057280,
+          "primary_4k": 256,
+          "secondary_512": 17,
+          "observed": 273,
+          "observed_primary": 256,
+          "observed_secondary": 17,
+          "fully_captured": true,
+          "observed_unique_pages": 256,
+          "observed_primary_by_controller": {
+            "1": 256
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/1",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 1489.028,
+            "total_commands": 276,
+            "total_bytes": 1058816,
+            "primary_4k": 256,
+            "secondary_512": 20,
+            "observed": 276,
+            "observed_primary": 256,
+            "observed_secondary": 20,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 2502.406,
+            "total_commands": 278,
+            "total_bytes": 1059840,
+            "primary_4k": 256,
+            "secondary_512": 22,
+            "observed": 278,
+            "observed_primary": 256,
+            "observed_secondary": 22,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 2182.148,
+            "total_commands": 279,
+            "total_bytes": 1060352,
+            "primary_4k": 256,
+            "secondary_512": 23,
+            "observed": 279,
+            "observed_primary": 256,
+            "observed_secondary": 23,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 1339.266,
+            "total_commands": 271,
+            "total_bytes": 1056256,
+            "primary_4k": 256,
+            "secondary_512": 15,
+            "observed": 271,
+            "observed_primary": 256,
+            "observed_secondary": 15,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 1232.483,
+            "total_commands": 274,
+            "total_bytes": 1057792,
+            "primary_4k": 256,
+            "secondary_512": 18,
+            "observed": 274,
+            "observed_primary": 256,
+            "observed_secondary": 18,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 2158.629,
+            "total_commands": 274,
+            "total_bytes": 1057792,
+            "primary_4k": 256,
+            "secondary_512": 18,
+            "observed": 274,
+            "observed_primary": 256,
+            "observed_secondary": 18,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 1563.427,
+            "total_commands": 277,
+            "total_bytes": 1059328,
+            "primary_4k": 256,
+            "secondary_512": 21,
+            "observed": 277,
+            "observed_primary": 256,
+            "observed_secondary": 21,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 1353.635,
+            "total_commands": 269,
+            "total_bytes": 1055232,
+            "primary_4k": 256,
+            "secondary_512": 13,
+            "observed": 269,
+            "observed_primary": 256,
+            "observed_secondary": 13,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 1230.882,
+            "total_commands": 277,
+            "total_bytes": 1059328,
+            "primary_4k": 256,
+            "secondary_512": 21,
+            "observed": 277,
+            "observed_primary": 256,
+            "observed_secondary": 21,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 1565.763,
+            "total_commands": 279,
+            "total_bytes": 1060352,
+            "primary_4k": 256,
+            "secondary_512": 23,
+            "observed": 279,
+            "observed_primary": 256,
+            "observed_secondary": 23,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 1730.564,
+            "total_commands": 280,
+            "total_bytes": 1060864,
+            "primary_4k": 256,
+            "secondary_512": 24,
+            "observed": 280,
+            "observed_primary": 256,
+            "observed_secondary": 24,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 256
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 1,
+      "ssds": 4,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/control/passive/stock/4",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/input/4/h2d-32768-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 256,
+        "io": {
+          "total_commands": 275,
+          "total_bytes": 1058304,
+          "primary_4k": 256,
+          "secondary_512": 19,
+          "observed": 275,
+          "observed_primary": 256,
+          "observed_secondary": 19,
+          "fully_captured": true,
+          "observed_unique_pages": 256,
+          "observed_primary_by_controller": {
+            "1": 64,
+            "2": 64,
+            "3": 64,
+            "4": 64
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/1/4",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 791.777,
+            "total_commands": 269,
+            "total_bytes": 1055232,
+            "primary_4k": 256,
+            "secondary_512": 13,
+            "observed": 269,
+            "observed_primary": 256,
+            "observed_secondary": 13,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 682.146,
+            "total_commands": 273,
+            "total_bytes": 1057280,
+            "primary_4k": 256,
+            "secondary_512": 17,
+            "observed": 273,
+            "observed_primary": 256,
+            "observed_secondary": 17,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 715.201,
+            "total_commands": 270,
+            "total_bytes": 1055744,
+            "primary_4k": 256,
+            "secondary_512": 14,
+            "observed": 270,
+            "observed_primary": 256,
+            "observed_secondary": 14,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 700.386,
+            "total_commands": 270,
+            "total_bytes": 1055744,
+            "primary_4k": 256,
+            "secondary_512": 14,
+            "observed": 270,
+            "observed_primary": 256,
+            "observed_secondary": 14,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 643.521,
+            "total_commands": 271,
+            "total_bytes": 1056256,
+            "primary_4k": 256,
+            "secondary_512": 15,
+            "observed": 271,
+            "observed_primary": 256,
+            "observed_secondary": 15,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 668.129,
+            "total_commands": 269,
+            "total_bytes": 1055232,
+            "primary_4k": 256,
+            "secondary_512": 13,
+            "observed": 269,
+            "observed_primary": 256,
+            "observed_secondary": 13,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 795.425,
+            "total_commands": 269,
+            "total_bytes": 1055232,
+            "primary_4k": 256,
+            "secondary_512": 13,
+            "observed": 269,
+            "observed_primary": 256,
+            "observed_secondary": 13,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 702.369,
+            "total_commands": 271,
+            "total_bytes": 1056256,
+            "primary_4k": 256,
+            "secondary_512": 15,
+            "observed": 271,
+            "observed_primary": 256,
+            "observed_secondary": 15,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 681.506,
+            "total_commands": 272,
+            "total_bytes": 1056768,
+            "primary_4k": 256,
+            "secondary_512": 16,
+            "observed": 272,
+            "observed_primary": 256,
+            "observed_secondary": 16,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 701.793,
+            "total_commands": 269,
+            "total_bytes": 1055232,
+            "primary_4k": 256,
+            "secondary_512": 13,
+            "observed": 269,
+            "observed_primary": 256,
+            "observed_secondary": 13,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 684.513,
+            "total_commands": 271,
+            "total_bytes": 1056256,
+            "primary_4k": 256,
+            "secondary_512": 15,
+            "observed": 271,
+            "observed_primary": 256,
+            "observed_secondary": 15,
+            "fully_captured": true,
+            "observed_unique_pages": 256,
+            "observed_primary_by_controller": {
+              "0": 64,
+              "1": 64,
+              "2": 64,
+              "3": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 4,
+      "ssds": 1,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/1",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/1/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 1024,
+        "io": {
+          "total_commands": 1079,
+          "total_bytes": 4222464,
+          "primary_4k": 1024,
+          "secondary_512": 55,
+          "observed": 1079,
+          "observed_primary": 1024,
+          "observed_secondary": 55,
+          "fully_captured": true,
+          "observed_unique_pages": 1024,
+          "observed_primary_by_controller": {
+            "1": 1024
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/4/1",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 3320.711,
+            "total_commands": 1084,
+            "total_bytes": 4225024,
+            "primary_4k": 1024,
+            "secondary_512": 60,
+            "observed": 1084,
+            "observed_primary": 1024,
+            "observed_secondary": 60,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 3469.415,
+            "total_commands": 1087,
+            "total_bytes": 4226560,
+            "primary_4k": 1024,
+            "secondary_512": 63,
+            "observed": 1087,
+            "observed_primary": 1024,
+            "observed_secondary": 63,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 3609.991,
+            "total_commands": 1093,
+            "total_bytes": 4229632,
+            "primary_4k": 1024,
+            "secondary_512": 69,
+            "observed": 1093,
+            "observed_primary": 1024,
+            "observed_secondary": 69,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 3731.658,
+            "total_commands": 1092,
+            "total_bytes": 4229120,
+            "primary_4k": 1024,
+            "secondary_512": 68,
+            "observed": 1092,
+            "observed_primary": 1024,
+            "observed_secondary": 68,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 3336.681,
+            "total_commands": 1083,
+            "total_bytes": 4224512,
+            "primary_4k": 1024,
+            "secondary_512": 59,
+            "observed": 1083,
+            "observed_primary": 1024,
+            "observed_secondary": 59,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 3900.521,
+            "total_commands": 1084,
+            "total_bytes": 4225024,
+            "primary_4k": 1024,
+            "secondary_512": 60,
+            "observed": 1084,
+            "observed_primary": 1024,
+            "observed_secondary": 60,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 3758.216,
+            "total_commands": 1087,
+            "total_bytes": 4226560,
+            "primary_4k": 1024,
+            "secondary_512": 63,
+            "observed": 1087,
+            "observed_primary": 1024,
+            "observed_secondary": 63,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 3670.568,
+            "total_commands": 1095,
+            "total_bytes": 4230656,
+            "primary_4k": 1024,
+            "secondary_512": 71,
+            "observed": 1095,
+            "observed_primary": 1024,
+            "observed_secondary": 71,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 3700.745,
+            "total_commands": 1081,
+            "total_bytes": 4223488,
+            "primary_4k": 1024,
+            "secondary_512": 57,
+            "observed": 1081,
+            "observed_primary": 1024,
+            "observed_secondary": 57,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 4014.633,
+            "total_commands": 1086,
+            "total_bytes": 4226048,
+            "primary_4k": 1024,
+            "secondary_512": 62,
+            "observed": 1086,
+            "observed_primary": 1024,
+            "observed_secondary": 62,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 3666.824,
+            "total_commands": 1084,
+            "total_bytes": 4225024,
+            "primary_4k": 1024,
+            "secondary_512": 60,
+            "observed": 1084,
+            "observed_primary": 1024,
+            "observed_secondary": 60,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 1024
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 4,
+      "ssds": 4,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/4",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/4/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 1024,
+        "io": {
+          "total_commands": 1075,
+          "total_bytes": 4220416,
+          "primary_4k": 1024,
+          "secondary_512": 51,
+          "observed": 1075,
+          "observed_primary": 1024,
+          "observed_secondary": 51,
+          "fully_captured": true,
+          "observed_unique_pages": 1024,
+          "observed_primary_by_controller": {
+            "1": 256,
+            "2": 256,
+            "3": 256,
+            "4": 256
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/4/4",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 2478.181,
+            "total_commands": 1082,
+            "total_bytes": 4224000,
+            "primary_4k": 1024,
+            "secondary_512": 58,
+            "observed": 1082,
+            "observed_primary": 1024,
+            "observed_secondary": 58,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 2534.373,
+            "total_commands": 1082,
+            "total_bytes": 4224000,
+            "primary_4k": 1024,
+            "secondary_512": 58,
+            "observed": 1082,
+            "observed_primary": 1024,
+            "observed_secondary": 58,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 2644.901,
+            "total_commands": 1082,
+            "total_bytes": 4224000,
+            "primary_4k": 1024,
+            "secondary_512": 58,
+            "observed": 1082,
+            "observed_primary": 1024,
+            "observed_secondary": 58,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 2587.559,
+            "total_commands": 1087,
+            "total_bytes": 4226560,
+            "primary_4k": 1024,
+            "secondary_512": 63,
+            "observed": 1087,
+            "observed_primary": 1024,
+            "observed_secondary": 63,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 2657.575,
+            "total_commands": 1081,
+            "total_bytes": 4223488,
+            "primary_4k": 1024,
+            "secondary_512": 57,
+            "observed": 1081,
+            "observed_primary": 1024,
+            "observed_secondary": 57,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 2584.39,
+            "total_commands": 1079,
+            "total_bytes": 4222464,
+            "primary_4k": 1024,
+            "secondary_512": 55,
+            "observed": 1079,
+            "observed_primary": 1024,
+            "observed_secondary": 55,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 2526.31,
+            "total_commands": 1078,
+            "total_bytes": 4221952,
+            "primary_4k": 1024,
+            "secondary_512": 54,
+            "observed": 1078,
+            "observed_primary": 1024,
+            "observed_secondary": 54,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 2592.646,
+            "total_commands": 1077,
+            "total_bytes": 4221440,
+            "primary_4k": 1024,
+            "secondary_512": 53,
+            "observed": 1077,
+            "observed_primary": 1024,
+            "observed_secondary": 53,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 2533.798,
+            "total_commands": 1078,
+            "total_bytes": 4221952,
+            "primary_4k": 1024,
+            "secondary_512": 54,
+            "observed": 1078,
+            "observed_primary": 1024,
+            "observed_secondary": 54,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 2634.407,
+            "total_commands": 1081,
+            "total_bytes": 4223488,
+            "primary_4k": 1024,
+            "secondary_512": 57,
+            "observed": 1081,
+            "observed_primary": 1024,
+            "observed_secondary": 57,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 2494.405,
+            "total_commands": 1077,
+            "total_bytes": 4221440,
+            "primary_4k": 1024,
+            "secondary_512": 53,
+            "observed": 1077,
+            "observed_primary": 1024,
+            "observed_secondary": 53,
+            "fully_captured": true,
+            "observed_unique_pages": 1024,
+            "observed_primary_by_controller": {
+              "0": 256,
+              "1": 256,
+              "2": 256,
+              "3": 256
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 8,
+      "ssds": 1,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/1",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/1/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 2048,
+        "io": {
+          "total_commands": 2151,
+          "total_bytes": 8441344,
+          "primary_4k": 2048,
+          "secondary_512": 103,
+          "observed": 2151,
+          "observed_primary": 2048,
+          "observed_secondary": 103,
+          "fully_captured": true,
+          "observed_unique_pages": 2048,
+          "observed_primary_by_controller": {
+            "1": 2048
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/8/1",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 9681.204,
+            "total_commands": 2194,
+            "total_bytes": 8463360,
+            "primary_4k": 2048,
+            "secondary_512": 146,
+            "observed": 2194,
+            "observed_primary": 2048,
+            "observed_secondary": 146,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 10143.635,
+            "total_commands": 2183,
+            "total_bytes": 8457728,
+            "primary_4k": 2048,
+            "secondary_512": 135,
+            "observed": 2183,
+            "observed_primary": 2048,
+            "observed_secondary": 135,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 10910.486,
+            "total_commands": 2200,
+            "total_bytes": 8466432,
+            "primary_4k": 2048,
+            "secondary_512": 152,
+            "observed": 2200,
+            "observed_primary": 2048,
+            "observed_secondary": 152,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 9935.383,
+            "total_commands": 2192,
+            "total_bytes": 8462336,
+            "primary_4k": 2048,
+            "secondary_512": 144,
+            "observed": 2192,
+            "observed_primary": 2048,
+            "observed_secondary": 144,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 11318.014,
+            "total_commands": 2193,
+            "total_bytes": 8462848,
+            "primary_4k": 2048,
+            "secondary_512": 145,
+            "observed": 2193,
+            "observed_primary": 2048,
+            "observed_secondary": 145,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 11082.139,
+            "total_commands": 2192,
+            "total_bytes": 8462336,
+            "primary_4k": 2048,
+            "secondary_512": 144,
+            "observed": 2192,
+            "observed_primary": 2048,
+            "observed_secondary": 144,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 9813.207,
+            "total_commands": 2197,
+            "total_bytes": 8464896,
+            "primary_4k": 2048,
+            "secondary_512": 149,
+            "observed": 2197,
+            "observed_primary": 2048,
+            "observed_secondary": 149,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 10428.471,
+            "total_commands": 2186,
+            "total_bytes": 8459264,
+            "primary_4k": 2048,
+            "secondary_512": 138,
+            "observed": 2186,
+            "observed_primary": 2048,
+            "observed_secondary": 138,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 9624.213,
+            "total_commands": 2170,
+            "total_bytes": 8451072,
+            "primary_4k": 2048,
+            "secondary_512": 122,
+            "observed": 2170,
+            "observed_primary": 2048,
+            "observed_secondary": 122,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 10031.959,
+            "total_commands": 2185,
+            "total_bytes": 8458752,
+            "primary_4k": 2048,
+            "secondary_512": 137,
+            "observed": 2185,
+            "observed_primary": 2048,
+            "observed_secondary": 137,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 10035.062,
+            "total_commands": 2195,
+            "total_bytes": 8463872,
+            "primary_4k": 2048,
+            "secondary_512": 147,
+            "observed": 2195,
+            "observed_primary": 2048,
+            "observed_secondary": 147,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 2048
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 8,
+      "ssds": 4,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/4",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/4/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 2048,
+        "io": {
+          "total_commands": 2148,
+          "total_bytes": 8439808,
+          "primary_4k": 2048,
+          "secondary_512": 100,
+          "observed": 2148,
+          "observed_primary": 2048,
+          "observed_secondary": 100,
+          "fully_captured": true,
+          "observed_unique_pages": 2048,
+          "observed_primary_by_controller": {
+            "1": 512,
+            "2": 512,
+            "3": 512,
+            "4": 512
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/8/4",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 6304.941,
+            "total_commands": 2162,
+            "total_bytes": 8446976,
+            "primary_4k": 2048,
+            "secondary_512": 114,
+            "observed": 2162,
+            "observed_primary": 2048,
+            "observed_secondary": 114,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 6088.364,
+            "total_commands": 2163,
+            "total_bytes": 8447488,
+            "primary_4k": 2048,
+            "secondary_512": 115,
+            "observed": 2163,
+            "observed_primary": 2048,
+            "observed_secondary": 115,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 6077.772,
+            "total_commands": 2163,
+            "total_bytes": 8447488,
+            "primary_4k": 2048,
+            "secondary_512": 115,
+            "observed": 2163,
+            "observed_primary": 2048,
+            "observed_secondary": 115,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 6012.143,
+            "total_commands": 2174,
+            "total_bytes": 8453120,
+            "primary_4k": 2048,
+            "secondary_512": 126,
+            "observed": 2174,
+            "observed_primary": 2048,
+            "observed_secondary": 126,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 6086.32,
+            "total_commands": 2165,
+            "total_bytes": 8448512,
+            "primary_4k": 2048,
+            "secondary_512": 117,
+            "observed": 2165,
+            "observed_primary": 2048,
+            "observed_secondary": 117,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 6003.983,
+            "total_commands": 2168,
+            "total_bytes": 8450048,
+            "primary_4k": 2048,
+            "secondary_512": 120,
+            "observed": 2168,
+            "observed_primary": 2048,
+            "observed_secondary": 120,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 6011.117,
+            "total_commands": 2164,
+            "total_bytes": 8448000,
+            "primary_4k": 2048,
+            "secondary_512": 116,
+            "observed": 2164,
+            "observed_primary": 2048,
+            "observed_secondary": 116,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 6258.446,
+            "total_commands": 2172,
+            "total_bytes": 8452096,
+            "primary_4k": 2048,
+            "secondary_512": 124,
+            "observed": 2172,
+            "observed_primary": 2048,
+            "observed_secondary": 124,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 6266.67,
+            "total_commands": 2171,
+            "total_bytes": 8451584,
+            "primary_4k": 2048,
+            "secondary_512": 123,
+            "observed": 2171,
+            "observed_primary": 2048,
+            "observed_secondary": 123,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 6358.382,
+            "total_commands": 2162,
+            "total_bytes": 8446976,
+            "primary_4k": 2048,
+            "secondary_512": 114,
+            "observed": 2162,
+            "observed_primary": 2048,
+            "observed_secondary": 114,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 6233.007,
+            "total_commands": 2168,
+            "total_bytes": 8450048,
+            "primary_4k": 2048,
+            "secondary_512": 120,
+            "observed": 2168,
+            "observed_primary": 2048,
+            "observed_secondary": 120,
+            "fully_captured": true,
+            "observed_unique_pages": 2048,
+            "observed_primary_by_controller": {
+              "0": 512,
+              "1": 512,
+              "2": 512,
+              "3": 512
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 12,
+      "ssds": 1,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/1",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/1/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 3072,
+        "io": {
+          "total_commands": 3221,
+          "total_bytes": 12659200,
+          "primary_4k": 3072,
+          "secondary_512": 149,
+          "observed": 3221,
+          "observed_primary": 3072,
+          "observed_secondary": 149,
+          "fully_captured": true,
+          "observed_unique_pages": 3072,
+          "observed_primary_by_controller": {
+            "1": 3072
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/12/1",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 23405.135,
+            "total_commands": 3350,
+            "total_bytes": 12725248,
+            "primary_4k": 3072,
+            "secondary_512": 278,
+            "observed": 3350,
+            "observed_primary": 3072,
+            "observed_secondary": 278,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 23217.677,
+            "total_commands": 3328,
+            "total_bytes": 12713984,
+            "primary_4k": 3072,
+            "secondary_512": 256,
+            "observed": 3328,
+            "observed_primary": 3072,
+            "observed_secondary": 256,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 26108.659,
+            "total_commands": 3349,
+            "total_bytes": 12724736,
+            "primary_4k": 3072,
+            "secondary_512": 277,
+            "observed": 3349,
+            "observed_primary": 3072,
+            "observed_secondary": 277,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 19221.449,
+            "total_commands": 3290,
+            "total_bytes": 12694528,
+            "primary_4k": 3072,
+            "secondary_512": 218,
+            "observed": 3290,
+            "observed_primary": 3072,
+            "observed_secondary": 218,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 19429.683,
+            "total_commands": 3300,
+            "total_bytes": 12699648,
+            "primary_4k": 3072,
+            "secondary_512": 228,
+            "observed": 3300,
+            "observed_primary": 3072,
+            "observed_secondary": 228,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 23443.541,
+            "total_commands": 3314,
+            "total_bytes": 12706816,
+            "primary_4k": 3072,
+            "secondary_512": 242,
+            "observed": 3314,
+            "observed_primary": 3072,
+            "observed_secondary": 242,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 19323.243,
+            "total_commands": 3263,
+            "total_bytes": 12680704,
+            "primary_4k": 3072,
+            "secondary_512": 191,
+            "observed": 3263,
+            "observed_primary": 3072,
+            "observed_secondary": 191,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 22137.618,
+            "total_commands": 3334,
+            "total_bytes": 12717056,
+            "primary_4k": 3072,
+            "secondary_512": 262,
+            "observed": 3334,
+            "observed_primary": 3072,
+            "observed_secondary": 262,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 20994.414,
+            "total_commands": 3326,
+            "total_bytes": 12712960,
+            "primary_4k": 3072,
+            "secondary_512": 254,
+            "observed": 3326,
+            "observed_primary": 3072,
+            "observed_secondary": 254,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 17778.824,
+            "total_commands": 3286,
+            "total_bytes": 12692480,
+            "primary_4k": 3072,
+            "secondary_512": 214,
+            "observed": 3286,
+            "observed_primary": 3072,
+            "observed_secondary": 214,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 20009.484,
+            "total_commands": 3297,
+            "total_bytes": 12698112,
+            "primary_4k": 3072,
+            "secondary_512": 225,
+            "observed": 3297,
+            "observed_primary": 3072,
+            "observed_secondary": 225,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 3072
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 12,
+      "ssds": 4,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/4",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/4/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 3072,
+        "io": {
+          "total_commands": 3219,
+          "total_bytes": 12658176,
+          "primary_4k": 3072,
+          "secondary_512": 147,
+          "observed": 3219,
+          "observed_primary": 3072,
+          "observed_secondary": 147,
+          "fully_captured": true,
+          "observed_unique_pages": 3072,
+          "observed_primary_by_controller": {
+            "1": 768,
+            "2": 768,
+            "3": 768,
+            "4": 768
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/hw/runs/12/4",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 10490.644,
+            "total_commands": 3270,
+            "total_bytes": 12684288,
+            "primary_4k": 3072,
+            "secondary_512": 198,
+            "observed": 3270,
+            "observed_primary": 3072,
+            "observed_secondary": 198,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 10690.293,
+            "total_commands": 3263,
+            "total_bytes": 12680704,
+            "primary_4k": 3072,
+            "secondary_512": 191,
+            "observed": 3263,
+            "observed_primary": 3072,
+            "observed_secondary": 191,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 11497.879,
+            "total_commands": 3249,
+            "total_bytes": 12673536,
+            "primary_4k": 3072,
+            "secondary_512": 177,
+            "observed": 3249,
+            "observed_primary": 3072,
+            "observed_secondary": 177,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 11055.093,
+            "total_commands": 3254,
+            "total_bytes": 12676096,
+            "primary_4k": 3072,
+            "secondary_512": 182,
+            "observed": 3254,
+            "observed_primary": 3072,
+            "observed_secondary": 182,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 11335.741,
+            "total_commands": 3270,
+            "total_bytes": 12684288,
+            "primary_4k": 3072,
+            "secondary_512": 198,
+            "observed": 3270,
+            "observed_primary": 3072,
+            "observed_secondary": 198,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 11437.851,
+            "total_commands": 3257,
+            "total_bytes": 12677632,
+            "primary_4k": 3072,
+            "secondary_512": 185,
+            "observed": 3257,
+            "observed_primary": 3072,
+            "observed_secondary": 185,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 10559.416,
+            "total_commands": 3245,
+            "total_bytes": 12671488,
+            "primary_4k": 3072,
+            "secondary_512": 173,
+            "observed": 3245,
+            "observed_primary": 3072,
+            "observed_secondary": 173,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 11135.001,
+            "total_commands": 3268,
+            "total_bytes": 12683264,
+            "primary_4k": 3072,
+            "secondary_512": 196,
+            "observed": 3268,
+            "observed_primary": 3072,
+            "observed_secondary": 196,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 10790.936,
+            "total_commands": 3258,
+            "total_bytes": 12678144,
+            "primary_4k": 3072,
+            "secondary_512": 186,
+            "observed": 3258,
+            "observed_primary": 3072,
+            "observed_secondary": 186,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 11018.713,
+            "total_commands": 3250,
+            "total_bytes": 12674048,
+            "primary_4k": 3072,
+            "secondary_512": 178,
+            "observed": 3250,
+            "observed_primary": 3072,
+            "observed_secondary": 178,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 11469.498,
+            "total_commands": 3261,
+            "total_bytes": 12679680,
+            "primary_4k": 3072,
+            "secondary_512": 189,
+            "observed": 3261,
+            "observed_primary": 3072,
+            "observed_secondary": 189,
+            "fully_captured": true,
+            "observed_unique_pages": 3072,
+            "observed_primary_by_controller": {
+              "0": 768,
+              "1": 768,
+              "2": 768,
+              "3": 768
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 24,
+      "ssds": 1,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/1",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/1/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 6144,
+        "io": {
+          "total_commands": 6489,
+          "total_bytes": 25342464,
+          "primary_4k": 6144,
+          "secondary_512": 345,
+          "observed": 6489,
+          "observed_primary": 6144,
+          "observed_secondary": 345,
+          "fully_captured": true,
+          "observed_unique_pages": 6144,
+          "observed_primary_by_controller": {
+            "1": 6144
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/1",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 43290.012,
+            "total_commands": 6518,
+            "total_bytes": 25357312,
+            "primary_4k": 6144,
+            "secondary_512": 374,
+            "observed": 6518,
+            "observed_primary": 6144,
+            "observed_secondary": 374,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 42441.404,
+            "total_commands": 6489,
+            "total_bytes": 25342464,
+            "primary_4k": 6144,
+            "secondary_512": 345,
+            "observed": 6489,
+            "observed_primary": 6144,
+            "observed_secondary": 345,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 44780.128,
+            "total_commands": 6509,
+            "total_bytes": 25352704,
+            "primary_4k": 6144,
+            "secondary_512": 365,
+            "observed": 6509,
+            "observed_primary": 6144,
+            "observed_secondary": 365,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 45185.09,
+            "total_commands": 6510,
+            "total_bytes": 25353216,
+            "primary_4k": 6144,
+            "secondary_512": 366,
+            "observed": 6510,
+            "observed_primary": 6144,
+            "observed_secondary": 366,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 42457.434,
+            "total_commands": 6522,
+            "total_bytes": 25359360,
+            "primary_4k": 6144,
+            "secondary_512": 378,
+            "observed": 6522,
+            "observed_primary": 6144,
+            "observed_secondary": 378,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 45750.048,
+            "total_commands": 6531,
+            "total_bytes": 25363968,
+            "primary_4k": 6144,
+            "secondary_512": 387,
+            "observed": 6531,
+            "observed_primary": 6144,
+            "observed_secondary": 387,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 44263.835,
+            "total_commands": 6513,
+            "total_bytes": 25354752,
+            "primary_4k": 6144,
+            "secondary_512": 369,
+            "observed": 6513,
+            "observed_primary": 6144,
+            "observed_secondary": 369,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 48225.292,
+            "total_commands": 6525,
+            "total_bytes": 25360896,
+            "primary_4k": 6144,
+            "secondary_512": 381,
+            "observed": 6525,
+            "observed_primary": 6144,
+            "observed_secondary": 381,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 48667.913,
+            "total_commands": 6547,
+            "total_bytes": 25372160,
+            "primary_4k": 6144,
+            "secondary_512": 403,
+            "observed": 6547,
+            "observed_primary": 6144,
+            "observed_secondary": 403,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 44197.882,
+            "total_commands": 6543,
+            "total_bytes": 25370112,
+            "primary_4k": 6144,
+            "secondary_512": 399,
+            "observed": 6543,
+            "observed_primary": 6144,
+            "observed_secondary": 399,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 44227.549,
+            "total_commands": 6494,
+            "total_bytes": 25345024,
+            "primary_4k": 6144,
+            "secondary_512": 350,
+            "observed": 6494,
+            "observed_primary": 6144,
+            "observed_secondary": 350,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 6144
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scale": 24,
+      "ssds": 4,
+      "model": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/4",
+        "dump": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/4/assignment-0.bin",
+        "capture_match": true,
+        "trace_state": "full",
+        "verified": true,
+        "observed_primary_posts": 6144,
+        "io": {
+          "total_commands": 6452,
+          "total_bytes": 25323520,
+          "primary_4k": 6144,
+          "secondary_512": 308,
+          "observed": 6452,
+          "observed_primary": 6144,
+          "observed_secondary": 308,
+          "fully_captured": true,
+          "observed_unique_pages": 6144,
+          "observed_primary_by_controller": {
+            "1": 1536,
+            "2": 1536,
+            "3": 1536,
+            "4": 1536
+          }
+        }
+      },
+      "native": {
+        "folder": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/hw/runs/24/4",
+        "capture_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed_reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "measured_count": 9,
+        "kept_reps": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing_final": true,
+        "verified": true,
+        "complete_retained_rings": true,
+        "runs": [
+          {
+            "rep": 0,
+            "kernel_us": 29459.039,
+            "total_commands": 6508,
+            "total_bytes": 25352192,
+            "primary_4k": 6144,
+            "secondary_512": 364,
+            "observed": 6508,
+            "observed_primary": 6144,
+            "observed_secondary": 364,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 1,
+            "kernel_us": 28228.893,
+            "total_commands": 6485,
+            "total_bytes": 25340416,
+            "primary_4k": 6144,
+            "secondary_512": 341,
+            "observed": 6485,
+            "observed_primary": 6144,
+            "observed_secondary": 341,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 2,
+            "kernel_us": 26337.594,
+            "total_commands": 6527,
+            "total_bytes": 25361920,
+            "primary_4k": 6144,
+            "secondary_512": 383,
+            "observed": 6527,
+            "observed_primary": 6144,
+            "observed_secondary": 383,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 3,
+            "kernel_us": 27336.956,
+            "total_commands": 6501,
+            "total_bytes": 25348608,
+            "primary_4k": 6144,
+            "secondary_512": 357,
+            "observed": 6501,
+            "observed_primary": 6144,
+            "observed_secondary": 357,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 4,
+            "kernel_us": 27544.858,
+            "total_commands": 6513,
+            "total_bytes": 25354752,
+            "primary_4k": 6144,
+            "secondary_512": 369,
+            "observed": 6513,
+            "observed_primary": 6144,
+            "observed_secondary": 369,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 5,
+            "kernel_us": 30015.967,
+            "total_commands": 6480,
+            "total_bytes": 25337856,
+            "primary_4k": 6144,
+            "secondary_512": 336,
+            "observed": 6480,
+            "observed_primary": 6144,
+            "observed_secondary": 336,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 6,
+            "kernel_us": 29817.086,
+            "total_commands": 6493,
+            "total_bytes": 25344512,
+            "primary_4k": 6144,
+            "secondary_512": 349,
+            "observed": 6493,
+            "observed_primary": 6144,
+            "observed_secondary": 349,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 7,
+            "kernel_us": 27461.723,
+            "total_commands": 6502,
+            "total_bytes": 25349120,
+            "primary_4k": 6144,
+            "secondary_512": 358,
+            "observed": 6502,
+            "observed_primary": 6144,
+            "observed_secondary": 358,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 8,
+            "kernel_us": 28977.31,
+            "total_commands": 6514,
+            "total_bytes": 25355264,
+            "primary_4k": 6144,
+            "secondary_512": 370,
+            "observed": 6514,
+            "observed_primary": 6144,
+            "observed_secondary": 370,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 9,
+            "kernel_us": 28047.675,
+            "total_commands": 6525,
+            "total_bytes": 25360896,
+            "primary_4k": 6144,
+            "secondary_512": 381,
+            "observed": 6525,
+            "observed_primary": 6144,
+            "observed_secondary": 381,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          },
+          {
+            "rep": 10,
+            "kernel_us": 27423.963,
+            "total_commands": 6521,
+            "total_bytes": 25358848,
+            "primary_4k": 6144,
+            "secondary_512": 377,
+            "observed": 6521,
+            "observed_primary": 6144,
+            "observed_secondary": 377,
+            "fully_captured": true,
+            "observed_unique_pages": 6144,
+            "observed_primary_by_controller": {
+              "0": 1536,
+              "1": 1536,
+              "2": 1536,
+              "3": 1536
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "complete_cells": 10,
+  "required_cells": 10
+}

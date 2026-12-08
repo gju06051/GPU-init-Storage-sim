@@ -1,0 +1,55 @@
+{
+  "official_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+  "frozen_config_sha256": "c1b9e811a7eefdabfd3ae9c4579b854e73fa437216b691b907059411fdf3ba25",
+  "frozen_nvme_header_sha256": "b9e0d91cf69b41f4fdd10e33d0a43394fb92b8acb7999ebdaacec1f9903ad089",
+  "original_translation_units": [
+    {
+      "source": "shader.cc",
+      "old_text": "899458b9c284e016ab016edce854d59b05e6c778512f3edce98bfc7d109fca1d",
+      "fresh_text": "899458b9c284e016ab016edce854d59b05e6c778512f3edce98bfc7d109fca1d",
+      "identical": true
+    },
+    {
+      "source": "its_simt_stack.cc",
+      "old_text": "9c231f98a1730964d5ec346ae107771610d328373d33bb185f1ca66e39ea722e",
+      "fresh_text": "9c231f98a1730964d5ec346ae107771610d328373d33bb185f1ca66e39ea722e",
+      "identical": true
+    }
+  ],
+  "runtimes": {
+    "head_yield": "469ebcba9e650d43728934237551cffb097d73fcb98ccff6f946e1f5066fcf87",
+    "keep_outer": "defe24cd998956f5acac718dcbfabd545de77dbd37ccd9d93cc91e2f4d643195",
+    "rem32": "36ae7e7abb636f0b493bae5ac3cde5e33883a1787b05586d302e734756312c4b"
+  },
+  "quarantined_folder": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/abi_mismatch",
+  "quarantine_reason": "An intervening SSD service field changed GPU configuration offsets for two incremental candidate builds. Runs from mixed headers and the subsequent unverified shader rebuild are excluded; no stall or kernel-time interpretation uses them.",
+  "compiler_dependencies": "AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/candidate_objects",
+  "head_yield_build": "Built and used before the SSD service field was added.",
+  "rem32_off_4ssd_64": {
+    "cycles": 777403,
+    "slot_attempts": 15018,
+    "compared_to": "bam_array_issue_20261123/sim/active_model/4",
+    "byte_identical": [
+      {
+        "file": "warp_events.tsv",
+        "sha256": "e4f8e7f044d62a6ff2fb0cc7c184a8105403c6acce69d0bb6deb198ff69e1ab9",
+        "bytes": 813044
+      },
+      {
+        "file": "nvme.tsv",
+        "sha256": "32c9ba5da6d0f71fbd07e7e9b7e95e2e3ad89dfff5859311dad64098aa25b089",
+        "bytes": 26283
+      },
+      {
+        "file": "commands.csv",
+        "sha256": "d9fdca7528339434b061780c5b6b56ef2996cd2484521c4cf7c7154b6a3ed61a",
+        "bytes": 21605
+      },
+      {
+        "file": "gpgpu_inst_stats.txt",
+        "sha256": "4a448e448b34cc22cb49b3ccad5cd87dababf730225711d5c6dec9b041753396",
+        "bytes": 48085
+      }
+    ]
+  }
+}

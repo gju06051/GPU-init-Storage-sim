@@ -1,0 +1,1 @@
+2026-10-27 18:40:39 /workspace/worktrees/launch0/AccelSim2-GIDS/gids/ubench/memory_order/mo_fence_sim  (build /workspace/worktrees/launch0/AccelSim2-GIDS/gpu-simulator/build/b58bcdd/gpgpu-sim, config /workspace/worktrees/launch0/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)

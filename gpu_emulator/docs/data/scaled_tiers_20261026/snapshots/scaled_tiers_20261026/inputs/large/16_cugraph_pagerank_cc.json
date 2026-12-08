@@ -1,0 +1,97 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 33554432,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 9281,
+      "entries": 1068355576,
+      "storage_bytes": 8546844608,
+      "entries_generated": 1115072842,
+      "duplicates_dropped": 46717266,
+      "max_degree": 1908,
+      "min_degree": 4,
+      "buckets": 9,
+      "generate_s": 48.3,
+      "sort_s": 45.2
+    },
+    "iterations": 5,
+    "components": 1,
+    "cc_sweeps_at_most": 8,
+    "storage_bytes": 8546844608,
+    "note": null
+  },
+  "files": {
+    "derived/16_cugraph_pagerank_cc/csr_offsets.npy": {
+      "bytes": 268435592,
+      "sha256": "f313c79db37ca8e5248294dd1a2c4905b2eb3c9774eb8f7e746379799b95fac4"
+    },
+    "derived/16_cugraph_pagerank_cc/csr_indices.npy": {
+      "bytes": 8546844736,
+      "sha256": "31466a0d318a07317b503638976536d029b74bc5177518ee264082e9c1856b91"
+    },
+    "config/16_cugraph_pagerank_cc.json": {
+      "bytes": 26,
+      "sha256": "1805c994a1f8e95f42065f2f9fd566e215d3651acb792a9e41fc2d4c5e19c2f7"
+    },
+    "derived/16_cugraph_pagerank_cc/expected_rank.npy": {
+      "bytes": 268435584,
+      "sha256": "5656aee4439689975b8bdd31f1267b227820c72bcc4dc05a22ab411b6895929d"
+    },
+    "derived/16_cugraph_pagerank_cc/expected_labels.npy": {
+      "bytes": 268435584,
+      "sha256": "3e9e655cdc6798d889c07af039e62c16c4dd2495631c06d718f768ac90527e33"
+    },
+    "derived/16_cugraph_pagerank_cc/export.lock.json": {
+      "bytes": 291,
+      "sha256": "5af41539a5895e5b6b29eb6300364849fa440687bf1613d3c4969ffdbaab668d"
+    }
+  },
+  "variants": {
+    "pagerank": {
+      "storage_bytes": {
+        "indices": 8546844608
+      },
+      "storage_total": 8546844608,
+      "cache_ratio": 1.99,
+      "params": {
+        "workload": "pagerank",
+        "n_vertices": 33554432,
+        "n_edges": 1068355576,
+        "iterations": 5,
+        "alpha": "0.85",
+        "variant": "pagerank",
+        "tier": "large"
+      },
+      "image_bytes": 8546877440,
+      "image_sha256": "301e6359efe1c0a489fcecb7cdf5a2a781dd0d74c3ea7170592f3aa075bcb257",
+      "build_s": 15.46
+    },
+    "components": {
+      "storage_bytes": {
+        "indices": 8546844608
+      },
+      "storage_total": 8546844608,
+      "cache_ratio": 1.99,
+      "params": {
+        "workload": "components",
+        "n_vertices": 33554432,
+        "n_edges": 1068355576,
+        "variant": "components",
+        "tier": "large"
+      },
+      "image_bytes": 8546877440,
+      "image_sha256": "301e6359efe1c0a489fcecb7cdf5a2a781dd0d74c3ea7170592f3aa075bcb257",
+      "image_linked_to": "pagerank",
+      "build_s": 18.13
+    }
+  },
+  "generate_s": 10.78,
+  "generate_wall_s": 49.5
+}

@@ -1,0 +1,76 @@
+{
+  "parameters": {
+    "rows": 8388608,
+    "lists": 64,
+    "storage_bytes": 2147483648,
+    "note": null,
+    "list_sizes_min_max": [
+      110871,
+      158316
+    ],
+    "padded_rows": 8389632,
+    "fill_page_reads_over_pages": 14.25
+  },
+  "files": {
+    "generated/25_cuvs_ivf_build/vectors.npy": {
+      "bytes": 2147483776,
+      "sha256": "475ff4893b2f28fb8a047dc92e5fc5f918012bb17c2a114a61bdfe8e766faf6c"
+    },
+    "derived/25_cuvs_ivf_build/expected_labels.npy": {
+      "bytes": 33554560,
+      "sha256": "f95bbb590b6683a0c0d589a5044e55581f4324cd8d4ef4f6b97c2e6213f795e8"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_data.npy": {
+      "bytes": 2147745920,
+      "sha256": "6a530c4a2a67765c0b2011217691aba2d06b8a1f8fa26e9ed5ece4c8caa7ee20"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_indices.npy": {
+      "bytes": 67117184,
+      "sha256": "9930c09eddb9c345ba8fedbedd839cf5b582e3be72f05a958d4ac340a3dd3701"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_sizes.npy": {
+      "bytes": 640,
+      "sha256": "d3cb4a09cb936fd803b024c27b906170f42cfb352a9ee9ddf39802315ec7c73e"
+    },
+    "derived/25_cuvs_ivf_build/expected_list_offsets.npy": {
+      "bytes": 648,
+      "sha256": "03acaf221ab48d4052af79a7be8618225498d6dd9fce3bc42f63ea76dccf4d32"
+    },
+    "derived/25_cuvs_ivf_build/ivf_centers.npy": {
+      "bytes": 16512,
+      "sha256": "33ab4f70b0a40d2433d753386ce285696f5bd2bd06d5c602a471f3ed1a6fa1ac"
+    },
+    "derived/25_cuvs_ivf_build/export.lock.json": {
+      "bytes": 408,
+      "sha256": "77103ec2dd17254694d8d56ebac2692203c5716e32c564833f16b5ed6bf2d7c3"
+    },
+    "config/25_cuvs_ivf_build.json": {
+      "bytes": 22,
+      "sha256": "13dbd887bf2f9e4db401f87a3323ae04f2ac487feebfa7fd284a29f6db417d87"
+    }
+  },
+  "variants": {
+    "ivf_build": {
+      "storage_bytes": {
+        "vectors": 2147483648
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "ivf_build",
+        "n_rows": 8388608,
+        "dim": 64,
+        "n_lists": 64,
+        "veclen": 4,
+        "group": 32,
+        "variant": "ivf_build",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "6c935732bb62a9f1cd8c40a16002fe63f602f806515d7a752253535ef95060a8",
+      "build_s": 3.89
+    }
+  },
+  "generate_s": 15.98,
+  "generate_wall_s": 22.4
+}

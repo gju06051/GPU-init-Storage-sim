@@ -1,0 +1,7 @@
+batch	mode	bam_cycles	agile_cycles	paper_speedup	sim_speedup	checked_values	bam_reads	agile_reads	bam_peak_inflight	agile_peak_inflight
+1	sync	1172201	1143947	1.26	1.0247	4096	16	8	1	1
+1	async	1172201	652939	1.46	1.79527	4096	16	8	1	3
+2	sync	1191317	1593134	1.25	0.74778	8192	24	16	2	2
+2	async	1191317	692418	1.46	1.72052	8192	24	16	2	5
+16	sync	1270897	4736804	1.30	0.2683	65536	24	16	2	2
+16	async	1270897	873820	1.75	1.45442	65536	24	16	2	4

@@ -1,0 +1,20 @@
+gpu_tot_sim_cycle = 730041
+MO_EXTRA neighbor_loads=0 fence_cyc=644.0
+gpu_tot_sim_cycle = 2443303
+MO_EXTRA neighbor_loads=1 fence_cyc=1603.8
+gpu_tot_sim_cycle = 2918575
+MO_EXTRA chain relaxed blocks=1 cyc=924.2
+gpu_tot_sim_cycle = 3727830
+MO_EXTRA chain relaxed blocks=2 cyc=1249.8
+gpu_tot_sim_cycle = 4537091
+MO_EXTRA chain relaxed blocks=8 cyc=1168.4
+gpu_tot_sim_cycle = 5346418
+MO_EXTRA chain relaxed blocks=108 cyc=1286.1
+gpu_tot_sim_cycle = 5856324
+MO_EXTRA chain acquire blocks=1 cyc=992.1
+gpu_tot_sim_cycle = 6700218
+MO_EXTRA chain acquire blocks=2 cyc=1318.1
+gpu_tot_sim_cycle = 7544117
+MO_EXTRA chain acquire blocks=8 cyc=1236.6
+gpu_tot_sim_cycle = 8388111
+MO_EXTRA chain acquire blocks=108 cyc=1354.2

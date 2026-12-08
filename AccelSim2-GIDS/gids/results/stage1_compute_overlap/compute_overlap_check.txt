@@ -1,0 +1,4 @@
+PASS: integrated Stage 1 compute work overlaps the equal GIDS I/O window.
+  equal I/O: 64 accesses, cycles=6209, transaction-latency-sum=330348
+  instructions: base=5056, overlap=37056; issue-active samples: base=168, overlap=1174
+  no-eligible-active samples: base=12230, overlap=11224

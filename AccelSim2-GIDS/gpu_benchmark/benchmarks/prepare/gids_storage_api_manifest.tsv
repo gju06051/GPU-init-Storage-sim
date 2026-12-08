@@ -1,0 +1,6 @@
+name	suite	class	workdir	command	note
+gids_api_mixed	gids-api	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_storage_api_proxy --mode mixed	Two typed storage arrays plus native input indices and output
+gids_api_native	gids-api	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_storage_api_proxy --mode native	Unregistered CUDA memory negative control in explicit mode
+gids_api_tiny	gids-api	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_storage_api_proxy --mode mixed --tiny	Sub-sector logical arrays own padded registered backing
+gids_api_lifecycle	gids-api	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_storage_api_proxy --mode lifecycle	Synchronized unregister and fresh nonaliasing storage lifetime
+gids_api_scada	gids-api	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_scada_random_read_proxy --alloc-mode api --mode read --threads 32 --reads-per-thread 1 --active-ssds 1 --queue-pairs 4 --record-bytes 4096 --locality-pages 32 --block-size 32 --partition-spread off	Existing SCADA workload using explicit typed storage reads

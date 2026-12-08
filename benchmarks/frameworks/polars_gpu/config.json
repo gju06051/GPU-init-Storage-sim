@@ -1,0 +1,25 @@
+{
+  "id": "polars_gpu",
+  "title": "6a. Polars GPU — LazyFrame pipeline",
+  "environment_profile": "rapids",
+  "source": "polars",
+  "source_paths": [
+    "py-polars",
+    "docs"
+  ],
+  "official_docs": "https://docs.pola.rs/user-guide/gpu-support/",
+  "notes": "cudf-polars 26.8.1이 허용하는 Polars 1.42.1 고정. GPUEngine(raise_on_fail=True)로 CPU fallback을 실패로 처리. adapter source는 cudf/python/cudf_polars.",
+  "operators": [
+    {
+      "id": "polars_gpu_01",
+      "operation": "LazyFrame filter / projection / aggregation",
+      "process": "실행 계획의 지원 연산을 cuDF GPU engine으로 실행",
+      "use_case": "테이블 분석 pipeline",
+      "access_pattern": "filter → gather 또는 join → aggregation의 내부 연산 추출",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "filter→select, join→group_by: GPUEngine(raise_on_fail) streaming·in-memory 모두 CPU engine과 일치"
+    }
+  ]
+}

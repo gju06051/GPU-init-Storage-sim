@@ -1,0 +1,57 @@
+{
+  "parameters": {
+    "rows": 8388608,
+    "queries": 32,
+    "storage_bytes": 2147483648,
+    "note": null
+  },
+  "files": {
+    "generated/08_cuvs_bruteforce_knn/vectors.npy": {
+      "bytes": 2147483776,
+      "sha256": "e106b5256abdcdd89723421559f2c83a4ab7a5aafbe4ca3b6192c89d3404dbc1"
+    },
+    "generated/08_cuvs_bruteforce_knn/queries.npy": {
+      "bytes": 8320,
+      "sha256": "fe10060c503ef27aa4dbd008b189ac7ee9138cc3fb7be6afd07548da8a56e4d4"
+    },
+    "derived/08_cuvs_bruteforce_knn/expected_ids.npy": {
+      "bytes": 2688,
+      "sha256": "410c3ebb2259829121be9daba2a9e5af6fa0c9b5cef7c330e57e7b77feaaeb26"
+    },
+    "derived/08_cuvs_bruteforce_knn/expected_distances.npy": {
+      "bytes": 1408,
+      "sha256": "b705045308a594bda6dc5cd2f7359f8521f7386d578804696fd175134947634c"
+    },
+    "derived/08_cuvs_bruteforce_knn/export.lock.json": {
+      "bytes": 263,
+      "sha256": "43c6452d2ed94b7fcd74d31738d9fc9b847150a024abcff46252bb565cbcaba2"
+    },
+    "config/08_cuvs_bruteforce_knn.json": {
+      "bytes": 39,
+      "sha256": "8feb640d3bd4b923e905a08d47e44826f47c354608e1af3d899f6f225f7bd7ba"
+    }
+  },
+  "variants": {
+    "knn": {
+      "storage_bytes": {
+        "vectors": 2147483648
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "knn",
+        "n_rows": 8388608,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "variant": "knn",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "f61437847acc425215b3596fc4ea3c918b1bfbd1e02d89c032cf8549f4b1741d",
+      "build_s": 4.25
+    }
+  },
+  "generate_s": 8.96,
+  "generate_wall_s": 16.8
+}

@@ -1,0 +1,27 @@
+{
+  "profile": "emu_visits",
+  "secondary": true,
+  "measured_shapes": 9,
+  "measured_runs": 39,
+  "physical_probe": "prior single-to-128-issuer raw-queue study and prior 5-app suite",
+  "policy": "Input telemetry predates this campaign. Keep 16 warps and default 32-command fetch cap, physically sampled 900ns doorbell-to-fetch and 1300ns low-load minimum due-to-post, unchanged SSD virtual clocks. One fixed cost per work visit, per-byte GPU payload cost, plus per-command residuals. A coincident due completion and exposed SQ are serviced in the same visit. No held-out GPU times or lag used for adjustment.",
+  "fit_method": "Equal-weight median of each measured shape. Regress nonpayload fetch ns/command and CQ ns/command separately on busy_visits/completed using non-negative affine least squares. Add slopes to get shared visit work; each intercept supplies fixed directional work. Payload ps/byte is the median of per-shape medians. Times quantized to 100 ns; per-byte work to 10 ps/B.",
+  "geometry": {
+    "min_post_ns": 1300,
+    "fetch_delay_ns": 900,
+    "workers": 16,
+    "max_fetch_batch": 32
+  },
+  "model": {
+    "visit_ns": 2000,
+    "fetch_fixed_ns": 0,
+    "post_fixed_ns": 200,
+    "payload_ps_per_byte": 150
+  },
+  "training_MAE_per_cmd_ns": 153.62821990215605,
+  "cross_validation": {
+    "per_command_only_MAPE": 31.84907595350847,
+    "leave_one_shape_out_visits_MAPE": 6.667231401702519
+  },
+  "promotion": "Secondary opt-in. Evaluate independently via the primary predeclared lag/whole-kernel checks; never replace frozen baseline/post2000/emu_workers selection retroactively."
+}

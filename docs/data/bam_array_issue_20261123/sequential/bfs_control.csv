@@ -1,0 +1,3 @@
+program,ssds,kept,hardware_us,reference_us,copy_visit_us,reference_error_pct,copy_visit_error_pct,hardware_lag_ns,reference_lag_ns,copy_visit_lag_ns,hardware_commands,sim_commands,check
+bfs,1,"7,9,10",179.617,151.60496453900709,145.80141843971631,-15.595425522635885,-18.82649279315637,2257.14,1700.0,1300.0,7,6,"iterations at source 0, expected 5, observed [5]"
+bfs,4,"7,8,9,10",162.9455,147.21560283687944,144.10283687943263,-9.653471352765541,-11.563782442944037,2122.665,1700.0,1300.0,6.0,6,"iterations at source 0, expected 5, observed [5]"

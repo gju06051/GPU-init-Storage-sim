@@ -1,0 +1,45 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "transform": {
+      "storage_bytes": {
+        "price": 524288,
+        "discount": 524288,
+        "quantity": 524288,
+        "quantity_valid": 65536,
+        "ship_ts": 524288
+      },
+      "storage_total": 2162688,
+      "cache_ratio": 0.000504,
+      "params": {
+        "workload": "column_transform",
+        "n_rows": 65536,
+        "variant": "transform",
+        "image_bytes": 2162688
+      },
+      "image_bytes": 2162688,
+      "image_sha256": "64cabdd81497ac4fc2f7d9446934f62a1623b36ab285dd9af497f4eada1731c9"
+    },
+    "rolling": {
+      "storage_bytes": {
+        "amount": 524288
+      },
+      "storage_total": 524288,
+      "cache_ratio": 0.000122,
+      "params": {
+        "workload": "rolling",
+        "n_rows": 65536,
+        "window": 16,
+        "variant": "rolling",
+        "image_bytes": 524288
+      },
+      "image_bytes": 524288,
+      "image_sha256": "712d4fd6e67740489aae3b2612c850a0489848084d7b07e5f6f4c2f1212fc6aa"
+    }
+  },
+  "generate_s": 0.06,
+  "generate_wall_s": 0.06
+}

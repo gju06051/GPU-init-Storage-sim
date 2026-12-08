@@ -1,0 +1,59 @@
+_Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm
+/*02e0*/                   ISETP.GE.U32.AND.EX P0, PT, R0, R3, PT, P0 ;
+/*02f0*/              @!P0 BRA 0xc390 ;
+/*0300*/                   CS2R.32 R0, SR_CLOCKLO ;
+/*0310*/                   STL [R1+0x58], R0 ;
+/*0320*/                   ISETP.NE.U32.AND P0, PT, R0, RZ, PT ;
+/*0330*/                   SEL R2, RZ, c[0x0][0x160], !P0 ;
+/*0340*/                   SEL R3, RZ, c[0x0][0x164], !P0 ;
+/*0350*/                   LD.E.64 R10, [R2.64+0x10] ;
+/*0360*/                   LD.E.64 R6, [R2.64+0x20] ;
+...
+/*bdb0*/                   IADD3 R2, P0, R7, R4, RZ ;
+/*bdc0*/                   IADD3.X R3, R6, R5, R3, P0, !PT ;
+/*bdd0*/                   ISETP.NE.U32.AND P0, PT, R2, RZ, PT ;
+/*bde0*/                   CS2R R4, SRZ ;
+/*bdf0*/                   ISETP.NE.U32.AND.EX P0, PT, R3, RZ, PT, P0 ;
+/*be00*/                   CS2R.32 R0, SR_CLOCKLO ;
+/*be10*/                   SEL R8, R0, RZ, P0 ;
+/*be20*/                   BSSY B0, 0xbe70 ;
+/*be30*/                   ISETP.NE.U32.AND P0, PT, R8, RZ, PT ;
+/*be40*/              @!P0 BRA 0xbe60 ;
+/*be50*/                   LDG.E.64 R4, [R2.64] ;
+/*be60*/                   BSYNC B0 ;
+/*be70*/                   ISETP.NE.U32.AND P0, PT, R4, -0x1, PT ;
+/*be80*/                   ISETP.NE.U32.AND.EX P0, PT, R5, -0x1, PT, P0 ;
+/*be90*/                   CS2R.32 R0, SR_CLOCKLO ;
+/*bea0*/                   LDL R2, [R1+0x38] ;
+/*beb0*/                   SEL R0, R0, RZ, P0 ;
+/*bec0*/                   REDUX.OR UR4, R2 ;
+/*bed0*/                   BRA.CONV UR4, 0xbf00 ;
+
+_Z15kernel_coalescePjjmPKmS1_Pm
+/*0390*/                   ISETP.GE.U32.AND.EX P0, PT, R15, R5, PT, P0 ;
+/*03a0*/              @!P1 BRA 0x610 ;
+/*03b0*/                   CS2R.32 R23, SR_CLOCKLO ;
+/*03c0*/                   ISETP.NE.U32.AND P1, PT, R23, RZ, PT ;
+/*03d0*/                   CS2R R16, SRZ ;
+/*03e0*/                   SEL R13, RZ, c[0x0][0x180], !P1 ;
+/*03f0*/                   IADD3 R12, P2, R10, R13, RZ ;
+/*0400*/                   SEL R13, RZ, c[0x0][0x184], !P1 ;
+/*0410*/                   ISETP.NE.U32.AND P1, PT, R12, RZ, PT ;
+...
+/*03f0*/                   IADD3 R12, P2, R10, R13, RZ ;
+/*0400*/                   SEL R13, RZ, c[0x0][0x184], !P1 ;
+/*0410*/                   ISETP.NE.U32.AND P1, PT, R12, RZ, PT ;
+/*0420*/                   IMAD.X R13, R8, 0x1, R13, P2 ;
+/*0430*/                   ISETP.NE.U32.AND.EX P1, PT, R13, RZ, PT, P1 ;
+/*0440*/                   CS2R.32 R14, SR_CLOCKLO ;
+/*0450*/                   SEL R27, R14, RZ, P1 ;
+/*0460*/                   ISETP.NE.U32.AND P1, PT, R27, RZ, PT ;
+/*0470*/               @P1 LDG.E.64 R16, [R12.64] ;
+/*0480*/                   ISETP.NE.U32.AND P1, PT, R16, -0x1, PT ;
+/*0490*/                   ISETP.NE.U32.AND.EX P1, PT, R17, -0x1, PT, P1 ;
+/*04a0*/                   CS2R.32 R21, SR_CLOCKLO ;
+/*04b0*/                   SEL R21, R21, RZ, P1 ;
+/*04c0*/                   IMAD.MOV.U32 R25, RZ, RZ, c[0x0][0x168] ;
+/*04d0*/                   LEA R12, P1, R16.reuse, c[0x0][0x160], 0x2 ;
+/*04e0*/                   STG.E [R6.64+0x4], R23 ;
+

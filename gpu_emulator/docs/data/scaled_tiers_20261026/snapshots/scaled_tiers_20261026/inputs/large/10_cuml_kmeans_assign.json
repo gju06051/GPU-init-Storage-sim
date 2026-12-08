@@ -1,0 +1,60 @@
+{
+  "parameters": {
+    "rows": 33554432,
+    "clusters": 32,
+    "storage_bytes": 8589934592,
+    "note": null,
+    "cluster_sizes_min_max": [
+      12,
+      1367375
+    ]
+  },
+  "files": {
+    "generated/10_cuml_kmeans_assign/vectors.npy": {
+      "bytes": 8589934720,
+      "sha256": "33aecaa9569fb6b46c00063ca6ea4a9e1ba83f10e7508c0d8e2ea5643f3e9fc1"
+    },
+    "derived/10_cuml_kmeans_assign/expected_min_distances.npy": {
+      "bytes": 134217856,
+      "sha256": "876a11d1fcad94c20976247ab8e68794680b79d1b27df0a670f66c2cb587f1d8"
+    },
+    "derived/10_cuml_kmeans_assign/expected_labels.npy": {
+      "bytes": 134217856,
+      "sha256": "6e00f3f260bbd85c734696e797cf690ffabacb2a2b527e8f3b11c224baf31c61"
+    },
+    "derived/10_cuml_kmeans_assign/centroids.npy": {
+      "bytes": 8320,
+      "sha256": "983bbfdd7ffb096b31eb5cb715c3c3012bbede59e9da7fc38ef2af13002d2adb"
+    },
+    "derived/10_cuml_kmeans_assign/export.lock.json": {
+      "bytes": 320,
+      "sha256": "e5b89718306dee4c6241bfd6349921d729e8b9ed1244e3be2207204232091711"
+    },
+    "config/10_cuml_kmeans_assign.json": {
+      "bytes": 23,
+      "sha256": "5ae4a4a320425699495aa26b644fc8527d5c14678e2571e552884faafe1ceb37"
+    }
+  },
+  "variants": {
+    "kmeans_assign": {
+      "storage_bytes": {
+        "features": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "kmeans_assign",
+        "n_rows": 33554432,
+        "dim": 64,
+        "n_clusters": 32,
+        "variant": "kmeans_assign",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "2f8324aafa65e71575e2442b14c5c56dc850d79f3a68cba0243a18cd755b03e5",
+      "build_s": 15.45
+    }
+  },
+  "generate_s": 25.46,
+  "generate_wall_s": 45.1
+}

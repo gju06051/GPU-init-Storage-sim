@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "name": "gids-stage1-ssd-scaling-and-bottleneck-crossover",
+  "frozen": true,
+  "methodology": {
+    "purpose": "Orthogonal SSD product/count scaling and bottleneck-relief calibration for the AccelSim 2.0 native-HBM GIDS path.",
+    "latency_conversion": "storage_latency_cycles = ceil(latency_ns * gpu_core_clock_mhz / 1000); latency is never inherited from the 20-cycle integration smoke default.",
+    "ssd_scaling_rule": "Within a GPU/product/mode series only active_ssds and aggregate target_miops change. Total QP, per-QP depth, API/service-unit settings, PCIe, native-HBM granularity, and workload request count remain fixed.",
+    "cold_stream_rule": "The replicated per-SSD locality is sized to the busiest SSD under the exact (request_id % QP128) % active_ssds mapping so every one-pass cold request uses a unique page.",
+    "direct_queue_rule": "Direct raw walks a fixed interleaved logical-QP order and maps it to each SSD's balanced contiguous local-QP group; every QP128 round gives SSD0-7 13 QPs and SSD8-9 12 QPs without SSD0-first bursts or tail-QP wraparound.",
+    "hbm_granularity_rule": "The 32/64/128 B native-HBM chunk sweep includes a 4 KiB storage/page point; record, page, and SSD I/O unit stay 4096 B while only the native-HBM request chunk changes.",
+    "target_semantics": "target_miops is a global aggregate device envelope because target_partitions is fixed at one.",
+    "anchor_policy": "Rows marked measured_anchor come from the frozen Stage-1 BaM/GIDS manifests. Rows marked linear_projection are sensitivity points and must not be reported as measured hardware calibration anchors.",
+    "application_speedup_fitting": "forbidden"
+  },
+  "source_manifests": [
+    {
+      "path": "stage1_manifest.json",
+      "manifest_digest": "33531ced1611fb19b7b0f67d35cf7b5e90be46e7b6dbb3e4fada7278078042d1"
+    },
+    {
+      "path": "stage1_research_manifest.json",
+      "manifest_digest": "3f1de33934bba82a35f8e80df0157891554ea53e802c38ff703b797ba0e1b94a"
+    }
+  ],
+  "gpu_profiles": {
+    "bam_a100_pcie4": {
+      "gpu": "A100",
+      "gpgpusim_config": "../configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config",
+      "core_clock_mhz": 1410,
+      "pcie_generation": 4,
+      "pcie_width": 16,
+      "pcie_effective_payload_gb_s": 26,
+      "pcie_bytes_per_core_cycle_exact": 18.4397163121,
+      "pcie_bytes_per_core_cycle": 18,
+      "native_hbm_buswidth_bytes": 16,
+      "expected_latency_cycles": {
+        "11000": 15510,
+        "324000": 456840
+      }
+    },
+    "h100_pcie5": {
+      "gpu": "H100",
+      "gpgpusim_config": "../configs/accelsim/canonical/h100_sxm_hbm3sid_full_80ch.gpgpusim.config",
+      "core_clock_mhz": 1980,
+      "pcie_generation": 5,
+      "pcie_width": 16,
+      "pcie_effective_payload_gb_s": 64,
+      "pcie_bytes_per_core_cycle_exact": 32.3232323232,
+      "pcie_bytes_per_core_cycle": 32,
+      "native_hbm_buswidth_bytes": 16,
+      "expected_latency_cycles": {
+        "11000": 21780,
+        "324000": 641520
+      }
+    }
+  },
+  "fixed_shape": {
+    "logical_requests": 262144,
+    "total_queue_pairs": 128,
+    "queue_depth_per_qp": 1024,
+    "sq_depth": 1024,
+    "cq_depth": 1024,
+    "cid_count": 1024,
+    "target_partitions": 1,
+    "storage_backend_model": "target_ssd_envelope",
+    "ssd_device_model": "per_device",
+    "controllers_per_ssd": 1,
+    "controller_queue_depth": 1024,
+    "direct_io_queue_policy": "bam_qp_interleaved",
+    "scheduler_instances": 8,
+    "service_units": 4,
+    "workers_per_service_unit": 1,
+    "worker_queue_size": 4096,
+    "control_queue_depth": 1024,
+    "control_native_request_bytes": 32,
+    "baseline_hbm_request_bytes": 64,
+    "hbm_request_bytes_sweep": [32, 64, 128],
+    "sq_doorbell_cycles": 2,
+    "cq_poll_cycles": 3,
+    "poll_async_explicit_stages": true,
+    "required_per_device_evidence": [
+      "scheduler=per_device",
+      "array accepted equals array completed at clean drain",
+      "one device-stat row per active SSD",
+      "per-device accepted/completed/read-bytes/queue-delay/latency counters",
+      "per-device IOPS-limited and bandwidth-limited request counters",
+      "per-device accepted counts match the exact balanced QP-to-SSD distribution",
+      "cache_api_only has zero array attempts/accepted/completed and zero accepted operations on every SSD",
+      "full_cold_storage has misses equal accesses and storage requests/completions equal misses"
+    ],
+    "modes": [
+      "direct_raw",
+      "cache_api_only",
+      "full_cold_storage"
+    ]
+  },
+  "ssd_products": {
+    "bam_optane_512b_read": {
+      "source": "BaM ASPLOS'23 Figure 4 and frozen Stage-1 direct-block anchors",
+      "request_bytes": 512,
+      "latency_ns": 11000,
+      "read_bandwidth_gbps_per_ssd": 0,
+      "read_bandwidth_cap_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "points": [
+        {"ssd_count": 1, "target_miops": 5.1, "provenance": "measured_anchor"},
+        {"ssd_count": 2, "target_miops": 10.2, "provenance": "linear_projection"},
+        {"ssd_count": 4, "target_miops": 20.4, "provenance": "linear_projection"},
+        {"ssd_count": 8, "target_miops": 40.8, "provenance": "linear_projection"},
+        {"ssd_count": 10, "target_miops": 45.8, "provenance": "measured_anchor"}
+      ]
+    },
+    "bam_samsung_4kb_read": {
+      "source": "BaM artifact nvm-block-bench Samsung rows and frozen Stage-1 direct-block anchors",
+      "request_bytes": 4096,
+      "latency_ns": 324000,
+      "read_bandwidth_gbps_per_ssd": 0,
+      "read_bandwidth_cap_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "points": [
+        {"ssd_count": 1, "target_miops": 0.8, "provenance": "measured_anchor"},
+        {"ssd_count": 2, "target_miops": 1.6, "provenance": "measured_anchor"}
+      ]
+    },
+    "gids_optane_4kb_read": {
+      "source": "GIDS PVLDB'24 Figure 8 research addendum anchor",
+      "request_bytes": 4096,
+      "latency_ns": 11000,
+      "read_bandwidth_gbps_per_ssd": 0,
+      "read_bandwidth_cap_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "points": [
+        {"ssd_count": 1, "target_miops": 1.5, "provenance": "measured_anchor"}
+      ]
+    },
+    "gids_samsung980pro_4kb_read": {
+      "source": "GIDS PVLDB'24 Figure 8 research addendum anchor",
+      "request_bytes": 4096,
+      "latency_ns": 324000,
+      "read_bandwidth_gbps_per_ssd": 0,
+      "read_bandwidth_cap_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "points": [
+        {"ssd_count": 1, "target_miops": 0.7, "provenance": "measured_anchor"}
+      ]
+    }
+  },
+  "representative_crossover_point": {
+    "product": "bam_optane_512b_read",
+    "ssd_count": 10,
+    "mode": "full_cold_storage"
+  },
+  "hbm_granularity_points": [
+    {
+      "product": "bam_optane_512b_read",
+      "ssd_count": 10,
+      "purpose": "BaM 512 B record control"
+    },
+    {
+      "product": "gids_optane_4kb_read",
+      "ssd_count": 1,
+      "purpose": "4 KiB storage/page with an independent 32/64/128 B native-HBM request chunk"
+    }
+  ],
+  "one_factor_ablations": [
+    {"id": "pcie_bw_half", "factor": "pcie_bytes_per_core_cycle", "operation": "scale", "value": 0.5},
+    {"id": "pcie_bw_double", "factor": "pcie_bytes_per_core_cycle", "operation": "scale", "value": 2.0},
+    {"id": "control_admission_128", "factor": "control_queue_depth", "operation": "set", "value": 128},
+    {"id": "control_admission_4096", "factor": "control_queue_depth", "operation": "set", "value": 4096},
+    {"id": "sq_depth_256", "factor": "sq_depth", "operation": "set", "value": 256},
+    {"id": "sq_depth_4096", "factor": "sq_depth", "operation": "set", "value": 4096},
+    {"id": "cq_depth_256", "factor": "cq_depth", "operation": "set", "value": 256},
+    {"id": "cq_depth_4096", "factor": "cq_depth", "operation": "set", "value": 4096},
+    {"id": "cid_count_256", "factor": "cid_count", "operation": "set", "value": 256},
+    {"id": "cid_count_4096", "factor": "cid_count", "operation": "set", "value": 4096},
+    {"id": "hbm_buswidth_half", "factor": "native_hbm_buswidth_bytes", "operation": "set", "value": 8},
+    {"id": "hbm_buswidth_double", "factor": "native_hbm_buswidth_bytes", "operation": "set", "value": 32},
+    {"id": "hbm_request_32b", "factor": "hbm_request_bytes", "operation": "set", "value": 32},
+    {"id": "hbm_request_128b", "factor": "hbm_request_bytes", "operation": "set", "value": 128}
+  ]
+}

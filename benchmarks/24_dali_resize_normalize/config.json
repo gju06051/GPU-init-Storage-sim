@@ -1,0 +1,29 @@
+{
+  "seed": 20261001,
+  "images": 4,
+  "height": 128,
+  "width": 160,
+  "resize": [
+    96,
+    96
+  ],
+  "crop": [
+    80,
+    80
+  ],
+  "mean": [
+    123.675,
+    116.28,
+    103.53
+  ],
+  "std": [
+    58.395,
+    57.12,
+    57.375
+  ],
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

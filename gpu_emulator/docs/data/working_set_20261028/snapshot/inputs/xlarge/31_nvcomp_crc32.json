@@ -1,0 +1,69 @@
+{
+  "parameters": {
+    "copies": 32768,
+    "chunks": 524288,
+    "storage_bytes": 34359738368,
+    "note": null
+  },
+  "files": {
+    "derived/31_nvcomp_crc32/raw_words.npy": {
+      "bytes": 34359738496,
+      "sha256": "2db9bb709adb94ebde761ab102573b3227207ab7383073395ef5b189fb6c2712"
+    },
+    "derived/31_nvcomp_crc32/raw_sizes.npy": {
+      "bytes": 4194432,
+      "sha256": "960a960e3ec096de5c84e4c2308a14bccc6b7660fea6ce6683cfbb1c9580b617"
+    },
+    "derived/31_nvcomp_crc32/expected_crc_crc32.npy": {
+      "bytes": 2097280,
+      "sha256": "15423b18a8da9df6db8e93d628e0c3ab338a6950575db85e451705cce83e04a1"
+    },
+    "derived/31_nvcomp_crc32/expected_crc_crc32c.npy": {
+      "bytes": 2097280,
+      "sha256": "3859354070febe3c6374ba6267fffc13bb2875530d144c37c0897512139a0326"
+    },
+    "derived/31_nvcomp_crc32/export.lock.json": {
+      "bytes": 322,
+      "sha256": "76be5b41821d0e7929dcbf91f761e01fd27a13017a78d4652b1f90ea29ede780"
+    }
+  },
+  "variants": {
+    "crc32": {
+      "storage_bytes": {
+        "blob": 34359738368
+      },
+      "storage_total": 34359738368,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 524288,
+        "poly": 3988292384,
+        "variant": "crc32",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "a5a8a2806e179b47050340d40a58fcdcfa5020ed9286343ba17caac0d49c7d8f",
+      "build_s": 61.19
+    },
+    "crc32c": {
+      "storage_bytes": {
+        "blob": 34359738368
+      },
+      "storage_total": 34359738368,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 524288,
+        "poly": 2197175160,
+        "variant": "crc32c",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "a5a8a2806e179b47050340d40a58fcdcfa5020ed9286343ba17caac0d49c7d8f",
+      "image_linked_to": "crc32",
+      "build_s": 65.42
+    }
+  },
+  "generate_s": 83.58,
+  "generate_wall_s": 222.7
+}

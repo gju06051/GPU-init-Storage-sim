@@ -1,0 +1,27 @@
+envon
+/*0c80*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x50], R2 ;
+/*0c90*/                   STL.64 [R1+0x10], R2 ;
+/*0ca0*/                   BSSY B0, 0xe00 ;
+/*0cb0*/               @P0 BRA 0xdf0 ;
+/*0cc0*/                   QSPC.E.S P0, RZ, [R16+0x50] ;
+/*10b0*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x60], R2 ;
+/*10c0*/                   BSSY B0, 0x1220 ;
+/*10d0*/               @P0 BRA 0x1210 ;
+/*10e0*/                   QSPC.E.S P0, RZ, [R16+0x60] ;
+/*10f0*/              @!P0 BRA 0x11c0 ;
+
+envoff
+
+deepon
+/*0d60*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x50], R2 ;
+/*0d70*/                   BSSY B0, 0xed0 ;
+/*0d80*/               @P0 BRA 0xec0 ;
+/*0d90*/                   QSPC.E.S P0, RZ, [R16+0x50] ;
+/*0da0*/              @!P0 BRA 0xe70 ;
+/*1250*/                   ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R16.64+0x60], R2 ;
+/*1260*/                   BSSY B0, 0x13c0 ;
+/*1270*/               @P0 BRA 0x13b0 ;
+/*1280*/                   QSPC.E.S P0, RZ, [R16+0x60] ;
+/*1290*/              @!P0 BRA 0x1360 ;
+
+deepoff

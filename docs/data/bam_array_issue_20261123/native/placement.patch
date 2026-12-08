@@ -1,0 +1,37 @@
+--- a/src/placement/main.cu
++++ b/src/placement/main.cu
+@@ -52,9 +52,26 @@
+ 
+ }
+ 
++struct GdPlacement { unsigned long long ns; unsigned sm; unsigned physical_warp; };
++__device__ static GdPlacement gdplaces[128];
++static void dump_places() {
++    GdPlacement host[128];
++    if (cudaMemcpyFromSymbol(host, gdplaces, sizeof(host))!=cudaSuccess) std::abort();
++    FILE* f=std::fopen(std::getenv("GDIO_PLACEMENT"),"w");
++    if (!f) std::abort();
++    std::fprintf(f,"cta,warp,entry_ns,sm,physical_warp\n");
++    for (int i=0;i<128;i++) std::fprintf(f,"%d,%d,%llu,%u,%u\n",i/2,i%2,host[i].ns,host[i].sm,host[i].physical_warp);
++    std::fclose(f);
++}
+ __global__
+ void random_access_kernel(array_d_t<uint64_t>* dr, uint64_t n_reqs, unsigned long long* req_count, uint64_t* assignment, uint64_t reqs_per_thread) {
+ 
++    if ((threadIdx.x & 31) == 0 && blockIdx.x<64 && blockDim.x==64) {
++        unsigned long long t; unsigned sm, pw;
++        asm volatile("mov.u64 %0, %%globaltimer; mov.u32 %1, %%smid; mov.u32 %2, %%warpid;"
++                     : "=l"(t),"=r"(sm),"=r"(pw) :: "memory");
++        gdplaces[blockIdx.x*2+threadIdx.x/32]={t,sm,pw};
++    }
+     uint64_t tid = blockIdx.x * blockDim.x + threadIdx.x;
+     if (tid < n_reqs) {
+         for (size_t i = 0; i < reqs_per_thread; i++)
+@@ -195,6 +212,7 @@
+         //ofile.close();
+ 
+         
++        dump_places();
+ #ifdef GDIO_FULL_ISSUE
+         gdio_dump();
+ #endif

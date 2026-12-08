@@ -1,0 +1,8 @@
+{
+  "device": "GPU2 only, GPU-fixture-A (0000:05:00.0), SM80, original BaM relaxed device-scope atomic fetch_add header.",
+  "grid": "32 repeats of each 32/64-bit width, 1CTA×32,1CTA×256,16CTA×64,128CTA×64, 5 masks, 1 address or alternate lanes on 2 addresses, 2560 launches. Read every returned old counter value.",
+  "checks": "All active tickets form an exact permutation 0..N−1 for each counter. Inactive lanes retain sentinel; final values equal the number of active increments. Pairs compare active lanes accessing the same address in the same warp. Interleaved groups have an intervening different warp ticket in their min..max range. This is empirical A100 behavior for this instruction and probe. CUDA does not specify same-warp atomic arbitration order.",
+  "raw": "AccelSim2-GIDS/gids/results/bam_array_issue_20261123/hw/atomic/returns.bin.gz; verification.json records its SHA256. examples.csv.gz gives each active lane return for the first three warps of rep0.",
+  "guard": "Warm campaign and standalone probe ran sequentially. Native process checked one visible GPU, UUID, PCI BDF before kernel, guard checked exclusive GPU2 usage.",
+  "scope_reference": "NVIDIA CUDA C++ Programming Guide 12.3.2, SIMT Architecture notes, https://docs.nvidia.com/cuda/archive/12.3.2/cuda-c-programming-guide/index.html#simt-architecture-notes"
+}

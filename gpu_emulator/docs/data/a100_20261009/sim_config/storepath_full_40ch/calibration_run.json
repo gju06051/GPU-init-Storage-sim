@@ -1,0 +1,11 @@
+{
+ "build": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/valid_storepath_20261130/gpgpu-sim",
+ "config": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config",
+ "vm_profile": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/configs/vm/ampere_a100.vm.config",
+ "opts": "",
+ "groups": [
+  "l2",
+  "tlb",
+  "mo"
+ ]
+}

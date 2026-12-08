@@ -1,0 +1,227 @@
+{
+  "case": "frameworks/faiss",
+  "stage": "native",
+  "run_id": "20261009T082302Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "faiss",
+  "config": {
+    "k": 10,
+    "nlist": 64,
+    "nprobe": 8,
+    "pq_m": 8,
+    "pq_bits": 8,
+    "metric": "L2 (squared)"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venvs/faiss/bin/python",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "compute_capability": "8.0"
+    },
+    "packages": {
+      "faiss": "1.14.1",
+      "numpy": "2.5.3"
+    },
+    "faiss_compile_options": "OPTIMIZE AVX2 GPU ",
+    "faiss_visible_gpus": 1,
+    "conda_lock": "env/profiles/faiss.lock.txt (faiss-gpu 1.14.1 py3.12 cuda12.6, pytorch channel)"
+  },
+  "inputs": {
+    "vectors.npy": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3",
+    "queries.npy": "5af7526c4ad702eb8211ebf1ea45d38a949ae835f06481936e120933242683f6",
+    "ground_truth_ids.npy": "e35adce728cb08fba8081d420776bc6c33ccd3a2737dbca7ea97b121b6a94777",
+    "ground_truth_distances.npy": "6ff5ffe6c5752059284f00b4b28730628309119a55866bea5286cefd906a252d"
+  },
+  "operators": {
+    "GPU Flat search": {
+      "catalog_id": "faiss_01",
+      "api": "faiss.GpuIndexFlatL2.search",
+      "oracle": "fixture CPU exact top-10",
+      "tolerance": "same ID set per row (ties excepted) and sorted distances rtol/atol 1e-4",
+      "checks": {
+        "recall_at_10_is_1": true,
+        "distances_close": true
+      },
+      "metrics": {
+        "recall_at_10": 1.0,
+        "rows": 32,
+        "exact_id_rows": 32,
+        "same_id_set_rows": 32,
+        "distances_close": true,
+        "max_abs_distance_error": 1.52587890625e-05
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_blocking_call",
+        "median": 0.09167,
+        "min": 0.09095,
+        "max": 0.10161,
+        "samples": [
+          0.10161,
+          0.09601,
+          0.09416,
+          0.09335,
+          0.09146,
+          0.09184,
+          0.09101,
+          0.09095,
+          0.0924,
+          0.09201,
+          0.09913,
+          0.09248,
+          0.09142,
+          0.0914,
+          0.0913,
+          0.09151,
+          0.09176,
+          0.09113,
+          0.09131,
+          0.09159
+        ]
+      },
+      "status": "PASS"
+    },
+    "GPU IVF-Flat": {
+      "catalog_id": "faiss_02",
+      "api": "faiss.GpuIndexIVFFlat(nlist=64) train/add/search nprobe=8",
+      "oracle": "same trained index copied to CPU (index_gpu_to_cpu) and searched with the same nprobe; fixture exact top-10 for recall",
+      "tolerance": "GPU vs CPU sorted distances rtol/atol 1e-4 (IDs may differ only at ties); exact for nprobe=nlist",
+      "checks": {
+        "matches_cpu_same_index": true,
+        "exhaustive_probe_exact": true
+      },
+      "metrics": {
+        "recall_at_10_nprobe8": 0.44375,
+        "recall_at_10_nprobe64": 1.0,
+        "vs_cpu_same_index": {
+          "rows": 32,
+          "exact_id_rows": 32,
+          "same_id_set_rows": 32,
+          "distances_close": true,
+          "max_abs_distance_error": 3.814697265625e-05
+        }
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_blocking_call",
+        "median": 0.10019,
+        "min": 0.09935,
+        "max": 8.7133,
+        "samples": [
+          0.10309,
+          0.10235,
+          0.09961,
+          0.10237,
+          0.10129,
+          0.10017,
+          0.10021,
+          0.10201,
+          0.10014,
+          0.09981,
+          0.0996,
+          0.09981,
+          0.09991,
+          0.09983,
+          0.10013,
+          0.09935,
+          8.7133,
+          0.29756,
+          0.10254,
+          0.10343
+        ]
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "GPU IVF-PQ": {
+      "catalog_id": "faiss_03",
+      "api": "faiss.GpuIndexIVFPQ(nlist=64) train/add/search nprobe=8",
+      "oracle": "same trained index copied to CPU (index_gpu_to_cpu) and searched with the same nprobe; fixture exact top-10 for recall",
+      "tolerance": "GPU vs CPU sorted distances rtol/atol 1e-4 (IDs may differ only at ties); approximate (M=8, 8 bits); recall reported",
+      "checks": {
+        "matches_cpu_same_index": true
+      },
+      "metrics": {
+        "recall_at_10_nprobe8": 0.228125,
+        "recall_at_10_nprobe64": 0.340625,
+        "vs_cpu_same_index": {
+          "rows": 32,
+          "exact_id_rows": 32,
+          "same_id_set_rows": 32,
+          "distances_close": true,
+          "max_abs_distance_error": 1.52587890625e-05
+        }
+      },
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_blocking_call",
+        "median": 0.14869,
+        "min": 0.14539,
+        "max": 0.17075,
+        "samples": [
+          0.15671,
+          0.17075,
+          0.15261,
+          0.14898,
+          0.15161,
+          0.14813,
+          0.14788,
+          0.14817,
+          0.14956,
+          0.15413,
+          0.14655,
+          0.14739,
+          0.14618,
+          0.15382,
+          0.1656,
+          0.14841,
+          0.15429,
+          0.14693,
+          0.14658,
+          0.14539
+        ]
+      },
+      "note": "PQ/IVF trained on the 4096 database vectors (Faiss warns <39 points per PQ centroid)",
+      "status": "PASS"
+    },
+    "Index add / conversion": {
+      "catalog_id": "faiss_04",
+      "api": "GpuIndex.add (2 chunks), index_cpu_to_gpu, index_gpu_to_cpu",
+      "oracle": "CPU IndexFlatL2 and the pre-conversion GPU index",
+      "tolerance": "bitwise-identical results after conversion/round trip; GPU vs CPU flat distances 1e-4",
+      "scope": "single GPU only; multi-GPU shard/replica not run (one-GPU policy)",
+      "checks": {
+        "ntotal": true,
+        "converted_equals_incremental_gpu": true,
+        "gpu_matches_cpu_flat": true,
+        "ivf_round_trip_identical": true
+      },
+      "metrics": {
+        "ntotal": 4096
+      },
+      "timing": null,
+      "status": "PASS"
+    }
+  },
+  "phases_ms": {
+    "flat_add": 0.8162,
+    "ivf_flat_train": 109.0376,
+    "ivf_flat_add": 2.7558,
+    "ivf_flat_gpu_to_cpu": 3.4044,
+    "ivf_pq_train": 482.8387,
+    "ivf_pq_add": 10.0481,
+    "ivf_pq_gpu_to_cpu": 1.47,
+    "flat_cpu_to_gpu": 0.5531
+  },
+  "timing_note": "search timings include query H2D and result D2H (blocking NumPy API); train/add/transfer are separate phases"
+}

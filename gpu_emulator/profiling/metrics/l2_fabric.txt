@@ -1,0 +1,14 @@
+# GA100's two L2 halves, per kernel (a100/campaign.sh step 25): the sectors the SMs ask of the L2 (srcunit_tex)
+# against the sectors L2 slices receive from the other half over the LTC fabric (srcunit_ltcfabric). Their ratio
+# is the share of L2 traffic that crossed; the simulator's -gpgpu_l2_far_latency charges every access to the
+# other half's slices (about half of them).
+gpc__cycles_elapsed.max
+lts__t_sectors_srcunit_tex.sum
+lts__t_sectors_srcunit_tex_lookup_hit.sum
+lts__t_sectors_srcunit_tex_op_read.sum
+lts__t_sectors_srcunit_tex_op_atom.sum
+lts__t_sectors_srcunit_tex_op_red.sum
+lts__t_sectors_srcunit_ltcfabric.sum
+lts__t_sectors_srcunit_ltcfabric_lookup_hit.sum
+lts__t_sectors_srcunit_ltcfabric_op_read.sum
+lts__ltcfabric2lts_cycles_active.sum

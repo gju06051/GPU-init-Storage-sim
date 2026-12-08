@@ -1,0 +1,14 @@
+build/
+run/
+results/
+__pycache__/
+*.pyc
+*.log
+*.out
+*.err
+*.csv
+*.trace
+
+# BaM ASPLOS AoE logs, vendored as calibration inputs (upstream commit in
+# calibration/artifact_logs/bam_asplosaoe/UPSTREAM_COMMIT.txt).
+!calibration/artifact_logs/**/*.log

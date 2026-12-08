@@ -1,0 +1,125 @@
+cycle	kernel_uid	kernel	sm	warp	dynamic_warp	inst_uid	pc	event	lane_mask	lane_addresses
+1718	1	gdio_bam_single_probe	0	0	0	13	21240	request	0xffffffff	
+6869	1	gdio_bam_single_probe	0	0	0	76	21776	lookup	0x1	0:0xc262caa0
+7536	1	gdio_bam_single_probe	0	0	0	95	6792	fill_owner	0x1	0:0xc262ce90
+11564	1	gdio_bam_single_probe	0	0	0	172	14904	io_begin	0x1	0:0xc262cfd8
+16252	1	gdio_bam_single_probe	0	0	0	240	15664	sq_store	0x1	0:0xc0010000
+56454	1	gdio_bam_single_probe	0	0	0	869	18696	sq_store	0x1	0:0xc0010040
+94548	1	gdio_bam_single_probe	0	0	0	1494	21080	io_done	0x1	0:0xc262cef0
+95380	1	gdio_bam_single_probe	0	0	0	1505	21208	publish	0x1	0:0xc262caa0
+95866	1	gdio_bam_single_probe	0	0	0	1518	22296	payload	0xffffffff	0:0xc2610000,1:0xc2610008,2:0xc2610010,3:0xc2610018,4:0xc2610020,5:0xc2610028,6:0xc2610030,7:0xc2610038,8:0xc2610040,9:0xc2610048,10:0xc2610050,11:0xc2610058,12:0xc2610060,13:0xc2610068,14:0xc2610070,15:0xc2610078,16:0xc2610080,17:0xc2610088,18:0xc2610090,19:0xc2610098,20:0xc26100a0,21:0xc26100a8,22:0xc26100b0,23:0xc26100b8,24:0xc26100c0,25:0xc26100c8,26:0xc26100d0,27:0xc26100d8,28:0xc26100e0,29:0xc26100e8,30:0xc26100f0,31:0xc26100f8
+96079	1	gdio_bam_single_probe	0	0	0	1518	22296	payload_ready	0xffffffff	0:0xc2610000,1:0xc2610008,2:0xc2610010,3:0xc2610018,4:0xc2610020,5:0xc2610028,6:0xc2610030,7:0xc2610038,8:0xc2610040,9:0xc2610048,10:0xc2610050,11:0xc2610058,12:0xc2610060,13:0xc2610068,14:0xc2610070,15:0xc2610078,16:0xc2610080,17:0xc2610088,18:0xc2610090,19:0xc2610098,20:0xc26100a0,21:0xc26100a8,22:0xc26100b0,23:0xc26100b8,24:0xc26100c0,25:0xc26100c8,26:0xc26100d0,27:0xc26100d8,28:0xc26100e0,29:0xc26100e8,30:0xc26100f0,31:0xc26100f8
+96543	1	gdio_bam_single_probe	0	0	0	1542	21240	request	0xffffffff	
+98226	1	gdio_bam_single_probe	0	0	0	1605	21776	lookup	0x1	0:0xc262caa0
+98694	1	gdio_bam_single_probe	0	0	0	1623	22184	hit	0x1	0:0xc262caa4
+99201	1	gdio_bam_single_probe	0	0	0	1637	22296	payload	0xffffffff	0:0xc2610008,1:0xc2610010,2:0xc2610018,3:0xc2610020,4:0xc2610028,5:0xc2610030,6:0xc2610038,7:0xc2610040,8:0xc2610048,9:0xc2610050,10:0xc2610058,11:0xc2610060,12:0xc2610068,13:0xc2610070,14:0xc2610078,15:0xc2610080,16:0xc2610088,17:0xc2610090,18:0xc2610098,19:0xc26100a0,20:0xc26100a8,21:0xc26100b0,22:0xc26100b8,23:0xc26100c0,24:0xc26100c8,25:0xc26100d0,26:0xc26100d8,27:0xc26100e0,28:0xc26100e8,29:0xc26100f0,30:0xc26100f8,31:0xc2610000
+99414	1	gdio_bam_single_probe	0	0	0	1637	22296	payload_ready	0xffffffff	0:0xc2610008,1:0xc2610010,2:0xc2610018,3:0xc2610020,4:0xc2610028,5:0xc2610030,6:0xc2610038,7:0xc2610040,8:0xc2610048,9:0xc2610050,10:0xc2610058,11:0xc2610060,12:0xc2610068,13:0xc2610070,14:0xc2610078,15:0xc2610080,16:0xc2610088,17:0xc2610090,18:0xc2610098,19:0xc26100a0,20:0xc26100a8,21:0xc26100b0,22:0xc26100b8,23:0xc26100c0,24:0xc26100c8,25:0xc26100d0,26:0xc26100d8,27:0xc26100e0,28:0xc26100e8,29:0xc26100f0,30:0xc26100f8,31:0xc2610000
+101773	2	gdio_bam_shared_probe	0	0	1	1673	22536	request	0xffffffff	
+101774	2	gdio_bam_shared_probe	0	1	2	1676	22536	request	0xffffffff	
+103621	2	gdio_bam_shared_probe	0	0	1	1801	23080	lookup	0x1	0:0xc262cac0
+103622	2	gdio_bam_shared_probe	0	1	2	1803	23080	lookup	0x1	0:0xc262cac0
+104281	2	gdio_bam_shared_probe	0	1	2	1838	23104	fill_wait	0x1	
+104285	2	gdio_bam_shared_probe	0	0	1	1840	23760	fill_owner	0x1	0:0xc262ce90
+105900	2	gdio_bam_shared_probe	0	1	2	1876	23152	wait_lookup	0x1	0:0xc262cac0
+106122	2	gdio_bam_shared_probe	0	1	2	1888	23104	fill_wait	0x1	
+107741	2	gdio_bam_shared_probe	0	1	2	1935	23152	wait_lookup	0x1	0:0xc262cac0
+107840	2	gdio_bam_shared_probe	0	0	1	1936	31872	io_begin	0x1	0:0xc262cfd8
+107963	2	gdio_bam_shared_probe	0	1	2	1948	23104	fill_wait	0x1	
+109582	2	gdio_bam_shared_probe	0	1	2	1977	23152	wait_lookup	0x1	0:0xc262cac0
+109804	2	gdio_bam_shared_probe	0	1	2	1991	23104	fill_wait	0x1	
+111423	2	gdio_bam_shared_probe	0	1	2	2028	23152	wait_lookup	0x1	0:0xc262cac0
+111599	2	gdio_bam_shared_probe	0	0	1	2030	32624	sq_store	0x1	0:0xc0010080
+111645	2	gdio_bam_shared_probe	0	1	2	2046	23104	fill_wait	0x1	
+113264	2	gdio_bam_shared_probe	0	1	2	2069	23152	wait_lookup	0x1	0:0xc262cac0
+113486	2	gdio_bam_shared_probe	0	1	2	2081	23104	fill_wait	0x1	
+115105	2	gdio_bam_shared_probe	0	1	2	2126	23152	wait_lookup	0x1	0:0xc262cac0
+115327	2	gdio_bam_shared_probe	0	1	2	2133	23104	fill_wait	0x1	
+116946	2	gdio_bam_shared_probe	0	1	2	2152	23152	wait_lookup	0x1	0:0xc262cac0
+117168	2	gdio_bam_shared_probe	0	1	2	2161	23104	fill_wait	0x1	
+118787	2	gdio_bam_shared_probe	0	1	2	2184	23152	wait_lookup	0x1	0:0xc262cac0
+119009	2	gdio_bam_shared_probe	0	1	2	2197	23104	fill_wait	0x1	
+120628	2	gdio_bam_shared_probe	0	1	2	2228	23152	wait_lookup	0x1	0:0xc262cac0
+120850	2	gdio_bam_shared_probe	0	1	2	2235	23104	fill_wait	0x1	
+122469	2	gdio_bam_shared_probe	0	1	2	2277	23152	wait_lookup	0x1	0:0xc262cac0
+122691	2	gdio_bam_shared_probe	0	1	2	2284	23104	fill_wait	0x1	
+124310	2	gdio_bam_shared_probe	0	1	2	2326	23152	wait_lookup	0x1	0:0xc262cac0
+124532	2	gdio_bam_shared_probe	0	1	2	2333	23104	fill_wait	0x1	
+126151	2	gdio_bam_shared_probe	0	1	2	2375	23152	wait_lookup	0x1	0:0xc262cac0
+126373	2	gdio_bam_shared_probe	0	1	2	2382	23104	fill_wait	0x1	
+127992	2	gdio_bam_shared_probe	0	1	2	2424	23152	wait_lookup	0x1	0:0xc262cac0
+128214	2	gdio_bam_shared_probe	0	1	2	2431	23104	fill_wait	0x1	
+129833	2	gdio_bam_shared_probe	0	1	2	2458	23152	wait_lookup	0x1	0:0xc262cac0
+130055	2	gdio_bam_shared_probe	0	1	2	2480	23104	fill_wait	0x1	
+131674	2	gdio_bam_shared_probe	0	1	2	2499	23152	wait_lookup	0x1	0:0xc262cac0
+131896	2	gdio_bam_shared_probe	0	1	2	2514	23104	fill_wait	0x1	
+133515	2	gdio_bam_shared_probe	0	1	2	2540	23152	wait_lookup	0x1	0:0xc262cac0
+133737	2	gdio_bam_shared_probe	0	1	2	2555	23104	fill_wait	0x1	
+135356	2	gdio_bam_shared_probe	0	1	2	2584	23152	wait_lookup	0x1	0:0xc262cac0
+135578	2	gdio_bam_shared_probe	0	1	2	2596	23104	fill_wait	0x1	
+137197	2	gdio_bam_shared_probe	0	1	2	2635	23152	wait_lookup	0x1	0:0xc262cac0
+137419	2	gdio_bam_shared_probe	0	1	2	2642	23104	fill_wait	0x1	
+139038	2	gdio_bam_shared_probe	0	1	2	2658	23152	wait_lookup	0x1	0:0xc262cac0
+139260	2	gdio_bam_shared_probe	0	1	2	2665	23104	fill_wait	0x1	
+140879	2	gdio_bam_shared_probe	0	1	2	2686	23152	wait_lookup	0x1	0:0xc262cac0
+141101	2	gdio_bam_shared_probe	0	1	2	2699	23104	fill_wait	0x1	
+142720	2	gdio_bam_shared_probe	0	1	2	2730	23152	wait_lookup	0x1	0:0xc262cac0
+142942	2	gdio_bam_shared_probe	0	1	2	2747	23104	fill_wait	0x1	
+144561	2	gdio_bam_shared_probe	0	1	2	2776	23152	wait_lookup	0x1	0:0xc262cac0
+144783	2	gdio_bam_shared_probe	0	1	2	2783	23104	fill_wait	0x1	
+146402	2	gdio_bam_shared_probe	0	1	2	2800	23152	wait_lookup	0x1	0:0xc262cac0
+146624	2	gdio_bam_shared_probe	0	1	2	2814	23104	fill_wait	0x1	
+148243	2	gdio_bam_shared_probe	0	1	2	2844	23152	wait_lookup	0x1	0:0xc262cac0
+148465	2	gdio_bam_shared_probe	0	1	2	2856	23104	fill_wait	0x1	
+150084	2	gdio_bam_shared_probe	0	1	2	2885	23152	wait_lookup	0x1	0:0xc262cac0
+150306	2	gdio_bam_shared_probe	0	1	2	2893	23104	fill_wait	0x1	
+150693	2	gdio_bam_shared_probe	0	0	1	2899	35464	sq_store	0x1	0:0xc00100c0
+151925	2	gdio_bam_shared_probe	0	1	2	2926	23152	wait_lookup	0x1	0:0xc262cac0
+152147	2	gdio_bam_shared_probe	0	1	2	2937	23104	fill_wait	0x1	
+153766	2	gdio_bam_shared_probe	0	1	2	2973	23152	wait_lookup	0x1	0:0xc262cac0
+153988	2	gdio_bam_shared_probe	0	1	2	2980	23104	fill_wait	0x1	
+155607	2	gdio_bam_shared_probe	0	1	2	3002	23152	wait_lookup	0x1	0:0xc262cac0
+155829	2	gdio_bam_shared_probe	0	1	2	3014	23104	fill_wait	0x1	
+157448	2	gdio_bam_shared_probe	0	1	2	3030	23152	wait_lookup	0x1	0:0xc262cac0
+157670	2	gdio_bam_shared_probe	0	1	2	3042	23104	fill_wait	0x1	
+159289	2	gdio_bam_shared_probe	0	1	2	3085	23152	wait_lookup	0x1	0:0xc262cac0
+159511	2	gdio_bam_shared_probe	0	1	2	3092	23104	fill_wait	0x1	
+161130	2	gdio_bam_shared_probe	0	1	2	3119	23152	wait_lookup	0x1	0:0xc262cac0
+161352	2	gdio_bam_shared_probe	0	1	2	3141	23104	fill_wait	0x1	
+162971	2	gdio_bam_shared_probe	0	1	2	3158	23152	wait_lookup	0x1	0:0xc262cac0
+163193	2	gdio_bam_shared_probe	0	1	2	3175	23104	fill_wait	0x1	
+164812	2	gdio_bam_shared_probe	0	1	2	3196	23152	wait_lookup	0x1	0:0xc262cac0
+165034	2	gdio_bam_shared_probe	0	1	2	3208	23104	fill_wait	0x1	
+166653	2	gdio_bam_shared_probe	0	1	2	3245	23152	wait_lookup	0x1	0:0xc262cac0
+166875	2	gdio_bam_shared_probe	0	1	2	3252	23104	fill_wait	0x1	
+168494	2	gdio_bam_shared_probe	0	1	2	3294	23152	wait_lookup	0x1	0:0xc262cac0
+168716	2	gdio_bam_shared_probe	0	1	2	3301	23104	fill_wait	0x1	
+170335	2	gdio_bam_shared_probe	0	1	2	3343	23152	wait_lookup	0x1	0:0xc262cac0
+170557	2	gdio_bam_shared_probe	0	1	2	3350	23104	fill_wait	0x1	
+172176	2	gdio_bam_shared_probe	0	1	2	3392	23152	wait_lookup	0x1	0:0xc262cac0
+172398	2	gdio_bam_shared_probe	0	1	2	3399	23104	fill_wait	0x1	
+174017	2	gdio_bam_shared_probe	0	1	2	3441	23152	wait_lookup	0x1	0:0xc262cac0
+174239	2	gdio_bam_shared_probe	0	1	2	3448	23104	fill_wait	0x1	
+175858	2	gdio_bam_shared_probe	0	1	2	3475	23152	wait_lookup	0x1	0:0xc262cac0
+176080	2	gdio_bam_shared_probe	0	1	2	3494	23104	fill_wait	0x1	
+177699	2	gdio_bam_shared_probe	0	1	2	3508	23152	wait_lookup	0x1	0:0xc262cac0
+177921	2	gdio_bam_shared_probe	0	1	2	3515	23104	fill_wait	0x1	
+179540	2	gdio_bam_shared_probe	0	1	2	3540	23152	wait_lookup	0x1	0:0xc262cac0
+179762	2	gdio_bam_shared_probe	0	1	2	3547	23104	fill_wait	0x1	
+181381	2	gdio_bam_shared_probe	0	1	2	3576	23152	wait_lookup	0x1	0:0xc262cac0
+181603	2	gdio_bam_shared_probe	0	1	2	3583	23104	fill_wait	0x1	
+183222	2	gdio_bam_shared_probe	0	1	2	3615	23152	wait_lookup	0x1	0:0xc262cac0
+183444	2	gdio_bam_shared_probe	0	1	2	3629	23104	fill_wait	0x1	
+185063	2	gdio_bam_shared_probe	0	1	2	3649	23152	wait_lookup	0x1	0:0xc262cac0
+185285	2	gdio_bam_shared_probe	0	1	2	3656	23104	fill_wait	0x1	
+186904	2	gdio_bam_shared_probe	0	1	2	3682	23152	wait_lookup	0x1	0:0xc262cac0
+187126	2	gdio_bam_shared_probe	0	1	2	3691	23104	fill_wait	0x1	
+187969	2	gdio_bam_shared_probe	0	0	1	3699	37656	io_done	0x1	0:0xc262cef0
+188566	2	gdio_bam_shared_probe	0	1	2	3715	23152	wait_lookup	0x1	0:0xc262cac0
+188788	2	gdio_bam_shared_probe	0	1	2	3722	23104	fill_wait	0x1	
+188801	2	gdio_bam_shared_probe	0	0	1	3723	37784	publish	0x1	0:0xc262cac0
+189469	2	gdio_bam_shared_probe	0	0	1	3739	23624	payload	0xffffffff	0:0xc2611000,1:0xc2611008,2:0xc2611010,3:0xc2611018,4:0xc2611020,5:0xc2611028,6:0xc2611030,7:0xc2611038,8:0xc2611040,9:0xc2611048,10:0xc2611050,11:0xc2611058,12:0xc2611060,13:0xc2611068,14:0xc2611070,15:0xc2611078,16:0xc2611080,17:0xc2611088,18:0xc2611090,19:0xc2611098,20:0xc26110a0,21:0xc26110a8,22:0xc26110b0,23:0xc26110b8,24:0xc26110c0,25:0xc26110c8,26:0xc26110d0,27:0xc26110d8,28:0xc26110e0,29:0xc26110e8,30:0xc26110f0,31:0xc26110f8
+189682	2	gdio_bam_shared_probe	0	0	1	3739	23624	payload_ready	0xffffffff	0:0xc2611000,1:0xc2611008,2:0xc2611010,3:0xc2611018,4:0xc2611020,5:0xc2611028,6:0xc2611030,7:0xc2611038,8:0xc2611040,9:0xc2611048,10:0xc2611050,11:0xc2611058,12:0xc2611060,13:0xc2611068,14:0xc2611070,15:0xc2611078,16:0xc2611080,17:0xc2611088,18:0xc2611090,19:0xc2611098,20:0xc26110a0,21:0xc26110a8,22:0xc26110b0,23:0xc26110b8,24:0xc26110c0,25:0xc26110c8,26:0xc26110d0,27:0xc26110d8,28:0xc26110e0,29:0xc26110e8,30:0xc26110f0,31:0xc26110f8
+190228	2	gdio_bam_shared_probe	0	1	2	3761	23152	wait_lookup	0x1	0:0xc262cac0
+190690	2	gdio_bam_shared_probe	0	1	2	3777	23488	hit	0x1	0:0xc262cac4
+191200	2	gdio_bam_shared_probe	0	1	2	3794	23624	payload	0xffffffff	0:0xc2611100,1:0xc2611108,2:0xc2611110,3:0xc2611118,4:0xc2611120,5:0xc2611128,6:0xc2611130,7:0xc2611138,8:0xc2611140,9:0xc2611148,10:0xc2611150,11:0xc2611158,12:0xc2611160,13:0xc2611168,14:0xc2611170,15:0xc2611178,16:0xc2611180,17:0xc2611188,18:0xc2611190,19:0xc2611198,20:0xc26111a0,21:0xc26111a8,22:0xc26111b0,23:0xc26111b8,24:0xc26111c0,25:0xc26111c8,26:0xc26111d0,27:0xc26111d8,28:0xc26111e0,29:0xc26111e8,30:0xc26111f0,31:0xc26111f8
+191413	2	gdio_bam_shared_probe	0	1	2	3794	23624	payload_ready	0xffffffff	0:0xc2611100,1:0xc2611108,2:0xc2611110,3:0xc2611118,4:0xc2611120,5:0xc2611128,6:0xc2611130,7:0xc2611138,8:0xc2611140,9:0xc2611148,10:0xc2611150,11:0xc2611158,12:0xc2611160,13:0xc2611168,14:0xc2611170,15:0xc2611178,16:0xc2611180,17:0xc2611188,18:0xc2611190,19:0xc2611198,20:0xc26111a0,21:0xc26111a8,22:0xc26111b0,23:0xc26111b8,24:0xc26111c0,25:0xc26111c8,26:0xc26111d0,27:0xc26111d8,28:0xc26111e0,29:0xc26111e8,30:0xc26111f0,31:0xc26111f8

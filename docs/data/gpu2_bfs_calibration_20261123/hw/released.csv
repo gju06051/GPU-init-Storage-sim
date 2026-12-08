@@ -1,0 +1,2 @@
+index, uuid, utilization.gpu [%], memory.used [MiB]
+2, GPU-fixture-A, 0 %, 0 MiB

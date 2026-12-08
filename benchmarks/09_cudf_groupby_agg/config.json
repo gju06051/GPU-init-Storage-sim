@@ -1,0 +1,17 @@
+{
+  "seed": 20261001,
+  "rows": 65536,
+  "key_column": "fact_keys",
+  "value_column": "fact_payload[:, 0]",
+  "aggregations": [
+    "sum",
+    "count",
+    "min",
+    "max"
+  ],
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

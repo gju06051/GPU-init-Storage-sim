@@ -1,0 +1,27 @@
+// simt/atomic for gpu_emulator.
+//
+// BaM was written against the freestanding `simt::` atomics. SwarmIO's BaM
+// patch (SwarmIO/bam_rev.patch) rewrites every `simt::` to libcu++'s `cuda::`.
+// Staging this header instead maps the same names onto libcu++ and leaves
+// BaM's device code byte-identical.
+#pragma once
+
+#include <cuda/atomic>
+#include <cuda/std/atomic>
+
+namespace simt {
+using cuda::atomic;
+using cuda::thread_scope;
+using cuda::thread_scope_system;
+using cuda::thread_scope_device;
+using cuda::thread_scope_block;
+using cuda::thread_scope_thread;
+using cuda::std::memory_order;
+using cuda::std::memory_order_relaxed;
+using cuda::std::memory_order_consume;
+using cuda::std::memory_order_acquire;
+using cuda::std::memory_order_release;
+using cuda::std::memory_order_acq_rel;
+using cuda::std::memory_order_seq_cst;
+using cuda::atomic_thread_fence;
+}  // namespace simt

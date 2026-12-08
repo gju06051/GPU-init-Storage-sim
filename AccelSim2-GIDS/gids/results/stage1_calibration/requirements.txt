@@ -1,0 +1,1 @@
+PASS: Stage 1 component calibration and trend requirements passed.

@@ -1,0 +1,171 @@
+{
+  "case": "06_cugraph_sample_gather",
+  "stage": "native",
+  "run_id": "20261009T081328Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cugraph.homogeneous_neighbor_sample + cupy.take",
+  "config": {
+    "seed": 20261001,
+    "graph": "karate",
+    "feature_dim": 64,
+    "fanout": [
+      4,
+      2
+    ],
+    "with_replacement": false,
+    "seed_nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "bam_sampler": {
+      "algorithm": "uniform without replacement per frontier slot (Floyd), splitmix64 keys",
+      "salt": 20261001
+    },
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "karate.csv": "4f0f2f55a69c5171ad36920a077f3e0c9cd1e8a5a3973e4fe39d6e929e3582ce",
+    "node_features.npy": "8af180b39dd10737c7bffe52e454a6ce1975d98f22c90229e6f36c51409da1cf"
+  },
+  "graph": {
+    "vertices": 34,
+    "directed_adjacency_entries": 156,
+    "max_degree": 17
+  },
+  "oracle": {
+    "cugraph_contract": {
+      "edges_exist": true,
+      "fanout_contract": true,
+      "problems": []
+    },
+    "feature_gather_equal": true,
+    "bam_sampler_reference_contract": {
+      "edges_exist": true,
+      "fanout_contract": true,
+      "problems": []
+    }
+  },
+  "access": {
+    "sampled_edges": 48,
+    "unique_nodes": 19,
+    "feature_bytes": 4864,
+    "bam_sampler_edges": 48,
+    "bam_sampler_unique_nodes": 19
+  },
+  "phases_ms": {
+    "load_inputs_host": 0.8982,
+    "graph_build": 177.9586,
+    "h2d": 12.0251,
+    "first_sample": 674.2275,
+    "d2h": 2.0131
+  },
+  "timing": {
+    "sample": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 11.77397,
+      "min": 11.73011,
+      "max": 11.90857,
+      "samples": [
+        11.86785,
+        11.83542,
+        11.8641,
+        11.90857,
+        11.7602,
+        11.77462,
+        11.7923,
+        11.73011,
+        11.82251,
+        11.74804,
+        11.77009,
+        11.7509,
+        11.78069,
+        11.77332,
+        11.76025,
+        11.78735,
+        11.77571,
+        11.73756,
+        11.76883,
+        11.75835
+      ]
+    },
+    "feature_gather": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.04572,
+      "min": 0.04419,
+      "max": 0.05548,
+      "samples": [
+        0.05548,
+        0.05065,
+        0.04867,
+        0.05083,
+        0.04983,
+        0.04713,
+        0.0459,
+        0.04545,
+        0.04547,
+        0.05494,
+        0.04808,
+        0.04536,
+        0.04623,
+        0.04554,
+        0.04494,
+        0.04485,
+        0.04419,
+        0.04458,
+        0.04487,
+        0.04446
+      ]
+    }
+  },
+  "outputs": {
+    "sample_sha256": "0fc02c400a57ea309cfae34f44c5b4aa213e13d34b1f458885940d3cec37b559",
+    "features_sha256": "e8b4d240058a0212e234253d3dbc4a0ab47e85c8d6a3ca4e0dd7b77131885551"
+  }
+}

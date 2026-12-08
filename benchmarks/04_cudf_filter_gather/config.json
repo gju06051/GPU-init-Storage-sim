@@ -1,0 +1,14 @@
+{
+  "seed": 20261001,
+  "rows": 65536,
+  "payload_columns": 4,
+  "predicate_modulus": 100,
+  "threshold": 10,
+  "dtype": "int64",
+  "nulls": false,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

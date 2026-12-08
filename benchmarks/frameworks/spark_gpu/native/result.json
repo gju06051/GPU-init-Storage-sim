@@ -1,0 +1,261 @@
+{
+  "case": "frameworks/spark_gpu",
+  "stage": "native",
+  "run_id": "20261009T083029Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "spark_gpu",
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venvs/spark/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "compute_capability": "8.0"
+    },
+    "java": "openjdk version \"17.0.18-internal\" 2026-01-20",
+    "packages": {
+      "pyspark": "3.5.9"
+    },
+    "plugin_jar": "rapids-4-spark_2.12-26.08.1.jar",
+    "plugin_versions": {
+      "rapids4spark": {
+        "version": "26.08.1",
+        "revision": "1253310626da939c5924017d1c21e94d0932e0c1",
+        "gpu_architectures": null
+      },
+      "spark-rapids-jni": {
+        "version": "26.08.0",
+        "revision": "761c184ff0a0dc5b678b1f5f163c579068beb133",
+        "gpu_architectures": "100;101;120;70;75;80;86;89;90"
+      },
+      "cudf-java": {
+        "version": "26.08.0",
+        "revision": "ff5b362d7c06ae5837fd7a7337e2ae20895f324d",
+        "gpu_architectures": "100;120;70;75;80;86;90"
+      }
+    },
+    "session": {
+      "spark_version": "3.5.9",
+      "jvm_pid": 1026,
+      "gpu5_compute_apps_during_run": [
+        "38476, 8416 MiB"
+      ],
+      "jvm_holds_context_on_pinned_gpu": true,
+      "conf": {
+        "spark.jars": "/workspace/measurement/native/native_20261009_r3/benchmarks/runtimes/rapids-4-spark_2.12-26.08.1.jar",
+        "spark.driver.extraClassPath": "/workspace/measurement/native/native_20261009_r3/benchmarks/runtimes/rapids-4-spark_2.12-26.08.1.jar",
+        "spark.plugins": "com.nvidia.spark.SQLPlugin",
+        "spark.rapids.sql.enabled": "true",
+        "spark.driver.resource.gpu.amount": "1",
+        "spark.driver.resource.gpu.discoveryScript": "/tmp/spark_gpu_native_w4ih62uz/gpu_discovery.sh",
+        "spark.rapids.sql.concurrentGpuTasks": "1",
+        "spark.rapids.sql.explain": "NOT_ON_GPU",
+        "spark.rapids.memory.gpu.minAllocFraction": "0.05",
+        "spark.rapids.memory.gpu.allocFraction": "0.1",
+        "spark.sql.shuffle.partitions": "2",
+        "spark.ui.enabled": "false",
+        "spark.local.dir": "/tmp/spark_gpu_native_w4ih62uz",
+        "spark.driver.memory": "4g"
+      }
+    }
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_keys.npy": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+    "fact_predicate.npy": "1a4bbaf8cb426b8a97226468c7407cf8b929e8ee5bfb8ac0b057c8ddc30678a2",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de",
+    "dimension_keys.npy": "d6f654147cde165cd29348ff442421bd5f7428648f32a823ae7b0744da17991c",
+    "dimension_values.npy": "eba8d07846346ad93ae7cb0ff37181fe8a265bb011a0bf3c1ae0b39ad0533a2f"
+  },
+  "operators": {
+    "Filter / projection / join / aggregation / sort / scan": {
+      "catalog_id": "spark_gpu_01",
+      "status": "PASS",
+      "api": "Spark SQL on parquet, spark.plugins=com.nvidia.spark.SQLPlugin",
+      "input": "fact fixture 65536 rows + dimension 4096 rows written to parquet by Spark (CPU path), read back",
+      "oracle": "pure-Python filter/join/group-by over the same hash-checked .npy fixtures; Spark with spark.rapids.sql.enabled=false (plugin loaded, GPU SQL off)",
+      "tolerance": "exact row equality (integers only); query 1 compared after sort, query 2 in ORDER BY order",
+      "gpu_enforcement": "spark.rapids.sql.test.enabled=true during GPU queries (plugin raises on any CPU exec)",
+      "runs": {
+        "scan_filter_project": {
+          "status": "PASS",
+          "sql": "SELECT row_id, key, c0, c2 + c3 AS c23 FROM fact WHERE pred < 10",
+          "checks": {
+            "gpu_equals_oracle": true,
+            "cpu_equals_oracle": true,
+            "required_gpu_execs_in_final_plan": true,
+            "no_cpu_compute_execs_in_gpu_plan": true,
+            "cpu_baseline_plan_has_no_gpu_execs": true
+          },
+          "metrics": {
+            "rows": 6514,
+            "gpu_execs": [
+              "GpuCoalesceBatches",
+              "GpuColumnarToRow",
+              "GpuFileGpuScan",
+              "GpuFilter",
+              "GpuProject"
+            ],
+            "non_gpu_nodes_in_gpu_plan": [],
+            "cpu_plan_nodes": [
+              "ColumnarToRow",
+              "FileScan",
+              "Filter",
+              "Project"
+            ]
+          },
+          "gpu_final_plan": [
+            "GpuColumnarToRow false, [loreId=7]",
+            "+- GpuProject [row_id#27L, key#28L, c0#30L, (c2#32L + c3#33L) AS c23#120L], true, [loreId=6]",
+            "   +- GpuCoalesceBatches targetsize(1073741824), [loreId=5]",
+            "      +- GpuFilter (gpuisnotnull(pred#29) AND (pred#29 < 10)), [loreId=4]",
+            "         +- GpuFileGpuScan parquet [row_id#27L,key#28L,pred#29,c0#30L,c2#32L,c3#33L] Batched: true, DataFilters: [isnotnull(pred#29), (pred#29 < 10)], Eager_IO_Prefetch: false, Format: Parquet, Location: InMemoryFileIndex[file:/tmp/spark_gpu_native_w4ih62uz/fact.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(pred), LessThan(pred,10)], ReadSchema: struct<row_id:bigint,key:bigint,pred:int,c0:bigint,c2:bigint,c3:bigint>"
+          ],
+          "timing": {
+            "gpu": {
+              "warmup": 2,
+              "repeats": 5,
+              "unit": "ms",
+              "clock": "host_wall_collect",
+              "median": 124.939,
+              "min": 117.262,
+              "max": 141.407,
+              "samples": [
+                120.343,
+                141.407,
+                124.939,
+                126.275,
+                117.262
+              ]
+            },
+            "cpu_plugin_disabled": {
+              "warmup": 2,
+              "repeats": 5,
+              "unit": "ms",
+              "clock": "host_wall_collect",
+              "median": 114.131,
+              "min": 85.816,
+              "max": 130.47,
+              "samples": [
+                130.47,
+                114.131,
+                119.021,
+                91.458,
+                85.816
+              ]
+            }
+          }
+        },
+        "join_aggregate_sort": {
+          "status": "PASS",
+          "sql": "SELECT f.key, COUNT(*) AS n, SUM(f.c0) AS s0, MAX(f.c1) AS m1, SUM(d.value) AS sv FROM fact f JOIN dim d ON f.key = d.key GROUP BY f.key ORDER BY f.key",
+          "checks": {
+            "gpu_equals_oracle": true,
+            "cpu_equals_oracle": true,
+            "required_gpu_execs_in_final_plan": true,
+            "no_cpu_compute_execs_in_gpu_plan": true,
+            "cpu_baseline_plan_has_no_gpu_execs": true
+          },
+          "metrics": {
+            "rows": 4096,
+            "gpu_execs": [
+              "GpuBroadcastExchange",
+              "GpuBroadcastHashJoin",
+              "GpuCoalesceBatches",
+              "GpuColumnarExchange",
+              "GpuColumnarToRow",
+              "GpuCustomShuffleReader",
+              "GpuFileGpuScan",
+              "GpuFilter",
+              "GpuHashAggregate",
+              "GpuProject",
+              "GpuShuffleCoalesce",
+              "GpuSort"
+            ],
+            "non_gpu_nodes_in_gpu_plan": [],
+            "cpu_plan_nodes": [
+              "AQEShuffleRead",
+              "AdaptiveSparkPlan",
+              "BroadcastExchange",
+              "BroadcastHashJoin",
+              "BroadcastQueryStage",
+              "ColumnarToRow",
+              "Exchange",
+              "FileScan",
+              "Filter",
+              "HashAggregate",
+              "Project",
+              "ShuffleQueryStage",
+              "Sort"
+            ]
+          },
+          "gpu_final_plan": [
+            "AdaptiveSparkPlan isFinalPlan=true",
+            "+- == Final Plan ==",
+            "   GpuColumnarToRow false, [loreId=81]",
+            "   +- GpuSort [key#28L ASC NULLS FIRST], true, com.nvidia.spark.rapids.OutOfCoreSort$@183e5f9e, [loreId=80]",
+            "      +- GpuShuffleCoalesce 1073741824, [loreId=79]",
+            "         +- GpuCustomShuffleReader coalesced",
+            "            +- ShuffleQueryStage 2",
+            "               +- GpuColumnarExchange gpurangepartitioning(key#28L ASC NULLS FIRST, 2), ENSURE_REQUIREMENTS, [plan_id=7155], [loreId=74]",
+            "                  +- GpuHashAggregate (keys=[key#28L], functions=[gpucount(1, false), gpubasicsum(c0#30L, LongType, false), gpubasicmax(c1#31L), gpubasicsum(value#42L, LongType, false)], output=[key#28L, n#1351L, s0#1352L, m1#1353L, sv#1354L]) [loreId=73]",
+            "                     +- GpuShuffleCoalesce 1073741824, [loreId=72]",
+            "                        +- GpuCustomShuffleReader coalesced",
+            "                           +- ShuffleQueryStage 1",
+            "                              +- GpuColumnarExchange gpuhashpartitioning(key#28L, 2, Murmur3Mode), ENSURE_REQUIREMENTS, [plan_id=7088], [loreId=64]",
+            "                                 +- GpuHashAggregate (keys=[key#28L], functions=[partial_gpucount(1, false), partial_gpubasicsum(c0#30L, LongType, false), partial_gpubasicmax(c1#31L), partial_gpubasicsum(value#42L, LongType, false)], output=[key#28L, count#1368L, sum#1369L, max#1370L, sum#1371L]) [loreId=63]",
+            "                                    +- GpuProject [key#28L, c0#30L, c1#31L, value#42L], true, [loreId=62]",
+            "                                       +- GpuBroadcastHashJoin [key#28L], [key#41L], Inner, GpuBuildRight, false, [loreId=61]",
+            "                                          :- GpuCoalesceBatches targetsize(1073741824), [loreId=60]",
+            "                                          :  +- GpuFilter gpuisnotnull(key#28L), [loreId=59]",
+            "                                          :     +- GpuFileGpuScan parquet [key#28L,c0#30L,c1#31L] Batched: true, DataFilters: [isnotnull(key#28L)], Eager_IO_Prefetch: false, Format: Parquet, Location: InMemoryFileIndex[file:/tmp/spark_gpu_native_w4ih62uz/fact.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(key)], ReadSchema: struct<key:bigint,c0:bigint,c1:bigint>",
+            "                                          +- BroadcastQueryStage 0",
+            "                                             +- GpuBroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=6973], [loreId=42]",
+            "                                                +- GpuCoalesceBatches targetsize(1073741824), [loreId=41]",
+            "                                                   +- GpuFilter gpuisnotnull(key#41L), [loreId=40]",
+            "                                                      +- GpuFileGpuScan parquet [key#41L,value#42L] Batched: true, DataFilters: [isnotnull(key#41L)], Eager_IO_Prefetch: false, Format: Parquet, Location: InMemoryFileIndex[file:/tmp/spark_gpu_native_w4ih62uz/dim.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(key)], ReadSchema: struct<key:bigint,value:bigint>",
+            "+- "
+          ],
+          "timing": {
+            "gpu": {
+              "warmup": 2,
+              "repeats": 5,
+              "unit": "ms",
+              "clock": "host_wall_collect",
+              "median": 303.059,
+              "min": 263.741,
+              "max": 387.816,
+              "samples": [
+                303.059,
+                387.816,
+                328.759,
+                299.733,
+                263.741
+              ]
+            },
+            "cpu_plugin_disabled": {
+              "warmup": 2,
+              "repeats": 5,
+              "unit": "ms",
+              "clock": "host_wall_collect",
+              "median": 253.708,
+              "min": 242.826,
+              "max": 277.871,
+              "samples": [
+                260.766,
+                253.708,
+                242.826,
+                248.121,
+                277.871
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "timing_note": "host wall of spark.sql(...).collect() in local[1]: includes SQL planning, parquet scan from local disk, JVM/Python row transfer; not a GPU kernel time"
+}

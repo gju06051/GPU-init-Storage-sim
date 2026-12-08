@@ -1,0 +1,42 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "crc32": {
+      "storage_bytes": {
+        "blob": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 16,
+        "poly": 3988292384,
+        "variant": "crc32",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6"
+    },
+    "crc32c": {
+      "storage_bytes": {
+        "blob": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "crc32",
+        "n_chunks": 16,
+        "poly": 2197175160,
+        "variant": "crc32c",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6"
+    }
+  },
+  "generate_s": 0.16,
+  "generate_wall_s": 0.16
+}

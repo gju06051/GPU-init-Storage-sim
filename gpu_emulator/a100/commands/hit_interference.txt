@@ -1,0 +1,24 @@
+# Warm hit path beside the emulator: none (preload), stopped before the measured passes (hit-only),
+# polling on 2 or 6 SMs, or sleeping 2 us when idle. BaM's own programs time their warm passes
+# beside a polling emulator; the BaM artifact ran beside real SSDs. elem_seq walks pages in order
+# like the simulator suite's cache rows (-T 0, array_d_t::operator[]).
+hit cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --preload=1 --label=elem_uni_preload
+hit cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=1 --label=elem_uni_emu_stopped
+hit cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --label=elem_uni_emu_polling
+hit cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-sms=6 --label=elem_uni_emu6_polling
+hit cache_bench --mode=elem --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-idle-ns=2000 --label=elem_uni_emu_idle2us
+hit cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --preload=1 --label=elem_seq_preload
+hit cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=1 --label=elem_seq_emu_stopped
+hit cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --label=elem_seq_emu_polling
+hit cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-sms=6 --label=elem_seq_emu6_polling
+hit cache_bench --mode=elem --dist=seq --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-idle-ns=2000 --label=elem_seq_emu_idle2us
+hit cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --preload=1 --label=bamptr4k_uni_preload
+hit cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=1 --label=bamptr4k_uni_emu_stopped
+hit cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --label=bamptr4k_uni_emu_polling
+hit cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-sms=6 --label=bamptr4k_uni_emu6_polling
+hit cache_bench --mode=row --row=4096 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-idle-ns=2000 --label=bamptr4k_uni_emu_idle2us
+hit cache_bench --mode=row --row=512 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --preload=1 --label=bamptr512_uni_preload
+hit cache_bench --mode=row --row=512 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=1 --label=bamptr512_uni_emu_stopped
+hit cache_bench --mode=row --row=512 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --label=bamptr512_uni_emu_polling
+hit cache_bench --mode=row --row=512 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-sms=6 --label=bamptr512_uni_emu6_polling
+hit cache_bench --mode=row --row=512 --api=bam_ptr --dist=uniform --cache=1g --dataset=4g --working-set=512m --accesses=16m --passes=3 --direct=0 --warmup=1 --hit-only=0 --emu-idle-ns=2000 --label=bamptr512_uni_emu_idle2us

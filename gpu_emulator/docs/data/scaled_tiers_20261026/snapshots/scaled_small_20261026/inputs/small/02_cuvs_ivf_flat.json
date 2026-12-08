@@ -1,0 +1,33 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "ivf_flat": {
+      "storage_bytes": {
+        "list_data": 1179648,
+        "list_indices": 36864
+      },
+      "storage_total": 1216512,
+      "cache_ratio": 0.000283,
+      "params": {
+        "workload": "ivf_flat",
+        "n_lists": 32,
+        "n_probes": 8,
+        "dim": 64,
+        "n_queries": 32,
+        "k": 10,
+        "veclen": 4,
+        "padded_rows": 4608,
+        "buffer_stride": 1280,
+        "variant": "ivf_flat",
+        "image_bytes": 1245184
+      },
+      "image_bytes": 1245184,
+      "image_sha256": "fc5396a5b161c5dbe9867f96ce14f57eaf91d68bea1fa626a52f413d8f94b5fc"
+    }
+  },
+  "generate_s": 0.06,
+  "generate_wall_s": 0.06
+}

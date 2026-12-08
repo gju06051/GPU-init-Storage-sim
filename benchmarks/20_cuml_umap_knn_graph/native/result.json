@@ -1,0 +1,170 @@
+{
+  "case": "20_cuml_umap_knn_graph",
+  "stage": "native",
+  "run_id": "20261014T062640Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuml.neighbors.NearestNeighbors fit / kneighbors; cuml.UMAP fit_transform",
+  "config": {
+    "seed": 20261001,
+    "rows": 512,
+    "dim": 64,
+    "n_neighbors": 15,
+    "n_components": 2,
+    "latent_dim": 2,
+    "noise_std": 0.01,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "X": {
+      "generator": "seeded uniform latent [-1, 1]^latent_dim @ N(0, 1) [latent_dim, dim] projection + N(0, noise_std^2) noise, float32 (config seed, rows, dim, latent_dim, noise_std)",
+      "sha256": "8648615e4f2749632c7ccc812a7e1c701b2f79189bffc7bf600df0f455c3d9fc"
+    }
+  },
+  "oracle": {
+    "reference": "CPU exact kNN, float64 squared L2, stable argsort; sklearn trustworthiness",
+    "rows": 512,
+    "same_id_set_rows": 512,
+    "tie_rows": 2,
+    "mismatch_rows_not_ties": 0,
+    "exact_id_order_rows": 512,
+    "max_abs_squared_distance_error": 8.948487055171483e-05,
+    "self_first_rows": 512,
+    "max_self_distance": 0.0,
+    "min_15th_16th_gap": 0.000525678160683718,
+    "trustworthiness": 0.9956450771131561,
+    "trustworthiness_pca_2d_baseline": 0.9999989349011589,
+    "umap_reproducible_across_runs": true,
+    "checks": {
+      "id_sets_equal_except_ties": true,
+      "squared_distances_abs_le_1e-3": true,
+      "embedding_finite": true,
+      "trustworthiness_ge_0.80": true
+    },
+    "failed_checks": []
+  },
+  "access": {
+    "rows": 512,
+    "matrix_bytes": 131072,
+    "pair_distances": 262144
+  },
+  "phases_ms": {
+    "generate_input_host": 1.8407,
+    "h2d": 7.0845,
+    "first_knn": 77.9058,
+    "first_umap": 217.0802,
+    "d2h": 0.0863
+  },
+  "timing": {
+    "knn_fit_kneighbors": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.50687,
+      "min": 0.49584,
+      "max": 1.45594,
+      "samples": [
+        0.70925,
+        0.53589,
+        0.52191,
+        0.53751,
+        0.5032,
+        0.70233,
+        0.51151,
+        0.49832,
+        0.50723,
+        0.50473,
+        0.5017,
+        0.49702,
+        0.49894,
+        0.49584,
+        1.45594,
+        0.51543,
+        0.50982,
+        0.50152,
+        0.50652,
+        0.49594
+      ]
+    },
+    "umap_fit_transform": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 92.06699,
+      "min": 91.46642,
+      "max": 105.87907,
+      "samples": [
+        91.70007,
+        91.77132,
+        91.46642,
+        92.14471,
+        91.90356,
+        93.10511,
+        99.16664,
+        105.87907,
+        96.07847,
+        92.59735,
+        92.08398,
+        92.56711,
+        92.45892,
+        92.63537,
+        91.81383,
+        91.73773,
+        91.49811,
+        92.05,
+        91.9908,
+        91.9185
+      ]
+    }
+  },
+  "outputs": {
+    "knn_ids_sha256": "450b28645bc4808788a4c03afd577498b1129848f469d22cfb09a354964253d7",
+    "knn_dist_sha256": "7c8e689640d6e3ab89419e5318e69878be6ed7b4cb469ab033ffb74404716309",
+    "umap_embedding_sha256": "7a97677a690f06a3b68846e7013a9156c8c0e17b6f64b04ba6512d2903c1201a"
+  }
+}

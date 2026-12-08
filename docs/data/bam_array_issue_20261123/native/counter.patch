@@ -1,0 +1,25 @@
+--- a/src/counter/main.cu
++++ b/src/counter/main.cu
+@@ -165,6 +165,9 @@
+             cuda_err_chk(cudaMalloc(&d_assignment, n_threads*sizeof(uint64_t)));
+             cuda_err_chk(cudaMemcpy(d_assignment, assignment,  n_threads*sizeof(uint64_t), cudaMemcpyHostToDevice));
+         }
++        uint32_t before_ticket=0, after_ticket=0;
++        static_assert(sizeof(padded_struct_pc)==sizeof(before_ticket),"slot allocator ticket size");
++        cuda_err_chk(cudaMemcpy(&before_ticket,h_pc.page_ticket_buf.get(),sizeof(before_ticket),cudaMemcpyDeviceToHost));
+         Event before;
+         //access_kernel<<<g_size, b_size>>>(h_pc.d_ctrls, d_pc, page_size, n_threads, d_req_count, settings.n_ctrls, d_assignment, settings.numReqs);
+         if (settings.random)
+@@ -177,6 +180,12 @@
+ 
+         //cuda_err_chk(cudaMemcpy(ret_array, h_pc.base_addr,page_size*n_pages, cudaMemcpyDeviceToHost));
+         cuda_err_chk(cudaDeviceSynchronize());
++        cuda_err_chk(cudaMemcpy(&after_ticket,h_pc.page_ticket_buf.get(),sizeof(after_ticket),cudaMemcpyDeviceToHost));
++        auto ticket_file=std::fopen("slot_ticket.csv","w");
++        if (!ticket_file) std::abort();
++        std::fprintf(ticket_file,"before,after,attempts\n%u,%u,%u\n",before_ticket,after_ticket,after_ticket-before_ticket);
++        std::fclose(ticket_file);
++
+ 
+ 
+         double elapsed = after - before;

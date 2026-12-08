@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "name": "gids-stage1-storage-and-trend-calibration",
+  "frozen": true,
+  "cycle_time_ns": 1.0,
+  "methodology": {
+    "storage_calibration": "Only direct block/device observations calibrate base latency and steady-state throughput.",
+    "cache_and_application_rows": "Cache, pattern, BFS, and CC observations are diagnostic until their GPU instruction/control work executes in Accel-Sim.",
+    "workload_specific_elapsed_residuals": "forbidden",
+    "validation_retuning": "forbidden"
+  },
+  "sources": [
+    {
+      "id": "bam_asplos23_paper",
+      "path": "../paper/[23'ASPLOS] GPU-Initiated On-Demand High-Throughput Storage Access in the BaM System Architecture.pdf",
+      "sha256": "1a7b12045b44869b2aa2b38cad32b29a3102925a9c46b3b006864e9c9b7ed63e"
+    },
+    {
+      "id": "swarmio_paper",
+      "path": "../paper/[26'Arxiv] SwarmIO Toward 100 Million IOPS SSD Emulation for Next-generation GPU-centric Storage Systems.pdf",
+      "sha256": "c5fc6d669d4dd0e61da4b4b1541a369af3fbb5bad459d1a20a8d07c6dc830613"
+    },
+    {
+      "id": "bam_block_optane_1ssd",
+      "path": "../SwarmIO/bam/asplosaoe/nvm_block_bench_1_intel.log",
+      "sha256": "378c11aa846b4ab135f1cf36bb8ea845eda06919fdded6cccc340989e9f6b5c8"
+    },
+    {
+      "id": "bam_block_samsung_1ssd",
+      "path": "../SwarmIO/bam/asplosaoe/nvm_block_bench_1_sam.log",
+      "sha256": "7a443ece99345b9b68f3807fac6516a7f7b51725ede1047f1f04585d570c168c"
+    },
+    {
+      "id": "bam_block_samsung_2ssd",
+      "path": "../SwarmIO/bam/asplosaoe/nvm_block_bench_2_sam.log",
+      "sha256": "e5654f8e6856bd62c38f4b001afc6ad5523320622bd0885061cb74923d6dba7e"
+    },
+    {
+      "id": "swarmio_production_config",
+      "path": "../SwarmIO/configs/swarmio.conf",
+      "sha256": "f2f497e9b8d5191eb7c2df9ca553112d7ff4741b9f7adfa37590b4c86cda4723"
+    }
+  ],
+  "frozen_parameters": {
+    "queue_pairs_per_controller": 128,
+    "queue_depth": 1024,
+    "storage_block_bytes": 512,
+    "swarmio_scheduler_instances": 8,
+    "swarmio_dsa_peak_miops": 10.0,
+    "swarmio_service_units_per_dsa": 4,
+    "swarmio_sustained_efficiency": 0.966,
+    "swarmio_nonaggregated_cap_miops": 11.1,
+    "swarmio_workers_per_service_unit": 1,
+    "workload_stack_overhead_ns_per_access": 0.0
+  },
+  "calibration_rows": {
+    "bam_fig4_block_1_optane_512b": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 512, "target_miops": 5.1, "latency_ns": 11000
+    },
+    "bam_fig4_block_1_optane_512b_write": {
+      "kind": "direct_block", "storage_op": "write", "storage_requests": 262144,
+      "request_bytes": 512, "target_miops": 1.06, "latency_ns": 11000
+    },
+    "bam_fig4_block_10_optane_512b_read": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 512, "target_miops": 45.8, "latency_ns": 11000
+    },
+    "bam_fig4_block_10_optane_512b_write": {
+      "kind": "direct_block", "storage_op": "write", "storage_requests": 262144,
+      "request_bytes": 512, "target_miops": 10.6, "latency_ns": 11000
+    },
+    "bam_aoe_block_1_samsung_4kb": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 0.8, "latency_ns": 324000
+    },
+    "bam_aoe_block_2_samsung_4kb": {
+      "kind": "direct_block", "storage_op": "read", "storage_requests": 262144,
+      "request_bytes": 4096, "target_miops": 1.6, "latency_ns": 324000
+    },
+    "swarmio_paper_target_2p5miops_512b": {
+      "kind": "swarmio_target", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 2.5, "latency_ns": 50000
+    },
+    "swarmio_paper_target_40miops_512b": {
+      "kind": "swarmio_target", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 40.0, "latency_ns": 50000
+    },
+    "swarmio_block_size_2kb_target_15p1miops": {
+      "kind": "swarmio_block_size", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 2048, "target_miops": 15.1, "latency_ns": 50000
+    },
+    "swarmio_scalability_su4_target_10miops_512b": {
+      "kind": "swarmio_scalability", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 10.0, "latency_ns": 50000,
+      "swarmio_service_units": 4, "swarmio_aggregated_timing": 1
+    },
+    "swarmio_scalability_su8_target_20miops_512b": {
+      "kind": "swarmio_scalability", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 20.0, "latency_ns": 50000,
+      "swarmio_service_units": 8, "swarmio_aggregated_timing": 1
+    },
+    "swarmio_scalability_su12_target_30miops_512b": {
+      "kind": "swarmio_scalability", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 30.0, "latency_ns": 50000,
+      "swarmio_service_units": 12, "swarmio_aggregated_timing": 1
+    },
+    "swarmio_noagg_timing_su16_target_40miops_512b": {
+      "kind": "swarmio_scalability_noagg", "storage_op": "read", "storage_requests": 1048576,
+      "request_bytes": 512, "target_miops": 40.0, "latency_ns": 50000,
+      "swarmio_service_units": 16, "swarmio_aggregated_timing": 0
+    }
+  },
+  "diagnostic_rows": [
+    "bam_aoe_array_1_intel_512b",
+    "bam_aoe_array_1_samsung_4kb",
+    "bam_aoe_array_2_samsung_4kb",
+    "bam_aoe_cache_cold_4kb",
+    "bam_aoe_cache_hot_4kb",
+    "bam_aoe_pattern_cold_4kb",
+    "bam_aoe_bfs_1_intel_4kb",
+    "bam_aoe_bfs_1_samsung_4kb",
+    "bam_aoe_bfs_2_samsung_4kb",
+    "bam_aoe_cc_1_intel_4kb",
+    "bam_aoe_cc_1_samsung_4kb",
+    "bam_aoe_cc_2_samsung_4kb"
+  ],
+  "validation_workloads": [
+    "Friendster",
+    "GAP-kron",
+    "papers100M",
+    "IGBH",
+    "CAGRA_BIGANN_100M"
+  ]
+}

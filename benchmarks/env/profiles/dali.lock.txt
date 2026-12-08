@@ -1,0 +1,17 @@
+astunparse==1.6.3
+gast==0.7.0
+libcst==1.9.0
+makefun==1.16.0
+numpy==2.4.6
+nvidia-dali-cuda120==2.3.0
+nvidia-libnvcomp-cu12==5.3.0.16
+nvidia-nvimgcodec-cu12==0.9.0.20
+nvidia-nvjpeg-cu12==12.4.0.76
+nvidia-nvjpeg2k-cu12==0.11.0.51
+nvidia-nvtiff-cu12==0.8.0.82
+nvtx==0.2.16
+optree==0.20.0
+packaging==26.2
+PyYAML==6.0.3
+six==1.17.0
+typing_extensions==4.16.0

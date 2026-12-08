@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "name": "gids-stage1-fidelity-v2-independent-device-inputs",
+  "frozen": true,
+  "base_manifest": "stage1_ssd_scaling_manifest.json",
+  "base_manifest_digest": "e3cd9515bcd6213443c1938ad27157169510eab0863e7bd5a0f88431fc83d19f",
+  "evidence_class": "mechanism_validation_with_effective_device_inputs_not_independent_hardware_calibration",
+  "units": {
+    "miops": "10^6 completed I/O operations per second",
+    "bandwidth_gb_s": "10^9 payload bytes per second; not GiB/s",
+    "storage_request_bytes": "application NVMe transfer bytes; distinct from 512 B LBA and native HBM chunk",
+    "latency_ns": "effective latency input in nanoseconds; not an independently measured unloaded latency",
+    "gpu_cycles": "GPU core clock domain; ceil(latency_ns * core_clock_mhz / 1000)"
+  },
+  "methodology": {
+    "service_rule": "aggregate target_miops = per_ssd_miops * active_ssds without a system-throughput clamp; PCIe/API/HBM contention is modeled separately",
+    "observation_rule": "system_observations is analysis-only; no field in it may enter derived manifests, service inputs, feature controls, or simulator commands",
+    "input_provenance": "Inherited effective paper/artifact anchors can contain system effects; separating roles avoids explicit circular fitting but does not make them independent unloaded device measurements",
+    "comparison_rule": "Keep QP128/QD1024, logical work, GPU, cache, API, and device inputs fixed across direct_raw/cache_api_only/full_cold_storage; one-factor relief changes exactly one resource",
+    "visibility_rule": "Report application logical requests, primary SSD reads, ordering SSD reads, total physical reads and bytes separately; never silently subtract ordering traffic from hardware counters",
+    "smoke_rule": "Default 256-request runs validate plumbing and semantics only; full 262144-request runs require --full and are still not hardware accuracy evidence",
+    "profile_rule": "A100/PCIe4 reproduction and H100/PCIe5 exploration are separate series",
+    "application_speedup_fitting": "forbidden"
+  },
+  "profiles": ["bam_a100_pcie4", "h100_pcie5"],
+  "smoke_logical_requests": 256,
+  "full_logical_requests": 262144,
+  "modes": ["direct_raw", "cache_api_only", "full_cold_storage"],
+  "relief_variations": [
+    "pcie_bw_double", "control_admission_4096", "sq_depth_4096",
+    "cq_depth_4096", "cid_count_4096", "hbm_buswidth_double"
+  ],
+  "device_service_inputs": {
+    "bam_optane_512b_read": {
+      "per_ssd_miops": 5.1,
+      "request_bytes": 512,
+      "effective_latency_ns": 11000,
+      "read_bandwidth_gb_s_per_ssd": 0,
+      "bandwidth_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "rate_provenance": "inherited_effective_single_device_paper_anchor_not_unloaded_device_measurement",
+      "latency_provenance": "inherited_effective_optane_11us_not_independent_unloaded_latency",
+      "source": "BaM Figure 4 and frozen Stage-1 manifest; constant 5.1 MIOPS per device is an explicit service-model assumption",
+      "ssd_counts": [1, 2, 4, 8, 10, 16, 32]
+    },
+    "bam_samsung_4kb_read": {
+      "per_ssd_miops": 0.8,
+      "request_bytes": 4096,
+      "effective_latency_ns": 324000,
+      "read_bandwidth_gb_s_per_ssd": 0,
+      "bandwidth_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "rate_provenance": "inherited_effective_single_device_artifact_anchor_not_unloaded_device_measurement",
+      "latency_provenance": "inherited_effective_samsung_324us_not_independent_unloaded_latency",
+      "source": "BaM artifact nvm-block-bench Samsung rows; retain inherited product identity uncertainty",
+      "ssd_counts": [1, 2]
+    },
+    "gids_optane_4kb_read": {
+      "per_ssd_miops": 1.5,
+      "request_bytes": 4096,
+      "effective_latency_ns": 11000,
+      "read_bandwidth_gb_s_per_ssd": 0,
+      "bandwidth_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "rate_provenance": "inherited_effective_single_device_paper_anchor_not_unloaded_device_measurement",
+      "latency_provenance": "inherited_optane_family_latency_not_size_specific_unloaded_measurement",
+      "source": "GIDS Figure 8 research addendum; multi-device points are linear service projections, not measured product anchors",
+      "ssd_counts": [1, 2, 4, 8]
+    },
+    "gids_samsung980pro_4kb_read": {
+      "per_ssd_miops": 0.7,
+      "request_bytes": 4096,
+      "effective_latency_ns": 324000,
+      "read_bandwidth_gb_s_per_ssd": 0,
+      "bandwidth_provenance": "unbounded_no_independent_bandwidth_anchor",
+      "rate_provenance": "inherited_effective_single_device_paper_anchor_not_unloaded_device_measurement",
+      "latency_provenance": "provisional_bam_samsung_family_transfer_not_980pro_unloaded_latency_measurement",
+      "source": "GIDS Figure 8 throughput anchor; inherited 324us latency is provisional and must not be presented as a measured 980 Pro latency",
+      "ssd_counts": [1, 2, 4, 8]
+    }
+  },
+  "system_observations": [
+    {
+      "id": "bam_a100_10optane_512b_45p8miops",
+      "profile": "bam_a100_pcie4",
+      "product": "bam_optane_512b_read",
+      "ssd_count": 10,
+      "request_bytes": 512,
+      "metric": "system_throughput_miops",
+      "value": 45.8,
+      "source": "https://arxiv.org/pdf/2203.04910v3",
+      "role": "external_system_observation_not_device_service_input",
+      "workload_equivalence": "not_established_by_proxy",
+      "mse_eligible": false
+    },
+    {
+      "id": "bam_cache_430gb_s_workload_specific",
+      "metric": "cache_workload_bandwidth_gb_s",
+      "value": 430,
+      "source": "https://arxiv.org/pdf/2203.04910v3",
+      "role": "different_workload_context_only_not_generic_cache_fit_target",
+      "workload_equivalence": "not_established_by_proxy",
+      "mse_eligible": false
+    }
+  ]
+}

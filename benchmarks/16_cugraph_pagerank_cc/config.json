@@ -1,0 +1,12 @@
+{
+  "seed": 20261001,
+  "graph": "email-Eu-core (symmetrized, renumbered)",
+  "alpha": 0.85,
+  "max_iter": 500,
+  "tol": 1e-10,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

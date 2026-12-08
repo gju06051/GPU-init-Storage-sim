@@ -1,0 +1,15 @@
+{
+  "training": "4 KiB raw sequential reads, one outstanding issuer, 12 commands per process, 5 native runs",
+  "native_median_fetch_to_post_ns": 12288,
+  "base_sim_median_fetch_to_post_ns": 12700,
+  "base_post_ns": 1700,
+  "optane_nominal_ns": 11000,
+  "candidate_post_ns": 1300,
+  "grid_ns": 100,
+  "unchanged_fetch_ns": 900,
+  "held_out_workers": [
+    4,
+    32,
+    128
+  ]
+}

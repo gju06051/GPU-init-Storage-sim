@@ -1,0 +1,228 @@
+{
+  "case": "16_cugraph_pagerank_cc",
+  "stage": "native",
+  "run_id": "20261009T082713Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cugraph.pagerank + cugraph.connected_components",
+  "config": {
+    "seed": 20261001,
+    "graph": "email-Eu-core (symmetrized, renumbered)",
+    "alpha": 0.85,
+    "max_iter": 500,
+    "tol": 1e-10,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "upstream/cugraph/datasets/email-Eu-core.csv": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe"
+  },
+  "graph": {
+    "vertices": 986,
+    "undirected_edges": 16064,
+    "directed_adjacency_entries": 32128,
+    "min_degree": 1,
+    "max_degree": 345,
+    "rows_strictly_ascending": true,
+    "self_loops": 0,
+    "symmetric": true,
+    "provenance": {
+      "file": "upstream/cugraph/datasets/email-Eu-core.csv",
+      "sha256": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe",
+      "cugraph_commit": "d66c8ac3d6b31df999e06e55d4a8193f1274da5b",
+      "edge_lines": 25571,
+      "weights_all_one": true,
+      "self_loops_dropped": 642,
+      "ids_only_in_self_loops": [
+        580,
+        633,
+        648,
+        653,
+        658,
+        660,
+        670,
+        675,
+        684,
+        691,
+        703,
+        711,
+        731,
+        732,
+        744,
+        746,
+        772,
+        798,
+        808
+      ]
+    },
+    "cugraph_views": {
+      "pagerank": {
+        "renumbered": false,
+        "vertices": 986,
+        "undirected_edges": 16064,
+        "degree_vertices_equal": true,
+        "degrees_equal": true,
+        "ok": true
+      },
+      "connected_components": {
+        "renumbered": false,
+        "vertices": 986,
+        "undirected_edges": 16064,
+        "degree_vertices_equal": true,
+        "degrees_equal": true,
+        "ok": true
+      }
+    },
+    "pagerank_graph": "float64 unit weights, store_transposed=True",
+    "cc_graph": "unweighted, store_transposed=False"
+  },
+  "oracle": {
+    "checks": {
+      "cugraph_graphs_equal_csr": true,
+      "all_vertices_returned": true,
+      "pagerank_dtype_float64": true,
+      "pagerank_max_abs_diff_le_1e-06": true,
+      "components_same_partition_as_union_find": true
+    },
+    "pagerank_max_abs_diff": 2.109369970360042e-12,
+    "pagerank_sum": 1.0,
+    "cpu_pagerank_iterations": 67,
+    "cpu_pagerank_final_l1": 7.457982799038976e-15,
+    "component_count": 1,
+    "cugraph_component_count": 1,
+    "float32_unweighted_diagnostic": {
+      "store_transposed_True": {
+        "dtype": "float32",
+        "converged": true,
+        "max_abs_diff_vs_cpu": 4.1898561954981095e-09
+      },
+      "store_transposed_False": {
+        "dtype": "float32",
+        "converged": false,
+        "max_abs_diff_vs_cpu": 5.725717174692724e-10
+      }
+    }
+  },
+  "access": {
+    "V": 986,
+    "E_directed": 32128,
+    "cpu_pagerank_iterations": 67,
+    "cpu_pagerank_final_l1": 7.457982799038976e-15,
+    "component_count": 1,
+    "pagerank_edge_reads_per_cpu_iteration": 32128,
+    "csr_bytes": 264920
+  },
+  "phases_ms": {
+    "load_inputs_host": 52.0127,
+    "graph_build_pagerank": 85.7297,
+    "graph_build_cc": 6.5584,
+    "first_pagerank": 11.4343,
+    "first_connected_components": 15.971,
+    "d2h": 2.0565
+  },
+  "timing": {
+    "pagerank": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 4.61612,
+      "min": 4.58182,
+      "max": 4.80969,
+      "samples": [
+        4.58182,
+        4.61419,
+        4.59847,
+        4.59318,
+        4.58871,
+        4.80969,
+        4.617,
+        4.61525,
+        4.65039,
+        4.65862,
+        4.62229,
+        4.61376,
+        4.67548,
+        4.62938,
+        4.61267,
+        4.6292,
+        4.62227,
+        4.6084,
+        4.61733,
+        4.58788
+      ]
+    },
+    "connected_components": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 10.33558,
+      "min": 8.80486,
+      "max": 10.86869,
+      "samples": [
+        8.80486,
+        10.25249,
+        10.24865,
+        10.28988,
+        10.27374,
+        10.26731,
+        10.27818,
+        10.50985,
+        10.34615,
+        10.7712,
+        10.34982,
+        10.37148,
+        10.72747,
+        10.70438,
+        10.86869,
+        10.4769,
+        10.32501,
+        10.26635,
+        10.60601,
+        10.26544
+      ]
+    }
+  },
+  "outputs": {
+    "pagerank_sha256": "134dc5a605e3e0f7e8c5b929ec931ea1a75494193092107a583040434b2528c1",
+    "cc_labels_sha256": "a8bad1d0b856d37ae552a28ff4994d81f4649d80d08686e51f309a4d7c6c936f"
+  }
+}

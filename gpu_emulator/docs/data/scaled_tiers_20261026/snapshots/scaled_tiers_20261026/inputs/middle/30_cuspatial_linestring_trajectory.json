@@ -1,0 +1,123 @@
+{
+  "parameters": {
+    "points_nearest": 134217728,
+    "points_trajectory": 67108864,
+    "objects": 262144,
+    "storage_bytes": {
+      "nearest_linestring": 2147483648,
+      "trajectory": 2147483648
+    },
+    "note": null
+  },
+  "files": {
+    "derived/30_cuspatial_linestring_trajectory/expected_distance_nearest.npy": {
+      "bytes": 1073741952,
+      "sha256": "3f1126cf93e0006642bbeb69b789040562dd6f9aa6ee31967123ee476affe658"
+    },
+    "derived/30_cuspatial_linestring_trajectory/expected_nearest_nearest.npy": {
+      "bytes": 1073741952,
+      "sha256": "4fe95e672047354fbb07b7e4d94d0b9790ee04bd7c4c35362b99f1de777a5733"
+    },
+    "derived/30_cuspatial_linestring_trajectory/points_y.npy": {
+      "bytes": 1073741952,
+      "sha256": "6c15c3f0f1158d76b856731ef6abb607c865bac01e5f5f82b3ea643151d9cd54"
+    },
+    "derived/30_cuspatial_linestring_trajectory/points_x.npy": {
+      "bytes": 1073741952,
+      "sha256": "b03258ada855b0784bf192eef83d0c8fca52fda4c604b43af40cea646ca4acc4"
+    },
+    "derived/30_cuspatial_linestring_trajectory/ls_x.npy": {
+      "bytes": 4736,
+      "sha256": "b70f7fda95dc79321a645b87808dbacd60a1620bd914b50765e7d5193546acb6"
+    },
+    "derived/30_cuspatial_linestring_trajectory/ls_y.npy": {
+      "bytes": 4736,
+      "sha256": "324d182c91bd75c90b9b829cfa1609516e88b5a8dd25a03e3b481cb17d13cb20"
+    },
+    "derived/30_cuspatial_linestring_trajectory/ls_offsets.npy": {
+      "bytes": 648,
+      "sha256": "6f0541a0121ad8d117656b512b39872b431560f63146e621829b2614d019dc2b"
+    },
+    "derived/30_cuspatial_linestring_trajectory/object_ids.npy": {
+      "bytes": 536871040,
+      "sha256": "330e2c4622e55cf5ac46adc4a4f9dd5eb7c6412fa872b5510da7b870f70330fc"
+    },
+    "derived/30_cuspatial_linestring_trajectory/timestamps_ms.npy": {
+      "bytes": 536871040,
+      "sha256": "7da5cc24c65c19e5f61cc91c9400bd1770c8d1ee34702b5aaf9ab862e1979a7c"
+    },
+    "derived/30_cuspatial_linestring_trajectory/traj_x.npy": {
+      "bytes": 536871040,
+      "sha256": "909e0c1d42f49f786ce2509441433f6952b64f89a60e3667f4e54f30e5a5d72a"
+    },
+    "derived/30_cuspatial_linestring_trajectory/traj_y.npy": {
+      "bytes": 536871040,
+      "sha256": "a24334644246967a83ca84ffb0e2f31bb8b55f26238adfa1f6657ec99ab6c694"
+    },
+    "derived/30_cuspatial_linestring_trajectory/expected_sorted_order_trajectory.npy": {
+      "bytes": 536871040,
+      "sha256": "353d5ee2a85b036ba9622c5d517c21b46049db8eae24c10328875c52130de277"
+    },
+    "derived/30_cuspatial_linestring_trajectory/expected_distance_trajectory.npy": {
+      "bytes": 2097280,
+      "sha256": "bf8d42e0605daa8f38b1042396dd86c3ac102dd1ab429494471bafc882f8114f"
+    },
+    "derived/30_cuspatial_linestring_trajectory/expected_speed_trajectory.npy": {
+      "bytes": 2097280,
+      "sha256": "d8ed857effd6e7701b008c7f8941a413c4eb3f025e1d57baceb3a1502e4a5adc"
+    },
+    "derived/30_cuspatial_linestring_trajectory/expected_offsets_trajectory.npy": {
+      "bytes": 2097288,
+      "sha256": "7c9314240f4608f946b70430c0356b1a800e20f9e269863d6364f3e52a6aba5f"
+    },
+    "derived/30_cuspatial_linestring_trajectory/export.lock.json": {
+      "bytes": 789,
+      "sha256": "fb17fcbc512b4bf06fc3d140275788a846a3fcbcf13f02700ae517a2429eba94"
+    }
+  },
+  "variants": {
+    "nearest_linestring": {
+      "storage_bytes": {
+        "points_x": 1073741824,
+        "points_y": 1073741824
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "nearest_linestring",
+        "n_points": 134217728,
+        "n_linestrings": 64,
+        "n_ls_vertices": 576,
+        "variant": "nearest_linestring",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "2a26a4448f7db47e347bf3b5604fe03e14f2d39c5ddaceb2486c240f3b21e980",
+      "build_s": 3.94
+    },
+    "trajectory": {
+      "storage_bytes": {
+        "object_ids": 536870912,
+        "timestamps": 536870912,
+        "xs": 536870912,
+        "ys": 536870912
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "trajectory",
+        "n_points": 67108864,
+        "n_objects": 262144,
+        "t_min": 1790812800701,
+        "key_bits": 50,
+        "variant": "trajectory",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "d823d364a2a25053962983338ca5fc556cb34b252db03ccfb7a1ed93f9bbde48",
+      "build_s": 4.02
+    }
+  },
+  "generate_s": 41.42,
+  "generate_wall_s": 53.5
+}

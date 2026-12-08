@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "trace_on_equals_off": true,
+  "verified_lane_values": 128,
+  "page_bytes": 4096,
+  "requests": 4,
+  "nvme_reads": 4,
+  "kernels": [
+    {
+      "kernel": "gdio_bam_single_probe",
+      "uid": "1",
+      "cycles": 100056
+    },
+    {
+      "kernel": "gdio_bam_shared_probe",
+      "uid": "2",
+      "cycles": 91990
+    }
+  ],
+  "controllers": {
+    "1": {
+      "name": "/dev/libnvm0",
+      "queues": "16",
+      "sq_doorbells": "4",
+      "cq_doorbells": "4",
+      "reads": "4",
+      "writes": "0",
+      "bytes": "9216",
+      "completed": "4",
+      "mean_service_ns": "12700.0",
+      "mean_post_lag_ns": "1700.0",
+      "max_post_lag_ns": "1700.0",
+      "max_inflight_per_queue": "1",
+      "cq_full_waits": "0"
+    }
+  },
+  "sha256": {
+    "effective.config": "fab04c9813e292027dd66d60dc7a486add8ceb00568145a1c0a8ff3d6ba0ea0d",
+    "libcudart.so": "86f5b25bac6719015bd6b4f4ac44bc5ca7f0e3be235dc942bd31233f2b2e7487",
+    "bam_request_probe": "febdcb0a195673a5409f67f398e94bab56001be94c662060a4c326f4e495a171",
+    "warp_points.tsv": "dfafba958f42c9394664d0cd659d99fa52fd4fb44ad708b2c9d6f18f5c914cce"
+  }
+}

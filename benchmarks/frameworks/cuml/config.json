@@ -1,0 +1,88 @@
+{
+  "id": "cuml",
+  "title": "4. cuML — 군집화·특징 변환",
+  "environment_profile": "rapids",
+  "source": "cuml",
+  "source_paths": [
+    "cpp",
+    "python/cuml"
+  ],
+  "official_docs": "https://docs.nvidia.com/cuml/latest/",
+  "notes": "먼저 K-Means/PCA의 작은 native correctness를 확인. cuBLAS/cuSOLVER 등 폐쇄형 라이브러리 내부의 raw pointer 접근은 단순 API 치환으로 BaM 전환되지 않는다.",
+  "operators": [
+    {
+      "id": "cuml_01",
+      "operation": "K-Means",
+      "process": "가까운 중심점 할당 → 중심점 갱신 반복",
+      "use_case": "데이터 군집",
+      "access_pattern": "큰 feature matrix 반복 scan",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "KMeans(init 지정, n_init=1) 8192×16 blob: label=정답=sklearn, center 오차 1.9e-5"
+    },
+    {
+      "id": "cuml_02",
+      "operation": "DBSCAN / HDBSCAN",
+      "process": "이웃 밀도·연결 관계로 군집 생성",
+      "use_case": "밀도 기반 군집",
+      "access_pattern": "이웃 검색과 불규칙 연결 처리",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "DBSCAN만 검증(HDBSCAN 미실행): sklearn과 partition·noise·core 집합 동일"
+    },
+    {
+      "id": "cuml_03",
+      "operation": "PCA / Truncated SVD",
+      "process": "큰 feature matrix의 저차원 표현 계산",
+      "use_case": "차원 축소",
+      "access_pattern": "dense/sparse matrix 반복 접근",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "PCA(full)만 검증(Truncated SVD 미실행): sklearn float64 대비 분산 rel 2.7e-7"
+    },
+    {
+      "id": "cuml_04",
+      "operation": "UMAP / t-SNE",
+      "process": "이웃 관계를 보존하는 저차원 배치",
+      "use_case": "시각화·표현 학습",
+      "access_pattern": "neighbor graph 접근",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cuml_05",
+      "operation": "StandardScaler / normalization",
+      "process": "평균·분산 또는 norm 기반 변환",
+      "use_case": "feature scale 정규화",
+      "access_pattern": "column reduction 및 재읽기",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "StandardScaler만 검증(normalization 미실행): ddof=0 scale rel 8e-8"
+    },
+    {
+      "id": "cuml_06",
+      "operation": "One-hot encoding",
+      "process": "범주형 값의 수치 feature 변환",
+      "use_case": "범주형 입력 전처리",
+      "access_pattern": "category map 탐색·sparse 출력",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cuml_07",
+      "operation": "Count / TF-IDF vectorization",
+      "process": "단어 빈도·역문서 빈도 기반 sparse matrix 생성",
+      "use_case": "텍스트 feature",
+      "access_pattern": "가변 길이 text와 vocabulary lookup",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    }
+  ]
+}

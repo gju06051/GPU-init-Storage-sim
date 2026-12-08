@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "strings_match": {
+      "storage_bytes": {
+        "chars": 163312
+      },
+      "storage_total": 163312,
+      "cache_ratio": 3.8e-05,
+      "params": {
+        "workload": "strings_match",
+        "n_rows": 4096,
+        "contains_len": 4,
+        "find_len": 2,
+        "variant": "strings_match",
+        "image_bytes": 196608
+      },
+      "image_bytes": 196608,
+      "image_sha256": "9518b1873e7156eb8573925b4fd20b6ec88a4fddee36ea5b8e55dce44fa16efa"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

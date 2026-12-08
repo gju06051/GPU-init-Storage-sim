@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "scalar": {
+      "storage_bytes": {
+        "vectors": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "quantize",
+        "n_rows": 4096,
+        "dim": 64,
+        "mode": "scalar",
+        "qmin": "-2.57309627532959",
+        "qmax": "2.5733442306518555",
+        "scale": "49.54880945453979",
+        "offset": "-0.5061429455080884",
+        "fused": 1,
+        "variant": "scalar",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40"
+    },
+    "binary": {
+      "storage_bytes": {
+        "vectors": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "quantize",
+        "n_rows": 4096,
+        "dim": 64,
+        "mode": "binary",
+        "variant": "binary",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "1272c29af8fbd263c5e5f10f848627930ae2be36456eaa949bb82b35055b0f40"
+    }
+  },
+  "generate_s": 0.93,
+  "generate_wall_s": 0.93
+}

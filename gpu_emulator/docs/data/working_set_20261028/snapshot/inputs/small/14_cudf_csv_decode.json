@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "csv_decode": {
+      "storage_bytes": {
+        "csv": 89216
+      },
+      "storage_total": 89216,
+      "cache_ratio": 2.1e-05,
+      "params": {
+        "workload": "csv_decode",
+        "n_bytes": 89213,
+        "header_bytes": 13,
+        "n_cols": 4,
+        "max_rows": 4097,
+        "variant": "csv_decode",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "c4817ffa74ae836b1642e6cb54a9dd6fbdfa9a99f2c6dd4e71a8568116be6544"
+    }
+  },
+  "generate_s": 0.0,
+  "generate_wall_s": 0.0
+}

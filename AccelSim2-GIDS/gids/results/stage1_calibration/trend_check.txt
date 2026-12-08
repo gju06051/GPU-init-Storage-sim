@@ -1,0 +1,8 @@
+metric,value
+serialized_vs_high_mlp_speedup,7.930607
+same_iops_throughput_delta_pct,0.000000
+target_2p5m_measured_miops,2.502138
+target_10m_measured_miops,10.008553
+target_scaling_ratio,4.000000
+
+PASS: Stage 1 component trends satisfy all requirements.

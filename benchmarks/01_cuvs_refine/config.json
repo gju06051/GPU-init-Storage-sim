@@ -1,0 +1,14 @@
+{
+  "seed": 20261001,
+  "rows": 4096,
+  "dim": 64,
+  "queries": 32,
+  "candidates": 64,
+  "k": 10,
+  "metric": "sqeuclidean",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

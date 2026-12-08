@@ -1,0 +1,13 @@
+program,ssds,cycles,commands,cpu,validation,coincides_with_first_pass,runtime_sha256
+vectoradd,4,2392846,1930,8,controller drain only; no exported vector,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+vectoradd,1,1112023,776,38,controller drain only; no exported vector,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+array,4,777403,275,32,256 full pages plus secondary 512 B reads,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+array,1,958087,273,29,256 full pages plus secondary 512 B reads,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+scan,4,195684,131,36,"printed aggregate, expected 2147450880, observed [2147450880, 2147450880]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+scan,1,261755,131,2,"printed aggregate, expected 2147450880, observed [2147450880, 2147450880]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+reduction,4,146020,131,35,"printed aggregate, expected 2147450880, observed [2147450880]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+reduction,1,192366,130,39,"printed aggregate, expected 2147450880, observed [2147450880]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+bfs,4,203438,6,35,"iterations at source 0, expected 5, observed [5]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+bfs,1,205435,6,2,"iterations at source 0, expected 5, observed [5]",True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+readwrite,4,137962,9,8,32768 read-back bytes,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201
+readwrite,1,137092,9,2,32768 read-back bytes,True,b7f65fcabb3931c425b0222406e99acde7a12d62b6034278cc8e13a57d7cd201

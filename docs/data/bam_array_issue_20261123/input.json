@@ -1,0 +1,15 @@
+{
+  "n": 4096,
+  "bytes": 32768,
+  "unique_pages": 256,
+  "warp_unique_page_count_sum": 3847,
+  "expected_sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578",
+  "captured": {
+    "1": {
+      "h2d-32768-0.bin": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    "4": {
+      "h2d-32768-0.bin": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    }
+  }
+}

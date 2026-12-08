@@ -1,0 +1,278 @@
+{
+  "case": "31_nvcomp_crc32",
+  "stage": "native",
+  "run_id": "20261009T082228Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "nvcompBatchedCRC32GetHeuristicConf + nvcompBatchedCRC32Async (nvCOMP C API, libnvcomp.so.5 via ctypes) with the nvcompCRC32 and nvcompCRC32_C presets of crc32.h",
+  "library": ".venv/lib/python3.11/site-packages/nvidia/libnvcomp/lib64/libnvcomp.so.5",
+  "header": ".venv/lib/python3.11/site-packages/nvidia/libnvcomp/include/nvcomp/crc32.h",
+  "ctypes_layout": {
+    "Spec": {
+      "bytes": 32,
+      "offsets": {
+        "poly": 0,
+        "init": 4,
+        "ref_in": 8,
+        "ref_out": 9,
+        "xorout": 12,
+        "reserved": 16
+      }
+    },
+    "KernelConf": {
+      "bytes": 32,
+      "offsets": {
+        "kernel_kind": 0,
+        "bytes_per_read": 4,
+        "blocks_per_msg": 8,
+        "reserved": 12
+      }
+    },
+    "Opts": {
+      "bytes": 128,
+      "offsets": {
+        "spec": 0,
+        "kernel_conf": 32,
+        "reserved": 64
+      }
+    }
+  },
+  "config": {
+    "seed": 20261001,
+    "chunk_bytes": 65536,
+    "chunks": 16,
+    "spec": "CRC-32/PKZIP (nvcompCRC32)",
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "compression_text.bin": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6"
+  },
+  "oracle": {
+    "chunks_match_config": true,
+    "header_presets_as_specified": true,
+    "ctypes_struct_sizes_32_32_128": true,
+    "device_statuses_success": true,
+    "crc32_equals_zlib": true,
+    "zlib_check_value": true,
+    "table_impl_crc32_equals_zlib": true,
+    "crc32c_poly_is_reflected_header_poly": true,
+    "crc32c_table_check_value": true,
+    "crc32c_equals_cpu_table": true
+  },
+  "data": {
+    "input": "compression_text.bin",
+    "bytes": 1048576,
+    "chunks": 16,
+    "chunk_bytes": 65536
+  },
+  "spec": {
+    "crc32": {
+      "poly": "0x04C11DB7",
+      "init": "0xFFFFFFFF",
+      "ref_in": true,
+      "ref_out": true,
+      "xorout": "0xFFFFFFFF",
+      "preset": "nvcompCRC32"
+    },
+    "crc32c": {
+      "poly": "0x1EDC6F41",
+      "init": "0xFFFFFFFF",
+      "ref_in": true,
+      "ref_out": true,
+      "xorout": "0xFFFFFFFF",
+      "preset": "nvcompCRC32_C"
+    }
+  },
+  "kernel_conf": {
+    "kernel_kind": "nvcompCRC32BlockKernel",
+    "bytes_per_read": 128,
+    "blocks_per_msg": 8,
+    "source": "nvcompBatchedCRC32GetHeuristicConf(NULL, 16, &conf, max_input_chunk_bytes=65536, stream)"
+  },
+  "device_statuses": {
+    "crc32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "crc32c": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "phases_ms": {
+    "h2d": 1.0934,
+    "d2h": 0.1386
+  },
+  "timing": {
+    "crc32": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.02687,
+      "min": 0.02635,
+      "max": 0.02962,
+      "samples": [
+        0.02916,
+        0.02784,
+        0.02693,
+        0.02723,
+        0.02962,
+        0.02841,
+        0.02726,
+        0.02649,
+        0.0266,
+        0.02691,
+        0.02661,
+        0.02659,
+        0.02652,
+        0.02636,
+        0.02656,
+        0.02635,
+        0.02699,
+        0.0269,
+        0.02683,
+        0.02672
+      ]
+    },
+    "crc32c": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.02671,
+      "min": 0.02626,
+      "max": 0.03342,
+      "samples": [
+        0.02774,
+        0.02705,
+        0.02664,
+        0.02692,
+        0.02664,
+        0.02684,
+        0.03342,
+        0.02821,
+        0.02709,
+        0.02671,
+        0.02674,
+        0.02667,
+        0.02657,
+        0.02671,
+        0.02652,
+        0.02626,
+        0.02647,
+        0.02655,
+        0.02662,
+        0.02824
+      ]
+    }
+  },
+  "throughput_gbps": {
+    "crc32": 39.024,
+    "crc32c": 39.2578
+  },
+  "outputs": {
+    "crc32": [
+      "0x5A3108DA",
+      "0xD0C2029A",
+      "0xCDCCCF14",
+      "0x957358BE",
+      "0x7DA651FE",
+      "0x35D7B06D",
+      "0xA2E0CFC8",
+      "0x015878E1",
+      "0x07DA3141",
+      "0x80210FD0",
+      "0xA96B92C8",
+      "0xA57FAA5F",
+      "0xFB4F2430",
+      "0xB246F049",
+      "0x411A06E5",
+      "0x08A5D92B"
+    ],
+    "crc32c": [
+      "0x38A7039E",
+      "0x3139FA2D",
+      "0x492B016B",
+      "0xD6E807CD",
+      "0x19215FAC",
+      "0xDC94405B",
+      "0x02ACDDF5",
+      "0x3C6948D6",
+      "0xB52D14B0",
+      "0x29588F01",
+      "0x77352004",
+      "0xC2FFDC49",
+      "0xC3DC8BAC",
+      "0x9990B37A",
+      "0x50C717CD",
+      "0x0BA20B0B"
+    ]
+  }
+}

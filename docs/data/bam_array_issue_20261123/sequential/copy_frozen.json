@@ -1,0 +1,7 @@
+{
+  "source": "A100 GPU 2 warm sweeps 2..6, all other copy-mode applications except duplicate sssp_float",
+  "fit": "median over cell medians, round to 10 ps/B. Existing 16 workers/2 CTA and visit overhead unchanged. No application duration, lag, or target telemetry used.",
+  "included_cells": 14,
+  "samples": 70,
+  "payload_ps_per_byte": 310
+}

@@ -1,0 +1,156 @@
+{
+  "transfers": [
+    {
+      "scale": 12,
+      "ssds": 1,
+      "status": "moved",
+      "identity": {
+        "pid": 1015,
+        "uid": 1000,
+        "start_ticks": 1725200177,
+        "cwd": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/1",
+        "comm": "array",
+        "exe": "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "cgroup": "0::/user.slice/user-2012.slice/user@2012.service/app.slice/app-gdio\\x2darray\\x2dsizes\\x2d20261124.slice/gdio-array-sizes-20261124@12-1.service"
+      },
+      "source_cpu": 29,
+      "target_cpu": 36,
+      "target_siblings": [
+        4,
+        36
+      ],
+      "source_reservation": "Original simulation parent holds its source physical/sibling reservations until process exit",
+      "locked_target_paths": [
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/.gdio-physical-core-locks/4",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/4",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/36"
+      ],
+      "idle_cpu_fraction_busy": {
+        "4": 0.0,
+        "36": 0.0
+      },
+      "before": {
+        "unix": 1795488062.2154205,
+        "gpu_sim_cycle": 548500,
+        "gpu_sim_insn": 120478106,
+        "gpu_completed_cta": 0,
+        "tids": {
+          "2403383": [
+            29
+          ],
+          "2403479": [
+            29
+          ]
+        }
+      },
+      "fd_store_count": 3,
+      "after": {
+        "unix": 1795488062.2244282,
+        "gpu_sim_cycle": 548500,
+        "gpu_sim_insn": 120478106,
+        "gpu_completed_cta": 0,
+        "tids": {
+          "2403383": [
+            36
+          ],
+          "2403479": [
+            36
+          ]
+        }
+      },
+      "host_rate_before": {
+        "from_unix": 1795487908.1594193,
+        "to_unix": 1795488038.5801938,
+        "from_cycle": 491000,
+        "to_cycle": 538500,
+        "wall_seconds": 130.42077445983887,
+        "model_cycles_per_simhost_second": 364.20578084074265
+      },
+      "host_rate_after": {
+        "from_unix": 1795488068.6840076,
+        "to_unix": 1795488219.3920653,
+        "from_cycle": 553000,
+        "to_cycle": 675000,
+        "wall_seconds": 150.70805764198303,
+        "model_cycles_per_simhost_second": 809.5121250239922
+      }
+    },
+    {
+      "scale": 12,
+      "ssds": 4,
+      "status": "moved",
+      "identity": {
+        "pid": 1016,
+        "uid": 1000,
+        "start_ticks": 1725200178,
+        "cwd": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/4",
+        "comm": "array",
+        "exe": "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "cgroup": "0::/user.slice/user-2012.slice/user@2012.service/app.slice/app-gdio\\x2darray\\x2dsizes\\x2d20261124.slice/gdio-array-sizes-20261124@12-4.service"
+      },
+      "source_cpu": 30,
+      "target_cpu": 42,
+      "target_siblings": [
+        10,
+        42
+      ],
+      "source_reservation": "Original simulation parent holds its source physical/sibling reservations until process exit",
+      "locked_target_paths": [
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/.gdio-physical-core-locks/10",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/10",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/42"
+      ],
+      "idle_cpu_fraction_busy": {
+        "10": 0.0,
+        "42": 0.010101010101010102
+      },
+      "before": {
+        "unix": 1795488038.2773786,
+        "gpu_sim_cycle": 479500,
+        "gpu_sim_insn": 109781555,
+        "gpu_completed_cta": 0,
+        "tids": {
+          "2403385": [
+            30
+          ],
+          "2403477": [
+            30
+          ]
+        }
+      },
+      "fd_store_count": 3,
+      "after": {
+        "unix": 1795488038.287592,
+        "gpu_sim_cycle": 479500,
+        "gpu_sim_insn": 109781555,
+        "gpu_completed_cta": 0,
+        "tids": {
+          "2403385": [
+            42
+          ],
+          "2403477": [
+            42
+          ]
+        }
+      },
+      "host_rate_before": {
+        "from_unix": 1795487878.0566661,
+        "to_unix": 1795488028.4262555,
+        "from_cycle": 431500,
+        "to_cycle": 476500,
+        "wall_seconds": 150.36958932876587,
+        "model_cycles_per_simhost_second": 299.26263814961055
+      },
+      "host_rate_after": {
+        "from_unix": 1795488038.5801938,
+        "to_unix": 1795488189.2478278,
+        "from_cycle": 479500,
+        "to_cycle": 587000,
+        "wall_seconds": 150.66763401031494,
+        "model_cycles_per_simhost_second": 713.4909943076452
+      }
+    }
+  ],
+  "scope": "Additional physical reservations at migration: 2 for still-reserved source + 2 targets + 2 running 8x cells=6. The two 24x jobs are separately reserved, on other physical cores.",
+  "verification": "Rollback path restored both threads of a disposable process and ignored a deliberately mismatched PID start time."
+}

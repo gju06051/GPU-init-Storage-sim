@@ -1,0 +1,30 @@
+guard,metric,observed,limit,status
+gids_saturation,measured_to_paper_model_ratio,1.26108374,<= 1.3,PASS
+gids_saturation,target_fraction,0.95,== 0.95,PASS
+gids_accumulator,batch_32_speedup,1.28947368,> 1 and <= device peak,PASS
+gids_accumulator,batch_64_speedup,1.10638298,> 1 and <= device peak,PASS
+gids_accumulator,batch_128_speedup,1.04950495,> 1 and <= device peak,PASS
+gids_window_buffer,hit_gain_monotonic,0.99,> 0,PASS
+gids_window_buffer,aggregation_cost_monotonic,0.09,>= 0,PASS
+gids_window_buffer,minimum_depth16_speedup,1.12,> 1,PASS
+agile_storage_scaling,read_per_device_variation,1.20024111e-16,<= 0.02,PASS
+agile_storage_scaling,read_1ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_storage_scaling,read_2ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_storage_scaling,read_3ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_storage_scaling,write_per_device_variation,0.0151515152,<= 0.02,PASS
+agile_storage_scaling,write_1ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_storage_scaling,write_2ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_storage_scaling,write_3ssd_decimal_bandwidth_conversion_error,0,<= 1e-12,PASS
+agile_ctc,peak_async_speedup,1.88,>= 1.8 and <= ideal 1.9,PASS
+agile_qp_sensitivity,nondecreasing_speedup,0,>= 0,PASS
+agile_qp_sensitivity,qp8_to_qp16_plateau_delta,0,<= 0.02,PASS
+agile_register_pressure,vector_mean_reduction,2,> 0 registers/thread,PASS
+agile_register_pressure,bfs_reduction,10,> 0 registers/thread,PASS
+agile_register_pressure,spmv_reduction,18,> 0 registers/thread,PASS
+agile_register_pressure,service_kernel_registers_per_thread,37,< minimum BaM application pressure,PASS
+helios_io_resource_efficiency,block_to_utilization_monotonic,0.3,> 0,PASS
+helios_io_resource_efficiency,low_resource_block_ratio_vs_gids,0.25,<= 0.3,PASS
+helios_io_resource_efficiency,gids_min_fraction_of_max_io_throughput,0.6,> 0 and <= 1,PASS
+helios_io_resource_efficiency,pcie_saturation_ssd_count,6,<= maximum tested SSD count,PASS
+helios_io_resource_efficiency,cpu_cache_ssd_count_max_speedup,1.73,> 1,PASS
+helios_io_resource_efficiency,cpu_cache_feature_dimension_max_speedup,2.91,> 1,PASS

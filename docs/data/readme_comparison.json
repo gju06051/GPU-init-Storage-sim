@@ -1,0 +1,948 @@
+{
+  "schema_version": 9,
+  "scope": "A100 emulator (measurement-host GPU 2), simulator on the 108-SM A100 config; dated snapshots",
+  "mse_definition": "mean((observed / reference - 1)^2) over elapsed times; unitless; equal weight per point",
+  "emulator_vs_artifact": {
+    "reference": "BaM artifact logs (A100, real SSDs)",
+    "emulator_gpu": "A100 80GB PCIe",
+    "rows": [
+      {
+        "case": "Raw queue, 512 B, 1 Optane",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 53459.9,
+        "emulator": 53278.4,
+        "emulator_artifact_bam": 53248.9,
+        "reference_log": "nvm_block_bench_1_intel.log",
+        "emulator_row": "artifact_block_1_intel",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Raw queue, 4 KiB, 1 Samsung",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 328288.0,
+        "emulator": 329562.0,
+        "emulator_artifact_bam": 329605.0,
+        "reference_log": "nvm_block_bench_1_sam.log",
+        "emulator_row": "artifact_block_1_sam",
+        "emulator_lat0_ns": 70000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Raw queue, 4 KiB, 2 Samsung",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 172061.0,
+        "emulator": 165132.0,
+        "emulator_artifact_bam": 165153.0,
+        "reference_log": "nvm_block_bench_2_sam.log",
+        "emulator_row": "artifact_block_2_sam",
+        "emulator_lat0_ns": 70000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Array, 1 Optane, 1 M threads",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 3572.74,
+        "emulator": 4268.03,
+        "emulator_artifact_bam": 4262.91,
+        "reference_log": "nvm_array_bench_1_intel.log",
+        "emulator_row": "artifact_array_1_intel",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Cache, first iteration",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 21351.4,
+        "emulator": 22379.5,
+        "emulator_artifact_bam": 22472.7,
+        "reference_log": "nvm_cache_bench.log",
+        "emulator_row": "artifact_cache",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Pattern, first pass",
+        "bound": "SSD rate",
+        "unit": "us",
+        "artifact": 84142.08221435548,
+        "emulator": 88206.33697509764,
+        "emulator_artifact_bam": 88105.98754882808,
+        "reference_log": "nvm_pattern_bench.log",
+        "emulator_row": "artifact_pattern",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Array, 128 M threads, 1 Samsung",
+        "bound": "SSD latency",
+        "unit": "us",
+        "artifact": 525437.0,
+        "emulator": 539136.0,
+        "emulator_artifact_bam": 523831.0,
+        "reference_log": "nvm_array_bench_1_sam.log",
+        "emulator_row": "artifact_array_1_sam",
+        "emulator_lat0_ns": 70000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Array, 128 M threads, 2 Samsung",
+        "bound": "SSD latency",
+        "unit": "us",
+        "artifact": 385223.0,
+        "emulator": 395037.0,
+        "emulator_artifact_bam": 375936.0,
+        "reference_log": "nvm_array_bench_2_sam.log",
+        "emulator_row": "artifact_array_2_sam",
+        "emulator_lat0_ns": 70000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Cache, warm iteration",
+        "bound": "GPU hit path",
+        "unit": "us",
+        "artifact": 738.304,
+        "emulator": 774.144,
+        "emulator_artifact_bam": 816.128,
+        "reference_log": "nvm_cache_bench.log",
+        "emulator_row": "artifact_cache",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      },
+      {
+        "case": "Pattern, warm pass",
+        "bound": "GPU hit path",
+        "unit": "us",
+        "artifact": 1347.5840091705325,
+        "emulator": 1998.8479614257812,
+        "emulator_artifact_bam": 1693.6960220336914,
+        "reference_log": "nvm_pattern_bench.log",
+        "emulator_row": "artifact_pattern",
+        "emulator_lat0_ns": 11000,
+        "emulator_runs": 9,
+        "emulator_artifact_bam_runs": 9
+      }
+    ],
+    "relative_mse": {
+      "emulator": {
+        "SSD rate": {
+          "n": 6,
+          "relative_mse": 0.007362154580068294
+        },
+        "SSD latency": {
+          "n": 2,
+          "relative_mse": 0.0006643821725300475
+        },
+        "GPU hit path": {
+          "n": 2,
+          "relative_mse": 0.11795929804174458
+        },
+        "All cases": {
+          "n": 10,
+          "relative_mse": 0.0281420287908959
+        }
+      },
+      "emulator_artifact_bam": {
+        "SSD rate": {
+          "n": 6,
+          "relative_mse": 0.007323016923873309
+        },
+        "SSD latency": {
+          "n": 2,
+          "relative_mse": 0.00029527168700565283
+        },
+        "GPU hit path": {
+          "n": 2,
+          "relative_mse": 0.03853865863110214
+        },
+        "All cases": {
+          "n": 10,
+          "relative_mse": 0.012160596217945543
+        }
+      }
+    }
+  },
+  "simulator_vs_emulator": {
+    "reference": "emulator (A100)",
+    "clock_mhz": 1410.0,
+    "time": "kernel time (nsys) for frameworks; whole timed run for low-load device-code raw queues",
+    "points": [
+      {
+        "group": "Frameworks, direct",
+        "row": "01_cuvs_refine/refine",
+        "emulator_us": 22.528,
+        "simulator_us": 23.972340425531918
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "02_cuvs_ivf_flat/ivf_flat",
+        "emulator_us": 212.76799999999997,
+        "simulator_us": 242.42340425531916
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "03_cuvs_cagra/graph_search",
+        "emulator_us": 4801.098,
+        "simulator_us": 4396.131205673759
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "04_cudf_filter_gather/filter_gather",
+        "emulator_us": 48.224,
+        "simulator_us": 37.295744680851065
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "05_cudf_join_gather/join_gather",
+        "emulator_us": 93.59999999999998,
+        "simulator_us": 81.99574468085105
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "06_cugraph_sample_gather/online",
+        "emulator_us": 82.37100000000001,
+        "simulator_us": 81.69716312056738
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "06_cugraph_sample_gather/replay",
+        "emulator_us": 8.961,
+        "simulator_us": 8.293617021276596
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "07_nvcomp_decompress/fixture",
+        "emulator_us": 277.31299999999993,
+        "simulator_us": 251.46170212765958
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "07_nvcomp_decompress/text",
+        "emulator_us": 7400.909,
+        "simulator_us": 6095.329787234043
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "08_cuvs_bruteforce_knn/knn",
+        "emulator_us": 371.80800000000005,
+        "simulator_us": 397.8177304964539
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "09_cudf_groupby_agg/groupby",
+        "emulator_us": 103.809,
+        "simulator_us": 90.7581560283688
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "10_cuml_kmeans_assign/kmeans_assign",
+        "emulator_us": 82.848,
+        "simulator_us": 103.58936170212766
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "11_faiss_ivfpq/ivf_pq",
+        "emulator_us": 232.16,
+        "simulator_us": 257.68156028368793
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "12_cudf_sort/sort_gather",
+        "emulator_us": 5299.880999999999,
+        "simulator_us": 3936.9418439716314
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "13_cudf_strings/strings_match",
+        "emulator_us": 69.216,
+        "simulator_us": 56.9404255319149
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "14_cudf_csv_decode/csv_decode",
+        "emulator_us": 61.729000000000006,
+        "simulator_us": 47.65531914893617
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "15_cugraph_bfs/bfs",
+        "emulator_us": 49.823,
+        "simulator_us": 40.4645390070922
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "16_cugraph_pagerank_cc/pagerank",
+        "emulator_us": 1322.8180000000018,
+        "simulator_us": 1394.6304964538997
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "16_cugraph_pagerank_cc/components",
+        "emulator_us": 55.809000000000005,
+        "simulator_us": 52.16312056737588
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "17_cugraph_louvain_modularity/louvain",
+        "emulator_us": 16.928,
+        "simulator_us": 18.868085106382978
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "17_cugraph_louvain_modularity/leiden",
+        "emulator_us": 19.841,
+        "simulator_us": 20.512056737588654
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "17_cugraph_louvain_modularity/louvain_level0",
+        "emulator_us": 23466.092999999997,
+        "simulator_us": 17288.66950354609
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "18_cuml_dbscan/dbscan",
+        "emulator_us": 775.5240000000001,
+        "simulator_us": 830.0695035460993
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "19_cuml_pca_scaler/scaler",
+        "emulator_us": 56.0,
+        "simulator_us": 60.84893617021277
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "19_cuml_pca_scaler/pca",
+        "emulator_us": 145.088,
+        "simulator_us": 158.54113475177306
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "20_cuml_umap_knn_graph/knn_graph",
+        "emulator_us": 656.8330000000001,
+        "simulator_us": 733.5148936170212
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "21_cuspatial_pip_join/pip_join",
+        "emulator_us": 1275.5539999999999,
+        "simulator_us": 991.1893617021278
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "21_cuspatial_pip_join/grid_join",
+        "emulator_us": 258.112,
+        "simulator_us": 287.23049645390074
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "21_cuspatial_pip_join/grid_build",
+        "emulator_us": 1779.9359999999997,
+        "simulator_us": 1525.1070921985813
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "22_dataframe_query/single",
+        "emulator_us": 568.162,
+        "simulator_us": 579.1723404255318
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "22_dataframe_query/partitioned",
+        "emulator_us": 481.4099999999999,
+        "simulator_us": 563.2780141843972
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "23_nvcomp_codecs/snappy_decode",
+        "emulator_us": 7756.556,
+        "simulator_us": 6814.9028368794325
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "23_nvcomp_codecs/lz4_encode",
+        "emulator_us": 14440.919,
+        "simulator_us": 12622.924822695035
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "24_dali_resize_normalize/resize_normalize",
+        "emulator_us": 13.056000000000001,
+        "simulator_us": 10.247517730496455
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "25_cuvs_ivf_build/ivf_build",
+        "emulator_us": 1653.603,
+        "simulator_us": 1398.790070921986
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "26_cuvs_quantize/scalar",
+        "emulator_us": 11.392,
+        "simulator_us": 9.446099290780142
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "26_cuvs_quantize/binary",
+        "emulator_us": 8.704,
+        "simulator_us": 8.390070921985815
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "27_cudf_transform_rolling/transform",
+        "emulator_us": 9.823,
+        "simulator_us": 9.01985815602837
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "27_cudf_transform_rolling/rolling",
+        "emulator_us": 10.783,
+        "simulator_us": 10.375886524822695
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "28_cugraph_triangle_jaccard/triangles",
+        "emulator_us": 550.496,
+        "simulator_us": 409.0645390070922
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "28_cugraph_triangle_jaccard/jaccard",
+        "emulator_us": 192.86399999999998,
+        "simulator_us": 170.12765957446808
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "29_cuml_onehot_tfidf/onehot",
+        "emulator_us": 20.319999999999997,
+        "simulator_us": 16.697163120567375
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "29_cuml_onehot_tfidf/tfidf",
+        "emulator_us": 1758.849,
+        "simulator_us": 1362.9198581560283
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+        "emulator_us": 282.752,
+        "simulator_us": 415.0191489361702
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "30_cuspatial_linestring_trajectory/trajectory",
+        "emulator_us": 5548.392999999999,
+        "simulator_us": 4234.726241134751
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "31_nvcomp_crc32/crc32",
+        "emulator_us": 337.312,
+        "simulator_us": 424.5007092198582
+      },
+      {
+        "group": "Frameworks, direct",
+        "row": "31_nvcomp_crc32/crc32c",
+        "emulator_us": 337.505,
+        "simulator_us": 424.1262411347518
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "01_cuvs_refine/refine",
+        "emulator_us": 326.306,
+        "simulator_us": 293.9205673758865
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "02_cuvs_ivf_flat/ivf_flat",
+        "emulator_us": 990.6590000000001,
+        "simulator_us": 891.0893617021277
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "03_cuvs_cagra/graph_search",
+        "emulator_us": 23710.446,
+        "simulator_us": 19402.79219858156
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "04_cudf_filter_gather/filter_gather",
+        "emulator_us": 485.409,
+        "simulator_us": 467.48794326241136
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "05_cudf_join_gather/join_gather",
+        "emulator_us": 749.3469999999999,
+        "simulator_us": 710.2624113475177
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "06_cugraph_sample_gather/online",
+        "emulator_us": 270.048,
+        "simulator_us": 232.654609929078
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "06_cugraph_sample_gather/replay",
+        "emulator_us": 85.184,
+        "simulator_us": 73.31205673758866
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "07_nvcomp_decompress/fixture",
+        "emulator_us": 414.17600000000004,
+        "simulator_us": 379.98014184397164
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "07_nvcomp_decompress/text",
+        "emulator_us": 8321.58,
+        "simulator_us": 6872.317730496454
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "08_cuvs_bruteforce_knn/knn",
+        "emulator_us": 728.098,
+        "simulator_us": 711.3687943262412
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "09_cudf_groupby_agg/groupby",
+        "emulator_us": 491.71299999999997,
+        "simulator_us": 435.6248226950355
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "10_cuml_kmeans_assign/kmeans_assign",
+        "emulator_us": 435.64899999999994,
+        "simulator_us": 433.26241134751774
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "11_faiss_ivfpq/ivf_pq",
+        "emulator_us": 417.34499999999997,
+        "simulator_us": 452.0127659574468
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "12_cudf_sort/sort_gather",
+        "emulator_us": 12000.913,
+        "simulator_us": 5383.004964539006
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "13_cudf_strings/strings_match",
+        "emulator_us": 1369.186,
+        "simulator_us": 1252.2992907801417
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "14_cudf_csv_decode/csv_decode",
+        "emulator_us": 344.00200000000007,
+        "simulator_us": 262.5921985815603
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "15_cugraph_bfs/bfs",
+        "emulator_us": 430.945,
+        "simulator_us": 368.0141843971632
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "16_cugraph_pagerank_cc/components",
+        "emulator_us": 476.4150000000001,
+        "simulator_us": 340.3843971631205
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "16_cugraph_pagerank_cc/pagerank",
+        "emulator_us": 8119.438000000007,
+        "simulator_us": 6266.0397163120615
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "17_cugraph_louvain_modularity/leiden",
+        "emulator_us": 157.632,
+        "simulator_us": 143.71347517730496
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "17_cugraph_louvain_modularity/louvain",
+        "emulator_us": 158.208,
+        "simulator_us": 141.99148936170212
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "17_cugraph_louvain_modularity/louvain_level0",
+        "emulator_us": 25098.593000000004,
+        "simulator_us": 18640.197163120578
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "18_cuml_dbscan/dbscan",
+        "emulator_us": 25406.207000000002,
+        "simulator_us": 22224.102836879432
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "19_cuml_pca_scaler/pca",
+        "emulator_us": 1003.6469999999999,
+        "simulator_us": 917.8106382978722
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "19_cuml_pca_scaler/scaler",
+        "emulator_us": 1144.291,
+        "simulator_us": 1031.259574468085
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "20_cuml_umap_knn_graph/knn_graph",
+        "emulator_us": 897.825,
+        "simulator_us": 836.9255319148936
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "21_cuspatial_pip_join/grid_build",
+        "emulator_us": 2030.819,
+        "simulator_us": 1744.8141843971632
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "21_cuspatial_pip_join/grid_join",
+        "emulator_us": 965.92,
+        "simulator_us": 783.6978723404254
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "21_cuspatial_pip_join/pip_join",
+        "emulator_us": 5413.35,
+        "simulator_us": 4445.439716312057
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "22_dataframe_query/partitioned",
+        "emulator_us": 4048.771,
+        "simulator_us": 3938.1106382978724
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "22_dataframe_query/single",
+        "emulator_us": 1504.13,
+        "simulator_us": 1352.8283687943263
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "23_nvcomp_codecs/lz4_encode",
+        "emulator_us": 16636.274999999998,
+        "simulator_us": 13816.16524822695
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "23_nvcomp_codecs/snappy_decode",
+        "emulator_us": 8627.179,
+        "simulator_us": 7576.324113475177
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "24_dali_resize_normalize/resize_normalize",
+        "emulator_us": 189.376,
+        "simulator_us": 153.23262411347517
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "25_cuvs_ivf_build/ivf_build",
+        "emulator_us": 2084.5480000000002,
+        "simulator_us": 1782.7177304964541
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "26_cuvs_quantize/binary",
+        "emulator_us": 311.744,
+        "simulator_us": 313.2524822695035
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "26_cuvs_quantize/scalar",
+        "emulator_us": 408.737,
+        "simulator_us": 360.75815602836883
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "27_cudf_transform_rolling/rolling",
+        "emulator_us": 386.304,
+        "simulator_us": 337.30354609929077
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "27_cudf_transform_rolling/transform",
+        "emulator_us": 776.1929999999999,
+        "simulator_us": 679.8787234042554
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "28_cugraph_triangle_jaccard/jaccard",
+        "emulator_us": 32797.799,
+        "simulator_us": 11617.241843971631
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "28_cugraph_triangle_jaccard/triangles",
+        "emulator_us": 61891.053,
+        "simulator_us": 36401.29645390071
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "29_cuml_onehot_tfidf/onehot",
+        "emulator_us": 416.86500000000007,
+        "simulator_us": 400.54751773049645
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "29_cuml_onehot_tfidf/tfidf",
+        "emulator_us": 2883.649,
+        "simulator_us": 2238.776595744681
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "30_cuspatial_linestring_trajectory/nearest_linestring",
+        "emulator_us": 432.12799999999993,
+        "simulator_us": 582.1368794326241
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "30_cuspatial_linestring_trajectory/trajectory",
+        "emulator_us": 15439.157000000001,
+        "simulator_us": 10385.306382978724
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "31_nvcomp_crc32/crc32",
+        "emulator_us": 3154.499,
+        "simulator_us": 2187.8609929078016
+      },
+      {
+        "group": "Frameworks, BaM device code",
+        "row": "31_nvcomp_crc32/crc32c",
+        "emulator_us": 3121.924,
+        "simulator_us": 2174.301418439716
+      },
+      {
+        "group": "Raw queues, BaM device code",
+        "row": "blk512_ideal_t32_r16",
+        "emulator_us": 3881.98,
+        "simulator_us": 3855.5666666666666
+      },
+      {
+        "group": "Raw queues, BaM device code",
+        "row": "blk512_optane_t32_r16",
+        "emulator_us": 3836.93,
+        "simulator_us": 4228.012765957446
+      },
+      {
+        "group": "Raw queues, BaM device code",
+        "row": "blk512_ideal_t1024_r16",
+        "emulator_us": 4792.32,
+        "simulator_us": 4959.975886524822
+      },
+      {
+        "group": "Raw queues, BaM device code",
+        "row": "blk512_optane_t1024_r16",
+        "emulator_us": 6094.85,
+        "simulator_us": 5799.04609929078
+      }
+    ],
+    "groups": {
+      "Frameworks, direct": {
+        "n": 47,
+        "relative_mse": 0.02914710532442324,
+        "median_ratio": 0.9182386395223832,
+        "r_log": 0.996969161833796
+      },
+      "Frameworks, BaM device code": {
+        "n": 47,
+        "relative_mse": 0.04455097419470113,
+        "median_ratio": 0.8747509156671608,
+        "r_log": 0.9939549740579677
+      },
+      "Raw queues, BaM device code": {
+        "n": 4,
+        "relative_mse": 0.0035036473299147825,
+        "median_ratio": 1.0140900982998509,
+        "r_log": 0.9685089804484307
+      }
+    }
+  },
+  "components": [
+    {
+      "label": "L2 hit, the SM's half",
+      "ratio": 0.9988425925925926,
+      "unit": "cycles",
+      "simulator": 215.75,
+      "a100": 216.0
+    },
+    {
+      "label": "L2 hit, the other half (.cg)",
+      "ratio": 1.0513513513513513,
+      "unit": "cycles",
+      "simulator": 389.0,
+      "a100": 370.0
+    },
+    {
+      "label": "One SM's chase, 32 MB over 4 MB",
+      "ratio": 0.9969294031460227,
+      "unit": "ratio of cycles",
+      "simulator": 1.4233184880666896,
+      "a100": 1.4277023865231635
+    },
+    {
+      "label": "GPC TLB hit, over L1",
+      "ratio": 1.0294117647058825,
+      "unit": "cycles",
+      "simulator": 10.5,
+      "a100": 10.2
+    },
+    {
+      "label": "Shared TLB hit, side-B SM",
+      "ratio": 0.9886494252873566,
+      "unit": "cycles",
+      "simulator": 172.02500000000003,
+      "a100": 174.0
+    },
+    {
+      "label": "Page walk",
+      "ratio": 0.9964273318872018,
+      "unit": "cycles",
+      "simulator": 459.353,
+      "a100": 461.0
+    },
+    {
+      "label": ".gpu fence after an access",
+      "ratio": 0.9987546699875467,
+      "unit": "cycles",
+      "simulator": 401.0,
+      "a100": 401.5
+    },
+    {
+      "label": ".gpu fence after an atomic",
+      "ratio": 0.9992879183479706,
+      "unit": "cycles",
+      "simulator": 421.0,
+      "a100": 421.3
+    },
+    {
+      "label": ".gpu fence after stores",
+      "ratio": 1.0014771048744462,
+      "unit": "cycles",
+      "simulator": 339.0,
+      "a100": 338.5
+    },
+    {
+      "label": ".gpu fence, other warp loading",
+      "ratio": 0.9359243697478992,
+      "unit": "cycles",
+      "simulator": 400.95,
+      "a100": 428.4
+    },
+    {
+      "label": ".sys fence",
+      "ratio": 1.0000099936040934,
+      "unit": "cycles",
+      "simulator": 2501.625,
+      "a100": 2501.6
+    },
+    {
+      "label": "Acquire over relaxed load",
+      "ratio": 0.9841040462427726,
+      "unit": "cycles",
+      "simulator": 17.024999999999977,
+      "a100": 17.30000000000001
+    },
+    {
+      "label": "Atomics on one word or line (atomic_probe, 8 cells)",
+      "ratio": 0.9956756001864224,
+      "unit": "ratio"
+    },
+    {
+      "label": "Atomics on 8\u201332 adjacent lines (atomic_probe, 8 cells)",
+      "ratio": 0.9525415755703932,
+      "unit": "ratio"
+    },
+    {
+      "label": "Fence before each atomic (its_probe scan)",
+      "ratio": 0.8607462208370955,
+      "unit": "cycles",
+      "simulator": 985.0666666666667,
+      "a100": 1144.4333333333334
+    },
+    {
+      "label": "FP64 reduction kernels (median of 5)",
+      "ratio": 0.8981174845914786,
+      "unit": "ratio"
+    },
+    {
+      "label": "One NVMe command alone",
+      "ratio": 0.9141813755325624,
+      "unit": "us",
+      "simulator": 15.02,
+      "a100": 16.43,
+      "mode": "BaM's queue code (queue_bench, one lane)"
+    },
+    {
+      "label": "One cached hit, one warp (BaM without counters)",
+      "ratio": 0.7687217471097684,
+      "unit": "cycles",
+      "simulator": 3136.046875,
+      "a100": 4079.5604999999996,
+      "mode": "BaM's cache code"
+    },
+    {
+      "label": "Divergent merge loop (Jaccard kernel)",
+      "ratio": 0.8765246686422115,
+      "unit": "cycles",
+      "simulator": 118787,
+      "a100": 135520.43,
+      "mode": "independent thread scheduling, loop joins"
+    }
+  ],
+  "sources": {
+    "artifact": {
+      "path": "docs/data/bam_artifact_references_20260916.json",
+      "sha256": "53b1c87dd40292fbf16018c3ac5bc7db7febeaae64c43e541e0c87be90f53f89"
+    },
+    "emulator_artifact": {
+      "path": "gpu_emulator/docs/data/a100_20261009/bam_sum_emu20261011/rows.jsonl",
+      "sha256": "32ba3b33fa013c40072e1d793ddec4be1b483b2de69a936dca9a35d5f98e1ebf"
+    },
+    "emulator_artifact_upstream": {
+      "path": "gpu_emulator/docs/data/a100_20261009/artifact_upstream_sum_emu20261011/rows.jsonl",
+      "sha256": "7f80638e3fdbaa24feb43d0f251d3c20a1bd6f7a4f4cf08c9f53971ca3d8ccde"
+    },
+    "validation": {
+      "path": "gpu_emulator/docs/data/a100_20261009/validation_storepath_20261130/points.json",
+      "sha256": "a4a80c93d1a33d5ec7bd43d20c0668eee94f0a59c25b8de1972d4667fb3db8f8"
+    },
+    "components": {
+      "path": "gpu_emulator/docs/data/a100_20261009/component_ratios_20261130.json",
+      "sha256": "f173796521e92a119d2821c75aac33285ef0b4da18fbfebe8e0a1b32211172ed"
+    }
+  }
+}

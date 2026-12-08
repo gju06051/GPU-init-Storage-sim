@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "evidence_class": "LOCAL_RELOCATION_AND_BOUNDED_REGRESSION_NOT_CALIBRATION",
+  "verified_utc": "2026-09-09T04:57:28.225099+00:00",
+  "canonical_root": "/workspace/GPU-init-Storage-sim",
+  "v1_archive": "/workspace/user/GIDS-archive/v1-retired-20260909T0443Z",
+  "pre_relocation_runtime_archive": "/workspace/user/GIDS-archive/v2-pre-relocation-runtime-20260909T0443Z",
+  "shared_git_dir": "/workspace/user/GIDS-archive/v1-retired-20260909T0443Z/.git",
+  "old_v2_path_absent": true,
+  "unrelated_detached_worktree_preserved": true,
+  "stop_inventory_sha256": "b278d4874cc6bf8ac8bb6c7f8becc71a5e4d9d5ead35303044e8484d7b51d652",
+  "hash_verified_unique_files_by_group": {
+    "supervisor_records": 3,
+    "stopped_binary_records": 4,
+    "frozen_v2_input_files": 356
+  },
+  "partial_shutdown_snapshots_verified": 56,
+  "partial_snapshot_verification": "Original file byte length and canonical-JSON hash of final record verified after path mapping; this is not a whole-log rehash. Raw evidence unchanged.",
+  "services": [
+    {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ControlGroup": "",
+      "Id": "gids-stage1-3a08e34ad3b44e10a85b851c35566562.service",
+      "ActiveState": "failed"
+    },
+    {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ControlGroup": "",
+      "Id": "gids-stage1-fdba4f8db3ef45dc886a67d9207a037b.service",
+      "ActiveState": "failed"
+    },
+    {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ControlGroup": "",
+      "Id": "gids-stage1-bbb0c8fc7da34168ab5d9da92401697c.service",
+      "ActiveState": "failed"
+    }
+  ],
+  "active_owned_native_processes": 0,
+  "new_runtime_sha256": "f6ba0c6dbda8393466fc20fdc91041dc4a864d842fd547e7e181018829ac178f",
+  "archived_runtime_sha256": "6d9a910e376c0170ced614aeeedb027159b6e128eb9d7c31d55adcaead16bd0c",
+  "full_campaign_restarted": false,
+  "hardware_mse": null,
+  "validation": {
+    "build": {
+      "command": "cd AccelSim2-GIDS && ./gids/scripts/build_runtime_artifacts.sh --jobs 8 --cuda /usr/local/cuda-12.3",
+      "exit_code": 0,
+      "note": "Fresh build after preserving the old ignored build trees. Tracked simulator sources unchanged."
+    },
+    "python_tests": {
+      "command": "python3 -m unittest discover -s AccelSim2-GIDS/gids/scripts -p 'test_*.py'",
+      "run": 545,
+      "passed": 543,
+      "skipped": 2,
+      "failed": 0,
+      "note": "Final rerun after build completion. An initial overlapping run encountered a not-yet-built libcudart.so; it is not counted as a successful run."
+    },
+    "documentation_tests": {
+      "command": "python3 -m unittest discover -s docs/scripts -p 'test_*.py'",
+      "run": 20,
+      "passed": 20
+    },
+    "component_smokes": [
+      "gids_storage_backend_smoke: PASS",
+      "gids_queue_model_smoke: PASS",
+      "gids_ssd_model_smoke: PASS (22 cases)"
+    ],
+    "figures": [
+      "python3 docs/scripts/render_figures.py --check: PASS",
+      "python3 docs/scripts/render_stage1_v2_review.py --check: PASS"
+    ],
+    "native_replay": {
+      "command": "python3 AccelSim2-GIDS/gids/scripts/run_stage1_v2_native_validation.py --out-dir AccelSim2-GIDS/gids/results/relocation_native_20260909 --jobs 4 --timeout 120",
+      "report_status": "PASS",
+      "cases": [
+        {
+          "case": "same_page_native_hit",
+          "status": "PASS",
+          "simulated_cycles": "31032",
+          "runner_exit": 0,
+          "errors": []
+        },
+        {
+          "case": "mixed_native_storage",
+          "status": "PASS",
+          "simulated_cycles": "32639",
+          "runner_exit": 0,
+          "errors": []
+        },
+        {
+          "case": "cold_post_fill",
+          "status": "PASS",
+          "simulated_cycles": "50983",
+          "runner_exit": 0,
+          "errors": []
+        },
+        {
+          "case": "one_slot_reuse",
+          "status": "PASS",
+          "simulated_cycles": "117235",
+          "runner_exit": 0,
+          "errors": []
+        }
+      ]
+    },
+    "generated_setup_and_cmake_caches_have_no_old_v2_or_archive_paths": true
+  }
+}

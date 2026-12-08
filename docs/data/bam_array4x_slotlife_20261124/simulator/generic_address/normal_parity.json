@@ -1,0 +1,14 @@
+{
+  "source": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/model/smoke/published/1",
+  "result": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/generic_address/normal_array",
+  "cpu": 32,
+  "kernel_cycles": 343865,
+  "commands": 13,
+  "byte_identical_sha256": {
+    "array.1.sm_90.ptx": "ebd900a7feeb3f12a5b9ec5bc0c5842b461af1fbb6835d66af52c25e8d859b0b",
+    "gpgpusim.config": "6a56c3599c1d33ccbde6719e8e53416dcfe1571e1f4014af9bc5a06eb2a6f946",
+    "nvme.tsv": "01108b592fdb475522a27e817f88f47bff14d2b4102b5df16e6249e862884d90",
+    "gpgpu_inst_stats.txt": "2ed71e634f8166f917587650cf649779e8c47837e9e425cac277453e84ccc62d",
+    "warp_events.tsv": "dfa46a032ed6099c9d0dc9fd35cf31495cdce7b1616e178fb83d3592c607cb35"
+  }
+}

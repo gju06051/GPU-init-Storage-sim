@@ -1,0 +1,31 @@
+{
+  "programs": [
+    "iodepth-block",
+    "block",
+    "pagerank",
+    "pattern",
+    "vectoradd",
+    "array",
+    "sssp_float",
+    "scan",
+    "reduction",
+    "cc",
+    "cache",
+    "bfs",
+    "sssp",
+    "readwrite"
+  ],
+  "input_sha256": {
+    "ring_v512_d4_s1.bel.col": "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da",
+    "ring_v512_d4_s1.bel.dst": "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322",
+    "ring_v512_d4_s1.bel.val": "133b8227a733739e6b240589006822ef91ef6a3be7b0d2aa97cee7873abf5877",
+    "ring_v512_d4_s1.ref.json": "675cd48f32ecdeb1f463eb0565ab8e99d24fad53dd051b61108703d9bf0407a9",
+    "ring_v512_d4_s1_f32.bel.col": "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da",
+    "ring_v512_d4_s1_f32.bel.dst": "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322",
+    "ring_v512_d4_s1_f32.bel.val": "5495f37a7d9ed7a60a61e53b2c2f244a6649fdf13e3d5375b40c902ca6266680",
+    "ring_v512_d4_s1_f32.ref.json": "e6b5ebe59392dfb6860543117af7e362672562f0681050175d5be8aa2d0c0d90",
+    "rw_pattern_32k.bin": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222",
+    "seq_u64_n65536.dst": "843d838f0e71f822ff9704c479e782ba08c5d696ac6c6af60ca4f92fa093f2f1"
+  },
+  "scope": "All 14 original baseline records: reference binary and simulator SHA-256, exact compiled config with scoped BFS option, SSD environment, full fixture object and normalized runtime benchmark arguments. Prior transfer inputs equal both current simulator inputs and GPU2 provenance."
+}

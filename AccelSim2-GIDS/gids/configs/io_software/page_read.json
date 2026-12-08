@@ -1,0 +1,8 @@
+{
+  "software_mode": "bam",
+  "workload": "page_read",
+  "pages": 2,
+  "passes": 2,
+  "cache_pages": 4,
+  "prefetch_pages": 0
+}

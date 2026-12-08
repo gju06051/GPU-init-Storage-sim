@@ -1,0 +1,105 @@
+{
+  "baseline": {
+    "rows": 28,
+    "windows": 369,
+    "launches": 370,
+    "controller_snapshots": 924,
+    "cells_with_changed_cc_rounds": 0,
+    "cells_with_regrouped_stats_windows": 0,
+    "runtime_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "convergence_plus_supplement",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  },
+  "post2000": {
+    "rows": 28,
+    "windows": 369,
+    "launches": 370,
+    "controller_snapshots": 924,
+    "cells_with_changed_cc_rounds": 0,
+    "cells_with_regrouped_stats_windows": 2,
+    "runtime_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  },
+  "emu_workers": {
+    "rows": 28,
+    "windows": 369,
+    "launches": 370,
+    "controller_snapshots": 924,
+    "cells_with_changed_cc_rounds": 0,
+    "cells_with_regrouped_stats_windows": 0,
+    "runtime_sha256": "d86ce2613701644f0b8a97ccaf17595402e6b2e006d2f27b35bd557cb8dc2bfa",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  },
+  "emu_resident": {
+    "rows": 28,
+    "windows": 369,
+    "launches": 370,
+    "controller_snapshots": 924,
+    "cells_with_changed_cc_rounds": 2,
+    "cells_with_regrouped_stats_windows": 2,
+    "runtime_sha256": "4c7df288e395620bbbe6b16342e7efa8ebb5f254007600c572279f5a25de150d",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  },
+  "emu_resident_only": {
+    "rows": 28,
+    "windows": 368,
+    "launches": 369,
+    "controller_snapshots": 917,
+    "cells_with_changed_cc_rounds": 2,
+    "cells_with_regrouped_stats_windows": 2,
+    "runtime_sha256": "4c7df288e395620bbbe6b16342e7efa8ebb5f254007600c572279f5a25de150d",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  },
+  "emu_visits": {
+    "rows": 28,
+    "windows": 368,
+    "launches": 369,
+    "controller_snapshots": 920,
+    "cells_with_changed_cc_rounds": 1,
+    "cells_with_regrouped_stats_windows": 2,
+    "runtime_sha256": "9192d6e3359c410edb44e0171284317af327a65a4cbb7db80a0c0d360b9a1edb",
+    "observed_scopes": [
+      "aggregate",
+      "convergence_only",
+      "full_bytes",
+      "full_vector",
+      "io_accounting",
+      "structural"
+    ]
+  }
+}

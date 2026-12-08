@@ -1,0 +1,11 @@
+{
+  "seed": 20261001,
+  "chunk_bytes": 65536,
+  "chunks": 16,
+  "spec": "CRC-32/PKZIP (nvcompCRC32)",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

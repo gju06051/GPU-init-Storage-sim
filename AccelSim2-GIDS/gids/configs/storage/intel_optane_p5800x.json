@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "profile_id": "intel_optane_p5800x",
+  "product": "Intel Optane P5800X NVMe SSD",
+  "media_family": "optane_3d_xpoint",
+  "transport": "nvme_pcie",
+  "scope": "homogeneous_read_only_effective_envelope",
+  "interface": {"pcie_generation": 4, "lanes": 4, "capacity_gb": null},
+  "controller": {"count": 1, "queue_depth": 1024, "basis": "experiment_setting_not_hardware_maximum"},
+  "latency": {
+    "effective_read_ns": 11000,
+    "semantics": "loaded_mean_effective_anchor",
+    "source": "bam_paper",
+    "unloaded_read_ns": null,
+    "write_ns": null,
+    "distribution": null
+  },
+  "read_points": {
+    "512": {"miops": 5.1, "basis": "paper_single_device_envelope", "source": "bam_paper"},
+    "4096": {"miops": 1.5, "basis": "paper_single_device_envelope", "source": "bam_paper"}
+  },
+  "write_reference_points": {
+    "512": {"miops": 1.0, "source": "bam_paper"},
+    "4096": {"miops": 1.5, "source": "bam_paper"}
+  },
+  "bandwidth": {
+    "read_gbps": null, "write_gbps": null, "shared_gbps": null,
+    "basis": "unbounded_no_independent_same_device_measurement"
+  },
+  "observations": [
+    {"source": "bam_one_optane", "ssd_count": 1, "request_bytes": 512, "requests": 262144, "elapsed_us": 53459.9, "reported_miops": 4.90356},
+    {"source": "bam_paper", "ssd_count": 10, "request_bytes": 512, "reported_miops": 45.8}
+  ],
+  "sources": {
+    "bam_paper": {"url": "https://arxiv.org/pdf/2203.04910v3", "location": "Section 2.2, Table 2, Figure 4"},
+    "bam_one_optane": {
+      "url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_1_intel.log",
+      "local_path": "third_party/bam/asplosaoe/nvm_block_bench_1_intel.log",
+      "sha256": "378c11aa846b4ab135f1cf36bb8ea845eda06919fdded6cccc340989e9f6b5c8"
+    }
+  },
+  "limitations": [
+    "Optane media is accessed through NVMe, not a byte-addressable persistent-memory DIMM interface.",
+    "The loaded average is an effective latency input, not a separately measured unloaded media latency; additional modeled queueing can double-count parts of the observed latency.",
+    "Write throughput is reference metadata only: a direction-specific write latency is not established, so this profile rejects writes.",
+    "No measured latency CDF, capacity-specific independent bandwidth cap, FTL, garbage collection, endurance or persistence-ordering model is claimed.",
+    "The ten-device 45.8 MIOPS observation is a validation reference, never an imposed array cap. Count scaling keeps the single-device envelope fixed."
+  ]
+}

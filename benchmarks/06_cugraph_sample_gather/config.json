@@ -1,0 +1,25 @@
+{
+  "seed": 20261001,
+  "graph": "karate",
+  "feature_dim": 64,
+  "fanout": [
+    4,
+    2
+  ],
+  "with_replacement": false,
+  "seed_nodes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "bam_sampler": {
+    "algorithm": "uniform without replacement per frontier slot (Floyd), splitmix64 keys",
+    "salt": 20261001
+  },
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

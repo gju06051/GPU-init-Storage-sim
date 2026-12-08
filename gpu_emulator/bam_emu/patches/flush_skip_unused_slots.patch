@@ -1,0 +1,23 @@
+__flush: skip cache slots that never held a page.
+
+Why: page_cache_t's constructor sets page_take_lock = FREE for every slot of
+`new cache_page_t[np]` but leaves page_translation uninitialized. __flush
+(flush_cache) reads every slot's translation and indexes
+ranges[translation & mask][translation >> bits] with it, so with a cache
+larger than the pages used it dereferences garbage ("illegal memory access"
+in vectoradd --impl_type=3, which flushes its output); if the host memory
+happens to be zero, it names page 0 of range 0 and writes that page back
+from an empty slot. Slots that held a page are UNLOCKED, never FREE again.
+
+--- a/page_cache.h	2026-09-26 16:10:53.867857755 +0900
++++ b/page_cache.h	2026-09-26 16:10:53.895857782 +0900
+@@ -586,6 +586,9 @@
+     uint64_t page = threadIdx.x + blockIdx.x * blockDim.x;
+ 
+     if (page < pc->n_pages) {
++        // a slot that never held a page has no translation (never initialized)
++        if (pc->cache_pages[page].page_take_lock.load(simt::memory_order_relaxed) == FREE)
++            return;
+         uint64_t previous_global_address = pc->cache_pages[page].page_translation;
+         //uint8_t previous_range = this->cache_pages[page].range_id;
+         uint64_t previous_range = previous_global_address & pc->n_ranges_mask;

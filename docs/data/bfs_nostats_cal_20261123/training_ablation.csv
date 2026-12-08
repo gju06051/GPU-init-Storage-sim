@@ -1,0 +1,9 @@
+model,matched_immediate,prep,payload,hit_lookup,broadcast,l2_local_read_accesses_all_kernels,l2_local_write_accesses_all_kernels
+baseline,250,3523.48,304.48,536.36,74,0,0
+hit_locals,250,4089.45,301.61,1059.48,74,765,777
+share_locals,250,4617.82,298.03,542.74,1124.45,954,1166
+hit_locals_and_slot,250,4595.97,297.33,1053.44,603.94,1242,1474
+hit_locals_and_mask,250,4589.32,297.19,1058.62,590.78,1242,1246
+both_serial_order,250,4973.87,293.15,1093.5,974.64,1464,1943
+both_native_order,250,4664.25,301.23,1067.97,633.52,1464,1943
+final,250,4723.22,297.79,1072.45,648.56,1719,1943

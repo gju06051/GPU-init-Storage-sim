@@ -1,0 +1,21 @@
+{
+  "workloads": ["array", "cache", "pattern", "block", "iodepth-block", "readwrite", "reduction", "scan", "vectoradd", "bfs", "cc", "pagerank", "sssp", "sssp_float"],
+  "ssd_counts": [1, 4],
+  "page_bytes": 4096,
+  "gpu_index": 2,
+  "range_counters": false,
+  "per_cell": {
+    "excluded_first_full_workload_repetitions": 2,
+    "training_repetition_numbers_after_warmup": [1, 2, 3, 4, 5],
+    "validation_repetition_numbers_after_warmup": [6, 7, 8, 9],
+    "intended_data_state": "fresh input, controller and BaM cache for each invocation; preserve native intra-program reuse including warm passes",
+    "time": "union of GPU-side CUPTI application-kernel intervals in each invocation; exclude emulator, explicit warmup and capacity-only throttle setup; no host gap",
+    "outliers": "Tukey 1.5 x IQR with linear-interpolated quartiles (type 7), computed within each workload x configured SSD x partition independent of simulator. Keep fence-equal observations. For zero IQR retain all and report. Do not remove observations based on similarity to simulation.",
+    "primary": "median of retained validation observations; report median of all validation observations as sensitivity",
+    "overall_measurement": "median of all nine post-warmup observations after a separate Tukey filter for describing GPU timing only",
+    "cold_assessment": "retain and report both discarded timings and their difference from post-warmup timings; launch/driver and application data-cache coldness are distinct"
+  },
+  "candidate_training_workloads": ["array", "cache", "readwrite", "block", "reduction"],
+  "acceptance": "Freeze simulator mechanism/parameters from calibration-only workload data or independent physical behavior before scoring the reserved validation repetitions. Report paired changes at both SSD counts, cold and warmed evidence, outliers, fixture mapping and exceptions. A reduction in the mean alone does not establish that the cause of every workload error has been corrected.",
+  "error": "100 * (simulator kernel time / GPU2 median kernel time - 1); MAPE is unweighted across applicable workloads. Report nominal 4-SSD programs that use fewer controllers explicitly."
+}

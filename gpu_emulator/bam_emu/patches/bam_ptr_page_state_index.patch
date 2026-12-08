@@ -1,0 +1,32 @@
+array_d_t::acquire_page: return the state of the page, not of the slot.
+
+Why: acquire_page() and acquire_page_() hand bam_ptr the page state as
+&r_->pages[base_master], where base_master is the cache slot the page landed
+in, not the page's index in the range. bam_ptr's non-const operator[] then
+sets DIRTY on that entry: the page actually written stays clean (its
+write-back is lost at eviction/flush_cache) and whichever page has the
+slot's number -- or memory past the range's state array when the slot
+number exceeds the range's page count -- is marked instead. vectoradd
+--impl_type=3 (bam_ptr writes of C, then flush_cache) left 32 of C's 128
+pages unwritten. The page index is `page` in both functions.
+
+--- a/page_cache.h	2026-09-26 16:10:53.960857845 +0900
++++ b/page_cache.h	2026-09-26 16:10:53.964857848 +0900
+@@ -1460,7 +1460,7 @@
+             uint64_t base_master = r_->acquire_page(page, 1, false, ctrl, queue);
+             //coalesce_page(lane, mask, r, page, gaddr, false, eq_mask, master, count, base_master);
+ 
+-            page_ = &r_->pages[base_master];
++            page_ = &r_->pages[page];
+ 
+ 
+             ret = (void*)r_->get_cache_page_addr(base_master);
+@@ -1495,7 +1495,7 @@
+             uint64_t gaddr = r_->get_global_address(page);
+ 
+             coalesce_page(lane, mask, r, page, gaddr, false, eq_mask, master, count, base_master);
+-            page_ = &r_->pages[base_master];
++            page_ = &r_->pages[page];
+ 
+ 
+             ret = (void*)r_->get_cache_page_addr(base_master);

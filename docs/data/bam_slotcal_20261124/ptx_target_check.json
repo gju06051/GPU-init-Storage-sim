@@ -1,0 +1,9 @@
+{
+  "definition": "cuobjdump -ptx normalized random_access_kernel body, stripping blank lines, leading/trailing whitespace and comment-only lines; a final newline is included in the hash",
+  "stock_compute_90_sha256": "e4961bd6c2e9c4f8cb531f7131640fbf904f7cdae2bf47adf1afe1d4f4c1d16c",
+  "comparison_compute_80_sha256": "e4961bd6c2e9c4f8cb531f7131640fbf904f7cdae2bf47adf1afe1d4f4c1d16c",
+  "count_nonblank_lines": 2123,
+  "physical_SASS_regs": 62,
+  "physical_SASS_stack_and_local_bytes": 0,
+  "binary_comparison": "same PTX does not imply that the PTX-level simulator executes the same dynamic instructions as the physical A100 SASS"
+}

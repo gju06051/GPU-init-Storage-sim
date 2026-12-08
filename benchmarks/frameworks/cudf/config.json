@@ -1,0 +1,105 @@
+{
+  "id": "cudf",
+  "title": "2. cuDF / libcudf — 테이블 처리",
+  "environment_profile": "rapids",
+  "source": "cudf",
+  "source_paths": [
+    "cpp/benchmarks",
+    "cpp/include/cudf",
+    "python/cudf"
+  ],
+  "official_docs": "https://docs.nvidia.com/cudf/latest/cudf/",
+  "notes": "기존 BOY2-105/106 및 04/05 workload 재사용. null·중복 key·정렬 동률 의미를 oracle에 명시한다. 파일 읽기 API 전체를 GPU 연산으로 간주하지 않는다.",
+  "operators": [
+    {
+      "id": "cudf_01",
+      "operation": "Filter / selection",
+      "process": "predicate column 검사 → 조건을 만족하는 row 선택",
+      "use_case": "날짜·가격별 데이터 추출",
+      "access_pattern": "predicate scan 및 선택 row gather",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_02",
+      "operation": "Column transform",
+      "process": "산술·형 변환·날짜·결측값 처리",
+      "use_case": "feature 생성·정제",
+      "access_pattern": "연속 column read/write",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_03",
+      "operation": "Gather",
+      "process": "row ID로 여러 column 값을 모음",
+      "use_case": "join/search 결과의 레코드 복원",
+      "access_pattern": "불규칙 column payload 읽기",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_04",
+      "operation": "Join",
+      "process": "key 비교·탐색 → 일치 row 연결",
+      "use_case": "거래·고객 테이블 결합",
+      "access_pattern": "hash/key probe와 payload gather",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_05",
+      "operation": "GroupBy aggregation",
+      "process": "같은 key의 sum·count·mean 집계",
+      "use_case": "고객별 매출",
+      "access_pattern": "key scan과 중간 aggregate 상태 갱신",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_06",
+      "operation": "Sort / rank",
+      "process": "key 정렬 또는 순위 계산",
+      "use_case": "가격순·순위 분석",
+      "access_pattern": "key 재배열 및 payload permutation",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_07",
+      "operation": "Rolling window",
+      "process": "이동 구간별 통계 계산",
+      "use_case": "시계열 이동 평균",
+      "access_pattern": "겹치는 범위 재사용",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_08",
+      "operation": "Strings / text",
+      "process": "검색·치환·분리·정규식·tokenization",
+      "use_case": "로그·텍스트 정제",
+      "access_pattern": "offsets와 가변 길이 bytes 읽기",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "cudf_09",
+      "operation": "File I/O",
+      "process": "Parquet·ORC·CSV·JSON 파싱·변환·저장",
+      "use_case": "분석 입력·결과 저장",
+      "access_pattern": "host/storage I/O와 GPU decode/parse 구분",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    }
+  ]
+}

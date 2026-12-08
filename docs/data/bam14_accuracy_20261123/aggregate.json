@@ -1,0 +1,34 @@
+{
+  "14_corrected_sssp_float": {
+    "workloads": 14,
+    "MAPE": 16.396228831611804,
+    "median_absolute_percentage_error": 14.290060886392542,
+    "median_signed_error": -13.855044253478273,
+    "within_10_pct": 5,
+    "within_20_pct": 12
+  },
+  "13_other_than_bfs_corrected_sssp_float": {
+    "workloads": 13,
+    "MAPE": 16.557041743673306,
+    "median_absolute_percentage_error": 14.27446079797281,
+    "median_signed_error": -13.435627708983732,
+    "within_10_pct": 5,
+    "within_20_pct": 11
+  },
+  "13_stock_excluding_incorrect_sssp_float": {
+    "workloads": 13,
+    "MAPE": 16.230297090266923,
+    "median_absolute_percentage_error": 14.27446079797281,
+    "median_signed_error": -13.435627708983732,
+    "within_10_pct": 5,
+    "within_20_pct": 11
+  },
+  "14_stock_elapsed_including_known_incorrect_sssp_float": {
+    "workloads": 14,
+    "MAPE": 16.26128975654497,
+    "median_absolute_percentage_error": 14.290060886392542,
+    "median_signed_error": -13.855044253478273,
+    "within_10_pct": 5,
+    "within_20_pct": 12
+  }
+}

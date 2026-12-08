@@ -1,0 +1,42 @@
+--- a/src/its_simt_stack.cc
++++ b/src/its_simt_stack.cc
+@@ -428,7 +428,8 @@
+   assert(ci >= 0);
+   assert(m_groups[ci].pc == next_inst_pc);
+   const bool sleep = next_inst_op == NANOSLEEP_OP;
+-  const bool yield_branch = inst && inst->its_yield && !sleep;
++  const bool head_yield = inst && inst->its_yield_load && next_inst_op == LOAD_OP;
++  const bool yield_branch = inst && inst->its_yield && !inst->its_yield_load && !sleep;
+   // a fence that holds only its group (shader.cc, -gpgpu_its_group_fence)
+   const unsigned long long fence_wake = sleep ? 0 : m_pending_wake;
+   if (fence_wake > now()) g_stats.fence_holds++;
+@@ -436,7 +437,7 @@
+   // The common case: no thread done, one next PC, no yield or sleep.
+   {
+     group_t &c = m_groups[ci];
+-    if (!sleep && !(c.mask & thread_done).any() &&
++    if (!sleep && !head_yield && !(c.mask & thread_done).any() &&
+         !(c.yield_pending &&
+           (next_inst_op == LOAD_OP || next_inst_op == BRANCH_OP))) {
+       address_type npc = (address_type)-1;
+@@ -559,7 +560,7 @@
+       if (i >= 0) m_groups[i].yield_pending = true;
+       continue;
+     }
+-    const bool y = sleep || back || due;
++    const bool y = sleep || back || due || head_yield;
+     if (!y) continue;
+     {
+       const int i = index_of(made[k].id);
+--- a/src/cuda-sim/ptx_ir.cc
++++ b/src/cuda-sim/ptx_ir.cc
+@@ -951,6 +951,9 @@
+           if (pI->get_PC() < head || pI->get_PC() > tail) continue;
+           const int op = pI->get_opcode();
+           if (op == LD_OP || op == LDU_OP) {
++            // The compiled YIELD follows this memory access on the first
++            // visit as well as re-entry through any loop back edge.
++            m_instr_mem[ii]->its_yield_load = true;
+             br->its_yield_load = true;
+             break;
+           }

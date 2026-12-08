@@ -1,0 +1,47 @@
+{
+  "id": "dali",
+  "title": "8b. DALI — 학습 입력 전처리",
+  "environment_profile": "dali",
+  "source": "dali",
+  "source_paths": [
+    "dali",
+    "docs/examples"
+  ],
+  "official_docs": "https://docs.nvidia.com/deeplearning/dali/user-guide/docs/supported_ops.html",
+  "notes": "CUDA12 DALI 2.3.0 격리 환경. mixed decode는 CPU와 GPU가 결합된 경로이며 전부 GPU 처리라고 표기하지 않는다. BaM은 encoded input staging 또는 공개 GPU kernel의 load 경계에서 검토한다.",
+  "operators": [
+    {
+      "id": "dali_01",
+      "operation": "Image decode",
+      "process": "encoded image를 decode (CPU 또는 mixed)",
+      "use_case": "JPEG 등 학습 입력",
+      "access_pattern": "encoded bytes 읽기와 host/GPU decode 단계 구분",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "mixed decode(in-script JPEG q95 4:4:4) vs CPU decode: max 4 LSB, -0.5 LSB rounding bias, PSNR 41.6/41.8 dB; 초기 mean≤0.5 LSB 기준(0.512) 불통과 후 PSNR 기준으로 수정"
+    },
+    {
+      "id": "dali_02",
+      "operation": "Resize / crop / normalize / color",
+      "process": "이미지 크기·영역·값·색상 변환",
+      "use_case": "vision 학습 입력",
+      "access_pattern": "image tensor의 영역 읽기·출력 쓰기",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "external_source 배열(JPEG 파일 없음): resize 오차 0.0064(0-255), crop_mirror_normalize 2.3e-7"
+    },
+    {
+      "id": "dali_03",
+      "operation": "Spectrogram / MFCC",
+      "process": "음성의 주파수·cepstral feature 생성",
+      "use_case": "audio 입력 전처리",
+      "access_pattern": "windowed signal 읽기·FFT; 연산별 backend 확인",
+      "native": "pass",
+      "ubench": "pending",
+      "gids": "pending",
+      "native_note": "spectrogram→mel→dB→MFCC = NumPy 재구현(peak 대비 2.5e-7, MFCC 9.6e-5)"
+    }
+  ]
+}

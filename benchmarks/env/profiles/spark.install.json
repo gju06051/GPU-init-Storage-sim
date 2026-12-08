@@ -1,0 +1,138 @@
+{
+  "version": "1",
+  "pip_version": "25.3",
+  "install": [
+    {
+      "download_info": {
+        "url": "file:///workspace/GPU-init-Storage-sim/benchmarks/wheelhouse/spark/pyspark-3.5.9-py2.py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=10385226e7c717a550f841fd890ed876620620985fdbf2bb744c6bed0aa8bbc7",
+          "hashes": {
+            "sha256": "10385226e7c717a550f841fd890ed876620620985fdbf2bb744c6bed0aa8bbc7"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "pyspark",
+        "version": "3.5.9",
+        "dynamic": [
+          "author",
+          "author-email",
+          "classifier",
+          "description",
+          "description-content-type",
+          "home-page",
+          "license",
+          "provides-extra",
+          "requires-dist",
+          "requires-python",
+          "summary"
+        ],
+        "summary": "Apache Spark Python API",
+        "description": "# Apache Spark\n\nSpark is a unified analytics engine for large-scale data processing. It provides\nhigh-level APIs in Scala, Java, Python, and R, and an optimized engine that\nsupports general computation graphs for data analysis. It also supports a\nrich set of higher-level tools including Spark SQL for SQL and DataFrames,\npandas API on Spark for pandas workloads, MLlib for machine learning, GraphX for graph processing,\nand Structured Streaming for stream processing.\n\n<https://spark.apache.org/>\n\n## Online Documentation\n\nYou can find the latest Spark documentation, including a programming\nguide, on the [project web page](https://spark.apache.org/documentation.html)\n\n\n## Python Packaging\n\nThis README file only contains basic information related to pip installed PySpark.\nThis packaging is currently experimental and may change in future versions (although we will do our best to keep compatibility).\nUsing PySpark requires the Spark JARs, and if you are building this from source please see the builder instructions at\n[\"Building Spark\"](https://spark.apache.org/docs/latest/building-spark.html).\n\nThe Python packaging for Spark is not intended to replace all of the other use cases. This Python packaged version of Spark is suitable for interacting with an existing cluster (be it Spark standalone, YARN, or Mesos) - but does not contain the tools required to set up your own standalone Spark cluster. You can download the full version of Spark from the [Apache Spark downloads page](https://spark.apache.org/downloads.html).\n\n\n**NOTE:** If you are using this with a Spark standalone cluster you must ensure that the version (including minor version) matches or you may experience odd errors.\n\n## Python Requirements\n\nAt its core PySpark depends on Py4J, but some additional sub-packages have their own extra requirements for some features (including numpy, pandas, and pyarrow).\nSee also [Dependencies](https://spark.apache.org/docs/latest/api/python/getting_started/install.html#dependencies) for production, and [dev/requirements.txt](https://github.com/apache/spark/blob/master/dev/requirements.txt) for development.\n",
+        "description_content_type": "text/markdown",
+        "home_page": "https://github.com/apache/spark/tree/master/python",
+        "author": "Spark Developers",
+        "author_email": "dev@spark.apache.org",
+        "license": "http://www.apache.org/licenses/LICENSE-2.0",
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "License :: OSI Approved :: Apache Software License",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Typing :: Typed"
+        ],
+        "requires_dist": [
+          "py4j<0.10.9.10,>=0.10.9.7",
+          "numpy<2,>=1.15; extra == \"ml\"",
+          "numpy<2,>=1.15; extra == \"mllib\"",
+          "pandas>=1.0.5; extra == \"sql\"",
+          "pyarrow>=4.0.0; extra == \"sql\"",
+          "numpy<2,>=1.15; extra == \"sql\"",
+          "pandas>=1.0.5; extra == \"pandas-on-spark\"",
+          "pyarrow>=4.0.0; extra == \"pandas-on-spark\"",
+          "numpy<2,>=1.15; extra == \"pandas-on-spark\"",
+          "pandas>=1.0.5; extra == \"connect\"",
+          "pyarrow>=4.0.0; extra == \"connect\"",
+          "grpcio>=1.56.0; extra == \"connect\"",
+          "grpcio-status>=1.56.0; extra == \"connect\"",
+          "googleapis-common-protos>=1.56.4; extra == \"connect\"",
+          "numpy<2,>=1.15; extra == \"connect\""
+        ],
+        "requires_python": ">=3.8",
+        "provides_extra": [
+          "ml",
+          "mllib",
+          "sql",
+          "pandas-on-spark",
+          "connect"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "file:///workspace/GPU-init-Storage-sim/benchmarks/wheelhouse/spark/py4j-0.10.9.9-py2.py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=c7c26e4158defb37b0bb124933163641a2ff6e3a3913f7811b0ddbe07ed61533",
+          "hashes": {
+            "sha256": "c7c26e4158defb37b0bb124933163641a2ff6e3a3913f7811b0ddbe07ed61533"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "py4j",
+        "version": "0.10.9.9",
+        "summary": "Enables Python programs to dynamically access arbitrary Java objects",
+        "description": "Py4J enables Python programs running in a Python interpreter to dynamically access Java objects in a Java Virtual Machine. Methods are called as if the Java objects resided in the Python interpreter and Java collections can be accessed through standard Python collection methods. Py4J also enables Java programs to call back Python objects.\n",
+        "home_page": "https://www.py4j.org/",
+        "author": "Barthelemy Dagenais",
+        "author_email": "barthelemy@infobart.com",
+        "license": "BSD License",
+        "license_file": [
+          "LICENSE.txt"
+        ],
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 2",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Java",
+          "Topic :: Software Development :: Libraries",
+          "Topic :: Software Development :: Object Brokering"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.11.5",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.8.0-107-generic",
+    "platform_system": "Linux",
+    "platform_version": "#107-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 13 19:51:50 UTC 2026",
+    "python_full_version": "3.11.5",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.11",
+    "sys_platform": "linux"
+  }
+}

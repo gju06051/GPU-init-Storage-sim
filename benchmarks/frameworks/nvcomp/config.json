@@ -1,0 +1,33 @@
+{
+  "id": "nvcomp",
+  "title": "8a. nvCOMP — 압축 데이터",
+  "environment_profile": "baseline",
+  "source": "nvcomp_samples",
+  "source_paths": [
+    "nvCOMP"
+  ],
+  "official_docs": "https://docs.nvidia.com/cuda/nvcomp/",
+  "notes": "기존 BOY2-108 및 07 workload 재사용. 공개 sample과 binary SDK를 확보; codec 내부 전체 source는 공개 sample에 포함되지 않는다. 외부 kernel 내부 load는 직접 BaM 치환할 수 없으므로 compressed chunk staging 경계를 먼저 측정한다.",
+  "operators": [
+    {
+      "id": "nvcomp_01",
+      "operation": "Compression / decompression",
+      "process": "LZ4·Snappy·Zstd·Deflate 등 codec의 chunk 압축·복원",
+      "use_case": "저장 데이터 GPU 복원",
+      "access_pattern": "압축 bytes read → GPU decode; codec 지원 범위는 버전별 확인",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    },
+    {
+      "id": "nvcomp_02",
+      "operation": "CRC32",
+      "process": "데이터 checksum 계산",
+      "use_case": "무결성 검사",
+      "access_pattern": "byte scan; CPU checksum과 비교",
+      "native": "pending",
+      "ubench": "pending",
+      "gids": "pending"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "expected_measured": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "source_sha256": {
+    "native_warm_summary.csv": "c55c7a51473223042f754f488ea915d5c8a4e21db9f02cb3778de216635d4264",
+    "native_trace_runs.csv": "3c0c2fea23f6e067d85f340801e81a3c2fe0318e96864e749c512936234229bd"
+  },
+  "results_sha256": {
+    "fresh_validation.csv": "72e39749edf93a4bafbec5c2984f6ca3484d173d8b150c7633405773ff7b10ad",
+    "primary_issue.csv": "8d2c81f04c820efca8d6c43e299dc45ca92abb8230a5de16e969d142545e11d2"
+  },
+  "retained": {
+    "reduction_ring": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "scan_ring": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "reduction_traced": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "scan_traced": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  }
+}

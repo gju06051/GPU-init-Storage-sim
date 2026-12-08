@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "Four synthetic SSDs sharing one GPU port",
+  "evidence": "synthetic_design",
+  "gpu_ports": [{"id": "p0"}],
+  "links": [
+    {"id": "uplink", "from": "gpu:p0", "to": "switch:s0", "g2d_Bps": 8000000000, "d2g_Bps": 8000000000, "propagation_ns": 100},
+    {"id": "leaf0", "from": "switch:s0", "to": "ssd:s0", "g2d_Bps": 4000000000, "d2g_Bps": 4000000000, "propagation_ns": 100},
+    {"id": "leaf1", "from": "switch:s0", "to": "ssd:s1", "g2d_Bps": 4000000000, "d2g_Bps": 4000000000, "propagation_ns": 100},
+    {"id": "leaf2", "from": "switch:s0", "to": "ssd:s2", "g2d_Bps": 4000000000, "d2g_Bps": 4000000000, "propagation_ns": 100},
+    {"id": "leaf3", "from": "switch:s0", "to": "ssd:s3", "g2d_Bps": 4000000000, "d2g_Bps": 4000000000, "propagation_ns": 100}
+  ],
+  "controllers": [
+    {"id": "c0", "gpu_port": "p0", "ssd": "s0", "path": ["uplink", "leaf0"], "sq_depth": 1024, "cq_depth": 1024, "max_inflight": 1024},
+    {"id": "c1", "gpu_port": "p0", "ssd": "s1", "path": ["uplink", "leaf1"], "sq_depth": 1024, "cq_depth": 1024, "max_inflight": 1024},
+    {"id": "c2", "gpu_port": "p0", "ssd": "s2", "path": ["uplink", "leaf2"], "sq_depth": 1024, "cq_depth": 1024, "max_inflight": 1024},
+    {"id": "c3", "gpu_port": "p0", "ssd": "s3", "path": ["uplink", "leaf3"], "sq_depth": 1024, "cq_depth": 1024, "max_inflight": 1024}
+  ],
+  "ssds": [{"id": "s0", "profile": "synthetic"}, {"id": "s1", "profile": "synthetic"}, {"id": "s2", "profile": "synthetic"}, {"id": "s3", "profile": "synthetic"}],
+  "ssd_profiles": [{"id": "synthetic", "latency_model": "sum",
+    "read": {"iops": 1000000, "bandwidth_Bps": 4000000000, "latency_ns": 10000},
+    "write": {"iops": 500000, "bandwidth_Bps": 2000000000, "latency_ns": 20000}}],
+  "dma": {"target": "native_l2_hbm", "chunk_bytes": 128, "max_inflight_bytes": 1048576}
+}

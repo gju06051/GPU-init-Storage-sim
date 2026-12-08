@@ -1,0 +1,22 @@
+Why the shim cannot absorb this: BaM's vectoradd/main.cu computes the storage
+offset of the output array C as `720*1024*1024*1024`, an `int` expression that
+overflows (720 x 2^30 does not fit in 32 bits; the product is 0 modulo 2^32 on
+the compilers used here), so C is placed at storage offset 0 -- on top of input
+A. On the artifact machine the SSD silently accepts the aliasing (C's pages
+overwrite A's); the GIDS storage registry refuses two ranges at one logical
+offset (`storage_array::allocate` -> GIDS_STORAGE_INVALID_VALUE). The patch
+spells the constant as an unsigned 64-bit literal, which is what the source
+evidently intends (720 GiB, past every input offset the benchmark accepts).
+No other line changes.
+
+--- a/main.cu	2026-09-17 16:12:42.346324461 +0900
++++ b/main.cu	2026-09-17 16:12:42.348324452 +0900
+@@ -458,7 +458,7 @@
+         array_t<uint64_t>* h_Carray;
+ 
+ 
+-        uint64_t cfileoffset = 720*1024*1024*1024;
++        uint64_t cfileoffset = 720ULL*1024*1024*1024;
+         if((type == BASELINE_PC) || (type == OPTIMIZED_PC)) {
+             //TODO: fix for 2 arrays
+             h_pc =new page_cache_t(pc_page_size, pc_pages, settings.cudaDevice, ctrls[0][0], (uint64_t) 64, ctrls);

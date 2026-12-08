@@ -1,0 +1,6 @@
+# Native framework baselines. BaM adapters are compiled separately.
+cuvs-cu12==26.8.1
+cudf-cu12==26.8.1
+cugraph-cu12==26.8.0
+nvidia-nvcomp-cu12==5.3.0.16
+cupy-cuda12x[ctk]==14.2.0

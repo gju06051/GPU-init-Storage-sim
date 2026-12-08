@@ -1,0 +1,229 @@
+{
+  "case": "28_cugraph_triangle_jaccard",
+  "stage": "native",
+  "run_id": "20261014T063030Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cugraph.triangle_count + cugraph.jaccard(vertex_pair=all edges u < v)",
+  "config": {
+    "seed": 20261001,
+    "graph": "email-Eu-core (symmetrized, renumbered)",
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "upstream/cugraph/datasets/email-Eu-core.csv": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe"
+  },
+  "graph": {
+    "vertices": 986,
+    "undirected_edges": 16064,
+    "directed_adjacency_entries": 32128,
+    "min_degree": 1,
+    "max_degree": 345,
+    "rows_strictly_ascending": true,
+    "self_loops": 0,
+    "symmetric": true,
+    "provenance": {
+      "file": "upstream/cugraph/datasets/email-Eu-core.csv",
+      "sha256": "08f43790f1693742ae4944ea3c815cbd5e1e0517c5cef6fe16cf503deaaa8efe",
+      "cugraph_commit": "d66c8ac3d6b31df999e06e55d4a8193f1274da5b",
+      "edge_lines": 25571,
+      "weights_all_one": true,
+      "self_loops_dropped": 642,
+      "ids_only_in_self_loops": [
+        580,
+        633,
+        648,
+        653,
+        658,
+        660,
+        670,
+        675,
+        684,
+        691,
+        703,
+        711,
+        731,
+        732,
+        744,
+        746,
+        772,
+        798,
+        808
+      ]
+    },
+    "cugraph_view": {
+      "renumbered": false,
+      "vertices": 986,
+      "undirected_edges": 16064,
+      "degree_vertices_equal": true,
+      "degrees_equal": true,
+      "ok": true
+    },
+    "cugraph_weights": "unit float32"
+  },
+  "oracle": {
+    "checks": {
+      "cugraph_graph_equals_csr": true,
+      "triangle_all_vertices_returned": true,
+      "triangle_counts_equal_cpu": true,
+      "cpu_triangle_sums_even": true,
+      "cpu_total_divisible_by_3": true,
+      "jaccard_returns_every_pair": true,
+      "jaccard_dtype_float32": true,
+      "jaccard_bitwise_equal_cpu_float32_div": true
+    },
+    "reference": "CPU |N(u) & N(v)| by binary search of N(u) in v's ascending CSR row; triangles(v) = half the sum over v's edges; Jaccard candidates compared as float32 bit patterns",
+    "triangles": {
+      "total": 105461,
+      "max_per_vertex": 5549,
+      "vertices_without_triangle": 111,
+      "mismatched_vertices": 0,
+      "calls": 24,
+      "calls_identical": 24
+    },
+    "jaccard": {
+      "dtype": "float32",
+      "pairs": 16064,
+      "pairs_returned_in_input_order": true,
+      "bitwise_equal_pairs": {
+        "float32_div": 16064,
+        "float64_div_to_float32": 16064,
+        "float32_reciprocal_mul": 12988
+      },
+      "formulas_matching": [
+        "float32_div",
+        "float64_div_to_float32"
+      ],
+      "primary": "float32_div",
+      "formula": "float32(|N(u) & N(v)|) / float32(deg(u) + deg(v) - |N(u) & N(v)|), one IEEE float32 division (similarity_impl.cuh unweighted path -> jaccard_functor_t; union <= FLT_MIN would give 0)",
+      "max_abs_diff_vs_float64_ratio": 2.9343825147520874e-08,
+      "zero_coefficients": 288,
+      "max_coefficient": 0.9230769276618958,
+      "calls": 24,
+      "calls_identical": 24
+    }
+  },
+  "access": {
+    "V": 986,
+    "E_directed": 32128,
+    "pairs": 16064,
+    "csr_bytes": 264920,
+    "neighbor_reads_for_pairs": 2398560
+  },
+  "phases_ms": {
+    "load_inputs_host": 74.5686,
+    "graph_build": 129.3285,
+    "h2d_vertex_pairs": 0.9812,
+    "first_triangle_count": 28.6473,
+    "first_jaccard": 18.3807,
+    "d2h": 2.0743,
+    "cpu_oracle": 101.0269
+  },
+  "timing": {
+    "triangle_count": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 4.82535,
+      "min": 4.51569,
+      "max": 6.99922,
+      "samples": [
+        5.1332,
+        4.94266,
+        4.76516,
+        5.75007,
+        4.91733,
+        4.91015,
+        4.88555,
+        5.51813,
+        4.56237,
+        4.5746,
+        4.56004,
+        6.99922,
+        4.56735,
+        4.53009,
+        4.51569,
+        5.3805,
+        4.56151,
+        4.52818,
+        4.52452,
+        5.29421
+      ]
+    },
+    "jaccard": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 4.84987,
+      "min": 4.66338,
+      "max": 7.20748,
+      "samples": [
+        5.88514,
+        4.76986,
+        4.66338,
+        4.84316,
+        5.81159,
+        4.87499,
+        4.79438,
+        4.8213,
+        7.20748,
+        4.90021,
+        4.98346,
+        4.76422,
+        4.71799,
+        4.70816,
+        4.82509,
+        4.83448,
+        5.74571,
+        4.87434,
+        4.8864,
+        4.85658
+      ]
+    }
+  },
+  "outputs": {
+    "triangles_sha256": "8341aefa4435a69194031c8ba2f95ed6b05ceab3a9f4ceef422aae027f52254a",
+    "jaccard_sha256": "89808448763b5ffbe85363dee919c02cc8ea5ee9f2a0830eaa0992062443a18b",
+    "intersections_sha256": "1b88c32f564a1cffb555239c867af1a0cd7bcc62361a61023178e17a6cad2c23"
+  }
+}

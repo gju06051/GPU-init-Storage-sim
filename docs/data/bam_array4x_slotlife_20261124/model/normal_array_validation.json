@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "ssds": 1,
+      "OR": "off",
+      "cycles": 343865,
+      "commands": 13,
+      "unique_primary": 8,
+      "byte_equal_reference": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/model/lock_smoke/off/1",
+      "nvme_sha256": "01108b592fdb475522a27e817f88f47bff14d2b4102b5df16e6249e862884d90"
+    },
+    {
+      "ssds": 1,
+      "OR": "on",
+      "cycles": 339532,
+      "commands": 13,
+      "unique_primary": 8,
+      "byte_equal_reference": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/model/lock_smoke/on/1",
+      "nvme_sha256": "c8f78ffd54e71c23d60e3bc8170a3d9dd8e37a771bba0b8bb39b5fa22d374fc7"
+    },
+    {
+      "ssds": 4,
+      "OR": "on",
+      "cycles": 291996,
+      "commands": 12,
+      "unique_primary": 8,
+      "byte_equal_reference": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/model/lock_smoke/on/4",
+      "nvme_sha256": "7073e8c90bdc2d9c9fd0068ce82051a2cd999b5a9b79ae79691dd478f92f9046"
+    }
+  ],
+  "physical_owner": {
+    "cpu": 32,
+    "siblings": [
+      0,
+      32
+    ],
+    "worker_core": 0,
+    "util": {
+      "0": 1.0,
+      "32": 0.0
+    },
+    "lock_paths": [
+      "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/.gdio-physical-core-locks/0",
+      "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/0",
+      "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam14_warmcal_20261123/sim/workers/32"
+    ]
+  },
+  "runtime": "AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_atomic_or_20261124/gpgpu-sim"
+}

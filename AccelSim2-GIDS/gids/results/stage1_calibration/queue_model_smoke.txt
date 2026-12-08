@@ -1,0 +1,1 @@
+gids_queue_model_smoke PASS submitted=3 sq_full_stalls=1 cq_full_stalls=1 cid_stalls=1 poll_attempts=2 coalescing_saved=125

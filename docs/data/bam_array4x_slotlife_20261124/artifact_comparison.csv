@@ -1,0 +1,12 @@
+case,file,physical_us,logical_lookups,main_read_ios,page_bytes,cache_slots,physical_ssds,physical_hit_rate,historical_fit,artifact_bam_emu_us,artifact_bam_vs_physical_pct,repo_bam_emu_us,repo_bam_vs_physical_pct,legacy_compat_sim_us,legacy_vs_physical_pct,legacy_vs_repo_emu_pct
+"Raw queue, 512 B, 1 Optane",nvm_block_bench_1_intel.log,53459.9,,,512,,1,,False,53248.9,-0.39468835519707035,53278.4,-0.3395068079064867,,,
+"Raw queue, 4 KiB, 1 Samsung",nvm_block_bench_1_sam.log,328288.0,,,4096,,1,,False,329605.0,0.4011721415342562,329562.0,0.3880738863436983,,,
+"Raw queue, 4 KiB, 2 Samsung",nvm_block_bench_2_sam.log,172061.0,,,4096,,2,,False,165153.0,-4.014855196703493,165132.0,-4.027060170520924,,,
+"Array, 1 Optane, 1 M threads",nvm_array_bench_1_intel.log,3572.74,1048576,16384,512,1048576,1,0.5,False,4262.91,19.317666552841793,4268.03,19.46097393037276,3236.5539007092198,-9.409755517915663,-24.16749880602479
+"Cache, first iteration",nvm_cache_bench.log,21351.4,,,,,,,False,22472.7,5.251646262071796,22379.5,4.815140927526995,,,
+"Pattern, first pass",nvm_pattern_bench.log,84142.08221435548,,,4096,,1,,False,88105.98754882808,4.710966534408301,88206.33697509764,4.830228411020654,,,
+"Array, 128 M threads, 1 Samsung",nvm_array_bench_1_sam.log,525437.0,134217728,262144,4096,1048576,1,0.9375,True,523831.0,-0.30565034438001515,539136.0,2.6071631803622486,,,
+"Array, 128 M threads, 2 Samsung",nvm_array_bench_2_sam.log,385223.0,134217728,262144,4096,1048576,2,0.9375,True,375936.0,-2.410811400150048,395037.0,2.547615277384785,,,
+"Cache, warm iteration",nvm_cache_bench.log,738.304,,,,,,,False,816.128,10.540915395284344,774.144,4.854368932038833,,,
+"Pattern, warm pass",nvm_pattern_bench.log,1347.5840091705325,,,4096,,1,,False,1693.6960220336914,25.683891357259327,1998.8479614257812,48.328263605332936,,,
+"Array, mixed SSDs",nvm_array_bench_two_asymetrical_ssds.log,13853.7,1048576,16384,512,1048576,2,0.5,,,,,,,,

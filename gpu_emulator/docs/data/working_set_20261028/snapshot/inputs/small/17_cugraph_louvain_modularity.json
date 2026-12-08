@@ -1,0 +1,63 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "louvain": {
+      "storage_bytes": {
+        "indices": 257024
+      },
+      "storage_total": 257024,
+      "cache_ratio": 6e-05,
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "n_parts": 7,
+        "variant": "louvain",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676"
+    },
+    "leiden": {
+      "storage_bytes": {
+        "indices": 257024
+      },
+      "storage_total": 257024,
+      "cache_ratio": 6e-05,
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "n_parts": 9,
+        "variant": "leiden",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676"
+    },
+    "louvain_level0": {
+      "storage_bytes": {
+        "indices": 257024
+      },
+      "storage_total": 257024,
+      "cache_ratio": 6e-05,
+      "params": {
+        "workload": "louvain_level0",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "threshold": "1e-07",
+        "min_gain": "0.05234322434077079",
+        "max_sweeps": 1000,
+        "variant": "louvain_level0",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676"
+    }
+  },
+  "generate_s": 0.47,
+  "generate_wall_s": 0.47
+}

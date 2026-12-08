@@ -1,0 +1,46 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "scaler": {
+      "storage_bytes": {
+        "x": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 4096,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "scaler",
+        "variant": "scaler",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d"
+    },
+    "pca": {
+      "storage_bytes": {
+        "x": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "scaler_pca",
+        "rows": 4096,
+        "dim": 64,
+        "chunk": 64,
+        "stat": "pca",
+        "variant": "pca",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "30199b16a6f4798acaf0780bf3d30ca08c89aa96d66fd1a2082b8e8b539e041d"
+    }
+  },
+  "generate_s": 0.12,
+  "generate_wall_s": 0.12
+}

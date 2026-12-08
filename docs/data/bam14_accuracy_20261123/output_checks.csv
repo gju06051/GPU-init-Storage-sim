@@ -1,0 +1,63 @@
+program,platform,run,check,detail,completed,writes,bytes
+array,A100,array_1,structural,4096 nominal logical reads; bytes consistent with 256 page and 14 512-byte auxiliary reads; no payload exported,270,0,1055744
+array,A100,array_2,structural,4096 nominal logical reads; bytes consistent with 256 page and 15 512-byte auxiliary reads; no payload exported,271,0,1056256
+array,A100,array_3,structural,4096 nominal logical reads; bytes consistent with 256 page and 20 512-byte auxiliary reads; no payload exported,276,0,1058816
+array,A100,array_4,structural,4096 nominal logical reads; bytes consistent with 256 page and 22 512-byte auxiliary reads; no payload exported,278,0,1059840
+array,A100,array_5,structural,4096 nominal logical reads; bytes consistent with 256 page and 22 512-byte auxiliary reads; no payload exported,278,0,1059840
+array,A100,array_6,structural,4096 nominal logical reads; bytes consistent with 256 page and 17 512-byte auxiliary reads; no payload exported,273,0,1057280
+array,A100,array_7,structural,4096 nominal logical reads; bytes consistent with 256 page and 23 512-byte auxiliary reads; no payload exported,279,0,1060352
+array,GPU-init-Storage-sim,array,structural,4096 nominal logical reads; bytes consistent with 256 page and 18 512-byte auxiliary reads; no payload exported,274,0,1057792
+cache,A100,cache_1,structural,"2 pass(es), nominal 65536 logical 8-byte reads/pass; no values exported",130,0,525312
+cache,A100,cache_2,structural,"2 pass(es), nominal 65536 logical 8-byte reads/pass; no values exported",131,0,525824
+cache,A100,cache_3,structural,"2 pass(es), nominal 65536 logical 8-byte reads/pass; no values exported",130,0,525312
+cache,GPU-init-Storage-sim,cache,structural,"2 pass(es), nominal 65536 logical 8-byte reads/pass; no values exported",130,0,525312
+pattern,A100,pattern_1,structural,11 passes with printed nominal 65536 operations/pass; printed formula does not check payload,1507,704,6047232
+pattern,A100,pattern_2,structural,11 passes with printed nominal 65536 operations/pass; printed formula does not check payload,1507,704,6047232
+pattern,A100,pattern_3,structural,11 passes with printed nominal 65536 operations/pass; printed formula does not check payload,1507,704,6047232
+pattern,GPU-init-Storage-sim,pattern,structural,11 passes with printed nominal 65536 operations/pass; printed formula does not check payload,1507,704,6047232
+block,A100,block_1,io_accounting,4096 page reads + 6 auxiliary 512-byte reads; payload not exported,4102,0,16780288
+block,A100,block_2,io_accounting,4096 page reads + 8 auxiliary 512-byte reads; payload not exported,4104,0,16781312
+block,A100,block_3,io_accounting,4096 page reads + 8 auxiliary 512-byte reads; payload not exported,4104,0,16781312
+block,GPU-init-Storage-sim,block,io_accounting,4096 page reads + 4 auxiliary 512-byte reads; payload not exported,4100,0,16779264
+iodepth-block,A100,iodepth-block_1,io_accounting,8192 page reads + 0 auxiliary 512-byte reads; payload not exported,8192,0,33554432
+iodepth-block,A100,iodepth-block_2,io_accounting,8192 page reads + 0 auxiliary 512-byte reads; payload not exported,8192,0,33554432
+iodepth-block,A100,iodepth-block_3,io_accounting,8192 page reads + 0 auxiliary 512-byte reads; payload not exported,8192,0,33554432
+iodepth-block,GPU-init-Storage-sim,iodepth-block,io_accounting,8192 page reads + 0 auxiliary 512-byte reads; payload not exported,8192,0,33554432
+readwrite,A100,readwrite_1,full_bytes,32768 bytes equal input,9,0,33280
+readwrite,A100,readwrite_2,full_bytes,32768 bytes equal input,9,0,33280
+readwrite,A100,readwrite_3,full_bytes,32768 bytes equal input,9,0,33280
+readwrite,GPU-init-Storage-sim,readwrite,full_bytes,32768 bytes equal input,10,0,33792
+reduction,A100,reduction_1,aggregate,1 x sum 2147450880 of 65536 input values; individual block sums not emitted,130,0,525312
+reduction,A100,reduction_2,aggregate,1 x sum 2147450880 of 65536 input values; individual block sums not emitted,130,0,525312
+reduction,A100,reduction_3,aggregate,1 x sum 2147450880 of 65536 input values; individual block sums not emitted,131,0,525824
+reduction,GPU-init-Storage-sim,reduction,aggregate,1 x sum 2147450880 of 65536 input values; individual block sums not emitted,131,0,525824
+scan,A100,scan_1,aggregate,2 x sum 2147450880 of 65536 input values; individual prefixes not emitted,130,0,525312
+scan,A100,scan_2,aggregate,2 x sum 2147450880 of 65536 input values; individual prefixes not emitted,130,0,525312
+scan,A100,scan_3,aggregate,2 x sum 2147450880 of 65536 input values; individual prefixes not emitted,131,0,525824
+scan,GPU-init-Storage-sim,scan,aggregate,2 x sum 2147450880 of 65536 input values; individual prefixes not emitted,130,0,525312
+vectoradd,A100,vectoradd_1,structural,vectoradd impl3 launch and storage writes; C payload unavailable,774,384,3148800
+vectoradd,A100,vectoradd_2,full_vector,65536 flushed uint64 C values equal fixture A+B,776,384,3149824
+vectoradd,A100,vectoradd_3,full_vector,65536 flushed uint64 C values equal fixture A+B,775,384,3149312
+vectoradd,GPU-init-Storage-sim,vectoradd,structural,vectoradd impl3 launch and storage writes; C payload unavailable,776,384,3149824
+bfs,A100,stock128_1,full_vector,512 resident distances,6,0,17408
+bfs,A100,stock128_2,full_vector,512 resident distances,7,0,17920
+bfs,A100,stock128_3,full_vector,512 resident distances,6,0,17408
+bfs,A100,stock128_4,full_vector,512 resident distances,6,0,17408
+bfs,A100,stock128_5,full_vector,512 resident distances,7,0,17920
+bfs,GPU-init-Storage-sim,bfs,convergence_plus_supplement,5 levels; independent same-input labels-capture run matches 512 distances and all 5 per-kernel cycle counts,6,0,17408
+cc,A100,cc_1,aggregate,2 components in both repetitions; labels unobserved,9,0,33280
+cc,A100,cc_2,aggregate,2 components in both repetitions; labels unobserved,9,0,33280
+cc,A100,cc_3,aggregate,2 components in both repetitions; labels unobserved,9,0,33280
+cc,GPU-init-Storage-sim,cc,aggregate,2 components in both repetitions; labels unobserved,9,0,33280
+pagerank,A100,pagerank_1,convergence_only,50 rounds match CPU residual-push stopping round; no rank vector emitted,10,0,33792
+pagerank,A100,pagerank_2,convergence_only,50 rounds match CPU residual-push stopping round; no rank vector emitted,9,0,33280
+pagerank,A100,pagerank_3,convergence_only,50 rounds match CPU residual-push stopping round; no rank vector emitted,9,0,33280
+pagerank,GPU-init-Storage-sim,pagerank,convergence_only,50 rounds match CPU residual-push stopping round; no rank vector emitted,9,0,33280
+sssp,A100,sssp_1,structural,"source 1, 10 rounds completed; no integer distances emitted",10,0,26624
+sssp,A100,sssp_2,structural,"source 1, 10 rounds completed; no integer distances emitted",10,0,26624
+sssp,A100,sssp_3,structural,"source 1, 10 rounds completed; no integer distances emitted",10,0,26624
+sssp,GPU-init-Storage-sim,sssp,structural,"source 1, 10 rounds completed; no integer distances emitted",10,0,26624
+sssp_float,A100,sssp_float_1,full_vector,"512 FP32 distances, source 1, tolerance 1e-5",10,0,26624
+sssp_float,A100,sssp_float_2,full_vector,"512 FP32 distances, source 1, tolerance 1e-5",10,0,26624
+sssp_float,A100,sssp_float_3,full_vector,"512 FP32 distances, source 1, tolerance 1e-5",10,0,26624
+sssp_float,GPU-init-Storage-sim,sssp_float,full_vector,"512 FP32 distances, source 1, tolerance 1e-5",10,0,26624

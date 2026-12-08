@@ -1,0 +1,2 @@
+index, uuid, name, memory.total [MiB], clocks.current.sm [MHz], driver_version
+2, GPU-fixture-A, NVIDIA A100 80GB PCIe, 81920 MiB, 1410 MHz, 550.54.14

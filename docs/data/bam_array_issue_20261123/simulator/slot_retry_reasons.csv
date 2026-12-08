@@ -1,0 +1,7 @@
+ssds,arm,retained_runs,statistic,slot_attempts,initial_slot_locked,free_slot_cas_failed,unlocked_slot_cas_failed,victim_initial_busy_or_referenced,victim_became_busy_before_claim,victim_gained_reference_before_claim,success_free_slot,success_replaced_victim
+1,previous_model,1,count,25862,11315,192,1204,12895,0,0,64,192
+1,active_model,1,count,13402,4634,192,873,7447,0,0,64,192
+1,GPU2_ring,3,median_of_run_counts,56763,,,,,,,,
+4,previous_model,1,count,16523,7701,192,1428,6946,0,0,64,192
+4,active_model,1,count,15018,6697,192,1082,6791,0,0,64,192
+4,GPU2_ring,5,median_of_run_counts,23745,,,,,,,,

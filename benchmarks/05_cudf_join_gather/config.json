@@ -1,0 +1,14 @@
+{
+  "seed": 20261001,
+  "fact_rows": 65536,
+  "dimension_rows": 4096,
+  "payload_columns": 4,
+  "join": "inner",
+  "key_distribution": "uniform",
+  "nulls": false,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

@@ -1,0 +1,219 @@
+{
+  "case": "26_cuvs_quantize",
+  "stage": "native",
+  "run_id": "20261014T063005Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuvs.preprocessing.quantize.scalar.train / transform; cuvs.preprocessing.quantize.binary.transform",
+  "config": {
+    "seed": 20261001,
+    "scalar_quantile": 0.99,
+    "binary_threshold": "mean",
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "vectors.npy": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3"
+  },
+  "scalar": {
+    "min": -2.57309627532959,
+    "max": 2.5733442306518555,
+    "quantile_as_used": 0.9900000095367432,
+    "sorted_positions_min_max": [
+      1310,
+      260833
+    ],
+    "train_minmax_equals_sorted_positions": true,
+    "scale_double_hex": "0x1.8c63f63617df4p+5",
+    "offset_double_hex": "-0x1.03252b0c1de00p-1",
+    "offset_if_fused_double_hex": "-0x1.03252b0c1de29p-1",
+    "clamped_low": 1311,
+    "clamped_high": 1311,
+    "code_min_max": [
+      -128,
+      127
+    ]
+  },
+  "oracle": {
+    "scalar_mismatches": {
+      "fma": 0,
+      "no_fma": 0
+    },
+    "elements_where_fma_and_no_fma_differ": 0,
+    "scalar_fma": true,
+    "scalar_fma_basis": "libcuvs SASS (fixture does not separate)",
+    "sass": {
+      "tool": "/usr/local/cuda/bin/cuobjdump",
+      "library": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venv/lib/python3.11/site-packages/libcuvs/lib64/libcuvs.so",
+      "arch": "sm_80",
+      "kernels_found": 3,
+      "DFMA": 11,
+      "DMUL": 0,
+      "DADD": 0,
+      "F2F.F64.F32": 11,
+      "F2F.F32.F64": 11
+    },
+    "fma_with_fused_offset_mismatches": 0,
+    "binary_threshold": {
+      "requested": "mean",
+      "used": "zero",
+      "python_binary_api": [
+        "transform"
+      ],
+      "reason": "cuvs Python binary module exposes only transform(); it calls cuvsBinaryQuantizerTransform, which trains a ZERO-threshold quantizer (c/src/preprocessing/quantize/binary.cpp). MEAN is reachable only through the C API (cuvsBinaryQuantizerTrain + cuvsBinaryQuantizerTransformWithParams)"
+    },
+    "binary_mismatched_bytes": 0,
+    "binary_set_bits": 131504,
+    "checks": {
+      "scalar_minmax_exact_float32": true,
+      "output_shapes_dtypes": true,
+      "scalar_fma_emulation_bit_exact": true,
+      "binary_emulation_bit_exact": true
+    },
+    "failed_checks": []
+  },
+  "phases_ms": {
+    "load_inputs_host": 3.3055,
+    "h2d": 1.953,
+    "first_scalar_train": 31.9523,
+    "first_scalar_transform": 5.5384,
+    "first_binary_transform": 2.6375,
+    "d2h": 0.5504
+  },
+  "timing": {
+    "scalar_train": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.63406,
+      "min": 0.62445,
+      "max": 0.64698,
+      "samples": [
+        0.64698,
+        0.63964,
+        0.62446,
+        0.63715,
+        0.63624,
+        0.6297,
+        0.63557,
+        0.62445,
+        0.63473,
+        0.62993,
+        0.62628,
+        0.63177,
+        0.63339,
+        0.63015,
+        0.64097,
+        0.63208,
+        0.63025,
+        0.64012,
+        0.63699,
+        0.63688
+      ]
+    },
+    "scalar_transform": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.07886,
+      "min": 0.07399,
+      "max": 0.09759,
+      "samples": [
+        0.08361,
+        0.09759,
+        0.09295,
+        0.08189,
+        0.0789,
+        0.07709,
+        0.07946,
+        0.07882,
+        0.07704,
+        0.07814,
+        0.08925,
+        0.07766,
+        0.07679,
+        0.08789,
+        0.07746,
+        0.0803,
+        0.07899,
+        0.07399,
+        0.0784,
+        0.07603
+      ]
+    },
+    "binary_transform": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.08264,
+      "min": 0.08022,
+      "max": 0.09271,
+      "samples": [
+        0.08224,
+        0.08838,
+        0.08968,
+        0.09271,
+        0.08381,
+        0.08392,
+        0.08211,
+        0.08293,
+        0.08235,
+        0.08739,
+        0.08365,
+        0.0821,
+        0.08049,
+        0.08717,
+        0.08311,
+        0.08126,
+        0.08069,
+        0.0823,
+        0.08145,
+        0.08022
+      ]
+    }
+  },
+  "outputs": {
+    "scalar_codes_sha256": "047283c0730543f44bcee5ad271c8a8d09ef4b96ea1ea842d971bba5b780b323",
+    "binary_codes_sha256": "9069e9c8ebef143c1a0ae1b2ccdf2f5a824bb83e3e7d005d70e208d3246696ae"
+  }
+}

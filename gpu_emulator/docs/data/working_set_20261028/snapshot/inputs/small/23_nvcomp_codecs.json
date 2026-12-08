@@ -1,0 +1,40 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "snappy_decode": {
+      "storage_bytes": {
+        "blob": 329776
+      },
+      "storage_total": 329776,
+      "cache_ratio": 7.7e-05,
+      "params": {
+        "workload": "snappy",
+        "n_chunks": 16,
+        "variant": "snappy_decode",
+        "image_bytes": 393216
+      },
+      "image_bytes": 393216,
+      "image_sha256": "08a3d6586f08732094257b9268af591ba8d317b121524a460c6990a857754142"
+    },
+    "lz4_encode": {
+      "storage_bytes": {
+        "raw": 1048576
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "lz4_encode",
+        "n_chunks": 16,
+        "variant": "lz4_encode",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6"
+    }
+  },
+  "generate_s": 0.25,
+  "generate_wall_s": 0.25
+}

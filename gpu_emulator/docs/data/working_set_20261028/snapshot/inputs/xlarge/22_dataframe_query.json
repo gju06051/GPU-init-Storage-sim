@@ -1,0 +1,62 @@
+{
+  "parameters": {
+    "rows": 613566464,
+    "storage_bytes": 34359721984,
+    "note": null
+  },
+  "files": {
+    "derived/22_dataframe_query/lineitem.npy": {
+      "bytes": 34359722112,
+      "sha256": "85238266a57a08db3bf025688744770a98112689a7341b23554c25f367cc859a"
+    },
+    "derived/22_dataframe_query/expected_groups.npy": {
+      "bytes": 464,
+      "sha256": "763f01935867ab5151cb179ccd68c556b19d9b31b3930e8ea49fa6165f2f11d8"
+    },
+    "derived/22_dataframe_query/export.lock.json": {
+      "bytes": 888,
+      "sha256": "9ee72445cdbd87897001fb3c47951d43660fab70682617e3daa5b22398a4b473"
+    }
+  },
+  "variants": {
+    "single": {
+      "storage_bytes": {
+        "lineitem": 34359721984
+      },
+      "storage_total": 34359721984,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 613566464,
+        "partitions": 1,
+        "shipdate_cutoff": 2400,
+        "variant": "single",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "acffad11dd9bbacd2114fc695c2f90f10a06700f0b47642d797b59c5a3743d43",
+      "build_s": 63.9
+    },
+    "partitioned": {
+      "storage_bytes": {
+        "lineitem": 34359721984
+      },
+      "storage_total": 34359721984,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 613566464,
+        "partitions": 8,
+        "shipdate_cutoff": 2400,
+        "variant": "partitioned",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "acffad11dd9bbacd2114fc695c2f90f10a06700f0b47642d797b59c5a3743d43",
+      "image_linked_to": "single",
+      "build_s": 79.37
+    }
+  },
+  "generate_s": 166.47,
+  "generate_wall_s": 321.6
+}

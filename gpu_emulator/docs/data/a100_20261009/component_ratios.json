@@ -1,0 +1,244 @@
+{
+ "source": "gpu_emulator/a100/analyze_design_gaps.py",
+ "clock_mhz": 1410,
+ "rows": [
+  {
+   "section": "calibrated",
+   "label": "L2 hit, the SM's half",
+   "sim_before": 224.25,
+   "sim_after": 215.75,
+   "a100": 216.0,
+   "unit": "cycles",
+   "before": 1.0381944444444444,
+   "after": 0.9988425925925926
+  },
+  {
+   "section": "calibrated",
+   "label": "L2 hit, the other half (.cg)",
+   "sim_before": 224.25,
+   "sim_after": 389.0,
+   "a100": 370.0,
+   "unit": "cycles",
+   "before": 0.606081081081081,
+   "after": 1.0513513513513513
+  },
+  {
+   "section": "calibrated",
+   "label": "One SM's chase, 32 MB over 4 MB",
+   "sim_before": 1.0003832886163282,
+   "sim_after": 1.4233184880666896,
+   "a100": 1.4277023865231635,
+   "unit": "ratio of cycles",
+   "before": 0.7006945551534228,
+   "after": 0.9969294031460227
+  },
+  {
+   "section": "calibrated",
+   "label": "GPC TLB hit, over L1",
+   "sim_before": 7.5,
+   "sim_after": 10.5,
+   "a100": 10.2,
+   "unit": "cycles",
+   "before": 0.7352941176470589,
+   "after": 1.0294117647058825
+  },
+  {
+   "section": "calibrated",
+   "label": "Shared TLB hit, side-B SM",
+   "sim_before": 117.02500000000003,
+   "sim_after": 172.02500000000003,
+   "a100": 174.0,
+   "unit": "cycles",
+   "before": 0.672557471264368,
+   "after": 0.9886494252873566
+  },
+  {
+   "section": "calibrated",
+   "label": "Page walk",
+   "sim_before": 487.015,
+   "sim_after": 459.328,
+   "a100": 461.0,
+   "unit": "cycles",
+   "before": 1.0564316702819956,
+   "after": 0.9963731019522776
+  },
+  {
+   "section": "calibrated",
+   "label": ".gpu fence after an access",
+   "sim_before": 321.0,
+   "sim_after": 401.0,
+   "a100": 401.5,
+   "unit": "cycles",
+   "before": 0.7995018679950187,
+   "after": 0.9987546699875467
+  },
+  {
+   "section": "calibrated",
+   "label": ".gpu fence after an atomic",
+   "sim_before": 321.0,
+   "sim_after": 421.0,
+   "a100": 421.3,
+   "unit": "cycles",
+   "before": 0.7619273676714929,
+   "after": 0.9992879183479706
+  },
+  {
+   "section": "calibrated",
+   "label": ".gpu fence after stores",
+   "sim_before": 321.0,
+   "sim_after": 339.0,
+   "a100": 338.5,
+   "unit": "cycles",
+   "before": 0.948301329394387,
+   "after": 1.0014771048744462
+  },
+  {
+   "section": "calibrated",
+   "label": ".gpu fence, other warp loading",
+   "sim_before": 211.45,
+   "sim_after": 400.95,
+   "a100": 428.4,
+   "unit": "cycles",
+   "before": 0.4935807656395892,
+   "after": 0.9359243697478992
+  },
+  {
+   "section": "calibrated",
+   "label": ".sys fence",
+   "sim_before": 2216.625,
+   "sim_after": 2501.625,
+   "a100": 2501.6,
+   "unit": "cycles",
+   "before": 0.8860829069395587,
+   "after": 1.0000099936040934
+  },
+  {
+   "section": "calibrated",
+   "label": "Acquire over relaxed load",
+   "sim_before": 10.025000000000006,
+   "sim_after": 17.024999999999977,
+   "a100": 17.30000000000001,
+   "unit": "cycles",
+   "before": 0.5794797687861272,
+   "after": 0.9841040462427726
+  },
+  {
+   "section": "calibrated",
+   "label": "Share of L2 sectors crossing the halves (frameworks)",
+   "before": 1.9144798698553451,
+   "after": 0.8055285238401719,
+   "unit": "ratio"
+  },
+  {
+   "section": "calibrated",
+   "label": "Frameworks without storage, kernel time (median of 47)",
+   "before": 0.9708531052524411,
+   "after": 0.9173722404286364,
+   "unit": "ratio"
+  },
+  {
+   "section": "calibrated",
+   "label": "Framework kernels under 3 \u00b5s on the A100 (median of 38)",
+   "before": 0.26856963197341716,
+   "after": 0.9225015276715074,
+   "unit": "ratio"
+  },
+  {
+   "section": "calibrated",
+   "label": "Atomics on one word or line (atomic_probe, 8 cells)",
+   "before": 0.7943041893135041,
+   "after": 0.9814567079122214,
+   "unit": "ratio"
+  },
+  {
+   "section": "calibrated",
+   "label": "Atomics on 8\u201332 adjacent lines (atomic_probe, 8 cells)",
+   "before": 0.5949754556687141,
+   "after": 0.9943381697295766,
+   "unit": "ratio"
+  },
+  {
+   "section": "calibrated",
+   "label": "Fence before each atomic (its_probe scan)",
+   "sim_before": 1449.9666666666667,
+   "sim_after": 1160.0666666666666,
+   "a100": 1144.4333333333334,
+   "unit": "cycles",
+   "before": 1.2669734657618035,
+   "after": 1.0136603267992892
+  },
+  {
+   "section": "calibrated",
+   "label": "FP64 reduction kernels (median of 5)",
+   "before": 1.9134759011762417,
+   "after": 0.8942342580670998,
+   "unit": "ratio"
+  },
+  {
+   "section": "design",
+   "label": "One NVMe command alone",
+   "sim": 3.9361702127659575,
+   "a100": 16.368,
+   "unit": "us",
+   "value": 0.2404796073292985,
+   "note": "queue protocol as backend steps",
+   "device_sim": 15.02,
+   "device_a100": 16.43,
+   "device": 0.9141813755325624,
+   "device_note": "BaM's queue code (queue_bench, one lane)"
+  },
+  {
+   "section": "design",
+   "label": "One cached hit, one warp (BaM without counters)",
+   "sim": 724.9140625000001,
+   "a100": 4079.5604999999996,
+   "unit": "cycles",
+   "value": 0.1776941566377065,
+   "note": "page-cache steps as a backend lookup",
+   "device_sim": 3155.55078125,
+   "device_a100": 4079.5604999999996,
+   "device": 0.773502631288346,
+   "device_note": "BaM's cache code"
+  },
+  {
+   "section": "design",
+   "label": "Raw queues, 16 ideal SSDs (16 k reads)",
+   "sim": 145.4028368794326,
+   "a100": 379.264,
+   "unit": "us",
+   "value": 0.38338159403326605,
+   "note": "no GPU-side ceiling"
+  },
+  {
+   "section": "design",
+   "label": "Frameworks, BaM path, kernel time",
+   "unit": "ratio",
+   "note": "median",
+   "value": 0.5288155526960154,
+   "device": 0.9275669887516519,
+   "device_note": "BaM's own code, median"
+  },
+  {
+   "section": "design",
+   "label": "Frameworks without storage, pass time (host gaps)",
+   "value": 0.7015302498181488,
+   "unit": "ratio",
+   "note": "median",
+   "device": 0.9957245955230495,
+   "device_note": "the A100's host calls replayed, median"
+  },
+  {
+   "section": "design",
+   "label": "Divergent merge loop (Jaccard kernel)",
+   "sim": 657187,
+   "a100": 135520.43,
+   "unit": "cycles",
+   "value": 4.849357399471062,
+   "note": "IPDOM reconvergence",
+   "device_sim": 118592,
+   "device_a100": 135520.43,
+   "device": 0.8750857712006965,
+   "device_note": "independent thread scheduling, loop joins"
+  }
+ ]
+}

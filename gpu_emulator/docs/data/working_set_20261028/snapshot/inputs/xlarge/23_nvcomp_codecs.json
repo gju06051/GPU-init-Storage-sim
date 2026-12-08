@@ -1,0 +1,89 @@
+{
+  "parameters": {
+    "snappy_copies": 41474,
+    "lz4_copies": 20766,
+    "storage_bytes": {
+      "snappy_decode": 13677129824,
+      "lz4_encode": 21774729216
+    },
+    "note": "snappy_decode: capped at 12.7 GiB of storage by GPU memory (target 32 GiB); lz4_encode: capped at 20.3 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/23_nvcomp_codecs/snappy_words.npy": {
+      "bytes": 13677129952,
+      "sha256": "c439c106ca83bc417723582b2062b1e816d1c174a2340eaa8dab5c411b603ab5"
+    },
+    "derived/23_nvcomp_codecs/snappy_comp_offsets.npy": {
+      "bytes": 5308800,
+      "sha256": "df87038eb1f6f8bc47d096d507d24b6ccd03dc4d4b467d924d512dd625eefbe8"
+    },
+    "derived/23_nvcomp_codecs/snappy_comp_sizes.npy": {
+      "bytes": 5308800,
+      "sha256": "2f1532f7a7ede60ca5a67710235351e073cb51697658af79dbee582ab541c7e7"
+    },
+    "derived/23_nvcomp_codecs/snappy_raw_sizes.npy": {
+      "bytes": 5308800,
+      "sha256": "4ff603e1b669291f60d5cb8e40e492e74006f0329a61066d4458945a50369580"
+    },
+    "derived/23_nvcomp_codecs/expected_decoded.npy": {
+      "bytes": 43488641152,
+      "sha256": "7471b0cecfe097b44a7a09f8c9b52b15c41a376c2cea63fd50f289811c07fb59"
+    },
+    "derived/23_nvcomp_codecs/raw_words.npy": {
+      "bytes": 21774729344,
+      "sha256": "f6104744c22af35c5030a17fab2cd749c48ee015bafcdf0e8adf3a3a2be5a286"
+    },
+    "derived/23_nvcomp_codecs/raw_sizes.npy": {
+      "bytes": 2658176,
+      "sha256": "239fdb235f88c51489853abbbef350c0e6b9dcdebbe2508c7fa68e75a3820eab"
+    },
+    "derived/23_nvcomp_codecs/expected_compressed.npy": {
+      "bytes": 6799515338,
+      "sha256": "f0b6ff7c8468041ee0a2d2eca3928dc90e205cb6415fe5ee0976fa8793f050a7"
+    },
+    "derived/23_nvcomp_codecs/expected_compressed_sizes.npy": {
+      "bytes": 2658176,
+      "sha256": "1c9eeede993d168cd3471185d765d085e636b8f085d1d27fac717452f2a9f101"
+    },
+    "derived/23_nvcomp_codecs/export.lock.json": {
+      "bytes": 558,
+      "sha256": "6acdbf9446f1e300d69bad07b66363e839d38a6100c67d6757a0297f9a3bf169"
+    }
+  },
+  "variants": {
+    "snappy_decode": {
+      "storage_bytes": {
+        "blob": 13677129824
+      },
+      "storage_total": 13677129824,
+      "cache_ratio": 3.1845,
+      "params": {
+        "workload": "snappy",
+        "n_chunks": 663584,
+        "variant": "snappy_decode",
+        "tier": "xlarge"
+      },
+      "image_bytes": 13677166592,
+      "image_sha256": "fd484486c4c71df14cd1ffc18d36276bba54bcc2d859c455a5ff968971cca93e",
+      "build_s": 23.79
+    },
+    "lz4_encode": {
+      "storage_bytes": {
+        "raw": 21774729216
+      },
+      "storage_total": 21774729216,
+      "cache_ratio": 5.0698,
+      "params": {
+        "workload": "lz4_encode",
+        "n_chunks": 332256,
+        "variant": "lz4_encode",
+        "tier": "xlarge"
+      },
+      "image_bytes": 21774729216,
+      "image_sha256": "fd777d00981c1a7997fd8bed1c7633901af196c32d64a00c7ce51985576c4814",
+      "build_s": 49.4
+    }
+  },
+  "generate_s": 188.23,
+  "generate_wall_s": 276.5
+}

@@ -1,0 +1,31 @@
+{
+  "normal_build": "bam_a100_gpu2_islip_20261123",
+  "command": [
+    "taskset",
+    "-c",
+    "2,8",
+    "nice",
+    "-n",
+    "10",
+    "cmake",
+    "--build",
+    "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123",
+    "-j2",
+    "--target",
+    "cudart"
+  ],
+  "final_runtime": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+  "source": {
+    "AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/abstract_hardware_model.cc": "02f9c022665c32bdafc72f11bcd5b3306a607fdc1bae22a8841cd2d4c53d5584",
+    "AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/abstract_hardware_model.h": "bd80096a15611a2ceb1c6098177580a0cd085623cfd2a2c6570120f2924a77f4",
+    "AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/cuda-sim/cuda-sim.cc": "82dfcd8eb843f79926766c5bfb9aca6640dbab953c4ba99672bf2929bf726c79",
+    "AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/gpgpu-sim/local_interconnect.cc": "e16bfff3d1f9fdc97fe58e48eed84918525d08ad6090e8ce2f8ce4d9cafe8315",
+    "AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc": "e01e8e1b7765ee53ee2aacc448db5301e8128113f3df4ff9813f033258c57811",
+    "AccelSim2-GIDS/gids/configs/campaigns/bam_a100/campaign.json": "de8a8b972fe88c040a13e761ef15279e330965eb812e7e6777e5a37049c2dafa"
+  },
+  "options": {
+    "-gpgpu_nvme_emu_resident_ctas": 2,
+    "-gpgpu_a100_atomic_add_lane_order": 1
+  },
+  "timing_fit": "None on array. Architecture choices frozen prior to normal application validation."
+}

@@ -1,0 +1,5 @@
+ssds,slots,host_before,host_after,readback_attempts,original_attempts,readback_cycles,original_cycles
+1,64,0,24553,24553,25862,1273326,1176819
+1,256,0,256,256,256,559004,569113
+4,64,0,17615,17615,16523,737975,736927
+4,256,0,256,256,256,279528,238848

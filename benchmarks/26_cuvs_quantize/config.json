@@ -1,0 +1,10 @@
+{
+  "seed": 20261001,
+  "scalar_quantile": 0.99,
+  "binary_threshold": "mean",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

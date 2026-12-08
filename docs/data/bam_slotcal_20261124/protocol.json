@@ -1,0 +1,8 @@
+{
+  "scope": "A100 GPU 2 resident emulator vs GPU-init-Storage-sim, BaM range statistics disabled; original array, plus 4-SSD reduction/scan service checks",
+  "reference_run": "bam_array_issue_20261123",
+  "array": {"lookups":4096,"unique_4KiB_pages":256,"primary_commands":256,"device_counts":[1,4],"endpoints_cache_slots":[64,256],"intermediate_validation_slots":128},
+  "metrics": ["kernel us and signed error relative to matching uninstrumented warm hardware median","successful fills and slot attempts per fill","same-warp primary SQ spacing and ticket-to-publication","first fetch to last CQ, including union and gap","matched-instrumentation ref/busy/lock failure categories separately from timing of original"],
+  "selection": "An absolute error reduction from a single endpoint is insufficient. Distinguish any explanatory replay, conditional estimate, and a runnable predictive candidate. Retain old calibration as reference, keep raw cold and excluded samples. Inspect slot counts, 128-slot validation, and regressions before considering default option changes.",
+  "constraints": "GPU2 only for accelerator measurements and simhost CPU for simulator. Fixed calibrated GPU and address translation, fixed device rate/bandwidth and intrinsic SSD latency. Native kernel and emulator share a single GPU."
+}

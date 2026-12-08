@@ -1,0 +1,158 @@
+{
+  "seed": 20261001,
+  "numpy_version": "2.4.6",
+  "evidence_class": "correctness_fixtures_not_performance_data",
+  "files": [
+    {
+      "file": "vectors.npy",
+      "bytes": 1048704,
+      "sha256": "6547b97fd067e8a6f586fb96bc9ea2613e25793709838c7d271acd640c6488c3",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        4096,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "file": "queries.npy",
+      "bytes": 8320,
+      "sha256": "5af7526c4ad702eb8211ebf1ea45d38a949ae835f06481936e120933242683f6",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "file": "candidate_ids.npy",
+      "bytes": 16512,
+      "sha256": "7c7ea87945b0aa2478967f8cb40543397eee45c447222fdb70ac334bfdadd39f",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "ground_truth_ids.npy",
+      "bytes": 2688,
+      "sha256": "e35adce728cb08fba8081d420776bc6c33ccd3a2737dbca7ea97b121b6a94777",
+      "origin": "CPU exact squared-L2 top-10 on synthetic vectors",
+      "shape": [
+        32,
+        10
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "ground_truth_distances.npy",
+      "bytes": 1408,
+      "sha256": "6ff5ffe6c5752059284f00b4b28730628309119a55866bea5286cefd906a252d",
+      "origin": "CPU exact squared-L2 top-10 distances",
+      "shape": [
+        32,
+        10
+      ],
+      "dtype": "float32"
+    },
+    {
+      "file": "fact_row_ids.npy",
+      "bytes": 524416,
+      "sha256": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        65536
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "fact_keys.npy",
+      "bytes": 524416,
+      "sha256": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        65536
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "fact_predicate.npy",
+      "bytes": 262272,
+      "sha256": "1a4bbaf8cb426b8a97226468c7407cf8b929e8ee5bfb8ac0b057c8ddc30678a2",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        65536
+      ],
+      "dtype": "int32"
+    },
+    {
+      "file": "fact_payload.npy",
+      "bytes": 2097280,
+      "sha256": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        65536,
+        4
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "dimension_keys.npy",
+      "bytes": 32896,
+      "sha256": "d6f654147cde165cd29348ff442421bd5f7428648f32a823ae7b0744da17991c",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        4096
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "dimension_values.npy",
+      "bytes": 32896,
+      "sha256": "eba8d07846346ad93ae7cb0ff37181fe8a265bb011a0bf3c1ae0b39ad0533a2f",
+      "origin": "synthetic seeded NumPy fixture",
+      "shape": [
+        4096
+      ],
+      "dtype": "int64"
+    },
+    {
+      "file": "karate.csv",
+      "bytes": 1434,
+      "sha256": "4f0f2f55a69c5171ad36920a077f3e0c9cd1e8a5a3973e4fe39d6e929e3582ce",
+      "origin": "downloaded upstream cugraph v26.08.00 datasets/karate.csv; vertex IDs 0-based",
+      "shape": null,
+      "dtype": null
+    },
+    {
+      "file": "node_features.npy",
+      "bytes": 8832,
+      "sha256": "8af180b39dd10737c7bffe52e454a6ce1975d98f22c90229e6f36c51409da1cf",
+      "origin": "synthetic node features; graph topology is upstream karate",
+      "shape": [
+        34,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "file": "compression_input.bin",
+      "bytes": 1048576,
+      "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "origin": "synthetic repeated 0..255; 1 MiB; compressible smoke only",
+      "shape": null,
+      "dtype": null
+    },
+    {
+      "file": "compression_text.bin",
+      "bytes": 1048576,
+      "sha256": "283e850c3bb5bd8404e66f635c9b268734e6ef0d482dbb652fb0aceff663eea6",
+      "origin": "first 1 MiB of upstream cudf v26.08.01 cpp/include/cudf/**/*.hpp concatenated in sorted path order",
+      "shape": null,
+      "dtype": null
+    }
+  ]
+}

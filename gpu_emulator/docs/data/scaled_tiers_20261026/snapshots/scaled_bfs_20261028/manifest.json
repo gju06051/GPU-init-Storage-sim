@@ -1,0 +1,127 @@
+{
+  "run": "scaled_bfs_20261028",
+  "gpu_uuid": "GPU-fixture-B",
+  "build": {
+    "binary": "/workspace/GPU-init-Storage-sim/benchmarks/build_scaled_20261028/ubench/bam_workloads",
+    "binary_sha256": "64a9c5c489031c906a1a7f8e36f74f0c1c2e05aa5dba8053ef61130b2a859d62",
+    "record": {
+      "target": "ubench",
+      "built_at_utc": "2026-10-27T16:25:53.896528+00:00",
+      "binary_sha256": "64a9c5c489031c906a1a7f8e36f74f0c1c2e05aa5dba8053ef61130b2a859d62",
+      "sources": {
+        "bam_workloads.cuh": "c04b323fffbcc4b1a1fa1ecc1e2b146ef75dadfbd0eb860c0f155c630be0d87d",
+        "fma_probe.cu": "2d76a76e1cb551f0841c3dc3e65e24901affc5b4d00d997f4c14c706c3c18803",
+        "host_graph.inc": "7fbf53868bc2f48f30e598c0697a92063624a54e38f1dd450b6b1473b78563e7",
+        "host_media.inc": "867d1aeee8605fcddf5d0b3d8b70a338ee104b424941e356f108320601e19d9c",
+        "host_ml.inc": "275935494368ee1d1f460713c8dde6cc2779c360f054b7c24fc3386747c68bb8",
+        "host_probe.inc": "e34e3905a98fcba4f7409e92f04b835ee4d1a56853f6539c58dbb13177949366",
+        "host_table.inc": "853c330da2aa5a375956f47042a73cc2021bf7869bd0676db8a6257bd8cba4bd",
+        "k_graph.cuh": "415f3c1dd72340479b817648c31b5b392410b7fadf08cf74fe29a0a088a1e604",
+        "k_media.cuh": "ddb6323436522351906f2767ff80c0d0e22cc007827c27b44cecf529cd39adda",
+        "k_ml.cuh": "243169cbb05ee96c2c6445c08cf5f567033f10f2249b53a9a2e017dec81a5afa",
+        "k_probe.cuh": "d6a40758414f60e72222eebbe83b6f382b28b5c8d161a898abdc3dfbe2fdd96d",
+        "k_table.cuh": "47e8e9043df0f5a67638d2427beba2b78da3e3c6667c304bb959ebe746294512",
+        "shfl_probe.cu": "81bd77a5eb4624b5cf28172af4fce19b17d34522ef6ac7d3bb277d2d3ebac302",
+        "sim_check.cu": "fe60f0e7fa35d01fdcd65ef321a0267c174f9d24eb6e0adf6fb32f8be71bb4dd",
+        "sim_check2.cu": "a374aaae88c470f070c368bcc47af17d55b9de0a17ff385b2ecdebe186a29b42",
+        "sim_probe.cu": "e9543fafb946ebb6c6ab9acd8dc674876613271367b473de5d1fea047fc415cd",
+        "workloads.cu": "0a6a7fdd90ae7b8d7a52c5267ff3a2979fc2f99d75ef80467adb8f019f593426"
+      },
+      "backend_tree_revision": "dca6fbcbb2e19693c1f80c1ad22223b562071bd1",
+      "nvcc": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+      "flags": "-O3 -std=c++17 -lineinfo -ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh -gencode arch=compute_80,code=sm_80 -DBW_BACKEND_UBENCH -I/workspace/GPU-init-Storage-sim/benchmarks/build_scaled_20261028/ubench/bam_include -I/workspace/GPU-init-Storage-sim/gpu_emulator/include -I/workspace/GPU-init-Storage-sim/benchmarks/bam",
+      "bam_sha256": "9e07342e3e9fb8cf049c556dc313912eb2d5722658c2478b2a8bd363f5525924  page_cache.h\n578d4be21a59a96850475cd4f251a568de4bf211466ce92a9ecd1a390da00a68  nvm_parallel_queue.h\n47a69fd7b6922c9934dedaf065994f8152fad6267c675b6edaf49163e5162f72  nvm_types.h\n5eb71caa8f78d10a0b7746717b4376d54c343d20782cabcfaa33ddec27449c42  nvm_util.h\n627360ab2b01ad678e4ee3ebba164e9a0427cbed5eb70556a2307110767d9bcf  nvm_cmd.h\nb59dbee4bc17cdd9a04d6d23044652ad234f117e49b4f33ad7e0d7dbc932b0f4  util.h\nc849bc07c8ec386a9df9868411e49259919ba34d3dadd17cbe060f45109d72cf  host_util.h\ncdbfac5375a313731b0804b5efe846d13a5d1e8b356c9f462ca84dd58c39083c  event.h\n865a05df6907ab3999e443468b4be55e03326e92263355f047403c4fe3b80e55  nvm_admin.h\n3da41747bf2bf9d18ca49836e68bd73a621176c3ce2ddc66e370e2f016ffab7b  nvm_ctrl.h\ncb3012069150a526a2a0e3a73019a40f7b4f400c0afb9bd19f04156f727bf1dc  nvm_error.h\n902a615e0fac4b27dd633c5a37980df26320f5cea137b910d333308e603b0fa9  nvm_io.h\n6dbea35484326d7d6c83a7842844cf1e64b4c15f9f97aace0a42eb91e6b3ed1d  nvm_queue.h\nf597377b38f5928de0dcff450d72b10948f8645e44919af2fc08e2b19bdbbcea  nvm_aq.h\n670ffdec485c763e344a2f4aedf6558b28004baaa27969655dfad47e060e5a52  nvm_dma.h\n56578a26608fbbaf5145ee9e202e957af6c54b3df560f7a563c1b58c3f602225  nvm_rpc.h\n519ad8cd37223b648e801a2ffaa9cb2fcb2d38369a7a898bded54e630c49d9d7  bafs_ptr.h\n",
+      "bam_patches_sha256": "f0196be711c203d68198c9d7ebe7385015f1554a6edf5d1120536b7aaafb9a9b  bam_emu/patches/bam_ptr_page_state_index.patch\n8e3f5dde7b056af889cd9cbf63968b04850689863020aadb604ba73816d380d9  bam_emu/patches/cq_poll_null_outputs.patch\n4fce9f9ffec3c58e846cb6a4794ef74e11a8db466477d6a6482899d6c4100028  bam_emu/patches/flush_skip_unused_slots.patch\n3fa5cd65b971ac19e6e3b89256197550ce5e55b78db5f73dc4758d2ae0227004  bam_emu/patches/experiments/no_stats.patch\n"
+    },
+    "config": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../third_party/bam/include/../benchmarks",
+        "BAM_INC": "../third_party/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch bam_emu/patches/experiments/no_stats.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    }
+  },
+  "work": "/workspace/measurement/scaled/scaled_bfs_20261028",
+  "options": {
+    "gpu": "GPU-fixture-B",
+    "run": "scaled_bfs_20261028",
+    "tiers": [
+      "xlarge"
+    ],
+    "cases": [
+      "15_cugraph_bfs"
+    ],
+    "repeats": 3,
+    "factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "passes": 3,
+    "pass_timeout": 3600,
+    "binary": "benchmarks/build_scaled_20261028/ubench/bam_workloads",
+    "work": "",
+    "cpus": 16,
+    "mem": "96g",
+    "max_variant_s": 1800.0,
+    "modes": [
+      "direct",
+      "bam"
+    ],
+    "trace_bits": {},
+    "trace_unit": 0,
+    "trace_cap": 134217728
+  },
+  "cache_bytes": 4294967296,
+  "orders": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      8,
+      4,
+      2,
+      1
+    ],
+    [
+      2,
+      8,
+      1,
+      4
+    ]
+  ],
+  "source_commit": "dca6fbcbb2e19693c1f80c1ad22223b562071bd1",
+  "source_status": "",
+  "runner_sha256": "9930bd07923aa9289ce99b4086ec4fcc32b50cc135616dc50c0d823f186c8a89",
+  "started_utc": "2026-10-27T16:34:31+00:00",
+  "status": "PASS",
+  "tiers": {
+    "xlarge": {
+      "15_cugraph_bfs": "PASS"
+    }
+  },
+  "events": [],
+  "failures": [],
+  "resumes": [],
+  "reduced": {
+    "xlarge/15_cugraph_bfs/bfs": {
+      "first_repetition_s": 7313,
+      "threshold_s": 1800.0,
+      "kept_repetitions": 1
+    }
+  },
+  "stopped_utc": "2026-10-27T18:44:17+00:00"
+}

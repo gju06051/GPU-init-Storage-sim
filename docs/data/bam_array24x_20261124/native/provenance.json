@@ -1,0 +1,72 @@
+{
+  "physical_gpu_index": 2,
+  "uuid": "GPU-fixture-A",
+  "remote_host": "measurement-host",
+  "pci": "0000:05:00.0",
+  "released_pids": [],
+  "hardware": "NVIDIA A100 80GB PCIe",
+  "clock_source": "%globaltimer for qstats; CUPTI activity for application kernel",
+  "sass": {
+    "reference": "original stats-off array",
+    "kernels": 6,
+    "machine_code": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": "a7297cd05ad3a5846a345257c4e8768a75e09256ad32be57d234b565119371b6",
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": "4d78abfc1de9735b00fc332d574f66a51188b19ad37d2511279a71de1e412850",
+      "_Z7__flushP14page_cache_d_t": "3987f147ebe2b3ded53700a61f88fd77af5cf88cb3f68031cb6e993cf4935d91",
+      "_ZN3emu19printf_setup_kernelEi": "275d651ee944af784e6d25651324e21529b50f823f0bc7b2cdb6b2b247484263",
+      "_ZN3emu11stop_kernelEPNS_7ControlE": "5690380e59d972b98c25c55f16096f8b57982c15ec1401236194a84daa8d7dfb",
+      "_ZN3emu15emulator_kernelENS_12KernelParamsE": "04ff19c7a9145ea85ba90bd6ef574993220245f6b79315c538d45b058336d0b0"
+    },
+    "changed": []
+  },
+  "binary_sha256": "6b7de2c57d1f212496f1d9182518764dd9ba801c11650f4e8f0b1422488a6799",
+  "stages": "Independent process per trial. rep0 observes fresh cold. rep1 exercises 50 ms scratch warmup. All subsequent fresh replicates run the same scratch prelude. Cold and warmup excluded; group-specific inclusive 1.5xIQR Tukey fences on warmed CUPTI kernel_us.",
+  "scales": {
+    "1": {
+      "lookups": 4096,
+      "array_bytes": 1048576,
+      "assignment_sha256": "da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578"
+    },
+    "24": {
+      "lookups": 98304,
+      "array_bytes": 25165824,
+      "assignment_sha256": "9caa6b44af3aa36efef0e7f6c12eea29079dfbdf758a7350d0acc775298aaa43"
+    }
+  },
+  "slots": 64,
+  "page_bytes": 4096,
+  "queue_depth": 1024,
+  "queues_per_ssd": 16,
+  "logical_read_payload": "GPU-backed pattern generated from LBA; no flat host storage payload file",
+  "validation": "CUPTI launch, actual bytes of assignment passed to H2D, stdout counts/statistics disabled, per-queue SQ/CQ identity/phase/read opcode, inflight, accounting. Original array retains no numeric output; printed read count is launch geometry.",
+  "coverage": {
+    "1x_1ssd": {
+      "fresh_runs": 11,
+      "retained_commands": 3034,
+      "total_commands": 3034,
+      "largest_single_queue_completions": 104,
+      "total_inflight_at_exit": 0
+    },
+    "1x_4ssd": {
+      "fresh_runs": 11,
+      "retained_commands": 2974,
+      "total_commands": 2974,
+      "largest_single_queue_completions": 22,
+      "total_inflight_at_exit": 0
+    },
+    "24x_1ssd": {
+      "fresh_runs": 11,
+      "retained_commands": 71701,
+      "total_commands": 71701,
+      "largest_single_queue_completions": 655,
+      "total_inflight_at_exit": 0
+    },
+    "24x_4ssd": {
+      "fresh_runs": 11,
+      "retained_commands": 71569,
+      "total_commands": 71569,
+      "largest_single_queue_completions": 219,
+      "total_inflight_at_exit": 0
+    }
+  }
+}

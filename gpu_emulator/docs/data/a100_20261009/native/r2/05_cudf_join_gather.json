@@ -1,0 +1,180 @@
+{
+  "case": "05_cudf_join_gather",
+  "stage": "native",
+  "run_id": "20261009T081938Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "pylibcudf.join.inner_join + pylibcudf.copying.gather; cudf.DataFrame.merge",
+  "config": {
+    "seed": 20261001,
+    "fact_rows": 65536,
+    "dimension_rows": 4096,
+    "payload_columns": 4,
+    "join": "inner",
+    "key_distribution": "uniform",
+    "nulls": false,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_keys.npy": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de",
+    "dimension_keys.npy": "d6f654147cde165cd29348ff442421bd5f7428648f32a823ae7b0744da17991c",
+    "dimension_values.npy": "eba8d07846346ad93ae7cb0ff37181fe8a265bb011a0bf3c1ae0b39ad0533a2f"
+  },
+  "oracle": {
+    "join_gather_equal_pandas": true,
+    "cudf_merge_equal_pandas": true,
+    "many_to_one": true
+  },
+  "access": {
+    "fact_rows": 65536,
+    "dimension_rows": 4096,
+    "output_rows": 32842,
+    "match_rate": 0.50113,
+    "probe_key_bytes": 524288,
+    "gathered_payload_bytes": 1050944
+  },
+  "phases_ms": {
+    "load_inputs_host": 5.2868,
+    "h2d": 5.0504,
+    "first_pipeline": 4.1248,
+    "d2h": 8.623
+  },
+  "timing": {
+    "inner_join_maps": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.19441,
+      "min": 0.19056,
+      "max": 0.20249,
+      "samples": [
+        0.19829,
+        0.20249,
+        0.19463,
+        0.1936,
+        0.20168,
+        0.19396,
+        0.19056,
+        0.19607,
+        0.19131,
+        0.19943,
+        0.19553,
+        0.20115,
+        0.19334,
+        0.19231,
+        0.1939,
+        0.19535,
+        0.19367,
+        0.19419,
+        0.19215,
+        0.19851
+      ]
+    },
+    "gather": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.32079,
+      "min": 0.31541,
+      "max": 0.33494,
+      "samples": [
+        0.32482,
+        0.32361,
+        0.32741,
+        0.32584,
+        0.32146,
+        0.32652,
+        0.3193,
+        0.31966,
+        0.32466,
+        0.32012,
+        0.31819,
+        0.32221,
+        0.31774,
+        0.31681,
+        0.31541,
+        0.33494,
+        0.31662,
+        0.31822,
+        0.32287,
+        0.31679
+      ]
+    },
+    "cudf_merge": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 1.64997,
+      "min": 1.63278,
+      "max": 1.72122,
+      "samples": [
+        1.72122,
+        1.68562,
+        1.67015,
+        1.65811,
+        1.68805,
+        1.65409,
+        1.64431,
+        1.65597,
+        1.65075,
+        1.63278,
+        1.6453,
+        1.65179,
+        1.64202,
+        1.64182,
+        1.64763,
+        1.63655,
+        1.6492,
+        1.63682,
+        1.65985,
+        1.64448
+      ]
+    }
+  },
+  "outputs": {
+    "output_sha256": "a3d9205e3a0a1a886d32b7d29af8f6a8c42e1514297629639fdfd15ed5748dd2"
+  }
+}

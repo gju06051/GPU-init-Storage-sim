@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 134217728,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 36549,
+      "entries": 4276551542,
+      "storage_bytes": 34212412336,
+      "entries_generated": 4461455442,
+      "duplicates_dropped": 184903900,
+      "max_degree": 1910,
+      "min_degree": 4,
+      "buckets": 34,
+      "generate_s": 178.4,
+      "sort_s": 156.2
+    },
+    "louvain": {
+      "parts": 36549,
+      "modularity": 0.8954915523819437
+    },
+    "leiden": {
+      "parts": 18275,
+      "modularity": 0.8954669191601798
+    },
+    "louvain_level0": {
+      "sweeps": 2,
+      "moves": [
+        30396768,
+        71262336
+      ],
+      "modularity_trace": [
+        -2.878501313701089e-08,
+        0.01212035002491716,
+        0.033890448037028315
+      ],
+      "clusters": 48690629
+    },
+    "storage_bytes": 34212412336,
+    "note": null
+  },
+  "files": {
+    "derived/17_cugraph_louvain_modularity/csr_offsets.npy": {
+      "bytes": 1073741960,
+      "sha256": "67ef289f559cd399237edd32a9abf54dd7e9280c2404086455769ba800ca3708"
+    },
+    "derived/17_cugraph_louvain_modularity/csr_indices.npy": {
+      "bytes": 34212412464,
+      "sha256": "ed8d2b1040f3ae77d3673bc52a3b54f264629cc1425c3487e23fb219502bb3cc"
+    },
+    "derived/17_cugraph_louvain_modularity/louvain_parts.npy": {
+      "bytes": 536871040,
+      "sha256": "6fc6c586cdd07053dd35cd97acc8562344250a0a0767620cba7c6238aeb951c5"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_intra2_louvain.npy": {
+      "bytes": 292520,
+      "sha256": "d36a3d072bd988e84c0bfd53b4a594d9b86effaa7f23611f436db4e18b130f1f"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_degree_louvain.npy": {
+      "bytes": 292520,
+      "sha256": "81d409469d3f8d2c661aa4a1cef7e433c8db22cb5bd7917c74e1e0a46f1ed5bd"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_modularity_louvain.npy": {
+      "bytes": 136,
+      "sha256": "06daf77b44200885a043c4d223c0f5ebe179998afddc71430b2e8cf156db19d9"
+    },
+    "derived/17_cugraph_louvain_modularity/leiden_parts.npy": {
+      "bytes": 536871040,
+      "sha256": "3bed0e1df89f674fbedcadf15875506b62cbede2b7af2b5172cb78ceeae1889a"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_intra2_leiden.npy": {
+      "bytes": 146328,
+      "sha256": "a28a064a064b5e0c35ced84247c186f1c73ad0a824bb9603fe1da087e1ef6f94"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_degree_leiden.npy": {
+      "bytes": 146328,
+      "sha256": "535a4496f5e6b4f17af05a5afa81d551a530295e528208f87bd1c572abbc26ed"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_modularity_leiden.npy": {
+      "bytes": 136,
+      "sha256": "56961f54548e271beae41a99f8e470989b29963a15ee08a1e9008ac6b355cff1"
+    },
+    "config/17_cugraph_louvain_modularity.json": {
+      "bytes": 22,
+      "sha256": "681cb7acd43ec91cb6ed8894837d475f8767f4db513053368517cb59f9e72a32"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_clusters.npy": {
+      "bytes": 536871040,
+      "sha256": "32837fd6b49b05c67f784da4bff7a09cd4b51c35e77f34cd27db7e8a50511778"
+    },
+    "derived/17_cugraph_louvain_modularity/expected_modularity_trace.npy": {
+      "bytes": 152,
+      "sha256": "58be3ffe32063c70c35fc0c84ddc2ff0b31a151385aec7708a1ec211a17e8203"
+    },
+    "derived/17_cugraph_louvain_modularity/export.lock.json": {
+      "bytes": 531,
+      "sha256": "04070a18e19e9078ed1433052a48036b65cc5350b3f9bb741017689bcc769f32"
+    }
+  },
+  "variants": {
+    "louvain": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "n_parts": 36549,
+        "variant": "louvain",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "build_s": 45.7
+    },
+    "leiden": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "modularity",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "n_parts": 18275,
+        "variant": "leiden",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "image_linked_to": "louvain",
+      "build_s": 66.16
+    },
+    "louvain_level0": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "louvain_level0",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "threshold": "1e-07",
+        "min_gain": "9144.44654569129",
+        "max_sweeps": 2,
+        "variant": "louvain_level0",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "image_linked_to": "louvain",
+      "build_s": 65.55
+    }
+  },
+  "generate_s": 105.83,
+  "generate_wall_s": 294.7
+}

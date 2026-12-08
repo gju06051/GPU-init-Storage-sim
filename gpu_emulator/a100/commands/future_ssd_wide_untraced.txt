@@ -1,0 +1,18 @@
+# future_ssd_wide.txt without tracing or the in-flight series (exact ceilings).
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x16_raw_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=raw --emu-sms=16 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_raw_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x16_bam_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=bam --emu-sms=16 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_bam_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=raw --emu-sms=16 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_raw_t256k_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=bam --emu-sms=16 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_bam_t256k_untraced
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=fast512_x16_raw_untraced
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=fast512_x16_bam_untraced
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=fast4k_x16_raw_untraced
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=fast4k_x16_bam_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queues=256 --path=bam --emu-sms=16 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x16_bam_q256_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queue-map=warp --path=bam --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal512_x16_bam_qwarp_untraced
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=pattern --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal4k_x16_raw_payload_untraced
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --trace-every=0 --emu-series-cap=0 --label=ideal4k_x16_raw_nopayload_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=raw --data=none --verify=0 --ctrls=16 --emu-sms=16 --trace-every=0 --emu-series-cap=0 --label=ideal512_x16_raw_emu16_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=raw --data=none --verify=0 --ctrls=32 --emu-sms=24 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_raw_emu24_untraced
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=bam --data=none --verify=0 --ctrls=32 --emu-sms=24 --trace-every=0 --emu-series-cap=0 --label=ideal512_x32_bam_emu24_untraced

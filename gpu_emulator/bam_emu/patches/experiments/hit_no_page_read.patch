@@ -1,0 +1,25 @@
+Experiment, not a fix: BaM's hit path without its read of the page.
+
+Why: on a hit, seq_read acquires the page group (fetch_add, then CCTL.IVALL),
+reads the page's slot (a weak load from the state's sector), loads the range's
+cache base and page size and then the page's word at the slot's address, and
+releases the group. The A100 charges this hit path about 130 cycles per far
+warp access to a page-state line and atomic_probe's acquire / slot / release
+loop (pair_acqrel_weak) about 280 (2026-10-28, docs/a100_far_l2_20261026.md).
+This keeps the acquire, the slot read and the release, and drops the loads
+between them: seq_read returns i + slot - page, the word's index when page p
+sits in slot p, as cache_bench --preload places them (its check still passes;
+other runs would read wrong values). The slot's value still feeds the result.
+Build (on top of no_stats): BAM_PATCHES="$(echo bam_emu/patches/*.patch) bam_emu/patches/experiments/no_stats.patch bam_emu/patches/experiments/hit_no_page_read.patch"
+
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -1566,7 +1566,7 @@
+             //if (threadIdx.x == 63) {
+             ////printf("--tid: %llu\tpage: %llu\tsubindex: %llu\tbase_master: %llu\teq_mask: %x\tmaster: %llu\n", (unsigned long long) threadIdx.x, (unsigned long long) page, (unsigned long long) subindex, (unsigned long long) base_master, (unsigned) eq_mask, (unsigned long long) master);
+             //}
+-            ret = ((T*)(r_->get_cache_page_addr(base_master)+subindex))[0];
++            ret = (T)(i + (base_master - page));  // hit_no_page_read experiment: the slot's value, no page read
+             __syncwarp(eq_mask);
+             if (master == lane)
+                 r_->release_page(page, count);

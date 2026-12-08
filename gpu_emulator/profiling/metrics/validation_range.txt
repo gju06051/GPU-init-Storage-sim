@@ -1,0 +1,22 @@
+# Emulator-vs-simulator validation, app-range replay over the emulator's life (the workloads' bam mode):
+# GPU-wide totals of hardware counters (no smsp__sass_*), emulator SMs included; compared after an
+# emulator-only baseline. The pairs as in validation.txt.
+gpu__time_duration.sum
+gpc__cycles_elapsed.max
+sm__cycles_elapsed.avg.per_second
+sm__cycles_active.avg
+smsp__inst_executed.sum
+smsp__thread_inst_executed.sum
+sm__warps_active.avg.pct_of_peak_sustained_active
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld_lookup_hit.sum
+l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum
+lts__t_sectors_srcunit_tex_op_read.sum
+lts__t_sectors_srcunit_tex_op_read_lookup_hit.sum
+lts__t_sectors_srcunit_tex_op_write.sum
+lts__t_sectors_srcunit_tex_op_atom.sum
+lts__t_sectors_srcunit_tex_op_red.sum
+dram__sectors_read.sum
+dram__sectors_write.sum
+pcie__read_bytes.sum
+pcie__write_bytes.sum

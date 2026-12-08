@@ -1,0 +1,1083 @@
+{
+  "snapshot_unix": 1795486581.3985102,
+  "parent_24x": "AccelSim2-GIDS/gids/results/bam_array24x_20261124/sim/recovery/frozen/manifest.json",
+  "model": "Original stats-off BaM random array; A100 GPU2 emulator calibration profile, 1.410 GHz",
+  "nvme_environment": {
+    "GPU_UBENCH_SSD_PROFILE": "optane",
+    "GPU_UBENCH_SSD_QUEUES": "1024",
+    "GPU_UBENCH_SSD_DATA": "pattern",
+    "GPU_UBENCH_SSD_BACKING": "gpu"
+  },
+  "cache_slots": 64,
+  "page_bytes": 4096,
+  "queues_per_controller": 16,
+  "queue_depth": 1024,
+  "fetch_ns": 900,
+  "post_ns": 1700,
+  "program_sha256": "a83df8dcc7d1473fadfa37df4860c6a7498ed3dd190056bbb3e300510e6282ee",
+  "runtime_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+  "ssd_capacity_bytes": 1099511627776,
+  "range_distribution": "REPLICATE",
+  "max_cycles": 100000000000,
+  "wall_timeout_s": null,
+  "block_threads": 64,
+  "source_input": "Host glibc rand() default seed 1, one rand() % logical_elements per lane in original host, one H2D uint64 vector. Exact captured bytes validated per cell.",
+  "final_payload_load": false,
+  "source_payload_detail": "Original kernel only updates an unused local pointer; payload value is not loaded or emitted. NVMe transfer and metadata coverage are independently validated.",
+  "scales": {
+    "4": {
+      "scale": 4,
+      "lookups": 16384,
+      "grid_ctas": 256,
+      "logical_elements": 524288,
+      "logical_bytes": 4194304,
+      "page_bytes": 4096,
+      "cache_slots": 64,
+      "unique_expected_pages": 1024,
+      "assignment_bytes": 131072,
+      "assignment_sha256": "dd4de877b2c288baea60e3dcfd391f5827e621a9eb0f8719edae15b2f429573d",
+      "capture_sha256": "a9976cd8e024ff0e783ca85d5699d2b44c7411125836ecdce9838e7fc48ad350",
+      "extent_pages": 1024
+    },
+    "8": {
+      "scale": 8,
+      "lookups": 32768,
+      "grid_ctas": 512,
+      "logical_elements": 1048576,
+      "logical_bytes": 8388608,
+      "page_bytes": 4096,
+      "cache_slots": 64,
+      "unique_expected_pages": 2048,
+      "assignment_bytes": 262144,
+      "assignment_sha256": "5895852a2fe38b11013d1536fe0532f7744efb8dd716a9baef9baa5e5b222003",
+      "capture_sha256": "51a7842291bab522e40cbfc0519e5b33bdfd6fbfc6c8863c8b938baa08b89b9a",
+      "extent_pages": 2048
+    },
+    "12": {
+      "scale": 12,
+      "lookups": 49152,
+      "grid_ctas": 768,
+      "logical_elements": 1572864,
+      "logical_bytes": 12582912,
+      "page_bytes": 4096,
+      "cache_slots": 64,
+      "unique_expected_pages": 3072,
+      "assignment_bytes": 393216,
+      "assignment_sha256": "9671216f51d86a92696581999eed136538423af5b609f827d7e87345087f032c",
+      "capture_sha256": "d290fbb5a77be3ee356750f9f5402b7193e6f52c7102e57c956e1d92605155cc",
+      "extent_pages": 3072
+    }
+  },
+  "placement": {
+    "4-1": {
+      "cpu": 36,
+      "siblings": [
+        4,
+        36
+      ],
+      "physical_core": 4,
+      "socket": 0,
+      "nice": 19,
+      "sibling_busy_at_start": false,
+      "utilization": {
+        "4": 0.0102,
+        "36": 0.005
+      },
+      "pinned_processes": {
+        "4": [
+          [
+            39,
+            "cpuhp/4"
+          ],
+          [
+            40,
+            "idle_inject/4"
+          ],
+          [
+            41,
+            "migration/4"
+          ],
+          [
+            42,
+            "ksoftirqd/4"
+          ],
+          [
+            44,
+            "kworker/4:0H-events_highpri"
+          ],
+          [
+            889,
+            "kworker/4:1H-kblockd"
+          ],
+          [
+            2365898,
+            "kworker/4:3-cgroup_free"
+          ],
+          [
+            2389729,
+            "kworker/4:0-mm_percpu_wq"
+          ]
+        ],
+        "36": [
+          [
+            231,
+            "cpuhp/36"
+          ],
+          [
+            232,
+            "idle_inject/36"
+          ],
+          [
+            233,
+            "migration/36"
+          ],
+          [
+            234,
+            "ksoftirqd/36"
+          ],
+          [
+            236,
+            "kworker/36:0H-events_highpri"
+          ],
+          [
+            753,
+            "kworker/36:1H-kblockd"
+          ],
+          [
+            2142097,
+            "kworker/36:1-rcu_par_gp"
+          ],
+          [
+            2385381,
+            "kworker/36:2-mm_percpu_wq"
+          ],
+          [
+            2398434,
+            "kworker/36:0"
+          ]
+        ]
+      }
+    },
+    "4-4": {
+      "cpu": 42,
+      "siblings": [
+        10,
+        42
+      ],
+      "physical_core": 10,
+      "socket": 0,
+      "nice": 19,
+      "sibling_busy_at_start": false,
+      "utilization": {
+        "10": 0.0,
+        "42": 0.0
+      },
+      "pinned_processes": {
+        "10": [
+          [
+            75,
+            "cpuhp/10"
+          ],
+          [
+            76,
+            "idle_inject/10"
+          ],
+          [
+            77,
+            "migration/10"
+          ],
+          [
+            78,
+            "ksoftirqd/10"
+          ],
+          [
+            80,
+            "kworker/10:0H-events_highpri"
+          ],
+          [
+            661,
+            "kworker/10:1H-kblockd"
+          ],
+          [
+            2313181,
+            "kworker/10:0-events"
+          ],
+          [
+            2387644,
+            "kworker/10:2-rcu_par_gp"
+          ],
+          [
+            2398261,
+            "kworker/10:1-rcu_gp"
+          ]
+        ],
+        "42": [
+          [
+            267,
+            "cpuhp/42"
+          ],
+          [
+            268,
+            "idle_inject/42"
+          ],
+          [
+            269,
+            "migration/42"
+          ],
+          [
+            270,
+            "ksoftirqd/42"
+          ],
+          [
+            272,
+            "kworker/42:0H-events_highpri"
+          ],
+          [
+            1113,
+            "kworker/42:1H-kblockd"
+          ],
+          [
+            2227481,
+            "kworker/42:0-events"
+          ],
+          [
+            2340775,
+            "kworker/42:2-rcu_par_gp"
+          ],
+          [
+            2398272,
+            "kworker/42:1-mm_percpu_wq"
+          ]
+        ]
+      }
+    },
+    "8-1": {
+      "cpu": 18,
+      "siblings": [
+        18,
+        50
+      ],
+      "physical_core": 2,
+      "socket": 1,
+      "nice": 19,
+      "sibling_busy_at_start": false,
+      "utilization": {
+        "18": 0.0,
+        "50": 0.0
+      },
+      "pinned_processes": {
+        "18": [
+          [
+            123,
+            "cpuhp/18"
+          ],
+          [
+            124,
+            "idle_inject/18"
+          ],
+          [
+            125,
+            "migration/18"
+          ],
+          [
+            126,
+            "ksoftirqd/18"
+          ],
+          [
+            128,
+            "kworker/18:0H-kblockd"
+          ],
+          [
+            599,
+            "kworker/18:1H"
+          ],
+          [
+            2327773,
+            "kworker/18:2-events"
+          ],
+          [
+            2365889,
+            "kworker/18:1-rcu_par_gp"
+          ]
+        ],
+        "50": [
+          [
+            315,
+            "cpuhp/50"
+          ],
+          [
+            316,
+            "idle_inject/50"
+          ],
+          [
+            317,
+            "migration/50"
+          ],
+          [
+            318,
+            "ksoftirqd/50"
+          ],
+          [
+            320,
+            "kworker/50:0H-events_highpri"
+          ],
+          [
+            665,
+            "kworker/50:1H-kblockd"
+          ],
+          [
+            2162603,
+            "kworker/50:2-events"
+          ],
+          [
+            2239707,
+            "kworker/50:0"
+          ],
+          [
+            2401473,
+            "kworker/50:1-mm_percpu_wq"
+          ]
+        ]
+      }
+    },
+    "8-4": {
+      "cpu": 21,
+      "siblings": [
+        21,
+        53
+      ],
+      "physical_core": 5,
+      "socket": 1,
+      "nice": 19,
+      "sibling_busy_at_start": false,
+      "utilization": {
+        "21": 0.0,
+        "53": 0.0
+      },
+      "pinned_processes": {
+        "21": [
+          [
+            141,
+            "cpuhp/21"
+          ],
+          [
+            142,
+            "idle_inject/21"
+          ],
+          [
+            143,
+            "migration/21"
+          ],
+          [
+            144,
+            "ksoftirqd/21"
+          ],
+          [
+            146,
+            "kworker/21:0H-events_highpri"
+          ],
+          [
+            758,
+            "kworker/21:1H-kblockd"
+          ],
+          [
+            759147,
+            "kworker/21:1-events"
+          ],
+          [
+            1366395,
+            "kworker/21:0-rcu_par_gp"
+          ],
+          [
+            2400436,
+            "kworker/21:2-events"
+          ]
+        ],
+        "53": [
+          [
+            333,
+            "cpuhp/53"
+          ],
+          [
+            334,
+            "idle_inject/53"
+          ],
+          [
+            335,
+            "migration/53"
+          ],
+          [
+            336,
+            "ksoftirqd/53"
+          ],
+          [
+            338,
+            "kworker/53:0H-events_highpri"
+          ],
+          [
+            749,
+            "kworker/53:1H-kblockd"
+          ],
+          [
+            2045557,
+            "kworker/53:0-mm_percpu_wq"
+          ],
+          [
+            2365895,
+            "kworker/53:2-rcu_par_gp"
+          ],
+          [
+            2401512,
+            "kworker/53:1"
+          ]
+        ]
+      }
+    },
+    "12-1": {
+      "cpu": 29,
+      "siblings": [
+        29,
+        61
+      ],
+      "physical_core": 13,
+      "socket": 1,
+      "nice": 19,
+      "sibling_busy_at_start": true,
+      "utilization": {
+        "29": 0.015,
+        "61": 1.0
+      },
+      "pinned_processes": {
+        "29": [
+          [
+            189,
+            "cpuhp/29"
+          ],
+          [
+            190,
+            "idle_inject/29"
+          ],
+          [
+            191,
+            "migration/29"
+          ],
+          [
+            192,
+            "ksoftirqd/29"
+          ],
+          [
+            194,
+            "kworker/29:0H-events_highpri"
+          ],
+          [
+            785,
+            "kworker/29:1H-kblockd"
+          ],
+          [
+            1069980,
+            "kworker/29:1-mm_percpu_wq"
+          ],
+          [
+            1189530,
+            "kworker/29:0"
+          ]
+        ],
+        "61": [
+          [
+            381,
+            "cpuhp/61"
+          ],
+          [
+            382,
+            "idle_inject/61"
+          ],
+          [
+            383,
+            "migration/61"
+          ],
+          [
+            384,
+            "ksoftirqd/61"
+          ],
+          [
+            386,
+            "kworker/61:0H-events_highpri"
+          ],
+          [
+            756,
+            "kworker/61:1H-kblockd"
+          ],
+          [
+            931446,
+            "kworker/61:1-events"
+          ],
+          [
+            1487509,
+            "kworker/61:2-rcu_gp"
+          ],
+          [
+            2323693,
+            "gem5.fast"
+          ]
+        ]
+      }
+    },
+    "12-4": {
+      "cpu": 30,
+      "siblings": [
+        30,
+        62
+      ],
+      "physical_core": 14,
+      "socket": 1,
+      "nice": 19,
+      "sibling_busy_at_start": true,
+      "utilization": {
+        "30": 0.005,
+        "62": 1.0
+      },
+      "pinned_processes": {
+        "30": [
+          [
+            195,
+            "cpuhp/30"
+          ],
+          [
+            196,
+            "idle_inject/30"
+          ],
+          [
+            197,
+            "migration/30"
+          ],
+          [
+            198,
+            "ksoftirqd/30"
+          ],
+          [
+            200,
+            "kworker/30:0H-events_highpri"
+          ],
+          [
+            748,
+            "kworker/30:1H-kblockd"
+          ],
+          [
+            1498088,
+            "kworker/30:0-events"
+          ],
+          [
+            1801305,
+            "kworker/30:2-rcu_par_gp"
+          ]
+        ],
+        "62": [
+          [
+            387,
+            "cpuhp/62"
+          ],
+          [
+            388,
+            "idle_inject/62"
+          ],
+          [
+            389,
+            "migration/62"
+          ],
+          [
+            390,
+            "ksoftirqd/62"
+          ],
+          [
+            392,
+            "kworker/62:0H-events_highpri"
+          ],
+          [
+            788,
+            "kworker/62:1H-kblockd"
+          ],
+          [
+            1484324,
+            "kworker/62:0-events"
+          ],
+          [
+            1572308,
+            "kworker/62:1-mm_percpu_wq"
+          ],
+          [
+            2297449,
+            "gem5.fast"
+          ]
+        ]
+      }
+    }
+  },
+  "launches": [
+    {
+      "scale": 12,
+      "ssds": 1,
+      "cpu": 29,
+      "nice": 19,
+      "start_unix": 1795486438.4933078,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "49152",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1572864",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "29",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/1/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/1",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "49152",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1572864",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "d290fbb5a77be3ee356750f9f5402b7193e6f52c7102e57c956e1d92605155cc"
+    },
+    {
+      "scale": 12,
+      "ssds": 4,
+      "cpu": 30,
+      "nice": 19,
+      "start_unix": 1795486438.4962292,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "49152",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1572864",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "30",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/4/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/12/4",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "49152",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1572864",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "d290fbb5a77be3ee356750f9f5402b7193e6f52c7102e57c956e1d92605155cc"
+    },
+    {
+      "scale": 4,
+      "ssds": 1,
+      "cpu": 36,
+      "nice": 19,
+      "start_unix": 1795486438.4787178,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "16384",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "524288",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "36",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/1/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/1",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "16384",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "524288",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "a9976cd8e024ff0e783ca85d5699d2b44c7411125836ecdce9838e7fc48ad350"
+    },
+    {
+      "scale": 4,
+      "ssds": 4,
+      "cpu": 42,
+      "nice": 19,
+      "start_unix": 1795486438.4700215,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "16384",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "524288",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "42",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/4/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/4",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "16384",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "524288",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "a9976cd8e024ff0e783ca85d5699d2b44c7411125836ecdce9838e7fc48ad350"
+    },
+    {
+      "scale": 8,
+      "ssds": 1,
+      "cpu": 18,
+      "nice": 19,
+      "start_unix": 1795486438.4921381,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "32768",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1048576",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "18",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/1/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/1",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "32768",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1048576",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "1",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "51a7842291bab522e40cbfc0519e5b33bdfd6fbfc6c8863c8b938baa08b89b9a"
+    },
+    {
+      "scale": 8,
+      "ssds": 4,
+      "cpu": 21,
+      "nice": 19,
+      "start_unix": 1795486438.4838948,
+      "argv": [
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "32768",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1048576",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "cmd": [
+        "taskset",
+        "-c",
+        "21",
+        "nice",
+        "-n",
+        "19",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "bash",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/ubench/run_sim_probe.sh",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/control/normal/current/4/array/profile.config",
+        "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/8/4",
+        "-o",
+        "-gpgpu_max_cycle 100000000000;-gpgpu_nvme_fetch_ns 900;-gpgpu_nvme_post_ns 1700;-liveness_message_freq 60",
+        "--",
+        "/workspace/GPU-init-Storage-sim/gpu_emulator/build/bam_a100_gpu2_islip_20261123/simbam/array",
+        "--threads",
+        "32768",
+        "--blk_size",
+        "64",
+        "--reqs",
+        "1",
+        "--pages",
+        "64",
+        "--num_elems",
+        "1048576",
+        "--queue_depth",
+        "1024",
+        "--page_size",
+        "4096",
+        "--gpu",
+        "0",
+        "--n_ctrls",
+        "4",
+        "--num_queues",
+        "16",
+        "--random",
+        "true"
+      ],
+      "config_sha256": "60b0619b698bc5e7790523762005f7dc487b1c76556d6523594902ae0275db0e",
+      "expected_effective_config": "5510ae2a61b2ae1aec63bbcb1d679bd49ee3f91df21b664bd19b28b27ee4a6a0",
+      "capture_sha256": "51a7842291bab522e40cbfc0519e5b33bdfd6fbfc6c8863c8b938baa08b89b9a"
+    }
+  ],
+  "units": "gdio-array-sizes-20261124@<scale>-<ssds>.service",
+  "progress_monitor": "gdio-array-sizes-progress-20261124.service",
+  "durability": "User-enabled services, per-cell shared sibling and physical locks, one retry with archived prior run, verifier after clean exit, atomic partial CSV updated per successful cell.",
+  "allocation_note": "Physical cores 4,10,18,21 had both siblings idle at launch; cores 29 and 30 shared opposite SMT threads with existing gem5. Existing 24x uses separate 2 and 8."
+}

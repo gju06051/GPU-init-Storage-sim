@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "manifest_digest": "33531ced1611fb19b7b0f67d35cf7b5e90be46e7b6dbb3e4fada7278078042d1",
+  "policy": "Changing this digest requires rerunning Stage 1 calibration and documenting why the frozen parameter set changed."
+}

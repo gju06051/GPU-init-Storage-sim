@@ -1,0 +1,63 @@
+Experiment, not a fix: BaM's page cache without its range statistics counters.
+
+Why: every cache access bumps access_cnt and, on a hit, hit_cnt (miss_cnt and
+read_io_cnt on a miss), GPU-wide 64-bit relaxed fetch_adds whose results nobody
+reads. On sm_80 a 64-bit atomic on a generic pointer compiles to ATOM.E.ADD.64
+with a QSPC shared-memory check, and the warp waits for it (the predicate feeds a
+branch); on the A100 these waits dominate seq_read and BaM's -T 0 cache accesses
+(SourceCounters, 2026-10-09). The counters only feed BaM's printed statistics.
+Build: make BUILD=build/exp_no_stats BAM_PATCHES="$(echo bam_emu/patches/*.patch) bam_emu/patches/experiments/no_stats.patch" all bam
+
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -1,6 +1,6 @@
+ #ifndef __PAGE_CACHE_H__
+ #define __PAGE_CACHE_H__
+-
++#define GDIO_BAM_RANGE_STATS_DISABLED 1
+ #ifndef __device__
+ #define __device__
+ #endif
+@@ -1126,7 +1126,7 @@
+     uint64_t index = pg;
+     //uint32_t global_address = (index << cache.n_ranges_bits) | range_id;
+     //access_cnt.fetch_add(count, simt::memory_order_relaxed);
+-    access_cnt.fetch_add(count, simt::memory_order_relaxed);
++    // no_stats experiment: access_cnt.fetch_add(count, simt::memory_order_relaxed);
+     bool fail = true;
+     unsigned int ns = 8;
+     //bool miss = false;
+@@ -1160,14 +1160,14 @@
+                     //uint32_t queue = (tid/32) % (c->n_qps);
+                     //uint32_t queue = c->queue_counter.fetch_add(1, simt::memory_order_relaxed) % (c->n_qps);
+                     //uint32_t queue = ((sm_id * 64) + warp_id()) % (c->n_qps);
+-                    read_io_cnt.fetch_add(1, simt::memory_order_relaxed);
++                    // no_stats experiment: read_io_cnt.fetch_add(1, simt::memory_order_relaxed);
+                     read_data(&cache, (c->d_qps)+queue, ((b_page)*cache.n_blocks_per_page), cache.n_blocks_per_page, page_trans);
+                     //page_addresses[index].store(page_trans, simt::memory_order_release);
+                     pages[index].offset = page_trans;
+                     // while (cache.page_translation[global_page].load(simt::memory_order_acquire) != page_trans)
+                     //     __nanosleep(100);
+                     //miss_cnt.fetch_add(count, simt::memory_order_relaxed);
+-                    miss_cnt.fetch_add(count, simt::memory_order_relaxed);
++                    // no_stats experiment: miss_cnt.fetch_add(count, simt::memory_order_relaxed);
+                     //new_state = VALID;
+                     if (write)
+                         pages[index].state.fetch_or(DIRTY, simt::memory_order_relaxed);
+@@ -1194,7 +1194,7 @@
+             // while (cache.page_translation[global_page].load(simt::memory_order_acquire) != page_trans)
+             //     __nanosleep(100);
+             //hit_cnt.fetch_add(count, simt::memory_order_relaxed);
+-            hit_cnt.fetch_add(count, simt::memory_order_relaxed);
++            // no_stats experiment: hit_cnt.fetch_add(count, simt::memory_order_relaxed);
+             return page_trans;
+ 
+             //pages[index].fetch_sub(1, simt::memory_order_release);
+@@ -1731,5 +1731,7 @@
+     void print_reset_stats(void) {
++        std::cout << "BaM range statistics disabled" << std::endl;
++        return;
+         std::vector<range_d_t<T>> rdt(adt.n_ranges);
+         //range_d_t<T>* rdt = new range_d_t<T>[adt.n_ranges];
+         cuda_err_chk(cudaMemcpy(rdt.data(), adt.d_ranges, adt.n_ranges*sizeof(range_d_t<T>), cudaMemcpyDeviceToHost));
+         for (size_t i = 0; i < adt.n_ranges; i++) {

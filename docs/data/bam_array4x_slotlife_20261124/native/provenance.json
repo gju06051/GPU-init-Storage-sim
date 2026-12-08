@@ -1,0 +1,19 @@
+{
+  "binary_sha256": "dc5723b70ef73100d3fcb491f3edaf9b5d385392c05687dff802da0a05776a88",
+  "stock_binary_sha256": "6b7de2c57d1f212496f1d9182518764dd9ba801c11650f4e8f0b1422488a6799",
+  "assignment_sha256": "dd4de877b2c288baea60e3dcfd391f5827e621a9eb0f8719edae15b2f429573d",
+  "gpu_uuid": "GPU-fixture-A",
+  "physical_index": 2,
+  "source_hashes": {
+    "cqheaders/slot_probe.h": "a50574461eb8c783c775b578361e0fa05fcbcce466577e0007ed22da96425c80",
+    "cqheaders/slot_publish.h": "01ee1b25a545a816537431917dd08a8ab9fe948c9130fa26534d3587de19e8ed",
+    "cqheaders/nvm_parallel_queue.h": "c547323b5b7b2f688b63d1fa7ba6aef24af026120fd69144525de296c4ccf07e",
+    "cqheaders/page_cache.h": "a3f0a242ef038701f3b9331e2ec9b9d60c39928f9048bde3fa2b106e0f304dd9",
+    "src/array/main.cu": "096b666d694154fed1bae76b25e6d308b49ca95ca0f3bcae5badd5483c47bae8"
+  },
+  "stage": "rep0cold,rep1scratch excluded; rep2\u201310 each fresh 50ms scratch; 1.5 IQR each SSD on diag kernel time",
+  "gpu_released": true,
+  "owners": 22528,
+  "markers": "All integer ns on physical GPU globaltimer. Positive DB MMIO bracket width; negative lower bound permitted. Last observed ref_sub marker follows its ref decrement; last_release_to_next_acquisition only observed 960/1024 per run.",
+  "outputs": "Original random-access array has no live numeric output; verify H2D hash/CUPTI/SQ-CQ/full LBAs/ref representatives/slot scan tickets."
+}

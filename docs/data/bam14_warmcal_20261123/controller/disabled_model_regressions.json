@@ -1,0 +1,46 @@
+[
+  {
+    "ssds": 1,
+    "app": "readwrite",
+    "profile": "worker_off",
+    "baseline_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "runtime_sha256": "d86ce2613701644f0b8a97ccaf17595402e6b2e006d2f27b35bd557cb8dc2bfa",
+    "baseline_and_new_cycles": 203111,
+    "controllers_equal": true,
+    "payload_bytes": 32768,
+    "output_hash": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222"
+  },
+  {
+    "ssds": 1,
+    "app": "readwrite",
+    "profile": "visits_off",
+    "baseline_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "runtime_sha256": "9192d6e3359c410edb44e0171284317af327a65a4cbb7db80a0c0d360b9a1edb",
+    "baseline_and_new_cycles": 203111,
+    "controllers_equal": true,
+    "payload_bytes": 32768,
+    "output_hash": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222"
+  },
+  {
+    "ssds": 4,
+    "app": "readwrite",
+    "profile": "worker_off",
+    "baseline_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "runtime_sha256": "d86ce2613701644f0b8a97ccaf17595402e6b2e006d2f27b35bd557cb8dc2bfa",
+    "baseline_and_new_cycles": 201512,
+    "controllers_equal": true,
+    "payload_bytes": 32768,
+    "output_hash": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222"
+  },
+  {
+    "ssds": 4,
+    "app": "readwrite",
+    "profile": "visits_off",
+    "baseline_sha256": "9a71467bc04edf548ada8f67ce330ace553801c9baceafded721731f6778d83d",
+    "runtime_sha256": "9192d6e3359c410edb44e0171284317af327a65a4cbb7db80a0c0d360b9a1edb",
+    "baseline_and_new_cycles": 201512,
+    "controllers_equal": true,
+    "payload_bytes": 32768,
+    "output_hash": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "parameters": {
+    "rows": 861794304,
+    "copies": 210399,
+    "storage_bytes": 34359629493,
+    "note": null
+  },
+  "files": {
+    "derived/13_cudf_strings/chars_words.npy": {
+      "bytes": 34359629624,
+      "sha256": "a16d048b1648845035266a13187bf0f379f7a3072705fd8676f92cf36ddd4d25"
+    },
+    "derived/13_cudf_strings/offsets.npy": {
+      "bytes": 6894354568,
+      "sha256": "5a304d98b0ed3bacc0bfe903e411754d1847adaacc15f88375c6959286d9ae2a"
+    },
+    "derived/13_cudf_strings/expected_contains.npy": {
+      "bytes": 861794432,
+      "sha256": "ce23d0816275b756acfa5ae29090404efb204a2fc37637c68a1ecab1deecd7cc"
+    },
+    "derived/13_cudf_strings/expected_find.npy": {
+      "bytes": 3447177344,
+      "sha256": "9e836cdda20c0bafeee91bb729c8a18f7ae16dc5d726a3eb51c6ad18d222b044"
+    },
+    "derived/13_cudf_strings/expected_lengths.npy": {
+      "bytes": 3447177344,
+      "sha256": "8226bd827a82b67413da62f66690ff3d970fc0cacbba94c128707876624da6bb"
+    },
+    "derived/13_cudf_strings/export.lock.json": {
+      "bytes": 335,
+      "sha256": "feed5e159fd481bf1b83c8e27e8a3920a61c64d64cdc6ef171a8cbf07d8ad414"
+    }
+  },
+  "variants": {
+    "strings_match": {
+      "storage_bytes": {
+        "chars": 34359629496
+      },
+      "storage_total": 34359629496,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "strings_match",
+        "n_rows": 861794304,
+        "contains_len": 4,
+        "find_len": 2,
+        "variant": "strings_match",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359672832,
+      "image_sha256": "dc75e7278b7d2900d63156788f5965e6d8f7579efbc95d65d28013a61878ab82",
+      "build_s": 80.82
+    }
+  },
+  "generate_s": 133.28,
+  "generate_wall_s": 229.7
+}

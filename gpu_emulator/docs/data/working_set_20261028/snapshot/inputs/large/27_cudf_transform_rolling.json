@@ -1,0 +1,122 @@
+{
+  "parameters": {
+    "rows_transform": 260300800,
+    "rows_rolling": 1073741824,
+    "storage_bytes": {
+      "transform": 8589926400,
+      "rolling": 8589934592
+    },
+    "note": null
+  },
+  "files": {
+    "derived/27_cudf_transform_rolling/price.npy": {
+      "bytes": 2082406528,
+      "sha256": "500da22073754fa9972187e17860cdd1c262456fb58a3500b0888e03a90163d0"
+    },
+    "derived/27_cudf_transform_rolling/discount.npy": {
+      "bytes": 2082406528,
+      "sha256": "d98521a6f8f653f80d0f3686c838a8bfc996d69058f6fb0df16517b5c48dc627"
+    },
+    "derived/27_cudf_transform_rolling/quantity.npy": {
+      "bytes": 2082406528,
+      "sha256": "acceecee7582bc3b4a91bed3edd5ec57c188911b1b1dd795eec07b7aab5c1c3e"
+    },
+    "derived/27_cudf_transform_rolling/quantity_valid.npy": {
+      "bytes": 260300928,
+      "sha256": "2092b4197fa08da9531b2238136736da722ca4433c452478c62d68982a853ce4"
+    },
+    "derived/27_cudf_transform_rolling/ship_ts.npy": {
+      "bytes": 2082406528,
+      "sha256": "09ab3eca9ef230100c48957ba93cc015225ffce7b14bf23b965860518e697bf8"
+    },
+    "derived/27_cudf_transform_rolling/expected_revenue.npy": {
+      "bytes": 2082406528,
+      "sha256": "5dcbbb27b176321ef9689a606cb1f9cf08601544f3b986d997bff9370c9778ac"
+    },
+    "derived/27_cudf_transform_rolling/expected_qty_filled.npy": {
+      "bytes": 2082406528,
+      "sha256": "acceecee7582bc3b4a91bed3edd5ec57c188911b1b1dd795eec07b7aab5c1c3e"
+    },
+    "derived/27_cudf_transform_rolling/expected_price_f32.npy": {
+      "bytes": 1041203328,
+      "sha256": "84816014e8ef95d834907c279c98eb09713e4f7c5378f209507bfd3c252f055b"
+    },
+    "derived/27_cudf_transform_rolling/expected_year.npy": {
+      "bytes": 520601728,
+      "sha256": "97d27b7ffb22b2083852f99f74a764a7b6d40717ed9a27faa44e4a84198d3a69"
+    },
+    "derived/27_cudf_transform_rolling/expected_month.npy": {
+      "bytes": 520601728,
+      "sha256": "d5677f0f18ad93712abc56d5780df4b5797c3801d3a4471fbbcc342840f4fc65"
+    },
+    "derived/27_cudf_transform_rolling/expected_day.npy": {
+      "bytes": 520601728,
+      "sha256": "cfd004272a268499ef7d1d88bd95b041f81b949e75e1cb52aedb20064012f79b"
+    },
+    "derived/27_cudf_transform_rolling/amount.npy": {
+      "bytes": 8589934720,
+      "sha256": "6c356c57347ca39e9bc36e82c437a3cdd32dab95dfa46fd2634c76ded56c4b79"
+    },
+    "derived/27_cudf_transform_rolling/expected_sum.npy": {
+      "bytes": 8589934720,
+      "sha256": "1ecab100d32f14ef5563c14ca283579b7331c602e8f6bbcb620ce66d848f4682"
+    },
+    "derived/27_cudf_transform_rolling/expected_min.npy": {
+      "bytes": 8589934720,
+      "sha256": "776fed4da130f5070587116db09820be7f2a33b1d2e4ebbf58d7762fb1b27137"
+    },
+    "derived/27_cudf_transform_rolling/expected_max.npy": {
+      "bytes": 8589934720,
+      "sha256": "b3b116d04b419a916afaf01fb84d7f627596fde1e9bcd88849f3f432f526d868"
+    },
+    "derived/27_cudf_transform_rolling/expected_mean.npy": {
+      "bytes": 8589934720,
+      "sha256": "0e54230b32a608066c8529f643dfca369c678a53c8276b472b6d136ee539add8"
+    },
+    "derived/27_cudf_transform_rolling/export.lock.json": {
+      "bytes": 542,
+      "sha256": "04d87f196bbd623f1f9fa6e9abf85cfb8953c16faa46a8334f253b8c032a08b8"
+    }
+  },
+  "variants": {
+    "transform": {
+      "storage_bytes": {
+        "price": 2082406400,
+        "discount": 2082406400,
+        "quantity": 2082406400,
+        "quantity_valid": 260300800,
+        "ship_ts": 2082406400
+      },
+      "storage_total": 8589926400,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "column_transform",
+        "n_rows": 260300800,
+        "variant": "transform",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "59857d8d2bcbcf4871f94cb3b4644178dc393e37ac40ef24d82bcfb84bede7fd",
+      "build_s": 18.1
+    },
+    "rolling": {
+      "storage_bytes": {
+        "amount": 8589934592
+      },
+      "storage_total": 8589934592,
+      "cache_ratio": 2.0,
+      "params": {
+        "workload": "rolling",
+        "n_rows": 1073741824,
+        "window": 16,
+        "variant": "rolling",
+        "tier": "large"
+      },
+      "image_bytes": 8589934592,
+      "image_sha256": "64b1dd707898bc8aab4ef6dc398ff44effc100f53327ee9bcee970d2d8de7d5e",
+      "build_s": 18.78
+    }
+  },
+  "generate_s": 211.72,
+  "generate_wall_s": 255.4
+}

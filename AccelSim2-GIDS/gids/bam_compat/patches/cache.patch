@@ -1,0 +1,105 @@
+The SM80 sequential cache read can model the register spills measured on A100,
+and the bam_ptr read (-T 1) the stack traffic of its 32-register loop.
+
+--- a/main.cu
++++ b/main.cu
+@@ -97,10 +97,99 @@
+ //	    printf("warp_id: %llu\tcur_page: %llu\n", (unsigned long long) warp_id, (unsigned long long) cur_page);
+             size_t start_idx = cur_page * n_elems_per_page + lane;
+ 
++#if defined(GDIO_BAM_SM80_BAMPTR_SPILLS) && GDIO_BAM_SM80_BAMPTR_SPILLS && defined(GPU_UBENCH_SIM_DEVICE)
++            // The sm_80 build of this kernel has 32 registers (__launch_bounds__(64,32)) and keeps the loop's state
++            // on a 176-byte stack frame. On the hit path of a page (nvcc 12.3.107, statistics off) one warp executes
++            // 341 32-bit stack loads and 162 stores: 24 stores at entry; on the first access 27 loads and 24 stores
++            // by every lane and 7 loads and 2 stores by the master lane; per element read 19 loads and 7 stores (4
++            // loads at the loop head, 3 stores, 4 + 6 loads before the data load, 5 loads and 4 stores at the tail);
++            // 10 loads and 2 stores on the way out. PTX has no register limit, so the simulator's program has none.
++            // The same accesses on the SASS's frame offsets, carrying the loop's own values
++            // (docs/data/gpu2_stack_probe_20261127/README.ko.md). One asm statement per group of ld.local / st.local: the
++            // simulator issues PTX in order, and a group stays back to back as ptxas emits it.
++            if (type != ORIG) {
++                uint32_t gdio_frame[44];
++                uint64_t gdio_fl;                                   // the frame in the local state space
++                asm volatile("cvta.to.local.u64 %0, %1;" : "=l"(gdio_fl) : "l"(gdio_frame) : "memory");
++#define GDIO_LDL2(o0, o1, r0, r1) \
++    asm volatile("ld.local.u32 %0, [%2+" #o0 "];\n\tld.local.u32 %1, [%2+" #o1 "];" : "=r"(r0), "=r"(r1) : "l"(gdio_fl) : "memory")
++#define GDIO_LDL3(o0, o1, o2, r0, r1, r2) \
++    asm volatile("ld.local.u32 %0, [%3+" #o0 "];\n\tld.local.u32 %1, [%3+" #o1 "];\n\tld.local.u32 %2, [%3+" #o2 "];" \
++                 : "=r"(r0), "=r"(r1), "=r"(r2) : "l"(gdio_fl) : "memory")
++#define GDIO_LDL4(o0, o1, o2, o3, r0, r1, r2, r3) \
++    asm volatile("ld.local.u32 %0, [%4+" #o0 "];\n\tld.local.u32 %1, [%4+" #o1 "];\n\tld.local.u32 %2, [%4+" #o2 "];\n\t" \
++                 "ld.local.u32 %3, [%4+" #o3 "];" : "=r"(r0), "=r"(r1), "=r"(r2), "=r"(r3) : "l"(gdio_fl) : "memory")
++#define GDIO_STL2(o0, o1, x0, x1) \
++    asm volatile("st.local.u32 [%0+" #o0 "], %1;\n\tst.local.u32 [%0+" #o1 "], %2;" \
++                 :: "l"(gdio_fl), "r"((uint32_t)(x0)), "r"((uint32_t)(x1)) : "memory")
++                uint32_t g0, g1, g2, g3, gdio_sink = 0;
++                // entry (24 stores) and the first access's 24: the frame's 44 words and four of them again
++                for (int k = 0; k < 44; k++) asm volatile("st.local.u32 [%0], %1;" :: "l"(gdio_fl + 4 * k), "r"(0u) : "memory");
++                GDIO_STL2(0, 4, 0, 0); GDIO_STL2(8, 12, 0, 0);
++                // the first access's 27 loads by every lane
++                GDIO_LDL4(0, 4, 8, 12, g0, g1, g2, g3);     gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL4(16, 20, 24, 28, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL4(32, 36, 40, 44, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL4(48, 52, 56, 60, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL4(64, 68, 72, 76, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL4(80, 84, 88, 92, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL3(96, 100, 104, g0, g1, g2);        gdio_sink ^= g0 ^ g1 ^ g2;
++                if (lane == 0) {                                     // the master lane's 7 loads and 2 stores
++                    GDIO_LDL4(0, 28, 80, 84, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                    GDIO_LDL3(0, 28, 84, g0, g1, g2);          gdio_sink ^= g0 ^ g1 ^ g2;
++                    GDIO_STL2(112, 108, gdio_sink, gdio_sink);       // the frame is zero here, so is the sink
++                }
++                for (;;) {
++                    uint32_t i_lo, i_hi, j_lo, j_hi;
++                    GDIO_LDL4(168, 164, 120, 116, i_lo, i_hi, j_lo, j_hi);                               // loop head
++                    const size_t gdio_j = (((size_t)j_hi) << 32) | j_lo;
++                    const size_t gdio_idx = start_idx + gdio_j + (i_lo ^ i_hi) + gdio_sink;
++                    asm volatile("st.local.u32 [%0+24], %1;\n\tst.local.u32 [%0+12], %2;\n\tst.local.u32 [%0+152], %3;"
++                                 :: "l"(gdio_fl), "r"((uint32_t)(gdio_idx >> 32)), "r"((uint32_t)gdio_idx), "r"(0u) : "memory");
++                    uint32_t e_lo, s_lo, e_hi, s_hi;
++                    GDIO_LDL4(140, 84, 136, 68, e_lo, s_lo, e_hi, s_hi);                                 // the held page's range
++                    size_t gdio_idx2 = gdio_idx;
++                    if ((e_lo | s_lo | e_hi | s_hi) == 0) {                                              // (these words stay zero)
++                        uint32_t a0, a1, a2, a3, a4, a5;
++                        asm volatile("ld.local.u32 %0, [%6+84];\n\tld.local.u32 %1, [%6+12];\n\tld.local.u32 %2, [%6+68];\n\t"
++                                     "ld.local.u32 %3, [%6+24];\n\tld.local.u32 %4, [%6+100];\n\tld.local.u32 %5, [%6+104];"
++                                     : "=r"(a0), "=r"(a1), "=r"(a2), "=r"(a3), "=r"(a4), "=r"(a5) : "l"(gdio_fl) : "memory");
++                        gdio_idx2 = ((((size_t)a3) << 32) | a1) + a0 + a2 + a4 + a5;
++                    }
++                    const T gdio_d = ptr[gdio_idx2];
++                    uint32_t b0, jl, vl, jh, vh;
++                    asm volatile("ld.local.u32 %0, [%5+152];\n\tld.local.u32 %1, [%5+120];\n\tld.local.u32 %2, [%5+148];\n\t"
++                                 "ld.local.u32 %3, [%5+116];\n\tld.local.u32 %4, [%5+144];"
++                                 : "=r"(b0), "=r"(jl), "=r"(vl), "=r"(jh), "=r"(vh) : "l"(gdio_fl) : "memory");   // loop tail
++                    const size_t gdio_jn = ((((size_t)jh) << 32) | jl) + 32 + b0;
++                    const uint64_t gdio_vn = ((((uint64_t)vh) << 32) | vl) + (uint64_t)gdio_d;
++                    asm volatile("st.local.u32 [%0+120], %1;\n\tst.local.u32 [%0+116], %2;\n\tst.local.u32 [%0+148], %3;\n\t"
++                                 "st.local.u32 [%0+144], %4;"
++                                 :: "l"(gdio_fl), "r"((uint32_t)gdio_jn), "r"((uint32_t)(gdio_jn >> 32)), "r"((uint32_t)gdio_vn),
++                                    "r"((uint32_t)(gdio_vn >> 32)) : "memory");
++                    if (gdio_jn >= n_elems_per_page) break;
++                }
++                // the way out: 10 loads (the sum's two words among them) and 2 stores
++                GDIO_LDL4(144, 148, 164, 168, g0, g1, g2, g3);
++                v += (T)((((uint64_t)g0) << 32) | g1);
++                gdio_sink ^= g2 ^ g3;
++                GDIO_LDL4(92, 88, 44, 72, g0, g1, g2, g3);  gdio_sink ^= g0 ^ g1 ^ g2 ^ g3;
++                GDIO_LDL2(84, 68, g0, g1);                  gdio_sink ^= g0 ^ g1;
++                GDIO_STL2(164, 168, gdio_sink, gdio_sink);
++#undef GDIO_LDL2
++#undef GDIO_LDL3
++#undef GDIO_LDL4
++#undef GDIO_STL2
++            } else
++#endif
+             for (size_t j = 0; j < n_elems_per_page; j += 32) {
+ //		printf("startidx: %llu\n", (unsigned long long) (start_idx+j));
+                 if (type == ORIG) {
++#if GDIO_BAM_LOCAL_COALESCE
++                    v += dr->template seq_read<true>(start_idx + j);
++#else
+                     v += (*dr)[start_idx + j];
++#endif
+                 }
+                 else {
+                     v += ptr[start_idx + j];

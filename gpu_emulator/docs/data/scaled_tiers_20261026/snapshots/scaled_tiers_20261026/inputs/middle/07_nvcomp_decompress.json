@@ -1,0 +1,55 @@
+{
+  "parameters": {
+    "copies": 5850,
+    "chunks": 93600,
+    "storage_bytes": 2147464800,
+    "decoded_bytes": 6134169600,
+    "note": null
+  },
+  "files": {
+    "derived/07_nvcomp_decompress/compression_text_lz4_words.npy": {
+      "bytes": 2147464928,
+      "sha256": "ce92012a985ecc69acdaccdc474096648fe907bbfed44622870403a4a176703c"
+    },
+    "derived/07_nvcomp_decompress/compression_text_comp_offsets.npy": {
+      "bytes": 748928,
+      "sha256": "0e55dff1c65e6d0970878b5a66130219fa563c2aa0c2846b73072be89b421623"
+    },
+    "derived/07_nvcomp_decompress/compression_text_comp_sizes.npy": {
+      "bytes": 748928,
+      "sha256": "352e9f8a9931f5164dd1f32adde224657fdcaea47284025324ccfb034e05f366"
+    },
+    "derived/07_nvcomp_decompress/compression_text_raw_sizes.npy": {
+      "bytes": 748928,
+      "sha256": "9a13bbbbb58b95a902053e1e94d591836ebe2c52272259c77b146467978eda14"
+    },
+    "derived/07_nvcomp_decompress/expected_decoded.npy": {
+      "bytes": 6134169728,
+      "sha256": "13e23921eeb081a3e30c31e42748439ba627a6e5eb51b332d01dc787c9ee399f"
+    },
+    "derived/07_nvcomp_decompress/export.lock.json": {
+      "bytes": 354,
+      "sha256": "aca0020f656bc0d07f12f95a48de5443816e166822653c01b31bd9c0a4837cc0"
+    }
+  },
+  "variants": {
+    "text": {
+      "storage_bytes": {
+        "blob": 2147464800
+      },
+      "storage_total": 2147464800,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "lz4",
+        "n_chunks": 93600,
+        "variant": "text",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "623ddf884af6f38f54a8ca1113a304e0f9d77b05f1a7e9a2bf4a54519cacce75",
+      "build_s": 3.3
+    }
+  },
+  "generate_s": 17.33,
+  "generate_wall_s": 24.1
+}

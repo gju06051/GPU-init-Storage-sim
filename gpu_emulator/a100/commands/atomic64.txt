@@ -1,0 +1,5 @@
+# 64-bit atomics against BaM's statistics counters: red/add (32-bit, RED vs ATOMG), red64/add64 (atomicAdd on
+# unsigned long long through a generic pointer: ATOM.E.ADD.64 with a QSPC shared-memory check), ref64/ref64_used
+# (cuda::atomic_ref<uint64_t, device> relaxed fetch_add, BaM's access_cnt/hit_cnt), one or all 32 lanes per warp.
+# 6912 warps = the full A100 (108 SMs x 64); "full" is accepted only alone, not in a list.
+atomic atomic_probe --targets=same,sector,line,spread --ops=red,add,red64,add64,ref64,ref64_used --warps=1,4,16,64,256,1024,6912 --iters=128 --label=atomic64

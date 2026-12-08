@@ -1,0 +1,21 @@
+{
+  "cpu": 18,
+  "base_sha256": "f5fc3957d6c3ab1991f63c9f88310e445d915b33b5c5876421ddce3176285c47",
+  "runtime_sha256": "45496c41deb1ea4b36882e1cf68cf560c031b86375265d9a8bd5eb334412d933",
+  "patch_sha256": "944444241570d4af6bc0516a239eb40f8a6d1f8c7d515876d602982f2ae536bd",
+  "frozen_source_sha256": "82dfcd8eb843f79926766c5bfb9aca6640dbab953c4ba99672bf2929bf726c79",
+  "compiler_flags": [
+    "-DCUDART_VERSION=12030",
+    "-DDEBUG=0",
+    "-DTRACING_ON=1",
+    "-DYYDEBUG",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/frozen_src/cuda-sim",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123/gpgpu-sim/src/cuda-sim",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_slotcal_20261124/sim/frozen_src/cuda-sim/decuda_pred_table",
+    "-I/usr/local/cuda-12.3/targets/x86_64-linux/include",
+    "-I/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu-simulator/build/bam_a100_gpu2_islip_20261123",
+    "-O3",
+    "-std=gnu++17",
+    "-fPIC"
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "case": "frameworks/polars_gpu",
+  "stage": "native",
+  "run_id": "20261009T083001Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_smoke",
+  "framework": "polars_gpu",
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "polars-runtime-32": "1.42.1",
+      "rapidsmpf-cu12": "26.8.1"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_keys.npy": "69741c211933a610b9f73dbdd1b83653b966972eabc3647f10096a7ad493333f",
+    "fact_predicate.npy": "1a4bbaf8cb426b8a97226468c7407cf8b929e8ee5bfb8ac0b057c8ddc30678a2",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de",
+    "dimension_keys.npy": "d6f654147cde165cd29348ff442421bd5f7428648f32a823ae7b0744da17991c",
+    "dimension_values.npy": "eba8d07846346ad93ae7cb0ff37181fe8a265bb011a0bf3c1ae0b39ad0533a2f"
+  },
+  "operators": {
+    "LazyFrame filter / projection / aggregation": {
+      "catalog_id": "polars_gpu_01",
+      "status": "PASS",
+      "api": "LazyFrame.collect(engine=pl.GPUEngine(raise_on_fail=True, executor=...))",
+      "input": "fact fixture 65536 rows (row_id, key, pred, c0..c3 int64/int32) + dimension 4096 rows",
+      "oracle": "same LazyFrame collected by the Polars CPU engine",
+      "tolerance": "schema equal; integer columns exact; float mean rel <= 1e-12; filter rows compared after sort by row_id, group_by result compared in its explicit key order",
+      "queries": {
+        "filter_select": [
+          "SELECT [col(\"row_id\"), col(\"key\"), col(\"c0\"), [(col(\"c2\")) + (col(\"c3\"))].alias(\"c23\")]",
+          "  simple \u03c0 5/5 [\"row_id\", \"key\", \"c0\", \"c2\", ... 1 other column]",
+          "    FILTER [(col(\"pred\")) < (10)]",
+          "    FROM",
+          "      DF [\"row_id\", \"key\", \"pred\", \"c0\", ...]; PROJECT[\"row_id\", \"key\", \"c0\", \"c2\", ...] 6/7 COLUMNS"
+        ],
+        "join_group_by": [
+          "SORT BY [col(\"key\")]",
+          "  AGGREGATE[maintain_order: false]",
+          "    [len().alias(\"n\"), col(\"c0\").sum().alias(\"s0\"), col(\"c1\").max().alias(\"m1\"), col(\"c2\").mean().alias(\"mean2\"), col(\"value\").sum().alias(\"sv\")] BY [col(\"key\")]",
+          "    FROM",
+          "    INNER JOIN:",
+          "    LEFT PLAN ON: [col(\"key\")]"
+        ]
+      },
+      "runs": {
+        "filter_select/streaming": {
+          "status": "PASS",
+          "checks": {
+            "schema_equal": true,
+            "rows_equal": true,
+            "row_id_equal": true,
+            "key_equal": true,
+            "c0_equal": true,
+            "c23_equal": true
+          },
+          "metrics": {
+            "rows": 6514,
+            "same_row_order_as_cpu": true,
+            "float_max_rel_err": 0.0
+          },
+          "timing": {
+            "warmup": 3,
+            "repeats": 20,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 22.45433,
+            "min": 21.26149,
+            "max": 30.81946,
+            "samples": [
+              22.5423,
+              21.88544,
+              21.49597,
+              22.6403,
+              23.07443,
+              24.0353,
+              23.18843,
+              23.2784,
+              22.36636,
+              22.64084,
+              21.6391,
+              23.14497,
+              30.81946,
+              23.58971,
+              21.33073,
+              21.64783,
+              21.66245,
+              21.78082,
+              21.26149,
+              21.26742
+            ]
+          }
+        },
+        "filter_select/in-memory": {
+          "status": "PASS",
+          "checks": {
+            "schema_equal": true,
+            "rows_equal": true,
+            "row_id_equal": true,
+            "key_equal": true,
+            "c0_equal": true,
+            "c23_equal": true
+          },
+          "metrics": {
+            "rows": 6514,
+            "same_row_order_as_cpu": true,
+            "float_max_rel_err": 0.0
+          },
+          "timing": {
+            "warmup": 3,
+            "repeats": 20,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 5.53143,
+            "min": 4.85411,
+            "max": 10.65722,
+            "samples": [
+              6.07928,
+              5.55462,
+              5.80395,
+              5.47276,
+              5.50825,
+              5.5619,
+              5.45532,
+              5.56397,
+              5.46544,
+              5.50385,
+              5.71064,
+              5.49729,
+              5.95304,
+              5.65231,
+              4.99085,
+              4.92861,
+              4.85411,
+              4.87372,
+              10.65722,
+              5.62956
+            ]
+          }
+        },
+        "join_group_by/streaming": {
+          "status": "PASS",
+          "checks": {
+            "schema_equal": true,
+            "rows_equal": true,
+            "key_equal": true,
+            "n_equal": true,
+            "s0_equal": true,
+            "m1_equal": true,
+            "mean2_close": true,
+            "sv_equal": true
+          },
+          "metrics": {
+            "rows": 4096,
+            "same_row_order_as_cpu": true,
+            "float_max_rel_err": 0.0
+          },
+          "timing": {
+            "warmup": 3,
+            "repeats": 20,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 43.97858,
+            "min": 30.9111,
+            "max": 53.38152,
+            "samples": [
+              33.74083,
+              35.82113,
+              37.10441,
+              53.38152,
+              40.03209,
+              49.70326,
+              33.562,
+              31.6634,
+              30.9111,
+              43.79866,
+              42.44922,
+              43.27801,
+              44.85256,
+              48.88885,
+              48.65964,
+              49.36292,
+              46.81343,
+              45.86398,
+              45.35395,
+              44.15849
+            ]
+          }
+        },
+        "join_group_by/in-memory": {
+          "status": "PASS",
+          "checks": {
+            "schema_equal": true,
+            "rows_equal": true,
+            "key_equal": true,
+            "n_equal": true,
+            "s0_equal": true,
+            "m1_equal": true,
+            "mean2_close": true,
+            "sv_equal": true
+          },
+          "metrics": {
+            "rows": 4096,
+            "same_row_order_as_cpu": true,
+            "float_max_rel_err": 0.0
+          },
+          "timing": {
+            "warmup": 3,
+            "repeats": 20,
+            "unit": "ms",
+            "clock": "host_wall_synchronized",
+            "median": 7.35159,
+            "min": 7.03449,
+            "max": 9.13007,
+            "samples": [
+              9.01881,
+              8.73213,
+              8.85097,
+              8.87037,
+              9.13007,
+              8.5494,
+              8.83555,
+              8.54958,
+              8.72063,
+              7.13574,
+              7.08387,
+              7.14117,
+              7.06906,
+              7.24147,
+              7.22144,
+              7.03449,
+              7.40379,
+              7.07284,
+              7.29939,
+              7.21793
+            ]
+          }
+        }
+      }
+    }
+  },
+  "phases_ms": {
+    "load_inputs_host": 6.1481
+  },
+  "timing_note": "host wall of collect() between device syncs: includes host->GPU table transfer, IR translation, GPU execution and result transfer back to a Polars frame"
+}

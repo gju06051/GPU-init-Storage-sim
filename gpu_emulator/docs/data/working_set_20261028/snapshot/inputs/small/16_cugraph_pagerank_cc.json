@@ -1,0 +1,44 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "pagerank": {
+      "storage_bytes": {
+        "indices": 257024
+      },
+      "storage_total": 257024,
+      "cache_ratio": 6e-05,
+      "params": {
+        "workload": "pagerank",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "iterations": 100,
+        "alpha": "0.85",
+        "variant": "pagerank",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676"
+    },
+    "components": {
+      "storage_bytes": {
+        "indices": 257024
+      },
+      "storage_total": 257024,
+      "cache_ratio": 6e-05,
+      "params": {
+        "workload": "components",
+        "n_vertices": 986,
+        "n_edges": 32128,
+        "variant": "components",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "9030f1a1b935bc7ab0d2f756e8b9bd28559a2bf589df2b1aa3048c8031ebf676"
+    }
+  },
+  "generate_s": 0.18,
+  "generate_wall_s": 0.18
+}

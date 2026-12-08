@@ -1,0 +1,17 @@
+# E7: bam_ptr row gather, working set 8 GiB, cache 10 / 25 %
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=512 --dist=zipf --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=optane_r512_zipf_c10
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=512 --dist=zipf --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=optane_r512_zipf_c25
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=512 --dist=uniform --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=optane_r512_uniform_c10
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=512 --dist=uniform --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=optane_r512_uniform_c25
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=4096 --dist=zipf --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=optane_r4096_zipf_c10
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=4096 --dist=zipf --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=optane_r4096_zipf_c25
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=4096 --dist=uniform --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=optane_r4096_uniform_c10
+gather cache_bench --ssd=optane --mode=row --api=bam_ptr --row=4096 --dist=uniform --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=optane_r4096_uniform_c25
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=512 --dist=zipf --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=samsung980_r512_zipf_c10
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=512 --dist=zipf --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=samsung980_r512_zipf_c25
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=512 --dist=uniform --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=samsung980_r512_uniform_c10
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=512 --dist=uniform --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=samsung980_r512_uniform_c25
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=4096 --dist=zipf --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=samsung980_r4096_zipf_c10
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=4096 --dist=zipf --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=samsung980_r4096_zipf_c25
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=4096 --dist=uniform --working-set=8589934592 --cache=858992640 --dataset=17179869184 --label=samsung980_r4096_uniform_c10
+gather cache_bench --ssd=samsung980 --mode=row --api=bam_ptr --row=4096 --dist=uniform --working-set=8589934592 --cache=2147483648 --dataset=17179869184 --label=samsung980_r4096_uniform_c25

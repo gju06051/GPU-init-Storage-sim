@@ -1,0 +1,13 @@
+workload,ssds,variant,fixture_data_mode,scope,gpu_us,gpu_retained,previous_us,diagnostic_us,signed_error_pct,commands,transferred_bytes,check
+array,1,copy_visit,pattern,pattern negative control,1470.533,4,834.6234042553192,830.9872340425532,-43.49074559751103,280,1060864,256 full pages plus secondary 512 B reads
+iodepth-block,1,copy_visit,pattern,pattern negative control,5971.33,4,6319.775886524822,5996.91914893617,0.42853349146958486,8192,33554432,8192 original raw 4 KiB reads
+readwrite,1,copy_visit,copy,diagnostic,101.792,3,92.93404255319149,91.47375886524823,-10.136593381357839,9,33280,32768 read-back bytes
+vectoradd,1,copy_visit,copy,diagnostic,816.836,3,779.3929078014185,802.822695035461,-1.7155591776732426,775,3149312,controller drain; application vector not exported
+array,4,copy_visit,pattern,pattern negative control,675.362,3,522.6432624113476,634.3574468085106,-6.071492502019559,274,1057792,256 full pages plus secondary 512 B reads
+iodepth-block,4,copy_visit,pattern,pattern negative control,2562.648,4,2720.0829787234043,2566.1290780141844,0.13583910135861466,8192,33554432,8192 original raw 4 KiB reads
+readwrite,4,copy_visit,copy,diagnostic,100.1765,4,95.10354609929078,92.09219858156028,-8.070057766481886,9,33280,32768 read-back bytes
+vectoradd,4,copy_visit,copy,diagnostic,1567.813,4,1683.0241134751773,1656.4695035460993,5.6547881377498,1928,7868416,controller drain; application vector not exported
+iodepth-block,1,fair,pattern,diagnostic,5971.33,4,6319.775886524822,6404.729787234042,7.2580109830480355,8192,33554432,8192 original raw 4 KiB reads
+readwrite,1,fair,copy,diagnostic,101.792,3,92.93404255319149,92.93404255319149,-8.702017296848974,9,33280,32768 read-back bytes
+iodepth-block,4,fair,pattern,diagnostic,2562.648,4,2720.0829787234043,2745.1,7.119666844607608,8192,33554432,8192 original raw 4 KiB reads
+readwrite,4,fair,copy,diagnostic,100.1765,4,95.10354609929078,95.10354609929078,-5.064015912623443,9,33280,32768 read-back bytes

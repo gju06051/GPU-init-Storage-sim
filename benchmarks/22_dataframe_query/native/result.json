@@ -1,0 +1,810 @@
+{
+  "case": "22_dataframe_query",
+  "stage": "native",
+  "run_id": "20261014T062919Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "pandas groupby (CPU reference); polars LazyFrame.collect(engine=GPUEngine(raise_on_fail=True)); dask_cudf on LocalCUDACluster (2 GPUs); Spark SQL + com.nvidia.spark.SQLPlugin local[2]",
+  "config": {
+    "seed": 20261001,
+    "rows": 65536,
+    "shipdate_cutoff": 2400,
+    "dask_partitions": 8,
+    "dask_gpus": [
+      2,
+      3
+    ],
+    "spark_partitions": 4,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "query": "SELECT l_returnflag, l_linestatus, SUM(l_quantity) AS sum_qty, SUM(l_extendedprice) AS sum_base_price, SUM(l_extendedprice * (100 - l_discount)) AS sum_disc_price, SUM(l_extendedprice * (100 - l_discount) * (100 + l_tax)) AS sum_charge, COUNT(*) AS count_order FROM lineitem WHERE l_shipdate <= 2400 GROUP BY l_returnflag, l_linestatus ORDER BY l_returnflag, l_linestatus",
+  "data": {
+    "rows": 65536,
+    "selected_rows": 61585,
+    "groups": 6,
+    "lineitem_bytes": 3670016,
+    "lineitem_sha256": "d622ff3d32b1eb6a18f3033ed73e43b1d5ab3e88d80652f34fc7902e81c3394b"
+  },
+  "oracle": {
+    "pandas_dtypes_int64": true,
+    "pandas_equals_numpy_add_at": true,
+    "polars_gpu_pass": true,
+    "dask_cudf_pass": true,
+    "spark_rapids_pass": true
+  },
+  "engines": {
+    "polars_gpu": {
+      "engine": "polars_gpu",
+      "status": "PASS",
+      "input_sha256": "d622ff3d32b1eb6a18f3033ed73e43b1d5ab3e88d80652f34fc7902e81c3394b",
+      "columns": [
+        "l_returnflag",
+        "l_linestatus",
+        "sum_qty",
+        "sum_base_price",
+        "sum_disc_price",
+        "sum_charge",
+        "count_order"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          263807,
+          54569098304,
+          5183745812342,
+          538945117410357,
+          10294
+        ],
+        [
+          0,
+          1,
+          264566,
+          54561477122,
+          5183246098513,
+          539037457713139,
+          10376
+        ],
+        [
+          1,
+          0,
+          260728,
+          54365395654,
+          5164740523403,
+          537107561381071,
+          10233
+        ],
+        [
+          1,
+          1,
+          259586,
+          53694508528,
+          5101242000296,
+          530530159760161,
+          10171
+        ],
+        [
+          2,
+          0,
+          259486,
+          53857314762,
+          5119886715663,
+          532486829362239,
+          10160
+        ],
+        [
+          2,
+          1,
+          263885,
+          54846583142,
+          5211941577292,
+          541992017569523,
+          10351
+        ]
+      ],
+      "dtypes": [
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 58.55416,
+        "min": 54.58385,
+        "max": 68.64277,
+        "samples": [
+          62.79231,
+          58.40746,
+          62.99099,
+          61.88185,
+          59.43937,
+          57.29107,
+          57.02853,
+          55.00622,
+          54.58385,
+          55.79071,
+          58.70086,
+          58.34126,
+          54.87884,
+          56.27911,
+          56.69516,
+          59.78201,
+          59.36566,
+          68.64277,
+          60.3507,
+          60.64102
+        ]
+      },
+      "timing_scope": "host wall of LazyFrame.collect(engine=GPUEngine) between device syncs: host->GPU copy of the 7 columns, IR translation, GPU execution, result back as a host Polars frame",
+      "checks": {
+        "process_on_pinned_gpu": true,
+        "output_dtypes_int64": true,
+        "columns_equal": true,
+        "values_are_integers": true,
+        "dtypes_int64": true,
+        "equals_pandas": true
+      },
+      "details": {
+        "executor": "streaming",
+        "raise_on_fail": true,
+        "compute_apps_on_gpu": [
+          "16807, 494 MiB"
+        ],
+        "plan": [
+          "SORT BY [col(\"l_returnflag\"), col(\"l_linestatus\")]",
+          "  AGGREGATE[maintain_order: false]",
+          "    [col(\"l_quantity\").sum().alias(\"sum_qty\"), col(\"l_extendedprice\").sum().alias(\"sum_base_price\"), col(\"__POLARS_CSER_0x946b2dfc5ea7a9\").sum().alias(\"sum_disc_price\"), [(col(\"__POLARS_CSER_0x946b2dfc5ea7a9\")) * ([(100) + (col(\"l_tax\"))])].sum().alias(\"sum_charge\"), len().cast(Int64).alias(\"count_order\")] BY [col(\"l_returnflag\"), col(\"l_linestatus\")]",
+          "    FROM",
+          "     WITH_COLUMNS:",
+          "     [[(col(\"l_extendedprice\")) * ([(100) - (col(\"l_discount\"))])].alias(\"__POLARS_CSER_0x946b2dfc5ea7a9\")] ",
+          "      simple \u03c0 6/6 [\"l_returnflag\", \"l_linestatus\", ... 4 other columns]",
+          "        FILTER [(col(\"l_shipdate\")) <= (2400)]",
+          "        FROM",
+          "          simple \u03c0 7/7 [\"l_returnflag\", \"l_linestatus\", ... 5 other columns]",
+          "            DF [\"l_quantity\", \"l_extendedprice\", \"l_discount\", \"l_tax\", ...]; PROJECT */7 COLUMNS"
+        ]
+      },
+      "environment": {
+        "python": "3.11.5",
+        "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venvs/rapids/bin/python",
+        "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+        "gpu": {
+          "uuid": "GPU-fixture-A",
+          "name": "NVIDIA A100 80GB PCIe",
+          "driver": "550.54.14",
+          "sm_count": 108,
+          "compute_capability": "8.0",
+          "clock_rate_khz": 1410000
+        },
+        "packages": {
+          "cuvs-cu12": "26.8.1",
+          "libcuvs-cu12": "26.8.1",
+          "cudf-cu12": "26.8.1",
+          "pylibcudf-cu12": "26.8.1",
+          "libcudf-cu12": "26.8.1",
+          "cugraph-cu12": "26.8.0",
+          "pylibcugraph-cu12": "26.8.0",
+          "libcugraph-cu12": "26.8.0",
+          "nvidia-libnvcomp-cu12": "5.3.0.16",
+          "cuml-cu12": "26.8.0",
+          "libcuml-cu12": "26.8.0",
+          "cudf-polars-cu12": "26.8.1",
+          "polars": "1.42.1",
+          "dask-cudf-cu12": "26.8.1",
+          "dask-cuda": "26.8.0",
+          "cupy-cuda12x": "14.2.0",
+          "rmm-cu12": "26.8.0",
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "polars-runtime-32": "1.42.1",
+          "rapidsmpf-cu12": "26.8.1"
+        },
+        "cuda_runtime": 12090,
+        "cuda_driver_api": 12040,
+        "POLARS_MAX_THREADS": "4"
+      },
+      "returncode": 0,
+      "wall_s": 9.78,
+      "gpus_busy_before_start": {}
+    },
+    "dask_cudf": {
+      "engine": "dask_cudf",
+      "status": "PASS",
+      "input_sha256": "d622ff3d32b1eb6a18f3033ed73e43b1d5ab3e88d80652f34fc7902e81c3394b",
+      "columns": [
+        "l_returnflag",
+        "l_linestatus",
+        "sum_qty",
+        "sum_base_price",
+        "sum_disc_price",
+        "sum_charge",
+        "count_order"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          263807,
+          54569098304,
+          5183745812342,
+          538945117410357,
+          10294
+        ],
+        [
+          0,
+          1,
+          264566,
+          54561477122,
+          5183246098513,
+          539037457713139,
+          10376
+        ],
+        [
+          1,
+          0,
+          260728,
+          54365395654,
+          5164740523403,
+          537107561381071,
+          10233
+        ],
+        [
+          1,
+          1,
+          259586,
+          53694508528,
+          5101242000296,
+          530530159760161,
+          10171
+        ],
+        [
+          2,
+          0,
+          259486,
+          53857314762,
+          5119886715663,
+          532486829362239,
+          10160
+        ],
+        [
+          2,
+          1,
+          263885,
+          54846583142,
+          5211941577292,
+          541992017569523,
+          10351
+        ]
+      ],
+      "dtypes": [
+        "int64",
+        "int64",
+        "int64",
+        "int64",
+        "int64",
+        "int64",
+        "int64"
+      ],
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_synchronized",
+        "median": 889.66441,
+        "min": 515.81948,
+        "max": 2480.29273,
+        "samples": [
+          1072.82049,
+          1044.85198,
+          1304.62625,
+          617.31265,
+          2480.29273,
+          638.7394,
+          839.76328,
+          852.38258,
+          1226.17035,
+          515.81948,
+          1370.83771,
+          1087.38016,
+          820.17969,
+          926.94624,
+          625.63832,
+          778.16869,
+          646.57198,
+          1093.21198,
+          615.44617,
+          968.84626
+        ]
+      },
+      "timing_scope": "host wall of compute() on the distributed client: graph optimisation, scheduling, filter + partial groupby on every partition (both GPUs), tree reduction, sort, result to the client; partitions persisted on the workers beforehand",
+      "checks": {
+        "workers_equal_gpus": true,
+        "workers_on_requested_gpus": true,
+        "worker_processes_on_their_gpus": true,
+        "npartitions_equal_config": true,
+        "partitions_are_cudf": true,
+        "partitions_on_every_worker": true,
+        "result_is_cudf": true,
+        "no_nulls_so_count_is_count_star": true,
+        "columns_equal": true,
+        "values_are_integers": true,
+        "dtypes_int64": true,
+        "equals_pandas": true
+      },
+      "details": {
+        "workers": 1,
+        "npartitions": 8,
+        "partition_types": [
+          "cudf.core.dataframe.DataFrame"
+        ],
+        "partitions_per_worker": {
+          "tcp://127.0.0.1:38884": 8
+        },
+        "worker_gpus": {
+          "tcp://127.0.0.1:38884": "GPU-fixture-A"
+        },
+        "worker_pids": {
+          "tcp://127.0.0.1:38884": 17536
+        },
+        "compute_apps": {
+          "GPU-fixture-A": [
+            "17536, 436 MiB",
+            "17293, 426 MiB"
+          ]
+        },
+        "client_gpu": "GPU-fixture-A",
+        "plan": [
+          "Fused(85e2b):",
+          "| Projection: columns=['l_returnflag', 'l_linestatus', 'sum_qty', 'sum_base_price', 'sum_disc_price', 'sum_charge', 'count_order']",
+          "|   SortValuesBlockwise: sort_function=<methodcaller: sort_values> sort_kwargs={'by': ['l_returnflag', 'l_linestatus'], 'ascending': True, 'na_position': 'last'",
+          "|     ResetIndex:",
+          "|       ColumnsSetter: columns=['sum_qty', 'count_order', 'sum_base_price', 'sum_disc_price', 'sum_charge']",
+          "          DecomposableCudfGroupbyAgg(TreeReduce): split_every=8",
+          "            Fused(96d7f):",
+          "            | DecomposableCudfGroupbyAgg(GroupByChunk): gb_cols=['l_returnflag', 'l_linestatus'] aggs={'l_quantity': ['sum', 'count'], 'l_extendedprice': ['sum'",
+          "            |   Projection: columns=['l_quantity', 'l_extendedprice', 'l_returnflag', 'l_linestatus', 'disc_price', 'charge']",
+          "            |     Assign: disc_price=, charge=",
+          "            |       Mul:",
+          "            |         Add: left=100",
+          "            |           Projection: columns='l_tax'",
+          "            |             Filter:",
+          "            |               LE: right=2400",
+          "            |                 Projection: columns='l_shipdate'",
+          "                                FromGraph: layer={('frompandas-10288a52238f4b08cc072858fa0170ab', 0): <Future: finished, type: cudf.core.dataframe.DataFrame, ke",
+          "            |               Projection: columns=['l_quantity', 'l_extendedprice', 'l_discount', 'l_tax', 'l_returnflag', 'l_linestatus']",
+          "            |         Mul:",
+          "            |           Sub: left=100",
+          "            |             Projection: columns='l_discount'",
+          "            |           Projection: columns='l_extendedprice'",
+          "            |       Projection: columns=['l_extendedprice', 'l_linestatus', 'l_quantity', 'l_returnflag']"
+        ]
+      },
+      "environment": {
+        "python": "3.11.5",
+        "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venvs/rapids/bin/python",
+        "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+        "gpu": {
+          "uuid": "GPU-fixture-A",
+          "name": "NVIDIA A100 80GB PCIe",
+          "driver": "550.54.14",
+          "sm_count": 108,
+          "compute_capability": "8.0",
+          "clock_rate_khz": 1410000
+        },
+        "packages": {
+          "cuvs-cu12": "26.8.1",
+          "libcuvs-cu12": "26.8.1",
+          "cudf-cu12": "26.8.1",
+          "pylibcudf-cu12": "26.8.1",
+          "libcudf-cu12": "26.8.1",
+          "cugraph-cu12": "26.8.0",
+          "pylibcugraph-cu12": "26.8.0",
+          "libcugraph-cu12": "26.8.0",
+          "nvidia-libnvcomp-cu12": "5.3.0.16",
+          "cuml-cu12": "26.8.0",
+          "libcuml-cu12": "26.8.0",
+          "cudf-polars-cu12": "26.8.1",
+          "polars": "1.42.1",
+          "dask-cudf-cu12": "26.8.1",
+          "dask-cuda": "26.8.0",
+          "cupy-cuda12x": "14.2.0",
+          "rmm-cu12": "26.8.0",
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "dask": "2026.7.1",
+          "distributed": "2026.7.1",
+          "rapids-dask-dependency": "26.8.0"
+        },
+        "cuda_runtime": 12090,
+        "cuda_driver_api": 12040
+      },
+      "returncode": 0,
+      "wall_s": 45.53,
+      "gpus_busy_before_start": {}
+    },
+    "spark_rapids": {
+      "engine": "spark_rapids",
+      "status": "PASS",
+      "input_sha256": "d622ff3d32b1eb6a18f3033ed73e43b1d5ab3e88d80652f34fc7902e81c3394b",
+      "columns": [
+        "l_returnflag",
+        "l_linestatus",
+        "sum_qty",
+        "sum_base_price",
+        "sum_disc_price",
+        "sum_charge",
+        "count_order"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          263807,
+          54569098304,
+          5183745812342,
+          538945117410357,
+          10294
+        ],
+        [
+          0,
+          1,
+          264566,
+          54561477122,
+          5183246098513,
+          539037457713139,
+          10376
+        ],
+        [
+          1,
+          0,
+          260728,
+          54365395654,
+          5164740523403,
+          537107561381071,
+          10233
+        ],
+        [
+          1,
+          1,
+          259586,
+          53694508528,
+          5101242000296,
+          530530159760161,
+          10171
+        ],
+        [
+          2,
+          0,
+          259486,
+          53857314762,
+          5119886715663,
+          532486829362239,
+          10160
+        ],
+        [
+          2,
+          1,
+          263885,
+          54846583142,
+          5211941577292,
+          541992017569523,
+          10351
+        ]
+      ],
+      "dtypes": [
+        "bigint",
+        "bigint",
+        "bigint",
+        "bigint",
+        "bigint",
+        "bigint",
+        "bigint"
+      ],
+      "timing": {
+        "warmup": 3,
+        "repeats": 20,
+        "unit": "ms",
+        "clock": "host_wall_collect",
+        "median": 1870.55212,
+        "min": 355.69604,
+        "max": 3325.8438,
+        "samples": [
+          410.75483,
+          3009.26779,
+          1845.80467,
+          1765.25552,
+          3325.8438,
+          1976.45228,
+          1895.29957,
+          2706.6845,
+          360.98944,
+          375.56291,
+          2700.18894,
+          471.99632,
+          2868.62262,
+          433.15926,
+          3108.35337,
+          355.69604,
+          3146.70102,
+          401.25475,
+          3110.70019,
+          1600.91991
+        ]
+      },
+      "timing_scope": "host wall of spark.sql(...).collect() in local[2]: SQL planning, parquet scan from the local disk (page cache), GPU execution, JVM -> Python rows; not a kernel time",
+      "checks": {
+        "required_gpu_execs_in_final_plan": true,
+        "no_cpu_compute_execs_in_gpu_plan": true,
+        "cpu_path_plan_has_no_gpu_execs": true,
+        "gpu_rows_equal_cpu_path_rows": true,
+        "jvm_holds_context_on_pinned_gpu": true,
+        "columns_equal": true,
+        "values_are_integers": true,
+        "dtypes_int64": true,
+        "equals_pandas": true
+      },
+      "details": {
+        "gpu_execs": [
+          "GpuCoalesceBatches",
+          "GpuColumnarExchange",
+          "GpuColumnarToRow",
+          "GpuFileGpuScan",
+          "GpuFilter",
+          "GpuHashAggregate",
+          "GpuProject",
+          "GpuShuffleCoalesce",
+          "GpuSort"
+        ],
+        "non_gpu_nodes": [],
+        "required_patterns": [
+          "Gpu\\w*Scan parquet",
+          "GpuFilter",
+          "GpuHashAggregate",
+          "GpuSort"
+        ],
+        "scan_partitions": 4,
+        "gpu_final_plan": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   GpuColumnarToRow false, [loreId=47]",
+          "   +- GpuSort [l_returnflag#25L ASC NULLS FIRST, l_linestatus#26L ASC NULLS FIRST], true, com.nvidia.spark.rapids.OutOfCoreSort$@16c9555b, [loreId=46]",
+          "      +- GpuShuffleCoalesce 1073741824, [loreId=45]",
+          "         +- ShuffleQueryStage 1",
+          "            +- GpuColumnarExchange gpurangepartitioning(l_returnflag#25L ASC NULLS FIRST, l_linestatus#26L ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=6099], [loreId=42]",
+          "               +- GpuHashAggregate (keys=[l_returnflag#25L, l_linestatus#26L], functions=[gpubasicsum(l_quantity#21L, LongType, false), gpubasicsum(l_extendedprice#22L, LongType, false), gpubasicsum((l_extendedprice#22L * (100 - l_discount#23L)), LongType, false), gpubasicsum(((l_extendedprice#22L * (100 - l_discount#23L)) * (100 + l_tax#24L)), LongType, false), gpucount(1, false)], output=[l_returnflag#25L, l_linestatus#26L, sum_qty#3873L, sum_base_price#3874L, sum_disc_price#3875L, sum_charge#3876L, count_order#3877L]) [loreId=41]",
+          "                  +- GpuShuffleCoalesce 1073741824, [loreId=40]",
+          "                     +- ShuffleQueryStage 0",
+          "                        +- GpuColumnarExchange gpuhashpartitioning(l_returnflag#25L, l_linestatus#26L, 4, Murmur3Mode), ENSURE_REQUIREMENTS, [plan_id=6041], [loreId=34]",
+          "                           +- GpuHashAggregate (keys=[l_returnflag#25L, l_linestatus#26L], functions=[partial_gpubasicsum(l_quantity#21L, LongType, false), partial_gpubasicsum(l_extendedprice#22L, LongType, false), partial_gpubasicsum((l_extendedprice#22L * (100 - l_discount#23L)), LongType, false), partial_gpubasicsum(((l_extendedprice#22L * (100 - l_discount#23L)) * (100 + l_tax#24L)), LongType, false), partial_gpucount(1, false)], output=[l_returnflag#25L, l_linestatus#26L, sum#3895L, sum#3896L, sum#3897L, sum#3898L, count#3899L]) [loreId=33]",
+          "                              +- GpuProject [l_quantity#21L, l_extendedprice#22L, l_discount#23L, l_tax#24L, l_returnflag#25L, l_linestatus#26L], true, [loreId=32]",
+          "                                 +- GpuCoalesceBatches targetsize(1073741824), [loreId=31]",
+          "                                    +- GpuFilter (gpuisnotnull(l_shipdate#27L) AND (l_shipdate#27L <= 2400)), [loreId=30]",
+          "                                       +- GpuFileGpuScan parquet [l_quantity#21L,l_extendedprice#22L,l_discount#23L,l_tax#24L,l_returnflag#25L,l_linestatus#26L,l_shipdate#27L] Batched: true, DataFilters: [isnotnull(l_shipdate#27L), (l_shipdate#27L <= 2400)], Eager_IO_Prefetch: false, Format: Parquet, Location: InMemoryFileIndex[file:/tmp/spark_q1_gdqggdq1/lineitem.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(l_shipdate), LessThanOrEqual(l_shipdate,2400)], ReadSchema: struct<l_quantity:bigint,l_extendedprice:bigint,l_discount:bigint,l_tax:bigint,l_returnflag:bigin...",
+          "+- "
+        ],
+        "jvm_pid": 1027,
+        "compute_apps_on_gpu": [
+          "19073, 8414 MiB"
+        ],
+        "conf": {
+          "spark.jars": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/runtimes/rapids-4-spark_2.12-26.08.1.jar",
+          "spark.driver.extraClassPath": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/runtimes/rapids-4-spark_2.12-26.08.1.jar",
+          "spark.plugins": "com.nvidia.spark.SQLPlugin",
+          "spark.rapids.sql.enabled": "true",
+          "spark.driver.resource.gpu.amount": "1",
+          "spark.driver.resource.gpu.discoveryScript": "/tmp/spark_q1_gdqggdq1/gpu_discovery.sh",
+          "spark.rapids.sql.concurrentGpuTasks": "2",
+          "spark.rapids.sql.explain": "NOT_ON_GPU",
+          "spark.rapids.memory.gpu.minAllocFraction": "0.05",
+          "spark.rapids.memory.gpu.allocFraction": "0.1",
+          "spark.sql.shuffle.partitions": "4",
+          "spark.sql.files.minPartitionNum": "4",
+          "spark.sql.adaptive.coalescePartitions.enabled": "false",
+          "spark.ui.enabled": "false",
+          "spark.local.dir": "/tmp/spark_q1_gdqggdq1",
+          "spark.driver.memory": "4g"
+        },
+        "input_shape": [
+          65536,
+          7
+        ]
+      },
+      "environment": {
+        "python": "3.11.5",
+        "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venvs/spark/bin/python",
+        "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+        "gpu": {
+          "uuid": "GPU-fixture-A",
+          "name": "NVIDIA A100 80GB PCIe",
+          "driver": "550.54.14",
+          "compute_capability": "8.0"
+        },
+        "java": "openjdk version \"17.0.18-internal\" 2026-01-20",
+        "packages": {
+          "pyspark": "3.5.9",
+          "spark": "3.5.9"
+        },
+        "plugin_jar": "rapids-4-spark_2.12-26.08.1.jar"
+      },
+      "returncode": 0,
+      "wall_s": 75.32,
+      "gpus_busy_before_start": {}
+    }
+  },
+  "timing": {
+    "pandas_cpu": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 12.69877,
+      "min": 12.53183,
+      "max": 22.84194,
+      "samples": [
+        22.84194,
+        20.86137,
+        12.73328,
+        12.69089,
+        12.86049,
+        12.55785,
+        12.56944,
+        12.61142,
+        12.70703,
+        13.09116,
+        12.53183,
+        12.60541,
+        12.56101,
+        12.99894,
+        12.65073,
+        12.59045,
+        12.70666,
+        14.87713,
+        13.32642,
+        12.55558
+      ]
+    },
+    "polars_gpu": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 58.55416,
+      "min": 54.58385,
+      "max": 68.64277,
+      "samples": [
+        62.79231,
+        58.40746,
+        62.99099,
+        61.88185,
+        59.43937,
+        57.29107,
+        57.02853,
+        55.00622,
+        54.58385,
+        55.79071,
+        58.70086,
+        58.34126,
+        54.87884,
+        56.27911,
+        56.69516,
+        59.78201,
+        59.36566,
+        68.64277,
+        60.3507,
+        60.64102
+      ]
+    },
+    "dask_cudf": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 889.66441,
+      "min": 515.81948,
+      "max": 2480.29273,
+      "samples": [
+        1072.82049,
+        1044.85198,
+        1304.62625,
+        617.31265,
+        2480.29273,
+        638.7394,
+        839.76328,
+        852.38258,
+        1226.17035,
+        515.81948,
+        1370.83771,
+        1087.38016,
+        820.17969,
+        926.94624,
+        625.63832,
+        778.16869,
+        646.57198,
+        1093.21198,
+        615.44617,
+        968.84626
+      ]
+    },
+    "spark_rapids": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_collect",
+      "median": 1870.55212,
+      "min": 355.69604,
+      "max": 3325.8438,
+      "samples": [
+        410.75483,
+        3009.26779,
+        1845.80467,
+        1765.25552,
+        3325.8438,
+        1976.45228,
+        1895.29957,
+        2706.6845,
+        360.98944,
+        375.56291,
+        2700.18894,
+        471.99632,
+        2868.62262,
+        433.15926,
+        3108.35337,
+        355.69604,
+        3146.70102,
+        401.25475,
+        3110.70019,
+        1600.91991
+      ]
+    }
+  },
+  "phases_ms": {},
+  "outputs": {
+    "expected_sha256": "39b6aef5345c7b02d1fb7dde9541f52937681252cce0468d36f5551a3a4e7da5",
+    "lineitem_array_sha256": "ed3ca20dcff041f994a4039bccf450b9c834ed6d46c10457fe6f4ccd0dac0af6"
+  }
+}

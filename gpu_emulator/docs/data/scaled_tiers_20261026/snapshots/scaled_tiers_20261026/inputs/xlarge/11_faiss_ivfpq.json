@@ -1,0 +1,89 @@
+{
+  "parameters": {
+    "vectors": 2147483648,
+    "lists": 8192,
+    "probes": 32,
+    "queries": 256,
+    "buffer_stride": 10475916,
+    "storage_bytes": 34359738368,
+    "gpu_buffer_bytes": 32249122816,
+    "note": null,
+    "lists_probed": 5238,
+    "list_fraction": 0.6394,
+    "scans_of_storage": 1.002,
+    "distinct_fraction": 0.6403
+  },
+  "files": {
+    "derived/11_faiss_ivfpq/list_ids.npy": {
+      "bytes": 17179869312,
+      "sha256": "2091a90084bf12111e80a54d2c489cf219a7d58e38e32fa9a62213fe38c1c769"
+    },
+    "derived/11_faiss_ivfpq/list_codes.npy": {
+      "bytes": 17179869312,
+      "sha256": "8a4f33c33f8860325bcfc75d2771652019184837fb3e80426012a1242cd8d1da"
+    },
+    "generated/11_faiss_ivfpq/queries.npy": {
+      "bytes": 65664,
+      "sha256": "99818f3f7afd5121b08bd5b190e5f07fe4f5b0403f6ae0e28b3772a56b3d55e6"
+    },
+    "derived/11_faiss_ivfpq/coarse_centroids.npy": {
+      "bytes": 2097280,
+      "sha256": "752627087cc739a74ec49d1b20aca18bc74e895232dacf7b81d9b23cc565e84b"
+    },
+    "derived/11_faiss_ivfpq/pq_centroids.npy": {
+      "bytes": 65664,
+      "sha256": "ff39e49a1fbb415f21d64a27235ac4594f88f828852450c46a359d9c8ae613e6"
+    },
+    "derived/11_faiss_ivfpq/list_offsets.npy": {
+      "bytes": 65672,
+      "sha256": "1dc89626248e2fd7faeeefee2e4a5240f60d8757ef3f8ca053898029ed5ee99a"
+    },
+    "derived/11_faiss_ivfpq/expected_ids.npy": {
+      "bytes": 20608,
+      "sha256": "59536f139c3599d1d56348c02ccf5c38a5b89ad792173afe71387cf4657da60c"
+    },
+    "derived/11_faiss_ivfpq/expected_distances.npy": {
+      "bytes": 10368,
+      "sha256": "6ce91a101fbac6e0f718239b312560567e19ff62ab7287af1026ea13134c59f2"
+    },
+    "derived/11_faiss_ivfpq/expected_probes.npy": {
+      "bytes": 32896,
+      "sha256": "d72f2479d03602930b7aa312379004c7b2b9fb4cc69fa7d09a2c448c2063156d"
+    },
+    "derived/11_faiss_ivfpq/export.lock.json": {
+      "bytes": 643,
+      "sha256": "fe2ec155d663073bb56a1c88fa1afb3f78bf141d2b2832856d9eb2b17ea2df02"
+    },
+    "config/11_faiss_ivfpq.json": {
+      "bytes": 76,
+      "sha256": "5afcca443c30208c296b659a3f3d8adfc61ff31af9dd5c069150392b71ab56c7"
+    }
+  },
+  "variants": {
+    "ivf_pq": {
+      "storage_bytes": {
+        "codes": 17179869184,
+        "ids": 17179869184
+      },
+      "storage_total": 34359738368,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "ivf_pq",
+        "n_lists": 8192,
+        "n_probes": 32,
+        "dim": 64,
+        "n_queries": 256,
+        "k": 10,
+        "m": 8,
+        "buffer_stride": 10475916,
+        "variant": "ivf_pq",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359738368,
+      "image_sha256": "3a2d614d148f00a418ee242b5bcdd0ab79bb751d88b99906a14443bb95226af9",
+      "build_s": 66.0
+    }
+  },
+  "generate_s": 90.07,
+  "generate_wall_s": 167.9
+}

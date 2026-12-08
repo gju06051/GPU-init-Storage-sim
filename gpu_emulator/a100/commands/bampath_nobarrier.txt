@@ -1,0 +1,22 @@
+# queue_bench's bam path (BaM's read_data(), with its barrier read) at the device
+# envelopes, and the raw path under the sum model as its latency-model control.
+queue queue_bench --path=bam --ssd=optane --io=4096 --threads=32 --reqs=16 --label=optane_4096_bam
+queue queue_bench --path=bam --ssd=optane --io=4096 --threads=256 --reqs=16 --label=optane_4096_bam
+queue queue_bench --path=bam --ssd=optane --io=4096 --threads=1024 --reqs=16 --label=optane_4096_bam
+queue queue_bench --path=bam --ssd=optane --io=4096 --threads=4096 --reqs=16 --label=optane_4096_bam
+queue queue_bench --path=bam --ssd=optane --io=4096 --threads=16384 --reqs=16 --label=optane_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --io=4096 --threads=32 --reqs=16 --label=samsung980_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --io=4096 --threads=256 --reqs=16 --label=samsung980_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --io=4096 --threads=1024 --reqs=16 --label=samsung980_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --io=4096 --threads=4096 --reqs=16 --label=samsung980_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --io=4096 --threads=16384 --reqs=16 --label=samsung980_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --lat-model=sum --io=4096 --threads=32 --reqs=16 --label=samsung980sum_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --lat-model=sum --io=4096 --threads=256 --reqs=16 --label=samsung980sum_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --lat-model=sum --io=4096 --threads=1024 --reqs=16 --label=samsung980sum_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --lat-model=sum --io=4096 --threads=4096 --reqs=16 --label=samsung980sum_4096_bam
+queue queue_bench --path=bam --ssd=samsung980 --lat-model=sum --io=4096 --threads=16384 --reqs=16 --label=samsung980sum_4096_bam
+queue queue_bench --path=raw --ssd=samsung980 --lat-model=sum --io=4096 --threads=32 --reqs=16 --label=samsung980sum_4096_raw
+queue queue_bench --path=raw --ssd=samsung980 --lat-model=sum --io=4096 --threads=256 --reqs=16 --label=samsung980sum_4096_raw
+queue queue_bench --path=raw --ssd=samsung980 --lat-model=sum --io=4096 --threads=1024 --reqs=16 --label=samsung980sum_4096_raw
+queue queue_bench --path=raw --ssd=samsung980 --lat-model=sum --io=4096 --threads=4096 --reqs=16 --label=samsung980sum_4096_raw
+queue queue_bench --path=raw --ssd=samsung980 --lat-model=sum --io=4096 --threads=16384 --reqs=16 --label=samsung980sum_4096_raw

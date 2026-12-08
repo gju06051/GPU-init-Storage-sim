@@ -1,0 +1,27 @@
+{
+  "framework_variants": 47,
+  "bam_rows": 40,
+  "repeats": 3,
+  "factors": {
+    "1": {
+      "framework_cold_speedup_median": 1.0,
+      "framework_warm_speedup_median": 1.0,
+      "bam_primary_speedup_median": 1.0
+    },
+    "2": {
+      "framework_cold_speedup_median": 1.0072992700729926,
+      "framework_warm_speedup_median": 1.0,
+      "bam_primary_speedup_median": 1.644526522265348
+    },
+    "4": {
+      "framework_cold_speedup_median": 1.021276595744681,
+      "framework_warm_speedup_median": 1.0010835000935268,
+      "bam_primary_speedup_median": 2.37279841144158
+    },
+    "8": {
+      "framework_cold_speedup_median": 1.0143884892086332,
+      "framework_warm_speedup_median": 1.0,
+      "bam_primary_speedup_median": 2.5040519310187026
+    }
+  }
+}

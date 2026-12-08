@@ -1,0 +1,16 @@
+{
+  "seed": 20261001,
+  "rows": 65536,
+  "shipdate_cutoff": 2400,
+  "dask_partitions": 8,
+  "dask_gpus": [
+    2,
+    3
+  ],
+  "spark_partitions": 4,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

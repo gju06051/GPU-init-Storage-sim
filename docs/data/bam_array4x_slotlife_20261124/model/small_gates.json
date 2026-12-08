@@ -1,0 +1,144 @@
+{
+  "archive_sha256": "01a1e9028037e82272837f0b4fceab2003fc8687ab4863ab7897a11a4dc3c5ad",
+  "gates": {
+    "smoke": [
+      {
+        "n": 1,
+        "mode": "off",
+        "cycles": 343865,
+        "commands": 13
+      },
+      {
+        "n": 1,
+        "mode": "on",
+        "cycles": 357896,
+        "commands": 13,
+        "doorbells": 17,
+        "min_delay": 364,
+        "max_delay": 364
+      },
+      {
+        "n": 4,
+        "mode": "on",
+        "cycles": 296008,
+        "commands": 12,
+        "doorbells": 24,
+        "min_delay": 201,
+        "max_delay": 367
+      },
+      {
+        "n": 1,
+        "mode": "published",
+        "cycles": 343865,
+        "commands": 13
+      }
+    ],
+    "release_smoke": [
+      {
+        "n": 1,
+        "mode": "off",
+        "cycles": 343865,
+        "commands": 13
+      },
+      {
+        "n": 1,
+        "mode": "on",
+        "cycles": 343865,
+        "commands": 13,
+        "issued": 235,
+        "returned": 235,
+        "l2_visible": 234,
+        "write_fallback": 0,
+        "atomic_fallback": 1,
+        "order_fallback": 0,
+        "forwarded_loads": 22,
+        "min_cycles": 201,
+        "max_cycles": 367,
+        "total_cycles": 58925
+      },
+      {
+        "n": 4,
+        "mode": "on",
+        "cycles": 291996,
+        "commands": 12,
+        "issued": 187,
+        "returned": 187,
+        "l2_visible": 187,
+        "write_fallback": 0,
+        "atomic_fallback": 0,
+        "order_fallback": 0,
+        "forwarded_loads": 23,
+        "min_cycles": 201,
+        "max_cycles": 375,
+        "total_cycles": 41421
+      }
+    ],
+    "lock_smoke": [
+      {
+        "n": 1,
+        "mode": "off",
+        "cycles": 343865,
+        "commands": 13
+      },
+      {
+        "n": 1,
+        "mode": "on",
+        "cycles": 339532,
+        "commands": 13,
+        "sites": 9,
+        "eligible": 3,
+        "eligible_lanes": 8,
+        "issued": 52,
+        "lanes": 100
+      },
+      {
+        "n": 4,
+        "mode": "on",
+        "cycles": 291996,
+        "commands": 12,
+        "sites": 9,
+        "eligible": 0,
+        "eligible_lanes": 0,
+        "issued": 32,
+        "lanes": 92
+      }
+    ],
+    "worker_smoke": [
+      {
+        "n": 1,
+        "mode": "on",
+        "cycles": 342843,
+        "commands": 13,
+        "payload_bytes": 35328,
+        "measured_payload_work_ps": 4592640,
+        "ssd_environment": {
+          "GPU_UBENCH_SSD_PROFILE": "optane",
+          "GPU_UBENCH_SSD_QUEUES": "1024",
+          "GPU_UBENCH_SSD_DATA": "pattern",
+          "GPU_UBENCH_SSD_BACKING": "gpu"
+        }
+      },
+      {
+        "n": 4,
+        "mode": "on",
+        "cycles": 306063,
+        "commands": 12,
+        "payload_bytes": 34816,
+        "measured_payload_work_ps": 4526080,
+        "ssd_environment": {
+          "GPU_UBENCH_SSD_PROFILE": "optane",
+          "GPU_UBENCH_SSD_QUEUES": "1024",
+          "GPU_UBENCH_SSD_DATA": "pattern",
+          "GPU_UBENCH_SSD_BACKING": "gpu"
+        }
+      }
+    ]
+  },
+  "unit": "gd_release issued=7 returned=7 l2_visible=3 fallback_write=2 fallback_atomic=1 fallback_order=1 forwarded_loads=2 min_cycles=1 max_cycles=3 total_cycles=11 outstanding_uid=0",
+  "runtime_sha256": {
+    "mmio_build": "ca6155f4f0d05268f039eff0404702955a634a92c7a92855ab2bc85913caad31",
+    "release_build": "41c7c2023cc752ccd073c73db074d45264d85fb12852b6137998b6bc4bfd223d",
+    "lock_build": "54690f14273f40774abef2bc2cdd463296958e108ed78924188eab6be551eaa9",
+    "lock_count_build": "89e74de364eece4ab9778640e2358895f449964600fe96dce2abccb779faa3c4"
+  }
+}

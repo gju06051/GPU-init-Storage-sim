@@ -1,0 +1,232 @@
+{
+  "case": "29_cuml_onehot_tfidf",
+  "stage": "native",
+  "run_id": "20261009T082907Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuml.preprocessing.OneHotEncoder() fit_transform; cuml.feature_extraction.text.TfidfVectorizer(norm='l2', smooth_idf=True, sublinear_tf=False) fit_transform",
+  "config": {
+    "seed": 20261001,
+    "onehot_rows": 65536,
+    "onehot_cardinalities": [
+      7,
+      50,
+      1000
+    ],
+    "tfidf_documents": 4096,
+    "tfidf_norm": "l2",
+    "tfidf_smooth_idf": true,
+    "tfidf_sublinear_tf": false,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r3/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "onehot": {
+      "generator": "make_onehot in native/run.py (numpy default_rng(seed); per column: categories, then uniform codes)",
+      "onehot_replaced_rows": 0,
+      "onehot_values_sha256": "5a0389fc17a15e0c58d116c93df1b3738b90546634a7aded2c12295d81709b7f"
+    },
+    "tfidf": {
+      "13_cudf_strings/chars.npy": "0b57d15f41f3cc38817ceafe4d360d4fad926129225bcf49d8c936c48e55bdb4",
+      "13_cudf_strings/offsets.npy": "7a962eb28871a61e9d325056b0eb48aab3504c070768556b0266e534fdf8bf23"
+    }
+  },
+  "parts": {
+    "onehot": "PASS",
+    "tfidf": "PASS"
+  },
+  "oracle": {
+    "onehot_reference": "numpy searchsorted over each column's sorted categories plus column offsets",
+    "tfidf_reference": "Python byte tokenizer (token_rule) counts; numpy float64 idf and l2-normalized tf*idf cast to the output dtype",
+    "token_rule": "ASCII bytes; lowercase A-Z (0x41-0x5A) to a-z; tokens are maximal runs of bytes in [a-z0-9_] (0x61-0x7A, 0x30-0x39, 0x5F) after lowercasing, every other byte is a delimiter; runs shorter than 2 bytes are dropped; unigrams, no stop words; vocabulary = distinct tokens sorted ascending by bytes, output column j = vocabulary term j",
+    "idf_max_abs_diff": 5.096563953088662e-07,
+    "idf_max_rel_diff": 7.809616464626856e-08,
+    "max_rel_err": 2.6620224424789285e-07,
+    "max_rel_err_with_cuml_idf": 2.057302457281196e-07,
+    "idf_numpy_float32_recompute_mismatches": 1,
+    "native_output": {
+      "onehot": {
+        "type": "cupyx.scipy.sparse._coo.coo_matrix",
+        "sparse_output": true,
+        "dtype": "float32",
+        "row_dtype": "int32",
+        "col_dtype": "int32",
+        "shape": [
+          65536,
+          1057
+        ],
+        "nnz": 196608,
+        "categories_type": "ndarray",
+        "categories_dtype": "int64",
+        "entry_order": "column-major (all rows of c0, then c1, then c2)"
+      },
+      "tfidf": {
+        "type": "cupyx.scipy.sparse._csr.csr_matrix",
+        "dtype": "float32",
+        "indptr_dtype": "int32",
+        "indices_dtype": "int32",
+        "shape": [
+          4096,
+          1657
+        ],
+        "indices_sorted_within_rows": true,
+        "idf_shape": [
+          1,
+          1657
+        ],
+        "idf_dtype": "float32",
+        "vocabulary_type": "Series"
+      }
+    },
+    "checks": {
+      "onehot_all_categories_present": true,
+      "onehot_values_found_in_categories": true,
+      "onehot_categories_equal": true,
+      "onehot_output_shape": true,
+      "onehot_values_all_one": true,
+      "onehot_one_entry_per_row_and_column": true,
+      "onehot_three_ones_per_row": true,
+      "onehot_columns_equal_searchsorted": true,
+      "tfidf_docs_roundtrip_equal": true,
+      "tfidf_ascii_probe_rule_equal": true,
+      "tfidf_vocabulary_equal": true,
+      "tfidf_vocabulary_sorted_ascending_bytes": true,
+      "tfidf_count_vectorizer_equal": true,
+      "tfidf_output_shape": true,
+      "tfidf_structure_equal": true,
+      "tfidf_idf_rel_le_1e-6": true,
+      "tfidf_values_rel_le_1e-6": true
+    },
+    "failed_checks": []
+  },
+  "access": {
+    "onehot_rows": 65536,
+    "onehot_values_bytes": 1572864,
+    "onehot_output_columns": 1057,
+    "tfidf_documents": 4096,
+    "tfidf_chars_bytes": 163307,
+    "tfidf_tokens": 18913,
+    "vocabulary_size": 1657,
+    "vocab_bytes": 14592,
+    "nnz": 17802,
+    "documents_without_tokens": 1170,
+    "max_row_nnz": 17
+  },
+  "phases_ms": {
+    "generate_inputs_host": 2.6971,
+    "load_docs_host": 2.8231,
+    "h2d": 16.5364,
+    "first_onehot_fit_transform": 1235.6303,
+    "first_tfidf_fit_transform": 1570.966,
+    "d2h": 6.8447
+  },
+  "timing": {
+    "onehot_fit_transform": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 25.12981,
+      "min": 24.96157,
+      "max": 90.7574,
+      "samples": [
+        25.00983,
+        24.96157,
+        25.27759,
+        25.09924,
+        25.15068,
+        25.05336,
+        90.7574,
+        25.29675,
+        25.09418,
+        25.0483,
+        25.1914,
+        25.15166,
+        25.2058,
+        25.22924,
+        25.60858,
+        25.10894,
+        25.03964,
+        25.05593,
+        25.43179,
+        25.10558
+      ]
+    },
+    "tfidf_fit_transform": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 37.12594,
+      "min": 36.99301,
+      "max": 37.53844,
+      "samples": [
+        37.07553,
+        36.99301,
+        37.22452,
+        37.42475,
+        37.09465,
+        37.03743,
+        37.10872,
+        37.12336,
+        37.08301,
+        37.21389,
+        37.29018,
+        37.12851,
+        37.53844,
+        37.08882,
+        37.09286,
+        37.38574,
+        37.24572,
+        37.13622,
+        37.21,
+        37.11138
+      ]
+    }
+  },
+  "outputs": {
+    "onehot_columns_sha256": "1bbf558d548bb93469d3e3a27ebbeb7d4bfff65e1216edcfc2434ea2b249c5f9",
+    "idf_sha256": "78e08e75bb716ccc8bf90834dc42be13eeee1560d6c5f7c5e74868b8366a6464",
+    "tfidf_data_sha256": "fcb60695cd3d9df715445754e84be1fab8cb1cae1d3f9f0fdc159a279fba1b19"
+  }
+}

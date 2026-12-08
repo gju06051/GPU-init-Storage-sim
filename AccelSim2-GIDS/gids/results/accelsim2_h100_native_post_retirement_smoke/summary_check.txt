@@ -1,0 +1,5 @@
+Summary check: AccelSim2-GIDS/gids/results/accelsim2_h100_native_post_retirement_smoke/summary.csv
+  rows: 1  gids_rows: 0  bounded_rows: 1
+  status: OK=1
+  backend: native=1
+  issues: none

@@ -1,0 +1,78 @@
+{
+  "git": "a02a7f6d1ef44a6f596da3a0bfe6ef8dc22c1dac",
+  "input_sha256": [
+    "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da  inputs/ring_v512_d4_s1.bel.col",
+    "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322  inputs/ring_v512_d4_s1.bel.dst",
+    "675cd48f32ecdeb1f463eb0565ab8e99d24fad53dd051b61108703d9bf0407a9  inputs/ring_v512_d4_s1.ref.json"
+  ],
+  "gpu": [
+    "index, uuid, name, memory.used [MiB], utilization.gpu [%]",
+    "2, GPU-fixture-A, NVIDIA A100 80GB PCIe, 0 MiB, 0 %"
+  ],
+  "release": [
+    "index, uuid, utilization.gpu [%], memory.used [MiB]",
+    "2, GPU-fixture-A, 0 %, 0 MiB"
+  ],
+  "native_sha256": [
+    "b7437f724c989dd6ba3a98f4f74ebf9d784a6ca9d70a6c7ba738defd91e84e1c  hw/bfs_accessonly",
+    "4c19bebbda440fe2130cf7386bfa049683e473530f53ee00cda112a0433123e8  hw/bfs_deepoff",
+    "7807558609d88668226adb1826c5f5d4d84d542038232a799f92bac605dc658f  hw/bfs_deepon",
+    "bd247717ecdb4ad0b529b6fe47247adc82bdb122d7be6c6ea9b6890b48fdfc9a  hw/bfs_envoff",
+    "9cd206e10b054f4008fb758f5b8e9a0cb46e0617bc1e8e4c3add6d6e9058d26d  hw/bfs_envon",
+    "82e0a1505b9c3bb90c28f384e0873ea62596112a08f19cb405eee6fedc61b8a6  hw/bfs_hitonly",
+    "25f16c82e4d3d78215a5f586873e18d6623a8372db4e1561ad4be151bb7c8dff  hw/bfs_hotnone",
+    "36819f3df645a8c5b415026561f3266c6bae9fd34e768b7e505d48aa73428a4d  hw/bfs_pathoff",
+    "f9a31653ec0636d9d5e0d0587dd2e2cb32ee761468f15261950c9b34c4344994  hw/bfs_pathon",
+    "cba44beed81e1a5cf5bf12b330e3d53fbbf14b8989956c69509b1dc39fc4c527  hw/bfs_pclowoff",
+    "33f36941395e360123357c8c26f0ebe9c9c0b611c84f0d2654fb2f55d9e6e4d2  hw/bfs_pclowon",
+    "3bec640a633ac1e06eb9e3e7a00584d21d130024b622891c683a694c24b5edbd  hw/bfs_pcnewoff",
+    "3c050e74642024cf6e984c3cb562cc077b6e882aa631eac6aad471bb888b07bd  hw/bfs_pcnewon",
+    "55b64dda80dd43d57fc47a18ef17010e44c76061ce73ffdc1a4dcfd4b10c7b49  hw/bfs_pcoff",
+    "56de809891c5da217f16cead40170da23809bff60abe2b7ab88a71696437aa1c  hw/bfs_pcon",
+    "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da  inputs/ring_v512_d4_s1.bel.col",
+    "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322  inputs/ring_v512_d4_s1.bel.dst",
+    "675cd48f32ecdeb1f463eb0565ab8e99d24fad53dd051b61108703d9bf0407a9  inputs/ring_v512_d4_s1.ref.json"
+  ],
+  "two_sampling_periods_frontier_sass_sha256": [
+    "hw/bfs_pcnewon 7604664d617f2a40a4183a4ed94a85c9859be1210ab55206612fb865b8ce342d  -",
+    "hw/bfs_pclowon 7604664d617f2a40a4183a4ed94a85c9859be1210ab55206612fb865b8ce342d  -",
+    "hw/bfs_pcnewoff abf3ca0983704708f7b572ff0a77bc9a6afda3ae56f309f2f6dbe977ef238254  -",
+    "hw/bfs_pclowoff abf3ca0983704708f7b572ff0a77bc9a6afda3ae56f309f2f6dbe977ef238254  -"
+  ],
+  "sha256": {
+    "bin/bfs_accessonly": "64224663843ec90edce71e461e0ba43047cd28cc4efcf0936a5025ef3af66ff5",
+    "bin/bfs_deepoff": "6eefba5df94e3ad3342afbe9903ad364211b07fd4bf6bca1e1c70369dc0b47b8",
+    "bin/bfs_deepon": "f5f5f7ffe71a8af25c45b00eedb83b2c361671b68e79a449e1cbb1a90d4134b6",
+    "bin/bfs_envoff": "c6187c0207a11fe18f912b3a2e5c5a5a7247407d66c0ee79823c1dd4fdcd7ee8",
+    "bin/bfs_envon": "07c262a07c66783e14b154f0d8eb0fb09d64e824cab19dfb7c033a3530b3aaaa",
+    "bin/bfs_hitonly": "6f9fbe7f2d0e1424ada3b078a23214e61803d4274df1a5386ccc2ecd4c092295",
+    "bin/bfs_hotnone": "0550c936f71af8b4b0eee63b63f64902f679bd9be746ce40221795e72db35730",
+    "bin/bfs_pathoff": "22cf672b199efe441369e7fc5952b30f8f4fef4f2aaa89734f67bf39ff36a67b",
+    "bin/bfs_pathon": "9e651862327b6168c207bc1c261ff860348de40a55f66fb0bced5e39b0fd356e",
+    "sim/envon_base/gpgpusim.config": "fab04c9813e292027dd66d60dc7a486add8ceb00568145a1c0a8ff3d6ba0ea0d",
+    "sim/envon_ordered/gpgpusim.config": "446ca07ab1bf515d8a487a2fba720c45aa19280e8c08afc485c3da5816979e59",
+    "src/accessonly/page_cache.h": "d3f132dc2f587eb7c57f5fc6baf9eefa8188ba76560ba0eb733b5a8ed2b8b3a9",
+    "src/auto_emu.cu": "8bbdacdf72a12b2485cbcc2f661f807a089a3c173cdda63a4bfbb109b5e0b7b6",
+    "src/deepoff/page_cache.h": "b292f89f4b774383994d04678948472081209386f016bad65c34648b1efe13ef",
+    "src/deepon/page_cache.h": "6382de14b13640357ed66c761916550b4c69ac41c75a65551c934143f4bad506",
+    "src/envoff/page_cache.h": "6b9169185f5ee3919917ffc8d94de7471d495935a590938966d02e409f5f3da1",
+    "src/envon/page_cache.h": "1885e3a5fb0c529d25000a295c4e61fb5865a5b1ba5ee628d11ef547ca97205d",
+    "src/hitonly/page_cache.h": "587ac3004629c00f946c0e2939379ee0569ff93275936530e9686a3c8e3a26ea",
+    "src/hotnone/page_cache.h": "edf83b253445fafb4f270b29507eae3b70a361900e75210357b48f30083ce9d1",
+    "src/pathoff/page_cache.h": "0895661e0859b5499510b095c8566370cbe151ba04f2425b4ced9afd374023fb",
+    "src/pathon/page_cache.h": "5ff5e9d93e94b5e00d3f358dc526bae8f98c18cfec73217a226cd27aa86d78af",
+    "src/pc_auto.cu": "69e8c8e0dc8da99ff0c06106efcff91c31654884f429f30cd543dd5112fbbea3",
+    "src/pc_collect.cpp": "270799049c5247c5dc7529ee721259a771379503e4249041b8a8b693d3ef5ee1",
+    "src/pc_stages.cu": "6874d21496da3b9e7d26f2217878498523b258d968dac5582a05e6f652dfaf0d",
+    "src/queue_bench.cu": "de37bb7abb90dd7e2d875edcfa101ee3731f06648cf745a8cb2f44c6c851df92",
+    "src/sim_device.cu": "e882eebb7a6172f0645ad61fb37108abdc190475e01edbc376a7e225bec6beaf",
+    "src/sparse.cu": "0f9d4598fb27b1939fb8c34cd2bd93c311f590768a0cc6c5f3096240e078349a",
+    "src/stages.cu": "4a01949deb2ac9b7dd4797819d599cb8687c66c049c6376f5e71200480b8fff6",
+    "src/stock/page_cache.h": "887c6c5728d98f3a9de31022ab068754bf37952a96a5a6d36d0f48302b5bd488",
+    "src/timed/page_cache.h": "1885e3a5fb0c529d25000a295c4e61fb5865a5b1ba5ee628d11ef547ca97205d",
+    "src/timed.cu": "8f145f750fcbd24ae227f40410e8b3dfaea5f82c3902dd6ff40bbe903c3f4156"
+  },
+  "runs_validated": 87,
+  "sim_clock32_ticks_per_SM_cycle": 1,
+  "pilot": "First CUPTI attempts returned an empty capture because acquisition and drain buffers were aliased. Pilot files are excluded. Retained profiled runs use separate buffers. Both sample periods and per-run dropped-sample counts are preserved in pc_quality.csv."
+}

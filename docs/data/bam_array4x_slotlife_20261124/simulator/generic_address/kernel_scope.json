@@ -1,0 +1,42 @@
+[
+  {
+    "arm": "stock",
+    "kernel": "_Z20random_access_kernelP9array_d_tImEmPyPmm",
+    "source": "AccelSim2-GIDS/gids/results/bam_array_sizes_20261124/sim/4/1",
+    "cvta_local": 0,
+    "cvta_shared": 0,
+    "stack_frame_bytes": 0,
+    "static_spill_stores": 0,
+    "static_spill_loads": 0
+  },
+  {
+    "arm": "base",
+    "kernel": "_Z20random_access_kernelP9array_d_tImEmPyPmm",
+    "source": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/base/1",
+    "cvta_local": 0,
+    "cvta_shared": 0,
+    "stack_frame_bytes": 0,
+    "static_spill_stores": 0,
+    "static_spill_loads": 0
+  },
+  {
+    "arm": "artifact",
+    "kernel": "_Z24sequential_access_kernelP9array_d_tImEmPym",
+    "source": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/artifact_base/1",
+    "cvta_local": 0,
+    "cvta_shared": 0,
+    "stack_frame_bytes": 0,
+    "static_spill_stores": 0,
+    "static_spill_loads": 0
+  },
+  {
+    "arm": "sqstages",
+    "kernel": "_Z20random_access_kernelP9array_d_tImEmPyPmm",
+    "source": "AccelSim2-GIDS/gids/results/bam_array4x_slotlife_20261124/sim/sqstages/4",
+    "cvta_local": 1,
+    "cvta_shared": 0,
+    "stack_frame_bytes": 48,
+    "static_spill_stores": 0,
+    "static_spill_loads": 0
+  }
+]

@@ -1,0 +1,239 @@
+{
+  "case": "21_cuspatial_pip_join",
+  "stage": "native",
+  "run_id": "20261014T062659Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuspatial.point_in_polygon; quadtree_on_points -> polygon_bounding_boxes -> join_quadtree_and_bounding_boxes -> quadtree_point_in_polygon",
+  "config": {
+    "seed": 20261001,
+    "points": 8192,
+    "polygons": 24,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/memory_resident_20261014_native_r3/benchmarks/.venvs/cuspatial/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cudf-cu12": "25.4.0",
+      "pylibcudf-cu12": "25.4.0",
+      "libcudf-cu12": "25.4.0",
+      "nvidia-nvcomp-cu12": "4.2.0.11",
+      "cuspatial-cu12": "25.4.0",
+      "cupy-cuda12x": "13.6.0",
+      "rmm-cu12": "25.4.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "libcuspatial-cu12": "25.4.0",
+      "shapely": "2.1.2",
+      "geopandas": "1.2.0",
+      "numba": "0.61.2",
+      "numba-cuda": "0.4.0",
+      "cuda-bindings": "12.9.9"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040,
+    "numba_cuda_shim": {
+      "applied": true,
+      "symbols_bound_to_v1": [
+        "cuCtxGetDevice",
+        "cuCtxSynchronize"
+      ],
+      "source": "frameworks/cuspatial/native/run.py apply_numba_shim"
+    }
+  },
+  "inputs": "generated in-script (seed in config)",
+  "quadtree": {
+    "max_depth": 7,
+    "max_size": 128,
+    "scale": 0.78125,
+    "area": [
+      0.0,
+      100.0,
+      0.0,
+      100.0
+    ]
+  },
+  "oracle": {
+    "checks": {
+      "min_edge_distance_gt_tol": true,
+      "shapely_contains_xy_equals_strtree": true,
+      "pip_columns_in_polygon_order": true,
+      "pip_matrix_equals_shapely": true,
+      "quadtree_pairs_equal_shapely": true,
+      "quadtree_no_duplicate_pairs": true,
+      "quadtree_point_indices_permutation": true,
+      "quadtree_leaves_cover_all_points": true,
+      "bboxes_equal_cuspatial": true
+    },
+    "reference": "shapely.contains_xy per polygon; shapely.STRtree(points).query(polygons, predicate='contains')",
+    "min_edge_distance": 5.700186455985615e-05,
+    "pairs": 1974,
+    "cuspatial_bbox_columns": [
+      "minx",
+      "miny",
+      "maxx",
+      "maxy"
+    ],
+    "pip_mismatches": 0,
+    "quadtree_pairs": 1974
+  },
+  "access": {
+    "points": 8192,
+    "polygons": 24,
+    "ring_vertices": 219,
+    "points_per_polygon": [
+      57,
+      75,
+      18,
+      106,
+      208,
+      109,
+      98,
+      146,
+      116,
+      79,
+      26,
+      53,
+      46,
+      100,
+      101,
+      76,
+      106,
+      116,
+      29,
+      101,
+      19,
+      85,
+      19,
+      85
+    ],
+    "points_in_no_polygon": 6680,
+    "points_in_several_polygons": 355,
+    "quadtree_nodes": 204,
+    "quadtree_leaves": 154,
+    "polygon_quadrant_pairs": 171
+  },
+  "phases_ms": {
+    "generate_host": 68.1294,
+    "shapely_oracle": 8.0011,
+    "h2d_geoseries": 318.1906,
+    "first_point_in_polygon": 343.407,
+    "first_quadtree_build_query": 822.2997,
+    "d2h": 55.1804
+  },
+  "timing": {
+    "point_in_polygon": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 32.767,
+      "min": 31.25515,
+      "max": 77.66839,
+      "samples": [
+        38.24562,
+        34.09687,
+        31.82313,
+        31.93465,
+        32.37445,
+        31.76647,
+        31.93671,
+        31.86975,
+        31.75449,
+        77.66839,
+        65.75263,
+        52.81439,
+        31.25515,
+        33.59169,
+        33.66599,
+        32.57996,
+        32.11831,
+        32.95403,
+        34.25784,
+        36.45413
+      ]
+    },
+    "quadtree_build": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 7.35877,
+      "min": 7.19378,
+      "max": 7.73698,
+      "samples": [
+        7.68761,
+        7.53342,
+        7.42527,
+        7.44029,
+        7.36773,
+        7.3498,
+        7.40076,
+        7.32782,
+        7.62677,
+        7.53565,
+        7.48272,
+        7.73698,
+        7.29084,
+        7.23367,
+        7.21839,
+        7.23832,
+        7.24319,
+        7.21316,
+        7.19378,
+        7.31188
+      ]
+    },
+    "quadtree_join_query": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 10.25882,
+      "min": 10.12682,
+      "max": 10.31522,
+      "samples": [
+        10.28305,
+        10.23081,
+        10.21386,
+        10.17051,
+        10.15614,
+        10.23186,
+        10.12682,
+        10.2351,
+        10.21475,
+        10.26694,
+        10.27542,
+        10.31522,
+        10.30986,
+        10.28076,
+        10.26577,
+        10.27525,
+        10.23412,
+        10.25801,
+        10.29716,
+        10.25962
+      ]
+    }
+  },
+  "outputs": {
+    "expected_pairs_sha256": "4751c55ca3569ed093efde3c45ca63ebfe426c6214149dfe83f8b53cd6b53a1a",
+    "points_sha256": "553f8decd46db5d8b43d46bb35cda33145d635154f9ce5b7fb1486b299dc0da1",
+    "rings_sha256": "f377513754a7cbb70a0ddb90d6614d7ad8df3c39f9274c1998a71789001ef78a"
+  }
+}

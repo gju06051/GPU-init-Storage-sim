@@ -1,0 +1,55 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "online": {
+      "storage_bytes": {
+        "indices": 1248,
+        "features": 8704
+      },
+      "storage_total": 9952,
+      "cache_ratio": 2e-06,
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 34,
+        "n_edges": 156,
+        "feat_dim": 64,
+        "n_seeds": 4,
+        "fanouts": "4,2",
+        "salt": 20261001,
+        "sample_mode": "online",
+        "variant": "online",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501"
+    },
+    "replay": {
+      "storage_bytes": {
+        "indices": 1248,
+        "features": 8704
+      },
+      "storage_total": 9952,
+      "cache_ratio": 2e-06,
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 34,
+        "n_edges": 156,
+        "feat_dim": 64,
+        "n_seeds": 4,
+        "fanouts": "4,2",
+        "salt": 20261001,
+        "sample_mode": "replay",
+        "n_replay": 22,
+        "variant": "replay",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "552127de1c75baa579777b0081230ae2dae6ff5c6456f3a215020e154625f501"
+    }
+  },
+  "generate_s": 0.0,
+  "generate_wall_s": 0.0
+}

@@ -1,0 +1,256 @@
+gpu_tot_sim_cycle = 80981
+MO_FENCE fence_acq_rel_gpu none gap=0 fence_cyc=644.0 step_cyc=1216.3
+gpu_tot_sim_cycle = 172540
+MO_FENCE fence_acq_rel_gpu none gap=50 fence_cyc=644.0 step_cyc=1379.1
+gpu_tot_sim_cycle = 264099
+MO_FENCE fence_acq_rel_gpu none gap=100 fence_cyc=644.0 step_cyc=1379.1
+gpu_tot_sim_cycle = 366058
+MO_FENCE fence_acq_rel_gpu none gap=200 fence_cyc=644.0 step_cyc=1539.1
+gpu_tot_sim_cycle = 478417
+MO_FENCE fence_acq_rel_gpu none gap=400 fence_cyc=644.0 step_cyc=1699.1
+gpu_tot_sim_cycle = 616776
+MO_FENCE fence_acq_rel_gpu none gap=800 fence_cyc=644.0 step_cyc=2099.1
+gpu_tot_sim_cycle = 816297
+MO_FENCE fence_acq_rel_gpu ld_cg gap=0 fence_cyc=1604.0 step_cyc=3040.0
+gpu_tot_sim_cycle = 1025978
+MO_FENCE fence_acq_rel_gpu ld_cg gap=50 fence_cyc=1604.0 step_cyc=3196.3
+gpu_tot_sim_cycle = 1235659
+MO_FENCE fence_acq_rel_gpu ld_cg gap=100 fence_cyc=1604.0 step_cyc=3196.3
+gpu_tot_sim_cycle = 1455740
+MO_FENCE fence_acq_rel_gpu ld_cg gap=200 fence_cyc=1604.0 step_cyc=3356.3
+gpu_tot_sim_cycle = 1686221
+MO_FENCE fence_acq_rel_gpu ld_cg gap=400 fence_cyc=1604.0 step_cyc=3516.3
+gpu_tot_sim_cycle = 1942702
+MO_FENCE fence_acq_rel_gpu ld_cg gap=800 fence_cyc=1604.0 step_cyc=3916.3
+gpu_tot_sim_cycle = 2146383
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=0 fence_cyc=1604.0 step_cyc=3104.0
+gpu_tot_sim_cycle = 2360224
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=50 fence_cyc=1604.0 step_cyc=3260.3
+gpu_tot_sim_cycle = 2574065
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=100 fence_cyc=1604.0 step_cyc=3260.3
+gpu_tot_sim_cycle = 2798306
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=200 fence_cyc=1604.0 step_cyc=3420.3
+gpu_tot_sim_cycle = 3032947
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=400 fence_cyc=1604.0 step_cyc=3580.3
+gpu_tot_sim_cycle = 3293588
+MO_FENCE fence_acq_rel_gpu ld_ca_hit gap=800 fence_cyc=1604.0 step_cyc=3980.3
+gpu_tot_sim_cycle = 3571931
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=0 fence_cyc=1604.0 step_cyc=4252.7
+gpu_tot_sim_cycle = 3782132
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=50 fence_cyc=1604.0 step_cyc=3204.3
+gpu_tot_sim_cycle = 3992333
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=100 fence_cyc=1604.0 step_cyc=3204.3
+gpu_tot_sim_cycle = 4212934
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=200 fence_cyc=1604.0 step_cyc=3364.3
+gpu_tot_sim_cycle = 4443935
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=400 fence_cyc=1604.0 step_cyc=3524.3
+gpu_tot_sim_cycle = 4700936
+MO_FENCE fence_acq_rel_gpu ld_ca_miss gap=800 fence_cyc=1604.0 step_cyc=3924.3
+gpu_tot_sim_cycle = 4908511
+MO_FENCE fence_acq_rel_gpu atom gap=0 fence_cyc=1684.0 step_cyc=3163.9
+gpu_tot_sim_cycle = 5126252
+MO_FENCE fence_acq_rel_gpu atom gap=50 fence_cyc=1684.0 step_cyc=3320.3
+gpu_tot_sim_cycle = 5343993
+MO_FENCE fence_acq_rel_gpu atom gap=100 fence_cyc=1684.0 step_cyc=3320.3
+gpu_tot_sim_cycle = 5572134
+MO_FENCE fence_acq_rel_gpu atom gap=200 fence_cyc=1684.0 step_cyc=3480.3
+gpu_tot_sim_cycle = 5810675
+MO_FENCE fence_acq_rel_gpu atom gap=400 fence_cyc=1684.0 step_cyc=3640.3
+gpu_tot_sim_cycle = 6075216
+MO_FENCE fence_acq_rel_gpu atom gap=800 fence_cyc=1684.0 step_cyc=4040.3
+gpu_tot_sim_cycle = 6202299
+MO_FENCE fence_acq_rel_gpu st gap=0 fence_cyc=1356.0 step_cyc=1925.6
+gpu_tot_sim_cycle = 6339782
+MO_FENCE fence_acq_rel_gpu st gap=50 fence_cyc=1356.0 step_cyc=2085.6
+gpu_tot_sim_cycle = 6477265
+MO_FENCE fence_acq_rel_gpu st gap=100 fence_cyc=1356.0 step_cyc=2085.6
+gpu_tot_sim_cycle = 6625148
+MO_FENCE fence_acq_rel_gpu st gap=200 fence_cyc=1356.0 step_cyc=2245.6
+gpu_tot_sim_cycle = 6783431
+MO_FENCE fence_acq_rel_gpu st gap=400 fence_cyc=1356.0 step_cyc=2405.6
+gpu_tot_sim_cycle = 6967714
+MO_FENCE fence_acq_rel_gpu st gap=800 fence_cyc=1356.0 step_cyc=2805.6
+gpu_tot_sim_cycle = 7118115
+MO_FENCE fence_acq_rel_gpu red gap=0 fence_cyc=1684.0 step_cyc=2284.3
+gpu_tot_sim_cycle = 7278916
+MO_FENCE fence_acq_rel_gpu red gap=50 fence_cyc=1684.0 step_cyc=2444.3
+gpu_tot_sim_cycle = 7439717
+MO_FENCE fence_acq_rel_gpu red gap=100 fence_cyc=1684.0 step_cyc=2444.3
+gpu_tot_sim_cycle = 7610918
+MO_FENCE fence_acq_rel_gpu red gap=200 fence_cyc=1684.0 step_cyc=2604.3
+gpu_tot_sim_cycle = 7792519
+MO_FENCE fence_acq_rel_gpu red gap=400 fence_cyc=1684.0 step_cyc=2764.3
+gpu_tot_sim_cycle = 8000120
+MO_FENCE fence_acq_rel_gpu red gap=800 fence_cyc=1684.0 step_cyc=3164.3
+gpu_tot_sim_cycle = 8216905
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=0 fence_cyc=1604.0 step_cyc=3305.6
+gpu_tot_sim_cycle = 8444090
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=50 fence_cyc=1604.0 step_cyc=3465.6
+gpu_tot_sim_cycle = 8671275
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=100 fence_cyc=1604.0 step_cyc=3465.6
+gpu_tot_sim_cycle = 8908860
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=200 fence_cyc=1604.0 step_cyc=3625.6
+gpu_tot_sim_cycle = 9156845
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=400 fence_cyc=1604.0 step_cyc=3785.6
+gpu_tot_sim_cycle = 9430830
+MO_FENCE fence_acq_rel_gpu ld_cg_inflight gap=800 fence_cyc=1604.0 step_cyc=4185.6
+gpu_tot_sim_cycle = 9512071
+MO_FENCE fence_sc_gpu none gap=0 fence_cyc=644.0 step_cyc=1220.3
+gpu_tot_sim_cycle = 9603712
+MO_FENCE fence_sc_gpu none gap=50 fence_cyc=644.0 step_cyc=1380.3
+gpu_tot_sim_cycle = 9695353
+MO_FENCE fence_sc_gpu none gap=100 fence_cyc=644.0 step_cyc=1380.3
+gpu_tot_sim_cycle = 9797394
+MO_FENCE fence_sc_gpu none gap=200 fence_cyc=644.0 step_cyc=1540.3
+gpu_tot_sim_cycle = 9909835
+MO_FENCE fence_sc_gpu none gap=400 fence_cyc=644.0 step_cyc=1700.3
+gpu_tot_sim_cycle = 10048276
+MO_FENCE fence_sc_gpu none gap=800 fence_cyc=644.0 step_cyc=2100.3
+gpu_tot_sim_cycle = 10247577
+MO_FENCE fence_sc_gpu ld_cg gap=0 fence_cyc=1604.0 step_cyc=3036.6
+gpu_tot_sim_cycle = 10457278
+MO_FENCE fence_sc_gpu ld_cg gap=50 fence_cyc=1604.0 step_cyc=3196.6
+gpu_tot_sim_cycle = 10666979
+MO_FENCE fence_sc_gpu ld_cg gap=100 fence_cyc=1604.0 step_cyc=3196.6
+gpu_tot_sim_cycle = 10887080
+MO_FENCE fence_sc_gpu ld_cg gap=200 fence_cyc=1604.0 step_cyc=3356.6
+gpu_tot_sim_cycle = 11117581
+MO_FENCE fence_sc_gpu ld_cg gap=400 fence_cyc=1604.0 step_cyc=3516.6
+gpu_tot_sim_cycle = 11374082
+MO_FENCE fence_sc_gpu ld_cg gap=800 fence_cyc=1604.0 step_cyc=3916.6
+gpu_tot_sim_cycle = 11577543
+MO_FENCE fence_sc_gpu ld_ca_hit gap=0 fence_cyc=1604.0 step_cyc=3100.6
+gpu_tot_sim_cycle = 11791404
+MO_FENCE fence_sc_gpu ld_ca_hit gap=50 fence_cyc=1604.0 step_cyc=3260.6
+gpu_tot_sim_cycle = 12005265
+MO_FENCE fence_sc_gpu ld_ca_hit gap=100 fence_cyc=1604.0 step_cyc=3260.6
+gpu_tot_sim_cycle = 12229526
+MO_FENCE fence_sc_gpu ld_ca_hit gap=200 fence_cyc=1604.0 step_cyc=3420.6
+gpu_tot_sim_cycle = 12464187
+MO_FENCE fence_sc_gpu ld_ca_hit gap=400 fence_cyc=1604.0 step_cyc=3580.6
+gpu_tot_sim_cycle = 12724848
+MO_FENCE fence_sc_gpu ld_ca_hit gap=800 fence_cyc=1604.0 step_cyc=3980.6
+gpu_tot_sim_cycle = 12945533
+MO_FENCE fence_sc_gpu ld_ca_miss gap=0 fence_cyc=1604.0 step_cyc=3365.6
+gpu_tot_sim_cycle = 13155754
+MO_FENCE fence_sc_gpu ld_ca_miss gap=50 fence_cyc=1604.0 step_cyc=3204.6
+gpu_tot_sim_cycle = 13365975
+MO_FENCE fence_sc_gpu ld_ca_miss gap=100 fence_cyc=1604.0 step_cyc=3204.6
+gpu_tot_sim_cycle = 13586596
+MO_FENCE fence_sc_gpu ld_ca_miss gap=200 fence_cyc=1604.0 step_cyc=3364.6
+gpu_tot_sim_cycle = 13817617
+MO_FENCE fence_sc_gpu ld_ca_miss gap=400 fence_cyc=1604.0 step_cyc=3524.6
+gpu_tot_sim_cycle = 14074638
+MO_FENCE fence_sc_gpu ld_ca_miss gap=800 fence_cyc=1604.0 step_cyc=3924.6
+gpu_tot_sim_cycle = 14281979
+MO_FENCE fence_sc_gpu atom gap=0 fence_cyc=1684.0 step_cyc=3160.3
+gpu_tot_sim_cycle = 14499720
+MO_FENCE fence_sc_gpu atom gap=50 fence_cyc=1684.0 step_cyc=3320.3
+gpu_tot_sim_cycle = 14717461
+MO_FENCE fence_sc_gpu atom gap=100 fence_cyc=1684.0 step_cyc=3320.3
+gpu_tot_sim_cycle = 14945602
+MO_FENCE fence_sc_gpu atom gap=200 fence_cyc=1684.0 step_cyc=3480.3
+gpu_tot_sim_cycle = 15184143
+MO_FENCE fence_sc_gpu atom gap=400 fence_cyc=1684.0 step_cyc=3640.3
+gpu_tot_sim_cycle = 15448684
+MO_FENCE fence_sc_gpu atom gap=800 fence_cyc=1684.0 step_cyc=4040.3
+gpu_tot_sim_cycle = 15575767
+MO_FENCE fence_sc_gpu st gap=0 fence_cyc=1356.0 step_cyc=1925.6
+gpu_tot_sim_cycle = 15713250
+MO_FENCE fence_sc_gpu st gap=50 fence_cyc=1356.0 step_cyc=2085.6
+gpu_tot_sim_cycle = 15850733
+MO_FENCE fence_sc_gpu st gap=100 fence_cyc=1356.0 step_cyc=2085.6
+gpu_tot_sim_cycle = 15998616
+MO_FENCE fence_sc_gpu st gap=200 fence_cyc=1356.0 step_cyc=2245.6
+gpu_tot_sim_cycle = 16156899
+MO_FENCE fence_sc_gpu st gap=400 fence_cyc=1356.0 step_cyc=2405.6
+gpu_tot_sim_cycle = 16341182
+MO_FENCE fence_sc_gpu st gap=800 fence_cyc=1356.0 step_cyc=2805.6
+gpu_tot_sim_cycle = 16491583
+MO_FENCE fence_sc_gpu red gap=0 fence_cyc=1684.0 step_cyc=2284.3
+gpu_tot_sim_cycle = 16652384
+MO_FENCE fence_sc_gpu red gap=50 fence_cyc=1684.0 step_cyc=2444.3
+gpu_tot_sim_cycle = 16813185
+MO_FENCE fence_sc_gpu red gap=100 fence_cyc=1684.0 step_cyc=2444.3
+gpu_tot_sim_cycle = 16984386
+MO_FENCE fence_sc_gpu red gap=200 fence_cyc=1684.0 step_cyc=2604.3
+gpu_tot_sim_cycle = 17165987
+MO_FENCE fence_sc_gpu red gap=400 fence_cyc=1684.0 step_cyc=2764.3
+gpu_tot_sim_cycle = 17373588
+MO_FENCE fence_sc_gpu red gap=800 fence_cyc=1684.0 step_cyc=3164.3
+gpu_tot_sim_cycle = 17590373
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=0 fence_cyc=1604.0 step_cyc=3305.6
+gpu_tot_sim_cycle = 17817558
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=50 fence_cyc=1604.0 step_cyc=3465.6
+gpu_tot_sim_cycle = 18044743
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=100 fence_cyc=1604.0 step_cyc=3465.6
+gpu_tot_sim_cycle = 18282328
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=200 fence_cyc=1604.0 step_cyc=3625.6
+gpu_tot_sim_cycle = 18530313
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=400 fence_cyc=1604.0 step_cyc=3785.6
+gpu_tot_sim_cycle = 18804298
+MO_FENCE fence_sc_gpu ld_cg_inflight gap=800 fence_cyc=1604.0 step_cyc=4185.6
+gpu_tot_sim_cycle = 18845499
+MO_FENCE fence_sc_cta none gap=0 fence_cyc=32.0 step_cyc=604.3
+gpu_tot_sim_cycle = 18917900
+MO_FENCE fence_sc_cta none gap=400 fence_cyc=32.0 step_cyc=1084.3
+gpu_tot_sim_cycle = 19015001
+MO_FENCE fence_sc_cta ld_cg gap=0 fence_cyc=32.0 step_cyc=1464.3
+gpu_tot_sim_cycle = 19143302
+MO_FENCE fence_sc_cta ld_cg gap=400 fence_cyc=32.0 step_cyc=1944.3
+gpu_tot_sim_cycle = 19198202
+MO_FENCE fence_sc_cta ld_ca_hit gap=0 fence_cyc=32.0 step_cyc=815.1
+gpu_tot_sim_cycle = 19284302
+MO_FENCE fence_sc_cta ld_ca_hit gap=400 fence_cyc=32.0 step_cyc=1295.1
+gpu_tot_sim_cycle = 19402071
+MO_FENCE fence_sc_cta ld_ca_miss gap=0 fence_cyc=32.0 step_cyc=1782.3
+gpu_tot_sim_cycle = 19530176
+MO_FENCE fence_sc_cta ld_ca_miss gap=400 fence_cyc=32.0 step_cyc=1941.3
+gpu_tot_sim_cycle = 19630137
+MO_FENCE fence_sc_cta atom gap=0 fence_cyc=32.0 step_cyc=1508.3
+gpu_tot_sim_cycle = 19761298
+MO_FENCE fence_sc_cta atom gap=400 fence_cyc=32.0 step_cyc=1988.3
+gpu_tot_sim_cycle = 19802239
+MO_FENCE fence_sc_cta st gap=0 fence_cyc=32.0 step_cyc=600.3
+gpu_tot_sim_cycle = 19874380
+MO_FENCE fence_sc_cta st gap=400 fence_cyc=32.0 step_cyc=1080.3
+gpu_tot_sim_cycle = 19917401
+MO_FENCE fence_sc_cta red gap=0 fence_cyc=32.0 step_cyc=632.3
+gpu_tot_sim_cycle = 19991622
+MO_FENCE fence_sc_cta red gap=400 fence_cyc=32.0 step_cyc=1112.3
+gpu_tot_sim_cycle = 20106207
+MO_FENCE fence_sc_cta ld_cg_inflight gap=0 fence_cyc=32.0 step_cyc=1733.3
+gpu_tot_sim_cycle = 20251992
+MO_FENCE fence_sc_cta ld_cg_inflight gap=400 fence_cyc=32.0 step_cyc=2213.3
+gpu_tot_sim_cycle = 20433385
+MO_FENCE fence_sc_sys none gap=0 fence_cyc=9984.0 step_cyc=10557.2
+gpu_tot_sim_cycle = 20622938
+MO_FENCE fence_sc_sys none gap=400 fence_cyc=9984.0 step_cyc=11037.2
+gpu_tot_sim_cycle = 20818951
+MO_FENCE fence_sc_sys ld_cg gap=0 fence_cyc=9984.0 step_cyc=11417.2
+gpu_tot_sim_cycle = 21023124
+MO_FENCE fence_sc_sys ld_cg gap=400 fence_cyc=9984.0 step_cyc=11897.2
+gpu_tot_sim_cycle = 21220225
+MO_FENCE fence_sc_sys ld_ca_hit gap=0 fence_cyc=9984.0 step_cyc=11481.2
+gpu_tot_sim_cycle = 21425486
+MO_FENCE fence_sc_sys ld_ca_hit gap=400 fence_cyc=9984.0 step_cyc=11961.2
+gpu_tot_sim_cycle = 21622287
+MO_FENCE fence_sc_sys ld_ca_miss gap=0 fence_cyc=9984.0 step_cyc=11463.6
+gpu_tot_sim_cycle = 21826596
+MO_FENCE fence_sc_sys ld_ca_miss gap=400 fence_cyc=9984.0 step_cyc=11905.2
+gpu_tot_sim_cycle = 22023357
+MO_FENCE fence_sc_sys atom gap=0 fence_cyc=9984.0 step_cyc=11461.2
+gpu_tot_sim_cycle = 22228278
+MO_FENCE fence_sc_sys atom gap=400 fence_cyc=9984.0 step_cyc=11941.2
+gpu_tot_sim_cycle = 22409603
+MO_FENCE fence_sc_sys st gap=0 fence_cyc=9984.0 step_cyc=10553.2
+gpu_tot_sim_cycle = 22599088
+MO_FENCE fence_sc_sys st gap=400 fence_cyc=9984.0 step_cyc=11033.2
+gpu_tot_sim_cycle = 22780957
+MO_FENCE fence_sc_sys red gap=0 fence_cyc=9984.0 step_cyc=10585.2
+gpu_tot_sim_cycle = 22970986
+MO_FENCE fence_sc_sys red gap=400 fence_cyc=9984.0 step_cyc=11065.2
+gpu_tot_sim_cycle = 23166767
+MO_FENCE fence_sc_sys ld_cg_inflight gap=0 fence_cyc=9984.0 step_cyc=11403.6
+gpu_tot_sim_cycle = 23370708
+MO_FENCE fence_sc_sys ld_cg_inflight gap=400 fence_cyc=9984.0 step_cyc=11883.6

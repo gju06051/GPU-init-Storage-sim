@@ -1,0 +1,97 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 134217728,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 36549,
+      "entries": 4276551542,
+      "storage_bytes": 34212412336,
+      "entries_generated": 4461455442,
+      "duplicates_dropped": 184903900,
+      "max_degree": 1910,
+      "min_degree": 4,
+      "buckets": 34,
+      "generate_s": 178.4,
+      "sort_s": 156.2
+    },
+    "iterations": 5,
+    "components": 1,
+    "cc_sweeps_at_most": 8,
+    "storage_bytes": 34212412336,
+    "note": null
+  },
+  "files": {
+    "derived/16_cugraph_pagerank_cc/csr_offsets.npy": {
+      "bytes": 1073741960,
+      "sha256": "67ef289f559cd399237edd32a9abf54dd7e9280c2404086455769ba800ca3708"
+    },
+    "derived/16_cugraph_pagerank_cc/csr_indices.npy": {
+      "bytes": 34212412464,
+      "sha256": "ed8d2b1040f3ae77d3673bc52a3b54f264629cc1425c3487e23fb219502bb3cc"
+    },
+    "config/16_cugraph_pagerank_cc.json": {
+      "bytes": 26,
+      "sha256": "1805c994a1f8e95f42065f2f9fd566e215d3651acb792a9e41fc2d4c5e19c2f7"
+    },
+    "derived/16_cugraph_pagerank_cc/expected_rank.npy": {
+      "bytes": 1073741952,
+      "sha256": "386f54136c0a83dd8bba89fc25ff219c279c7497e947bed4b95000b92d93552f"
+    },
+    "derived/16_cugraph_pagerank_cc/expected_labels.npy": {
+      "bytes": 1073741952,
+      "sha256": "947f461410ee5d342af242e18371f534348efe5c0fae728e02a5e00e08fc7cdf"
+    },
+    "derived/16_cugraph_pagerank_cc/export.lock.json": {
+      "bytes": 292,
+      "sha256": "cbe29adc74ed158942a875a33dc0562eabd8440e4004bfcbd49959b636c4fcad"
+    }
+  },
+  "variants": {
+    "pagerank": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "pagerank",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "iterations": 5,
+        "alpha": "0.85",
+        "variant": "pagerank",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "build_s": 72.4
+    },
+    "components": {
+      "storage_bytes": {
+        "indices": 34212412336
+      },
+      "storage_total": 34212412336,
+      "cache_ratio": 7.9657,
+      "params": {
+        "workload": "components",
+        "n_vertices": 134217728,
+        "n_edges": 4276551542,
+        "variant": "components",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34212413440,
+      "image_sha256": "2e335fe0277ab7382a86d247f644f60cb5488585a4d4ebb7f19784526a9acc4e",
+      "image_linked_to": "pagerank",
+      "build_s": 88.11
+    }
+  },
+  "generate_s": 37.49,
+  "generate_wall_s": 208.6
+}

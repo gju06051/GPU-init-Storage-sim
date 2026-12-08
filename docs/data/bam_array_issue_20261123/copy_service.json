@@ -1,0 +1,12 @@
+{
+  "data_mode": "copy",
+  "scope": "Sensitivity calibrated on the measured time spent by GPU-resident emulator service warps. Preserve virtual SSD IOPS, bandwidth and base latency.",
+  "fit": "sequential/copy_frozen.json",
+  "options": {
+    "-gpgpu_nvme_post_ns": 1300,
+    "-gpgpu_nvme_emu_warps": 16,
+    "-gpgpu_nvme_emu_visit_ns": 2000,
+    "-gpgpu_nvme_emu_payload_ps_per_byte": 310,
+    "-gpgpu_nvme_emu_post_work_ns": 200
+  }
+}

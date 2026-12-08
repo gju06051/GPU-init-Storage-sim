@@ -1,0 +1,2 @@
+cuspatial-cu12==25.4.0
+cupy-cuda12x==13.6.0

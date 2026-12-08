@@ -1,0 +1,30 @@
+{
+  "sm80_device_binary_sha256": {
+    "array": "6149395c6808cf11778b6686ec82fac16159bd108d469713822518ee331c279d",
+    "block": "5a215d940be349a03f181a9640b27ee403832cdf0f78ae03fb7666c1f40aa75b",
+    "iodepth-block": "309714a855926a5e881e49f2fe4aeb49ee3a08fa799ec5a23f85e705f54b4cae",
+    "cache": "2f96ae9eb60821845c477555dd095848ece6dc2a8a94060301d0c74757898620",
+    "cc": "6fb1680ca36804a4139fb7c5541f7055836a926e9cfd7ddb90f0c4bf4b3db1e2",
+    "reduction": "73f25370cbf572db3f5af8c24ded987ca8ce3959cb57c54b49ed04f30a39aa51",
+    "pattern": "62a434ee0c0cd963a6ef71bee3e6e73ec91eba6591feb4a750b4cdadff96e966",
+    "vectoradd": "84e74cf0caa4a63b365a75c288c519ea35f69bc8f9051bfa7ef15def4302344f",
+    "sssp": "a112b81c5c83ab7689074fcdd901acb3c9b4a5f6700e9e96edaa27ca292f41de",
+    "sssp_float": "d73eb2059c2e8f59d9a71cfe9cf69f81a65c365182c1b5af6b19e6a1b93c40cd",
+    "pagerank": "b446fc7776ab8137976f2cc36501a9ffa898db7adc706bf51f420e236ea46f13",
+    "scan": "5227f9d534903e1700dc75f0885e7df2aa738a1f6cab88f0a09cca22a17efd74",
+    "readwrite": "0ac58358e27e55a96f45d6611ece253ab32a42cab25a1b759a1709a9ee6718a8",
+    "bfs": "f21f2c855187ffed487f8788e89bccf15192dc69d6bed76608c4d438e23babb7"
+  },
+  "matched_input_sha256": {
+    "ring_v512_d4_s1.bel.col": "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da",
+    "ring_v512_d4_s1.bel.dst": "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322",
+    "ring_v512_d4_s1.bel.val": "133b8227a733739e6b240589006822ef91ef6a3be7b0d2aa97cee7873abf5877",
+    "ring_v512_d4_s1.ref.json": "675cd48f32ecdeb1f463eb0565ab8e99d24fad53dd051b61108703d9bf0407a9",
+    "ring_v512_d4_s1_f32.bel.col": "c2a4e91c98b46a08d3faf72ab8161a6eb2bfd200ea8b167d83e00ce96222e8da",
+    "ring_v512_d4_s1_f32.bel.dst": "00e17a12fa869be74c6fb1e4bfdc8ed8ee6b5b9506c7478ec16beb3071d88322",
+    "ring_v512_d4_s1_f32.bel.val": "5495f37a7d9ed7a60a61e53b2c2f244a6649fdf13e3d5375b40c902ca6266680",
+    "ring_v512_d4_s1_f32.ref.json": "e6b5ebe59392dfb6860543117af7e362672562f0681050175d5be8aa2d0c0d90",
+    "rw_pattern_32k.bin": "df32be66af669b7c601674c1e39098057439ab98800a8878e9ecc01da4e85222",
+    "seq_u64_n65536.dst": "843d838f0e71f822ff9704c479e782ba08c5d696ac6c6af60ca4f92fa093f2f1"
+  }
+}

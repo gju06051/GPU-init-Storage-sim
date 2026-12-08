@@ -1,0 +1,44 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "single": {
+      "storage_bytes": {
+        "lineitem": 3670016
+      },
+      "storage_total": 3670016,
+      "cache_ratio": 0.000854,
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 65536,
+        "partitions": 1,
+        "shipdate_cutoff": 2400,
+        "variant": "single",
+        "image_bytes": 3670016
+      },
+      "image_bytes": 3670016,
+      "image_sha256": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9"
+    },
+    "partitioned": {
+      "storage_bytes": {
+        "lineitem": 3670016
+      },
+      "storage_total": 3670016,
+      "cache_ratio": 0.000854,
+      "params": {
+        "workload": "q1_query",
+        "n_rows": 65536,
+        "partitions": 8,
+        "shipdate_cutoff": 2400,
+        "variant": "partitioned",
+        "image_bytes": 3670016
+      },
+      "image_bytes": 3670016,
+      "image_sha256": "127ae041098fdfb7c90ca0a8b2e46122cc0be15b3380fd94cfb54173c99c4be9"
+    }
+  },
+  "generate_s": 0.07,
+  "generate_wall_s": 0.07
+}

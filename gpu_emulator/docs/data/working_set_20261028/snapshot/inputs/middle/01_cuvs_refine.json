@@ -1,0 +1,65 @@
+{
+  "parameters": {
+    "rows": 8388608,
+    "queries": 8192,
+    "candidates": 64,
+    "storage_bytes": 2147483648,
+    "note": null,
+    "pages_touched": 331506,
+    "page_fraction": 0.6323
+  },
+  "files": {
+    "generated/01_cuvs_refine/vectors.npy": {
+      "bytes": 2147483776,
+      "sha256": "c7c65d0e627baf9e81305aee8053869e9b8293d904727fe7c84bff244b659e3d"
+    },
+    "generated/01_cuvs_refine/queries.npy": {
+      "bytes": 2097280,
+      "sha256": "7fabd425b48f39e3c8545e3fca086f950771dbcb48846bca62cb38951c9d3854"
+    },
+    "generated/01_cuvs_refine/candidate_ids.npy": {
+      "bytes": 4194432,
+      "sha256": "7a4a5428898e3df3be7ae62b1e99c267157ad0c0a92411b02da1fde2833a1839"
+    },
+    "derived/01_cuvs_refine/expected_ids.npy": {
+      "bytes": 655488,
+      "sha256": "e6fc16cb7d72c032082011f3d845f0fc8b96b410e18049788d4a178ba84d448f"
+    },
+    "derived/01_cuvs_refine/expected_distances.npy": {
+      "bytes": 327808,
+      "sha256": "7dbc8cd9dd71754caceca869013e306709afb947bf950137c38365a200e50719"
+    },
+    "derived/01_cuvs_refine/export.lock.json": {
+      "bytes": 357,
+      "sha256": "bffb4331cdb8f3d04138c52445c202c73105accd1c3a3127950750248956844d"
+    },
+    "config/01_cuvs_refine.json": {
+      "bytes": 61,
+      "sha256": "6c173d75fee710d6c6f908d0fbacb063b381ce6255ef5473fb43041e67f2d358"
+    }
+  },
+  "variants": {
+    "refine": {
+      "storage_bytes": {
+        "vectors": 2147483648
+      },
+      "storage_total": 2147483648,
+      "cache_ratio": 0.5,
+      "params": {
+        "workload": "refine",
+        "n_rows": 8388608,
+        "dim": 64,
+        "n_queries": 8192,
+        "n_cand": 64,
+        "k": 10,
+        "variant": "refine",
+        "tier": "middle"
+      },
+      "image_bytes": 2147483648,
+      "image_sha256": "8ef81afaa8e6dea0f0caf18c1dfa4708bd2acfb98fc0509916306718fb52a610",
+      "build_s": 4.37
+    }
+  },
+  "generate_s": 11.94,
+  "generate_wall_s": 19.5
+}

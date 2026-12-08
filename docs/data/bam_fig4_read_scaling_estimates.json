@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2203.04910v3#page=8",
+  "citation": "Qureshi et al., GPU-Initiated On-Demand High-Throughput Storage Access in the BaM System Architecture, ASPLOS 2023, Figure 4 (top)",
+  "doi": "10.1145/3575693.3575748",
+  "evidence_class": "FIGURE_DERIVED_ESTIMATE_NOT_ARTIFACT_LOG",
+  "device": "Optane",
+  "device_model": "Intel Optane P5800X",
+  "operation": "random read",
+  "request_bytes": 512,
+  "requests": 33554432,
+  "method": "Read the rightmost marker of each 1-8 SSD curve in Figure 4's top panel, then round independently to the nearest 0.5 MIOPS. These are approximate plotted endpoints, not raw logs or a fitted per-SSD projection. The lower panel is 512 B writes and is not used.",
+  "rounding_miops": 0.5,
+  "rounding_note": "Reporting resolution only; not a confidence interval or a bound on digitization error.",
+  "digitization_image": {
+    "filename": "codex-clipboard-f23e4c2b-0627-4931-b744-890f14401a8f.png",
+    "sha256": "e96f8a2282fa70597e32f295d8ad11a25ef79558e0a65d11ba3b47e085c7d8b7",
+    "width": 1041,
+    "height": 1190,
+    "endpoint_x_px": 890,
+    "zero_miops_y_px": 334,
+    "fifty_miops_y_px": 39,
+    "coordinate_system": "Image origin at top left; marker center y coordinates are approximate. MIOPS = (334 - y) * 50 / (334 - 39)."
+  },
+  "rows": [
+    {"ssd_count": 1, "marker_y_px": 304.0, "miops": 5.0},
+    {"ssd_count": 2, "marker_y_px": 274.0, "miops": 10.0},
+    {"ssd_count": 3, "marker_y_px": 245.0, "miops": 15.0},
+    {"ssd_count": 4, "marker_y_px": 215.0, "miops": 20.0},
+    {"ssd_count": 5, "marker_y_px": 185.5, "miops": 25.0},
+    {"ssd_count": 6, "marker_y_px": 156.0, "miops": 30.0},
+    {"ssd_count": 7, "marker_y_px": 127.0, "miops": 35.0},
+    {"ssd_count": 8, "marker_y_px": 97.5, "miops": 40.0}
+  ]
+}

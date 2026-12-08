@@ -1,0 +1,39 @@
+# dram_fill_sim under GPGPU-Sim (gids/ubench/run_sim_probe.sh): 8 MB, every access an L2 miss; DRAM reads
+# per L2 access = DRAM sectors per sector asked. before: the 2026-10-10 configs (copies_room_v2, fills of
+# 32 bytes); after: the A100 configs of 2026-10-11 (-gpgpu_l2_dram_fill_bytes 64)
+== before weak stride 128: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 128 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=128 ld=weak words=65536 ms=39000.000
+L2 accesses 65536, DRAM reads 65536, ratio 1.00
+== before weak stride 64: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 64 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=64 ld=weak words=131072 ms=64000.000
+L2 accesses 131072, DRAM reads 131072, ratio 1.00
+== before weak stride 32: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 32 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=32 ld=weak words=262144 ms=108000.000
+L2 accesses 262144, DRAM reads 262144, ratio 1.00
+== before cg stride 128: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 128 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=128 ld=cg words=65536 ms=34000.000
+L2 accesses 65536, DRAM reads 65536, ratio 1.00
+== before cg stride 64: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 64 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=64 ld=cg words=131072 ms=38000.000
+L2 accesses 131072, DRAM reads 131072, ratio 1.00
+== before cg stride 32: 2026-10-11 03:12:51 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 32 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config benchmarks/results/_ablation_configs_20261010/copies_room_v2.gpgpusim.config)
+DRAM_FILL mb=8 stride=32 ld=cg words=262144 ms=81000.000
+L2 accesses 262144, DRAM reads 262144, ratio 1.00
+== after weak stride 128: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 128 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=128 ld=weak words=65536 ms=15000.000
+L2 accesses 65536, DRAM reads 131072, ratio 2.00
+== after weak stride 64: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 64 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=64 ld=weak words=131072 ms=37000.000
+L2 accesses 131072, DRAM reads 262144, ratio 2.00
+== after weak stride 32: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 32 --ld weak (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=32 ld=weak words=262144 ms=43000.000
+L2 accesses 262144, DRAM reads 262144, ratio 1.00
+== after cg stride 128: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 128 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=128 ld=cg words=65536 ms=13000.000
+L2 accesses 65536, DRAM reads 98304, ratio 1.50
+== after cg stride 64: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 64 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=64 ld=cg words=131072 ms=25000.000
+L2 accesses 131072, DRAM reads 196608, ratio 1.50
+== after cg stride 32: 2026-10-11 03:10:42 AccelSim2-GIDS/gids/ubench/memory_order/dram_fill_sim --mb 8 --stride 32 --ld cg (build AccelSim2-GIDS/gpu-simulator/build/fix6/gpgpu-sim, config AccelSim2-GIDS/gids/configs/accelsim/canonical/a100_hbm2e_full_40ch.gpgpusim.config)
+DRAM_FILL mb=8 stride=32 ld=cg words=262144 ms=34000.000
+L2 accesses 262144, DRAM reads 262144, ratio 1.00

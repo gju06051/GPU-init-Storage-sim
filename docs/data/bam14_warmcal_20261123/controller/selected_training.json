@@ -1,0 +1,38 @@
+{
+  "selected": "post2000",
+  "criterion": "equal-cell median abs due-to-post lag error; smallest over 5 programs x 2 controller counts, earlier-listed profile wins ties",
+  "training_scores": [
+    {
+      "ssds": "pooled",
+      "apps": "train_app",
+      "profile": "baseline",
+      "cells": 10,
+      "lag_median_abs_error_ns": 887.385,
+      "lag_mean_abs_error_ns": 2401.216,
+      "lag_median_abs_error_raw_ns": 887.385,
+      "app_MAPE": 23.56594486896305
+    },
+    {
+      "ssds": "pooled",
+      "apps": "train_app",
+      "profile": "post2000",
+      "cells": 10,
+      "lag_median_abs_error_ns": 587.385,
+      "lag_mean_abs_error_ns": 2251.984,
+      "lag_median_abs_error_raw_ns": 587.385,
+      "app_MAPE": 23.83275806930762
+    },
+    {
+      "ssds": "pooled",
+      "apps": "train_app",
+      "profile": "emu_workers",
+      "cells": 10,
+      "lag_median_abs_error_ns": 1566.4460000000004,
+      "lag_mean_abs_error_ns": 2555.5974546884736,
+      "lag_median_abs_error_raw_ns": 1583.0610000000004,
+      "app_MAPE": 19.323108550241464
+    }
+  ],
+  "frozen_options_sha256": "bd1def46fa2acaab85a96349ed72b3a6b23f870fdfc4e4e9adc1c3bbc675e84c",
+  "training_rows_sha256": "a44d17202fbd655abf5933d4fc2c2b7f9b2927fa4bc088239d81334d5229ccbe"
+}

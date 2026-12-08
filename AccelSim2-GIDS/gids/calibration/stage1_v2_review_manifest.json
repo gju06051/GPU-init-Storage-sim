@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "name": "stage1-v2-review-address-stable-causal-contrasts",
+  "frozen": true,
+  "parent_manifest": "stage1_fidelity_v2_manifest.json",
+  "parent_manifest_digest": "c7f58b7ea61fdb26d7c57e4972990f229fdf1704ee5fd93f9a0bed20d853b04d",
+  "evidence_class": "bounded_workload_mechanism_review_not_independent_hardware_accuracy",
+  "profiles": ["bam_a100_pcie4", "h100_pcie5"],
+  "products": {
+    "bam_optane_512b_read": {
+      "default_ssd_counts": [1, 2, 4, 8, 10],
+      "optional_ssd_counts": [16],
+      "contrast_ssd_count": 10,
+      "count_provenance": "constant_effective_single_device_service_projection_not_multi_device_measurement"
+    },
+    "bam_samsung_4kb_read": {
+      "default_ssd_counts": [1, 2],
+      "optional_ssd_counts": [],
+      "contrast_ssd_count": 2,
+      "count_provenance": "inherited_BaM_artifact_device_counts_effective_service_not_unloaded_characterization"
+    }
+  },
+  "fixed_control_layout_reserve_depth": 4096,
+  "cache_window_series": {
+    "bounded": {"cache_capacity_bytes": 16777216, "logical_universe_requests": 4096},
+    "full": {"cache_capacity_bytes": 1073741824, "logical_universe_requests": 262144}
+  },
+  "logical_requests": {
+    "smoke": 256,
+    "default_ladder": [1024],
+    "optional_pilot": 4096,
+    "full": 262144
+  },
+  "modes": ["direct_raw", "cache_api_only", "full_cold_storage"],
+  "feature_environments": {
+    "native_full": {
+      "GIDS_CONTROL_SHARED_ADDRESSES": "1",
+      "GIDS_METADATA_ATOMIC_SERIALIZATION": "1",
+      "GIDS_DMA_VISIBILITY": "data_before_cq",
+      "GIDS_CACHE_REPLAY_HIERARCHY": "native_l2_icnt"
+    },
+    "atomic_off": {
+      "GIDS_CONTROL_SHARED_ADDRESSES": "1",
+      "GIDS_METADATA_ATOMIC_SERIALIZATION": "0",
+      "GIDS_DMA_VISIBILITY": "data_before_cq",
+      "GIDS_CACHE_REPLAY_HIERARCHY": "native_l2_icnt"
+    },
+    "dma_off": {
+      "GIDS_CONTROL_SHARED_ADDRESSES": "1",
+      "GIDS_METADATA_ATOMIC_SERIALIZATION": "1",
+      "GIDS_DMA_VISIBILITY": "legacy_post_cq",
+      "GIDS_CACHE_REPLAY_HIERARCHY": "native_l2_icnt"
+    },
+    "native_off": {
+      "GIDS_CONTROL_SHARED_ADDRESSES": "1",
+      "GIDS_METADATA_ATOMIC_SERIALIZATION": "1",
+      "GIDS_DMA_VISIBILITY": "data_before_cq",
+      "GIDS_CACHE_REPLAY_HIERARCHY": "sidecar"
+    },
+    "shared_off_atomic_off": {
+      "GIDS_CONTROL_SHARED_ADDRESSES": "0",
+      "GIDS_METADATA_ATOMIC_SERIALIZATION": "0",
+      "GIDS_DMA_VISIBILITY": "data_before_cq",
+      "GIDS_CACHE_REPLAY_HIERARCHY": "native_l2_icnt"
+    }
+  },
+  "feature_contrasts": [
+    {"id": "metadata_atomic", "reference": "native_full", "changed": "atomic_off", "only_environment_change": "GIDS_METADATA_ATOMIC_SERIALIZATION"},
+    {"id": "dma_visibility", "reference": "native_full", "changed": "dma_off", "only_environment_change": "GIDS_DMA_VISIBILITY"},
+    {"id": "native_replay", "reference": "native_full", "changed": "native_off", "only_environment_change": "GIDS_CACHE_REPLAY_HIERARCHY"},
+    {"id": "shared_control_addresses_given_atomic_off", "reference": "atomic_off", "changed": "shared_off_atomic_off", "only_environment_change": "GIDS_CONTROL_SHARED_ADDRESSES"}
+  ],
+  "relief_variations": ["pcie_bw_double", "control_admission_4096", "sq_depth_4096", "cq_depth_4096", "cid_count_4096", "hbm_buswidth_double"],
+  "resource_product": "bam_optane_512b_read",
+  "resource_ssd_count": 10,
+  "methodology": {
+    "default_budget": "84 rows: 42 scaling, 16 one-feature contrasts, 14 resource rows including two references, and 12 executed 1024-request ladder rows",
+    "optional_pilot_budget": "--include-4096-pilot adds three A100 Optane SSD10 path rows; --include-ssd16 adds six explicitly projected Optane scaling rows",
+    "geometry_rule": "All review feature/resource/ladder rows reserve physical SQ/CQ/CID layout depth 4096 while logical capacity and ring wrap use their own configured depths. Runtime layout fingerprints must match across resource pairs.",
+    "contrast_rule": "Each declared feature contrast changes exactly one valid feature flag. Shared-address contrast holds atomic serialization off because atomics require shared addresses.",
+    "service_rule": "Inherit v2 effective per-device service without count-dependent caps. System observations are analysis-only and never copied into simulation input.",
+    "startup_rule": "Compare whole-run and first-to-last-completion-window throughput separately; 1024/4096 requests are still bounded workload diagnostics, not steady-state proof.",
+    "cache_rule": "Bounded256/1024/4096 runs share fixed16MiB cache and a fixed4096-request page universe; per-device locality is the busiest exact QP-to-SSD share of that universe. Full262144 runs are a separate fixed1GiB/262144-window series, not a same-cache startup extrapolation.",
+    "pressure_rule": "A resource-relief speedup without corresponding pressure cannot establish a capacity bottleneck; unchanged logical occupancy with fixed geometry is a negative control.",
+    "hardware_accuracy_rule": "No independent workload-matched device/system measurements have been supplied; hardware MSE is null and no application speedup is fitted.",
+    "preservation_rule": "Do not overwrite v1/v2 manifests, locks, prior 60-row measurements, or ongoing live-worktree experiments."
+  }
+}

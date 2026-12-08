@@ -1,0 +1,1 @@
+PASS: all 29 Stage 1 research relationship guards passed.

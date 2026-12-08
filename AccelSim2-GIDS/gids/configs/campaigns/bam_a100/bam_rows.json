@@ -1,0 +1,473 @@
+{
+  "source": "Workloads from uarch_20261121_bam_rows.json. Page-specific fixture parameters retain the original input and cache sizing for each page size.",
+  "environment": {
+    "GPU_UBENCH_SSD_BACKING": "gpu"
+  },
+  "page_parameters": {
+    "4096": {
+      "array_pages": 131072,
+      "cache_elements": 8589934592,
+      "readwrite_pages": 8
+    },
+    "2048": {
+      "array_pages": 1048576,
+      "cache_elements": 8589934592,
+      "readwrite_pages": 16
+    },
+    "1024": {
+      "array_pages": 1048576,
+      "cache_elements": 8589934592,
+      "readwrite_pages": 32
+    },
+    "512": {
+      "array_pages": 1048576,
+      "cache_elements": 1073741824,
+      "readwrite_pages": 64
+    }
+  },
+  "rows": [
+    {
+      "name": "iodepth_optane_t4096_n1",
+      "program": "iodepth-block",
+      "argv": [
+        "--threads=4096", "--pages=4096", "--page_size={page}", "--n_ctrls={ssds}", "--blk_size=64",
+        "--reqs=1", "--queue_depth={qdepth}", "--num_blks=2097152", "--gpu=0", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "iodepth_optane_t4096_n2",
+      "program": "iodepth-block",
+      "argv": [
+        "--threads=4096", "--pages=4096", "--page_size={page}", "--n_ctrls={ssds}", "--blk_size=64",
+        "--reqs=2", "--queue_depth={qdepth}", "--num_blks=2097152", "--gpu=0", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "iodepth_optane_t4096_n3",
+      "program": "iodepth-block",
+      "argv": [
+        "--threads=4096", "--pages=4096", "--page_size={page}", "--n_ctrls={ssds}", "--blk_size=64",
+        "--reqs=3", "--queue_depth={qdepth}", "--num_blks=2097152", "--gpu=0", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "iodepth_optane_t4096_n4",
+      "program": "iodepth-block",
+      "argv": [
+        "--threads=4096", "--pages=4096", "--page_size={page}", "--n_ctrls={ssds}", "--blk_size=64",
+        "--reqs=4", "--queue_depth={qdepth}", "--num_blks=2097152", "--gpu=0", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "cache_wave1_sm22_calibrated",
+      "program": "cache",
+      "argv": [
+        "-k", "{ssds}", "-p", "65536", "-P", "{page}", "-n", "1", "-b", "64", "-d", "{qdepth}", "-q",
+        "{queues}", "-T", "0", "-e", "{cache_elements}", "--gpu", "0", "-r", "0", "-t", "45056"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "pattern_wave1_sm22_calibrated",
+      "program": "pattern",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n1441792", "--threads", "45056", "--n_elems", "1441792", "--memalloc",
+        "6", "--impl_type", "3", "--blk_size", "128", "--queue_depth", "{qdepth}", "--num_queues", "{queues}",
+        "--page_size", "{page}", "--n_ctrls", "{ssds}", "-M", "268435456", "--gpu", "0"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n1441792.dst:16"
+      }
+    },
+    {
+      "name": "array_optane_wave1_sm22_calibrated",
+      "program": "array",
+      "argv": [
+        "--threads", "45056", "--blk_size", "64", "--reqs", "1", "--pages", "{array_pages}", "--queue_depth",
+        "{qdepth}", "--page_size", "{page}", "--gpu", "0", "--n_ctrls", "{ssds}", "--num_queues", "{queues}",
+        "--random", "false"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "cache_wave1_sm108_calibrated",
+      "program": "cache",
+      "argv": [
+        "-k", "{ssds}", "-p", "65536", "-P", "{page}", "-n", "1", "-b", "64", "-d", "{qdepth}", "-q",
+        "{queues}", "-T", "0", "-e", "{cache_elements}", "--gpu", "0", "-r", "0", "-t", "221184"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "cache_full_sm108_calibrated",
+      "program": "cache",
+      "argv": [
+        "-k", "{ssds}", "-p", "65536", "-P", "{page}", "-n", "1", "-b", "64", "-d", "{qdepth}", "-q",
+        "{queues}", "-T", "0", "-e", "{cache_elements}", "--gpu", "0", "-r", "0", "-t", "1048576"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "pattern_wave1_sm108_calibrated",
+      "program": "pattern",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n7208960", "--threads", "221184", "--n_elems", "7208960", "--memalloc",
+        "6", "--impl_type", "3", "--blk_size", "128", "--queue_depth", "{qdepth}", "--num_queues", "{queues}",
+        "--page_size", "{page}", "--n_ctrls", "{ssds}", "-M", "268435456", "--gpu", "0"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n7208960.dst:16"
+      }
+    },
+    {
+      "name": "array_optane_wave1_sm108_calibrated",
+      "program": "array",
+      "argv": [
+        "--threads", "221184", "--blk_size", "64", "--reqs", "1", "--pages", "{array_pages}", "--queue_depth",
+        "{qdepth}", "--page_size", "{page}", "--gpu", "0", "--n_ctrls", "{ssds}", "--num_queues", "{queues}",
+        "--random", "false"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "array_optane_full_sm108_calibrated",
+      "program": "array",
+      "argv": [
+        "--threads", "1048576", "--blk_size", "64", "--reqs", "1", "--pages", "{array_pages}", "--queue_depth",
+        "{qdepth}", "--page_size", "{page}", "--gpu", "0", "--n_ctrls", "{ssds}", "--num_queues", "{queues}",
+        "--random", "false"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "bfs_ring512_impl4",
+      "program": "bfs",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "4", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "bfs_ring512_impl8",
+      "program": "bfs",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "8", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "bfs_ring512_impl9",
+      "program": "bfs",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "9", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "cc_ring512_impl4",
+      "program": "cc",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "4", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "sssp_ring512_impl4",
+      "program": "sssp",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--woffset", "1048576", "--impl_type",
+        "4", "--src", "1", "--memalloc", "6", "--repeat", "1", "--threads", "128", "--gpu", "0",
+        "--queue_depth", "{qdepth}", "--num_queues", "{queues}", "--maxPCSize", "1048576", "--page_size",
+        "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16;1048576={INPUTS}/ring_v512_d4_s1.bel.val:16"
+      }
+    },
+    {
+      "name": "sssp_ring512_impl5",
+      "program": "sssp",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--woffset", "1048576", "--impl_type",
+        "5", "--src", "1", "--memalloc", "6", "--repeat", "1", "--threads", "128", "--gpu", "0",
+        "--queue_depth", "{qdepth}", "--num_queues", "{queues}", "--maxPCSize", "1048576", "--page_size",
+        "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16;1048576={INPUTS}/ring_v512_d4_s1.bel.val:16"
+      }
+    },
+    {
+      "name": "sssp_float_ring512_impl4",
+      "program": "sssp_float",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1_f32.bel", "--loffset", "0", "--woffset", "1048576", "--impl_type",
+        "4", "--src", "1", "--memalloc", "6", "--repeat", "1", "--threads", "128", "--gpu", "0",
+        "--queue_depth", "{qdepth}", "--num_queues", "{queues}", "--maxPCSize", "1048576", "--page_size",
+        "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1_f32.bel.dst:16;1048576={INPUTS}/ring_v512_d4_s1_f32.bel.val:16"
+      }
+    },
+    {
+      "name": "pagerank_ring512_impl4",
+      "program": "pagerank",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "4", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "pagerank_ring512_impl10",
+      "program": "pagerank",
+      "argv": [
+        "--input", "{INPUTS}/ring_v512_d4_s1.bel", "--loffset", "0", "--impl_type", "10", "--memalloc", "6",
+        "--repeat", "1", "--threads", "128", "--gpu", "0", "--queue_depth", "{qdepth}", "--num_queues",
+        "{queues}", "--maxPCSize", "1048576", "--page_size", "{page}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/ring_v512_d4_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "reduction_impl3",
+      "program": "reduction",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n65536", "-A", "0", "--impl_type", "3", "--memalloc", "6", "--n_elems",
+        "65536", "--threads", "64", "-p", "{page}", "-M", "4194304", "-d", "{qdepth}", "-q", "{queues}",
+        "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n65536.dst:16"
+      }
+    },
+    {
+      "name": "scan_impl3",
+      "program": "scan",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n65536", "-A", "0", "--impl_type", "3", "--memalloc", "6", "--n_elems",
+        "65536", "--threads", "64", "-p", "{page}", "-M", "4194304", "-d", "{qdepth}", "-q", "{queues}",
+        "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n65536.dst:16"
+      }
+    },
+    {
+      "name": "vectoradd_impl3",
+      "program": "vectoradd",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n65536", "--input_b", "{INPUTS}/seq_u64_n65536", "-A", "0", "-B",
+        "1048576", "--impl_type", "3", "--memalloc", "6", "--n_elems", "65536", "--threads", "64", "-p",
+        "{page}", "-M", "4194304", "-d", "{qdepth}", "-q", "{queues}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n65536.dst:16;1048576={INPUTS}/seq_u64_n65536.dst:16;773094113280=zero:589824"
+      }
+    },
+    {
+      "name": "pattern_random_warp_pc_impl7",
+      "program": "pattern",
+      "argv": [
+        "--input_a", "{INPUTS}/seq_u64_n65536", "--memalloc", "6", "--n_elems", "65536", "--threads", "128",
+        "--impl_type", "7", "-p", "{page}", "-M", "1048576", "-d", "{qdepth}", "-q", "{queues}", "--n_ctrls",
+        "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/seq_u64_n65536.dst:16"
+      }
+    },
+    {
+      "name": "readwrite_write",
+      "program": "readwrite",
+      "argv": [
+        "-f", "{RUN_DIR}/rw_pattern_32k.bin", "-l", "4096", "-o", "1", "-p", "{readwrite_pages}", "-P",
+        "{page}", "-t", "64", "-b", "64", "-q", "{queues}", "-d", "{qdepth}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "4096=zero:32768"
+      },
+      "prepare": [
+        {
+          "copy": "{INPUTS}/rw_pattern_32k.bin",
+          "to": "{RUN_DIR}/rw_pattern_32k.bin"
+        }
+      ]
+    },
+    {
+      "name": "readwrite_read",
+      "program": "readwrite",
+      "argv": [
+        "-f", "{RUN_DIR}/rw_pattern_32k.bin", "-l", "4096", "-o", "0", "-p", "{readwrite_pages}", "-P",
+        "{page}", "-t", "64", "-b", "64", "-q", "{queues}", "-d", "{qdepth}", "--n_ctrls", "{ssds}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "4096={INPUTS}/rw_pattern_32k.bin:0"
+      },
+      "prepare": [
+        {
+          "copy": "{INPUTS}/rw_pattern_32k.bin",
+          "to": "{RUN_DIR}/rw_pattern_32k.bin"
+        },
+        {
+          "zero_file": "{RUN_DIR}/rw_pattern_32k.bin.nvme",
+          "bytes": 32768
+        }
+      ]
+    },
+    {
+      "name": "bam_bfs",
+      "program": "bfs",
+      "argv": [
+        "--input", "{INPUTS}/uni_v65536_d8_s1.bel", "--loffset", "0", "--impl_type", "20", "--src", "0",
+        "--repeat", "1", "-C", "8", "--memalloc", "6", "--n_ctrls", "{ssds}", "-p", "{page}", "--gpu", "0",
+        "--threads", "128", "-M", "2097152", "--queue_depth", "{qdepth}", "--num_queues", "{queues}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/uni_v65536_d8_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "bam_cc",
+      "program": "cc",
+      "argv": [
+        "--input", "{INPUTS}/uni_v65536_d8_s1.bel", "--loffset", "0", "--impl_type", "20", "--src", "1", "-P",
+        "128", "-C", "8", "--memalloc", "6", "--n_ctrls", "{ssds}", "-p", "{page}", "--gpu", "0", "--threads",
+        "128", "-M", "2097152", "--queue_depth", "{qdepth}", "--num_queues", "{queues}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/uni_v65536_d8_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "bam_sssp",
+      "program": "sssp",
+      "argv": [
+        "--input", "{INPUTS}/uni_v65536_d8_s1.bel", "--loffset", "0", "--woffset", "16777216", "--impl_type",
+        "4", "--src", "1", "--repeat", "1", "--memalloc", "6", "--n_ctrls", "{ssds}", "-p", "{page}", "--gpu",
+        "0", "--threads", "128", "-M", "2097152", "--queue_depth", "{qdepth}", "--num_queues", "{queues}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/uni_v65536_d8_s1.bel.dst:16;16777216={INPUTS}/uni_v65536_d8_s1.bel.val:16"
+      }
+    },
+    {
+      "name": "bam_pagerank",
+      "program": "pagerank",
+      "argv": [
+        "--input", "{INPUTS}/uni_v65536_d8_s1.bel", "--loffset", "0", "--impl_type", "4", "--memalloc", "6",
+        "--n_ctrls", "{ssds}", "-p", "{page}", "--gpu", "0", "--threads", "128", "-M", "2097152",
+        "--queue_depth", "{qdepth}", "--num_queues", "{queues}"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "copy",
+        "GPU_UBENCH_SSD_IMAGE": "0={INPUTS}/uni_v65536_d8_s1.bel.dst:16"
+      }
+    },
+    {
+      "name": "bam_block",
+      "program": "block",
+      "argv": [
+        "--threads=16384", "--blk_size=64", "--reqs=1", "--pages=16384", "--queue_depth={qdepth}",
+        "--page_size={page}", "--num_blks=2097152", "--gpu=0", "--n_ctrls={ssds}", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "bam_block_1t",
+      "program": "block",
+      "argv": [
+        "--threads=1", "--blk_size=1", "--reqs=8", "--pages=64", "--queue_depth={qdepth}",
+        "--page_size={page}", "--num_blks=2097152", "--gpu=0", "--n_ctrls={ssds}", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    },
+    {
+      "name": "bam_block_2w",
+      "program": "block",
+      "argv": [
+        "--threads=64", "--blk_size=64", "--reqs=8", "--pages=64", "--queue_depth={qdepth}",
+        "--page_size={page}", "--num_blks=2097152", "--gpu=0", "--n_ctrls={ssds}", "--num_queues={queues}",
+        "--random=true"
+      ],
+      "env": {
+        "GPU_UBENCH_SSD_DATA": "pattern"
+      }
+    }
+  ]
+}

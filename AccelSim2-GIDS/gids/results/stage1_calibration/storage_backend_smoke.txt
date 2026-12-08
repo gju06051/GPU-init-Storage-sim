@@ -1,0 +1,1 @@
+gids_storage_backend_smoke PASS accepted=3 completed=3 rejected_queue_full=1 latency_avg=7 sq_occ_max=3 cq_occ_max=3

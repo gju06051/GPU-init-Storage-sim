@@ -1,0 +1,10 @@
+{
+  "seed": 20261001,
+  "points": 8192,
+  "polygons": 24,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite GPU-init-Storage-sim together with the upstream systems used, and record the commit and configuration."
+type: software
+title: GPU-init-Storage-sim
+authors:
+  - family-names: Choi
+    given-names: Boyeol
+    affiliation: Sungkyunkwan University
+    email: gju06051@gmail.com
+repository-code: https://github.com/gju06051/GPU-init-Storage-sim
+url: https://github.com/gju06051/GPU-init-Storage-sim
+abstract: "A cycle-level simulator for GPU-initiated storage I/O, with a GPU-resident SSD emulator for studying BaM page-cache and NVMe queue costs."

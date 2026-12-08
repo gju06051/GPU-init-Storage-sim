@@ -1,0 +1,21 @@
+# ORIG cache rows on the A100 (BaM cache -T 0 under __launch_bounds__(64,32): 32 registers + 184 B
+# of spills on sm_80): local-memory (spill) traffic, L1 lookups, L2 traffic and stall reasons.
+# Hardware counters only: SASS-instrumented metrics (smsp__sass_*) are not available in range replay.
+gpu__time_duration.sum
+sm__cycles_elapsed.avg.per_second
+smsp__inst_executed.sum
+l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum
+l1tex__t_sectors_pipe_lsu_mem_local_op_ld_lookup_hit.sum
+l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld_lookup_hit.sum
+l1tex__t_requests_pipe_lsu_mem_global_op_atom.sum
+lts__t_sectors_op_read.sum
+lts__t_sectors_op_write.sum
+lts__t_sectors_op_atom.sum
+smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct
+smsp__warp_issue_stalled_membar_per_warp_active.pct
+smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct
+smsp__warp_issue_stalled_drain_per_warp_active.pct
+smsp__warp_issue_stalled_sleeping_per_warp_active.pct
+smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct

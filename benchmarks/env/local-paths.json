@@ -1,0 +1,15 @@
+{
+  "recorded_date_kst": "2026-10-01",
+  "repository": "/workspace/GPU-init-Storage-sim",
+  "repository_head": "708d8153faeb2e52de802db4d5bd31a9d928dd1a",
+  "repository_has_preexisting_changes": true,
+  "gids_framework": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS",
+  "bam_compat_headers": "/workspace/worktrees/bench-sim/AccelSim2-GIDS/gids/include/bam_compat",
+  "ubench": "/workspace/worktrees/gpu-ubench/gpu_ubench",
+  "ubench_head": "3116395d69a70f8ecbd705f92e815e972e84788b",
+  "native_environment": "/workspace/GPU-init-Storage-sim/benchmarks/.venv",
+  "note": "Local discovery snapshot, not a frozen execution-build fingerprint. Record full sources/build/input evidence at each stage.",
+  "gids_simulator_tree": "/workspace/worktrees/bench-sim",
+  "gids_simulator_tree_head": "5eca9919f5a3458d9e04790d25d2548d567927df",
+  "gids_simulator_tree_note": "detached worktree of fix/gids-sqhd-monotonic (livelock + SQHD fixes), own build/release; benchmarks/bam/build.sh and run_gids.py default to it"
+}

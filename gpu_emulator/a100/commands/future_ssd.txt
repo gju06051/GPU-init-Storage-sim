@@ -1,0 +1,61 @@
+# Beyond the PCIe link: BaM's GPU-side ceiling when the SSDs could deliver more
+# than PCIe Gen4 x16 (~25 GB/s: ~49 MIOPS at 512 B, ~6.1 MIOPS at 4 KiB).
+# The emulator moves no payload across PCIe, so only the GPU side limits these
+# rows. No payload (--data=none) unless named, 6 emulator SMs, 131072 threads.
+#
+# (a) protocol ceiling against the SSD count: an ideal device (no latency, no rate limit)
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x1_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=2 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x2_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=4 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x4_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x8_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x16_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x32_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=1 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x1_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=2 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x2_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=4 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x4_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=8 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x8_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x16_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x32_bam
+#     more issuing threads at the ceiling
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x8_raw_t256k
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal512_x32_raw_t256k
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=8 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x8_bam_t256k
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x32_bam_t256k
+# (b) future 512 B SSDs: 10 MIOPS (5.1 GB/s) and 2 us each; 5+ of them exceed PCIe Gen4 x16
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x1_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=2 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x2_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=4 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x4_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x8_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=12 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x12_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x16_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=1 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x1_bam
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=2 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x2_bam
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=4 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x4_bam
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=8 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x8_bam
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=12 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x12_bam
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x16_bam
+#     future 4 KiB SSDs: 3 MIOPS (12.3 GB/s, a PCIe Gen5 x4 drive) and 5 us each; 3+ exceed PCIe Gen4 x16
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=1 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast4k_x1_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=2 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast4k_x2_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=4 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast4k_x4_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast4k_x8_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=6 --data=none --verify=0 --label=fast4k_x16_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=1 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast4k_x1_bam
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=2 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast4k_x2_bam
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=4 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast4k_x4_bam
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=8 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast4k_x8_bam
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=bam --emu-sms=6 --data=none --verify=0 --label=fast4k_x16_bam
+# (c) what limits the ceiling: emulator capacity (4 and 8 emulator SMs), queues per SSD and
+#     queue choice, doorbells in host memory, and payload written into GPU memory
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=raw --emu-sms=4 --data=none --verify=0 --label=ideal512_x32_raw_emu4
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=raw --emu-sms=8 --data=none --verify=0 --label=ideal512_x32_raw_emu8
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=bam --emu-sms=8 --data=none --verify=0 --label=ideal512_x32_bam_emu8
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queues=32 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x16_bam_q32
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queues=256 --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x16_bam_q256
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queue-map=warp --path=bam --emu-sms=6 --data=none --verify=0 --label=ideal512_x16_bam_qwarp
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=8 --doorbells=host --path=raw --emu-sms=6 --data=none --verify=0 --label=fast512_x8_raw_dbhost
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=8 --doorbells=host --path=bam --emu-sms=6 --data=none --verify=0 --label=fast512_x8_bam_dbhost
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=8 --path=raw --emu-sms=6 --data=pattern --verify=0 --label=ideal4k_x8_raw_payload
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=6 --data=pattern --verify=0 --label=ideal4k_x16_raw_payload
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=pattern --verify=0 --label=ideal4k_x16_raw_payload_emu8
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=6 --data=none --verify=0 --label=ideal4k_x16_raw_nopayload

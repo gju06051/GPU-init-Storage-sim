@@ -1,0 +1,1278 @@
+{
+ "schema_version": 1,
+ "upstream": "https://github.com/ZaidQureshi/bam/tree/72e11cb71908ff093a8636385104a9c97c0fb949/asplosaoe",
+ "upstream_commit": "72e11cb71908ff093a8636385104a9c97c0fb949",
+ "gpu_model_assumption": "NVIDIA A100 (the BaM paper's platform; the logs print only PCI ids)",
+ "hosts": {
+  "0000:02:00.0": "optane_host",
+  "0000:04:00.0": "samsung_host"
+ },
+ "rows": [
+  {
+   "file": "nvm_array_bench_1_intel.log",
+   "sha256": "2d3d2d85c6463d58c86c5e47676486aa01ebe3fb91699596fbfff91c50fa96d0",
+   "bytes": 765,
+   "binary": "nvm-array-bench",
+   "command": "sudo ./bin/nvm-array-bench --threads=$((1024*1024)) --blk_size=64 --reqs=1 --pages=$((1024*1024)) --queue_depth=1024  --page_size=512 --gpu=0 --n_ctrls=1 --num_queues=128 --random=false -S 1",
+   "options": {
+    "threads": "1048576",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "1048576",
+    "queue_depth": "1024",
+    "page_size": "512",
+    "gpu": "0",
+    "n_ctrls": "1",
+    "num_queues": "128",
+    "random": "false",
+    "S": "1"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16384,
+     "accesses": 1048576,
+     "misses": 524288,
+     "miss_rate": "0.5",
+     "hits": 524288,
+     "hit_rate": "0.5",
+     "clsize": 512
+    }
+   ],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": "3572.74",
+     "ops": 1048576,
+     "bytes": 8388608,
+     "ops_per_sec": "2.93494e+08",
+     "gb_per_s": "2.1867"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "full",
+    "threads": 1048576,
+    "why": "unmodified array benchmark through the shim; the 128M-thread Samsung rows need a reduced thread count (throughput comparison), the 1M-thread Optane rows fit a full-scale run"
+   }
+  },
+  {
+   "file": "nvm_array_bench_1_sam.log",
+   "sha256": "ba4ad69d69634627620c9acedb3edd553167bbed10cf00516eff2f92374ab554",
+   "bytes": 787,
+   "binary": "nvm-array-bench",
+   "command": "sudo ./bin/nvm-array-bench --threads=$((1024*1024*128)) --blk_size=64 --reqs=1 --pages=$((1024*1024)) --queue_depth=1024  --page_size=4096 --gpu=0 --n_ctrls=1 --num_queues=128 --random=false",
+   "options": {
+    "threads": "134217728",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "1048576",
+    "queue_depth": "1024",
+    "page_size": "4096",
+    "gpu": "0",
+    "n_ctrls": "1",
+    "num_queues": "128",
+    "random": "false"
+   },
+   "gpu_pci_ids": [
+    "0000:04:00.0"
+   ],
+   "host": "samsung_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 262144,
+     "accesses": 134217728,
+     "misses": 8388608,
+     "miss_rate": "0.0625",
+     "hits": 125829120,
+     "hit_rate": "0.9375",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": 525437,
+     "ops": 134217728,
+     "bytes": 1073741824,
+     "ops_per_sec": "2.5544e+08",
+     "gb_per_s": "1.90318"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "reduced",
+    "threads": 134217728,
+    "why": "unmodified array benchmark through the shim; the 128M-thread Samsung rows need a reduced thread count (throughput comparison), the 1M-thread Optane rows fit a full-scale run"
+   }
+  },
+  {
+   "file": "nvm_array_bench_2_sam.log",
+   "sha256": "42f0a5d6e090183d66a9e104cd21309e402f72e4abd42df80ac90fe95c0eb174",
+   "bytes": 813,
+   "binary": "nvm-array-bench",
+   "command": "sudo ./bin/nvm-array-bench --threads=$((1024*1024*128)) --blk_size=64 --reqs=1 --pages=$((1024*1024)) --queue_depth=1024  --page_size=4096 --gpu=0 --n_ctrls=2 --num_queues=128 --random=false",
+   "options": {
+    "threads": "134217728",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "1048576",
+    "queue_depth": "1024",
+    "page_size": "4096",
+    "gpu": "0",
+    "n_ctrls": "2",
+    "num_queues": "128",
+    "random": "false"
+   },
+   "gpu_pci_ids": [
+    "0000:04:00.0"
+   ],
+   "host": "samsung_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    },
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 262144,
+     "accesses": 134217728,
+     "misses": 8388608,
+     "miss_rate": "0.0625",
+     "hits": 125829120,
+     "hit_rate": "0.9375",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": 385223,
+     "ops": 134217728,
+     "bytes": 1073741824,
+     "ops_per_sec": "3.48416e+08",
+     "gb_per_s": "2.5959"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "reduced",
+    "threads": 134217728,
+    "why": "unmodified array benchmark through the shim; the 128M-thread Samsung rows need a reduced thread count (throughput comparison), the 1M-thread Optane rows fit a full-scale run"
+   }
+  },
+  {
+   "file": "nvm_array_bench_two_asymetrical_ssds.log",
+   "sha256": "66f0d6f4502cd2ba989098c09ff751804aecc105ac2fcd63496f4ee4d91a3ab7",
+   "bytes": 724,
+   "binary": "nvm-array-bench",
+   "command": "sudo ./bin/nvm-array-bench --threads=$((1024*1024)) --blk_size=64 --reqs=1 --pages=$((1024*1024)) --queue_depth=1024  --page_size=512 --gpu=0 --n_ctrls=2 --num_queues=128 --random=false",
+   "options": {
+    "threads": "1048576",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "1048576",
+    "queue_depth": "1024",
+    "page_size": "512",
+    "gpu": "0",
+    "n_ctrls": "2",
+    "num_queues": "128",
+    "random": "false"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    },
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16384,
+     "accesses": 1048576,
+     "misses": 524288,
+     "miss_rate": "0.5",
+     "hits": 524288,
+     "hit_rate": "0.5",
+     "clsize": 512
+    }
+   ],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": "13853.7",
+     "ops": 1048576,
+     "bytes": 8388608,
+     "ops_per_sec": "7.56893e+07",
+     "gb_per_s": "0.563929"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "full",
+    "threads": 1048576,
+    "why": "unmodified array benchmark through the shim; the 128M-thread Samsung rows need a reduced thread count (throughput comparison), the 1M-thread Optane rows fit a full-scale run"
+   }
+  },
+  {
+   "file": "nvm_bfs_bench_1_intel.log",
+   "sha256": "19572aed281a4b332227672290caa8c09cc4ad410e4b49659425a657b3311f6a",
+   "bytes": 1442,
+   "binary": "nvm-bfs-bench",
+   "command": "sudo ./bin/nvm-bfs-bench -f /workspace/user/bafsdata/MOLIERE_2016.bel  -l 240518168576 --impl_type 20 --memalloc 6 --src 13229860 --n_ctrls 1 -p 4096 --gpu 0 --threads 128 -C 8 -M $((8*1024*1024*1024)) -S 1",
+   "options": {
+    "f": "/workspace/user/bafsdata/MOLIERE_2016.bel",
+    "l": "240518168576",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "13229860",
+    "n_ctrls": "1",
+    "p": "4096",
+    "gpu": "0",
+    "threads": "128",
+    "C": "8",
+    "M": "8589934592",
+    "S": "1"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16634480,
+     "accesses": 632341981,
+     "misses": 296080469,
+     "miss_rate": "0.468228",
+     "hits": 336261512,
+     "hit_rate": "0.531772",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16632603,
+     "accesses": 632341981,
+     "misses": 295874787,
+     "miss_rate": "0.467903",
+     "hits": 336467194,
+     "hit_rate": "0.532097",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [
+    {
+     "run": "0",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "11719.943359"
+    },
+    {
+     "run": "1",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "11738.077148"
+    }
+   ],
+   "graph": {
+    "vertices": 30239687,
+    "edges": 6677301366
+   },
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_bfs_bench_1_sam.log",
+   "sha256": "29d25e9215245b66acbea47b849cee4dfb1bd587edad2174c4016d7632448bad",
+   "bytes": 1454,
+   "binary": "nvm-bfs-bench",
+   "command": "sudo ./bin/nvm-bfs-bench -f /workspace/user/bafsdata/MOLIERE_2016.bel  -l 240518168576 --impl_type 20 --memalloc 6 --src 13229860 --n_ctrls 1 -p 4096 --gpu 0 --threads 128 -C 8 -M $((8*1024*1024*1024))",
+   "options": {
+    "f": "/workspace/user/bafsdata/MOLIERE_2016.bel",
+    "l": "240518168576",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "13229860",
+    "n_ctrls": "1",
+    "p": "4096",
+    "gpu": "0",
+    "threads": "128",
+    "C": "8",
+    "M": "8589934592"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16634497,
+     "accesses": 632341981,
+     "misses": 295996204,
+     "miss_rate": "0.468095",
+     "hits": 336345777,
+     "hit_rate": "0.531905",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16632578,
+     "accesses": 632341981,
+     "misses": 296246135,
+     "miss_rate": "0.46849",
+     "hits": 336095846,
+     "hit_rate": "0.53151",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [
+    {
+     "run": "0",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "30770.189453"
+    },
+    {
+     "run": "1",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "28861.617188"
+    }
+   ],
+   "graph": {
+    "vertices": 30239687,
+    "edges": 6677301366
+   },
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_bfs_bench_2_sam.log",
+   "sha256": "3915115f41f13f0f920a89fa7b7888da4d805f3cb0804883505bf27534c6325b",
+   "bytes": 1484,
+   "binary": "nvm-bfs-bench",
+   "command": "sudo ./bin/nvm-bfs-bench -f /workspace/user/bafsdata/MOLIERE_2016.bel  -l 240518168576 --impl_type 20 --memalloc 6 --src 13229860 --n_ctrls 2 -p 4096 --gpu 1 --threads 128 -C 8 -M $((8*1024*1024*1024))",
+   "options": {
+    "f": "/workspace/user/bafsdata/MOLIERE_2016.bel",
+    "l": "240518168576",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "13229860",
+    "n_ctrls": "2",
+    "p": "4096",
+    "gpu": "1",
+    "threads": "128",
+    "C": "8",
+    "M": "8589934592"
+   },
+   "gpu_pci_ids": [
+    "0000:03:00.0"
+   ],
+   "host": "unknown",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    },
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16634530,
+     "accesses": 632341981,
+     "misses": 295866151,
+     "miss_rate": "0.467889",
+     "hits": 336475830,
+     "hit_rate": "0.532111",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16632591,
+     "accesses": 632341981,
+     "misses": 296056548,
+     "miss_rate": "0.468191",
+     "hits": 336285433,
+     "hit_rate": "0.531809",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [
+    {
+     "run": "0",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "18059.087891"
+    },
+    {
+     "run": "1",
+     "src": "13229860",
+     "iterations": "15",
+     "ms": "15257.948242"
+    }
+   ],
+   "graph": {
+    "vertices": 30239687,
+    "edges": 6677301366
+   },
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_block_bench_1_intel.log",
+   "sha256": "378c11aa846b4ab135f1cf36bb8ea845eda06919fdded6cccc340989e9f6b5c8",
+   "bytes": 597,
+   "binary": "nvm-block-bench",
+   "command": "sudo ./bin/nvm-block-bench --threads=262144 --blk_size=64 --reqs=1 --pages=262144 --queue_depth=1024  --page_size=512 --num_blks=2097152 --gpu=0 --n_ctrls=1 --num_queues=128 --random=true -S 1",
+   "options": {
+    "threads": "262144",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "262144",
+    "queue_depth": "1024",
+    "page_size": "512",
+    "num_blks": "2097152",
+    "gpu": "0",
+    "n_ctrls": "1",
+    "num_queues": "128",
+    "random": "true",
+    "S": "1"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": "53459.9",
+     "ops": 262144,
+     "bytes": 134217728,
+     "ops_per_sec": "4.90356e+06",
+     "gb_per_s": "2.3382"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "blocked",
+    "why": "raw NVMe queue API (read_data/write_data); GIDS maps it to direct-IO mode, already compared through the standalone envelope and the scaling smokes"
+   }
+  },
+  {
+   "file": "nvm_block_bench_1_sam.log",
+   "sha256": "7a443ece99345b9b68f3807fac6516a7f7b51725ede1047f1f04585d570c168c",
+   "bytes": 593,
+   "binary": "nvm-block-bench",
+   "command": "sudo ./bin/nvm-block-bench --threads=262144 --blk_size=64 --reqs=1 --pages=262144 --queue_depth=1024  --page_size=4096 --num_blks=2097152 --gpu=0 --n_ctrls=1 --num_queues=128 --random=true",
+   "options": {
+    "threads": "262144",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "262144",
+    "queue_depth": "1024",
+    "page_size": "4096",
+    "num_blks": "2097152",
+    "gpu": "0",
+    "n_ctrls": "1",
+    "num_queues": "128",
+    "random": "true"
+   },
+   "gpu_pci_ids": [
+    "0000:04:00.0"
+   ],
+   "host": "samsung_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": 328288,
+     "ops": 262144,
+     "bytes": 1073741824,
+     "ops_per_sec": 798519,
+     "gb_per_s": "3.04611"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "blocked",
+    "why": "raw NVMe queue API (read_data/write_data); GIDS maps it to direct-IO mode, already compared through the standalone envelope and the scaling smokes"
+   }
+  },
+  {
+   "file": "nvm_block_bench_2_sam.log",
+   "sha256": "e5654f8e6856bd62c38f4b001afc6ad5523320622bd0885061cb74923d6dba7e",
+   "bytes": 622,
+   "binary": "nvm-block-bench",
+   "command": "sudo ./bin/nvm-block-bench --threads=262144 --blk_size=64 --reqs=1 --pages=262144 --queue_depth=1024  --page_size=4096 --num_blks=2097152 --gpu=0 --n_ctrls=2 --num_queues=128 --random=true",
+   "options": {
+    "threads": "262144",
+    "blk_size": "64",
+    "reqs": "1",
+    "pages": "262144",
+    "queue_depth": "1024",
+    "page_size": "4096",
+    "num_blks": "2097152",
+    "gpu": "0",
+    "n_ctrls": "2",
+    "num_queues": "128",
+    "random": "true"
+   },
+   "gpu_pci_ids": [
+    "0000:04:00.0"
+   ],
+   "host": "samsung_host",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    },
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [],
+   "elapsed": [
+    {
+     "itr": null,
+     "type": null,
+     "elapsed_us": 172061,
+     "ops": 262144,
+     "bytes": 1073741824,
+     "ops_per_sec": "1.52355e+06",
+     "gb_per_s": "5.81188"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "blocked",
+    "why": "raw NVMe queue API (read_data/write_data); GIDS maps it to direct-IO mode, already compared through the standalone envelope and the scaling smokes"
+   }
+  },
+  {
+   "file": "nvm_cache_bench.log",
+   "sha256": "1252f2f4b27a2f4a7273327fc01447818d930a5c52ae9109e8db96a5c643ca44",
+   "bytes": 1286,
+   "binary": "nvm-cache-bench",
+   "command": "sudo ./bin/nvm-cache-bench -k 1 -p 2097152 -P 4096 -n 1 -t 1048576 -b 64 -d 1024 -q 135 -T 1 -e 8589934592 --gpu=0 -r 0",
+   "options": {
+    "k": "1",
+    "p": "2097152",
+    "P": "4096",
+    "n": "1",
+    "t": "1048576",
+    "b": "64",
+    "d": "1024",
+    "q": "135",
+    "T": "1",
+    "e": "8589934592",
+    "gpu": "0",
+    "r": "0"
+   },
+   "gpu_pci_ids": [
+    "0000:02:00.0"
+   ],
+   "host": "optane_host",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 135
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 32768,
+     "accesses": 1048576,
+     "misses": 1048576,
+     "miss_rate": 1,
+     "hits": 0,
+     "hit_rate": 0,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 1048576,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 1048576,
+     "hit_rate": 1,
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [
+    {
+     "itr": 0,
+     "type": 0,
+     "elapsed_us": "21351.4",
+     "ops": 16777216,
+     "bytes": 134217728,
+     "ops_per_sec": "7.85766e+08",
+     "gb_per_s": "5.85441"
+    },
+    {
+     "itr": 1,
+     "type": 0,
+     "elapsed_us": "738.304",
+     "ops": 16777216,
+     "bytes": 134217728,
+     "ops_per_sec": "2.2724e+10",
+     "gb_per_s": "169.307"
+    }
+   ],
+   "pattern_rows": [],
+   "cache_rows": [
+    {
+     "id": "0",
+     "type": "0",
+     "n_warps": "32768",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "16777216",
+     "iops": "785765697.813752",
+     "bytes": "134217728",
+     "gbps": "5.854411",
+     "time_us": "21351.423264"
+    },
+    {
+     "id": "1",
+     "type": "0",
+     "n_warps": "32768",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "16777216",
+     "iops": "22723993868.146492",
+     "bytes": "134217728",
+     "gbps": "169.306948",
+     "time_us": "738.304019"
+    }
+   ],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "reduced",
+    "threads": 1048576,
+    "why": "Itr1 (all hits) anchors the hit-path control cost; the 1M-thread run is reduced with the resident-wave structure kept (64 threads per CTA, __launch_bounds__(64,32))"
+   }
+  },
+  {
+   "file": "nvm_cc_bench_1_intel.log",
+   "sha256": "d5cc700e11c0be6c87f7a50d7b9eac672b8ae4568e8b0eb8decd74c8e709f16d",
+   "bytes": 1475,
+   "binary": "nvm-cc-bench",
+   "command": "sudo ./bin/nvm-cc-bench -f /workspace/user/bafsdata/GAP-kron.bel -l 0 --impl_type 20 --memalloc 6 --src 58720242 --n_ctrls 1 -p 4096 --gpu 0 --threads 128 -M $((8*1024*1024*1024)) -P 128 -C 8 -S 1",
+   "options": {
+    "f": "/workspace/user/bafsdata/GAP-kron.bel",
+    "l": "0",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "58720242",
+    "n_ctrls": "1",
+    "p": "4096",
+    "gpu": "0",
+    "threads": "128",
+    "M": "8589934592",
+    "P": "128",
+    "C": "8",
+    "S": "1"
+   },
+   "gpu_pci_ids": [],
+   "host": "unknown",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16524764,
+     "accesses": 1270205174,
+     "misses": 354511917,
+     "miss_rate": "0.279098",
+     "hits": 915693257,
+     "hit_rate": "0.720902",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16502729,
+     "accesses": 1270205148,
+     "misses": 353968164,
+     "miss_rate": "0.27867",
+     "hits": 916236984,
+     "hit_rate": "0.72133",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": {
+    "vertices": 134217726,
+    "edges": 4223264644
+   },
+   "cc_lines": [
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    },
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    }
+   ],
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_cc_bench_1_sam.log",
+   "sha256": "502d871adddc840193873c5dd21ad8a93060b4e0953a6f89a77f61afccadcac6",
+   "bytes": 1438,
+   "binary": "nvm-cc-bench",
+   "command": "sudo ./bin/nvm-cc-bench -f /workspace/user/bafsdata/GAP-kron.bel -l 0 --impl_type 20 --memalloc 6 --src 58720242 --n_ctrls 1 -p 4096 --gpu 1 --threads 128 -M $((8*1024*1024*1024)) -P 128 -C 8",
+   "options": {
+    "f": "/workspace/user/bafsdata/GAP-kron.bel",
+    "l": "0",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "58720242",
+    "n_ctrls": "1",
+    "p": "4096",
+    "gpu": "1",
+    "threads": "128",
+    "M": "8589934592",
+    "P": "128",
+    "C": "8"
+   },
+   "gpu_pci_ids": [],
+   "host": "unknown",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16524749,
+     "accesses": 1270205169,
+     "misses": 354066640,
+     "miss_rate": "0.278748",
+     "hits": 916138529,
+     "hit_rate": "0.721252",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16502707,
+     "accesses": 1270205134,
+     "misses": 353845039,
+     "miss_rate": "0.278573",
+     "hits": 916360095,
+     "hit_rate": "0.721427",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": {
+    "vertices": 134217726,
+    "edges": 4223264644
+   },
+   "cc_lines": [
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    },
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    }
+   ],
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_cc_bench_2_sam.log",
+   "sha256": "338cc149c766191c33ebc5f65a0e41261f60428168921a676f79e6a1fca6192d",
+   "bytes": 1465,
+   "binary": "nvm-cc-bench",
+   "command": "sudo ./bin/nvm-cc-bench -f /workspace/user/bafsdata/GAP-kron.bel -l 0 --impl_type 20 --memalloc 6 --src 58720242 --n_ctrls 2 -p 4096 --gpu 1 --threads 128 -M $((8*1024*1024*1024)) -P 128 -C 8",
+   "options": {
+    "f": "/workspace/user/bafsdata/GAP-kron.bel",
+    "l": "0",
+    "impl_type": "20",
+    "memalloc": "6",
+    "src": "58720242",
+    "n_ctrls": "2",
+    "p": "4096",
+    "gpu": "1",
+    "threads": "128",
+    "M": "8589934592",
+    "P": "128",
+    "C": "8"
+   },
+   "gpu_pci_ids": [],
+   "host": "unknown",
+   "controllers": [
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    },
+    {
+     "sqs": 129,
+     "cqs": 129,
+     "n_qps": 128
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 16524763,
+     "accesses": 1270205171,
+     "misses": 354401603,
+     "miss_rate": "0.279011",
+     "hits": 915803568,
+     "hit_rate": "0.720989",
+     "clsize": 4096
+    },
+    {
+     "read_ios": 16502832,
+     "accesses": 1270205224,
+     "misses": 353816610,
+     "miss_rate": "0.278551",
+     "hits": 916388614,
+     "hit_rate": "0.721449",
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": {
+    "vertices": 134217726,
+    "edges": 4223264644
+   },
+   "cc_lines": [
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    },
+    {
+     "iters": "4"
+    },
+    {
+     "components": "71164263"
+    }
+   ],
+   "reproducibility": {
+    "shim": "runs_but_dataset_missing",
+    "why": "MOLIERE_2016 / GAP-kron .bel datasets are not obtainable; the log's per-run times and access counts are recorded only"
+   }
+  },
+  {
+   "file": "nvm_pattern_bench.log",
+   "sha256": "9e15d5e8b50c79f9847952bb0aaf7a3de5c6041764dc6abbf2b863d4ac1581ca",
+   "bytes": 4639,
+   "binary": "nvm-pattern-bench",
+   "command": "sudo ./bin/nvm-pattern-bench --input_a=/workspace/user/bafsdata/GAP-kron.bel --memalloc=6 --threads=4194304 --n_elems=137438953472 --impl_type=3 --blk_size=128 --queue_depth=1024 --num_queues=135 --page_size=4096 --n_ctrls=1",
+   "options": {
+    "input_a": "/workspace/user/bafsdata/GAP-kron.bel",
+    "memalloc": "6",
+    "threads": "4194304",
+    "n_elems": "137438953472",
+    "impl_type": "3",
+    "blk_size": "128",
+    "queue_depth": "1024",
+    "num_queues": "135",
+    "page_size": "4096",
+    "n_ctrls": "1"
+   },
+   "gpu_pci_ids": [],
+   "host": "unknown",
+   "controllers": [
+    {
+     "sqs": 135,
+     "cqs": 135,
+     "n_qps": 135
+    }
+   ],
+   "page_cache_stats": [
+    {
+     "read_ios": 131072,
+     "accesses": 4194304,
+     "misses": 4194304,
+     "miss_rate": 1,
+     "hits": 0,
+     "hit_rate": 0,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    },
+    {
+     "read_ios": 0,
+     "accesses": 4194304,
+     "misses": 0,
+     "miss_rate": 0,
+     "hits": 4194304,
+     "hit_rate": 1,
+     "clsize": 4096
+    }
+   ],
+   "elapsed": [],
+   "pattern_rows": [
+    {
+     "p": "0",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "797566000.672973",
+     "bytes": "536870912",
+     "gbps": "5.942330"
+    },
+    {
+     "p": "1",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "49799391758.371330",
+     "bytes": "536870912",
+     "gbps": "371.034382"
+    },
+    {
+     "p": "2",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50451116401.548798",
+     "bytes": "536870912",
+     "gbps": "375.890109"
+    },
+    {
+     "p": "3",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50334868706.078766",
+     "bytes": "536870912",
+     "gbps": "375.023996"
+    },
+    {
+     "p": "4",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "49989322239.155258",
+     "bytes": "536870912",
+     "gbps": "372.449474"
+    },
+    {
+     "p": "5",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "49610899066.537041",
+     "bytes": "536870912",
+     "gbps": "369.630002"
+    },
+    {
+     "p": "6",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50257667401.372787",
+     "bytes": "536870912",
+     "gbps": "374.448802"
+    },
+    {
+     "p": "7",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50373558369.068062",
+     "bytes": "536870912",
+     "gbps": "375.312257"
+    },
+    {
+     "p": "8",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50373558369.068062",
+     "bytes": "536870912",
+     "gbps": "375.312257"
+    },
+    {
+     "p": "9",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50027482318.761513",
+     "bytes": "536870912",
+     "gbps": "372.733789"
+    },
+    {
+     "p": "10",
+     "impl": "3",
+     "ssd": "1",
+     "n_warps": "131072",
+     "ppw": "1",
+     "epp": "512",
+     "ios": "67108864",
+     "iops": "50296238429.055405",
+     "bytes": "536870912",
+     "gbps": "374.736178"
+    }
+   ],
+   "cache_rows": [],
+   "bfs_runs": [],
+   "graph": null,
+   "reproducibility": {
+    "shim": "runs",
+    "scale": "reduced",
+    "threads": 4194304,
+    "why": "P1..P10 (all hits, warp-per-page impl_type 3) anchor the hit path; P0 (all misses) anchors the miss path against Optane 4 KiB; the GAP-kron payload is replaced by a synthetic .dst (contents do not affect timing)"
+   }
+  }
+ ]
+}

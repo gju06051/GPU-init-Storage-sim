@@ -1,0 +1,184 @@
+--- a/headers/page_cache.h
++++ b/headers/page_cache.h
+@@ -23,6 +23,10 @@
+ #include "nvm_cmd.h"
+ 
+ #define FREE 2
++#ifdef GDIO_SLOT_DIAG
++#include "slot_probe.h"
++#endif
++
+ // enum locality {HIGH_SPATIAL, LOW_SPATIAL, MEDIUM_SPATIAL};
+ // template <typname T>
+ // stryct array_t {
+@@ -1094,6 +1098,10 @@
+ void range_d_t<T>::release_page(const size_t pg, const uint32_t count) const {
+     uint64_t index = pg;
+     pages[index].state.fetch_sub(count, simt::memory_order_release);
++#ifdef GDIO_SLOT_TIMES
++    gd_times[gd_tid()].ref_sub = gd_tick();
++#endif
++
+ }
+ 
+ template <typename T>
+@@ -1133,6 +1141,10 @@
+     //T ret;
+     uint64_t read_state,st,st_new;
+     read_state = pages[index].state.fetch_add(count, simt::memory_order_acquire);
++#ifdef GDIO_SLOT_TIMES
++    gd_times[gd_tid()].ref_add = gd_tick();
++#endif
++
+     do {
+         st = (read_state >> (CNT_SHIFT+1)) & 0x03;
+ 
+@@ -1174,6 +1186,10 @@
+                     //new_state |= DIRTY;
+                     //pages[index].state.fetch_or(new_state, simt::memory_order_relaxed);
+                     pages[index].state.fetch_xor(DISABLE_BUSY_ENABLE_VALID, simt::memory_order_release);
++#ifdef GDIO_SLOT_TIMES
++    gd_times[gd_tid()].valid = gd_tick();
++#endif
++
+                     return page_trans;
+     
+                     fail = false;
+@@ -1789,6 +1805,14 @@
+ __forceinline__
+ __device__
+ uint32_t page_cache_d_t::find_slot(uint64_t address, uint64_t range_id, const uint32_t queue_) {
++#ifdef GDIO_SLOT_DIAG
++    GdSlotRow result = {};
++#endif
++
++#ifdef GDIO_SLOT_TIMES
++    gd_times[gd_tid()].slot_enter = gd_tick();
++#endif
++
+     bool fail = true;
+     uint64_t count = 0;
+     uint64_t global_address =(uint64_t) ((address << n_ranges_bits) | range_id); //not elegant. but hack
+@@ -1816,10 +1840,18 @@
+ 
+         bool lock = false;
+         uint32_t v = this->cache_pages[page].page_take_lock.load(simt::memory_order_relaxed);
++#ifdef GDIO_SLOT_DIAG
++        result.locked += (v == LOCKED);
++#endif
++
+         //this->page_take_lock[page].compare_exchange_strong(unlocked, LOCKED, simt::memory_order_acquire, simt::memory_order_relaxed);
+         //not assigned to anyone yet
+         if ( v == FREE ) {
+             lock = this->cache_pages[page].page_take_lock.compare_exchange_weak(v, LOCKED, simt::memory_order_acquire, simt::memory_order_relaxed);
++#ifdef GDIO_SLOT_DIAG
++            result.free_cas_failed += !lock;
++            result.free_success += lock;
++#endif
+             if ( lock ) {
+                 this->cache_pages[page].page_translation = global_address;
+                 //this->cache_pages[page].range_id = range_id;
+@@ -1832,6 +1864,9 @@
+         else if ( v == UNLOCKED ) {
+ 
+             lock = this->cache_pages[page].page_take_lock.compare_exchange_weak(v, LOCKED, simt::memory_order_acquire, simt::memory_order_relaxed);
++#ifdef GDIO_SLOT_DIAG
++            result.assigned_cas_failed += !lock;
++#endif
+             if (lock) {
+                 //uint32_t previous_address = this->cache_pages[page].page_translation;
+                 uint64_t previous_global_address = this->cache_pages[page].page_translation;
+@@ -1846,8 +1881,19 @@
+ 
+                 uint32_t cnt = expected_state & CNT_MASK;
+                 uint32_t b = expected_state & BUSY;
++#ifdef GDIO_SLOT_DIAG
++                result.has_ref += (cnt != 0);
++                result.has_busy += (b != 0);
++                result.has_both += ((cnt != 0) && (b != 0));
++#endif
++
+                 if ((cnt == 0) && (b == 0) ) {
+                     new_expected_state = this->ranges[previous_range][previous_address].state.fetch_or(BUSY, simt::memory_order_acquire);
++#ifdef GDIO_SLOT_DIAG
++                    result.lost_busy_claim += ((new_expected_state & BUSY) != 0);
++                    result.ref_after_claim += ((new_expected_state & BUSY) == 0 && (new_expected_state & CNT_MASK) != 0);
++#endif
++
+                     if (((new_expected_state & BUSY ) == 0) ) {
+                         //while ((new_expected_state & CNT_MASK ) != 0) new_expected_state = this->ranges[previous_range][previous_address].state.load(simt::memory_order_acquire);
+                         if (((new_expected_state & CNT_MASK ) == 0) ) {
+@@ -1927,6 +1973,16 @@
+         }
+ 
+     } while(fail);
++#ifdef GDIO_SLOT_DIAG
++    result.attempts = (uint32_t)count;
++    result.address = (uint32_t)address;
++    result.slot = page;
++    gd_slots[gd_tid()] = result;
++#endif
++
++#ifdef GDIO_SLOT_TIMES
++    gd_times[gd_tid()].slot_exit = gd_tick();
++#endif
+     return page;
+ 
+ }
+--- /dev/null
++++ b/headers/slot_probe.h
+@@ -0,0 +1,41 @@
++#pragma once
++#include <cstdio>
++#include <cstdlib>
++// Diagnostic for the 4096-thread array fixture (one logical read per lane).
++struct GdSlotRow {
++    uint32_t attempts, locked, free_cas_failed, assigned_cas_failed, has_ref, has_busy,
++        has_both, lost_busy_claim, ref_after_claim, free_success, address, slot;
++};
++static __device__ GdSlotRow gd_slots[4096];
++static __device__ __forceinline__ unsigned gd_tid() {return blockIdx.x * blockDim.x + threadIdx.x;}
++#ifdef GDIO_SLOT_TIMES
++struct GdSlotTimes {unsigned long long ref_add, slot_enter, slot_exit, valid, ref_sub;};
++static __device__ GdSlotTimes gd_times[4096];
++static __device__ __forceinline__ unsigned long long gd_tick() {
++    unsigned long long v;
++    asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(v) :: "memory");
++    return v;
++}
++#endif
++static void gd_slot_dump() {
++    GdSlotRow* rows=new GdSlotRow[4096];
++    if (cudaMemcpyFromSymbol(rows,gd_slots,4096*sizeof(*rows))!=cudaSuccess)std::abort();
++    auto f=std::fopen("slot_reasons.csv","w"); if(!f)std::abort();
++    std::fprintf(f,"tid,attempts,locked,free_cas_failed,assigned_cas_failed,has_ref,has_busy,has_both,lost_busy_claim,ref_after_claim,free_success,address,slot\n");
++    for(int i=0;i<4096;++i) {
++        const auto& a=rows[i];
++        if(a.attempts)std::fprintf(f,"%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",i,a.attempts,a.locked,a.free_cas_failed,a.assigned_cas_failed,a.has_ref,a.has_busy,a.has_both,a.lost_busy_claim,a.ref_after_claim,a.free_success,a.address,a.slot);
++    }
++    std::fclose(f);delete[] rows;
++#ifdef GDIO_SLOT_TIMES
++    GdSlotTimes* times=new GdSlotTimes[4096];
++    if(cudaMemcpyFromSymbol(times,gd_times,4096*sizeof(*times))!=cudaSuccess)std::abort();
++    f=std::fopen("slot_times.csv","w");if(!f)std::abort();
++    std::fprintf(f,"tid,ref_add,slot_enter,slot_exit,valid,ref_sub\n");
++    for(int i=0;i<4096;++i){
++        const auto& t=times[i];
++        if(t.ref_add)std::fprintf(f,"%d,%llu,%llu,%llu,%llu,%llu\n",i,t.ref_add,t.slot_enter,t.slot_exit,t.valid,t.ref_sub);
++    }
++    std::fclose(f);delete[] times;
++#endif
++}
+--- a/src/array/main.cu
++++ b/src/array/main.cu
+@@ -180,6 +180,10 @@
+ 
+         //cuda_err_chk(cudaMemcpy(ret_array, h_pc.base_addr,page_size*n_pages, cudaMemcpyDeviceToHost));
+         cuda_err_chk(cudaDeviceSynchronize());
++#ifdef GDIO_SLOT_DIAG
++        gd_slot_dump();
++#endif
++
+         cuda_err_chk(cudaMemcpy(&after_ticket,h_pc.page_ticket_buf.get(),sizeof(after_ticket),cudaMemcpyDeviceToHost));
+         auto ticket_file=std::fopen("slot_ticket.csv","w");
+         if (!ticket_file) std::abort();

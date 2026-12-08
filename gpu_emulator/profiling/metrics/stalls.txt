@@ -1,0 +1,27 @@
+# Where warps wait, GPU-wide over a profiled range (a100/campaign.sh step 26): active warp-cycles and the
+# warp-cycles in each issue-stall state (selected = issuing), with the time and instructions they cover. In bam
+# mode the range includes the emulator's 2 SMs; subtract an emulator-only baseline scaled by gpu__time_duration.
+gpu__time_duration.sum
+gpc__cycles_elapsed.max
+smsp__cycles_active.sum
+smsp__warps_active.sum
+smsp__inst_executed.sum
+smsp__issue_active.sum
+smsp__warps_issue_stalled_barrier.sum
+smsp__warps_issue_stalled_branch_resolving.sum
+smsp__warps_issue_stalled_dispatch_stall.sum
+smsp__warps_issue_stalled_drain.sum
+smsp__warps_issue_stalled_imc_miss.sum
+smsp__warps_issue_stalled_lg_throttle.sum
+smsp__warps_issue_stalled_long_scoreboard.sum
+smsp__warps_issue_stalled_math_pipe_throttle.sum
+smsp__warps_issue_stalled_membar.sum
+smsp__warps_issue_stalled_mio_throttle.sum
+smsp__warps_issue_stalled_misc.sum
+smsp__warps_issue_stalled_no_instruction.sum
+smsp__warps_issue_stalled_not_selected.sum
+smsp__warps_issue_stalled_selected.sum
+smsp__warps_issue_stalled_short_scoreboard.sum
+smsp__warps_issue_stalled_sleeping.sum
+smsp__warps_issue_stalled_tex_throttle.sum
+smsp__warps_issue_stalled_wait.sum

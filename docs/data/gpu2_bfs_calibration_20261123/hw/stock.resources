@@ -1,0 +1,96 @@
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = src/bfs/main.cu src/auto_emu.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = src/bfs/main.cu
+
+Resource usage:
+ Common:
+  GLOBAL:81
+ Function _Z15throttle_memoryPj:
+  REG:8 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z23kernel_optimized_ptr_pcP9array_d_tImEPjjmPKmS4_PmS5_mmmm:
+  REG:32 STACK:144 SHARED:0 LOCAL:0 CONSTANT[0]:448 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z16kernel_optimizedPjjmPKmS1_PmS2_mmm:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:432 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z24kernel_coalesce_chunk_pcP9array_d_tImEPjjmPKmS4_Pm:
+  REG:32 STACK:136 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21kernel_coalesce_chunkPjjmPKmS1_Pm:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:400 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z32kernel_coalesce_hash_half_ptr_pcP9array_d_tImEPjjmPKmS4_Pmm:
+  REG:32 STACK:120 SHARED:0 LOCAL:0 CONSTANT[0]:416 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z25kernel_coalesce_hash_halfPjjmPKmS1_Pmm:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z34kernel_coalesce_hash_coarse_ptr_pcP9array_d_tImEPjjmPKmS4_Pmmm:
+  REG:32 STACK:144 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27kernel_coalesce_hash_coarsePjjmPKmS1_Pmmm:
+  REG:28 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:416 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27kernel_coalesce_hash_ptr_pcP9array_d_tImEPjjmPKmS4_Pmm:
+  REG:32 STACK:120 SHARED:0 LOCAL:0 CONSTANT[0]:416 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z20kernel_coalesce_hashPjjmPKmS1_Pmm:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z29kernel_coalesce_coarse_ptr_pcP9array_d_tImEPjjmPKmS4_Pmm:
+  REG:32 STACK:128 SHARED:0 LOCAL:0 CONSTANT[0]:416 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z22kernel_coalesce_coarsePjjmPKmS1_Pmm:
+  REG:28 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z22kernel_coalesce_ptr_pcP9array_d_tImEPjjmPKmS4_Pm:
+  REG:32 STACK:120 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18kernel_coalesce_pcP9array_d_tImEPjjmPKmS4_Pm:
+  REG:32 STACK:120 SHARED:0 LOCAL:0 CONSTANT[0]:408 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z15kernel_coalescePjjmPKmS1_Pm:
+  REG:22 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:400 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18kernel_baseline_pcP9array_d_tImEPjjmPKmS4_PmPyS6_:
+  REG:32 STACK:112 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z15kernel_baselinePjjmPKmS1_PmPyS3_:
+  REG:22 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:416 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z31kernel_frontier_coalesce_ptr_pcPjjmPKmP9array_d_tImEmPyPKjS_:
+  REG:32 STACK:128 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27kernel_frontier_coalesce_pcPjjmPKmP9array_d_tImEmPyPKjS_:
+  REG:32 STACK:128 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27kernel_frontier_baseline_pcPjjmPKmP9array_d_tImEmPyPKjS_:
+  REG:32 STACK:120 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z24kernel_frontier_coalescePjjmPKmS1_mPyPKjS_:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z24kernel_frontier_baselinePjjmPKmS1_mPyPKjS_:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13kernel_verifymPymh:
+  REG:24 STACK:16 SHARED:0 LOCAL:0 CONSTANT[0]:377 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z25kernel_first_vertex_step2mPmPymS_:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z25kernel_first_vertex_step1mPmmPy:
+  REG:18 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z7__flushP14page_cache_d_t:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = src/auto_emu.cu
+
+Resource usage:
+ Common:
+  GLOBAL:136
+ Function _ZN3emu19printf_setup_kernelEi:
+  REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:356 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3emu11stop_kernelEPNS_7ControlE:
+  REG:8 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3emu15emulator_kernelENS_12KernelParamsE:
+  REG:228 STACK:48 SHARED:0 LOCAL:0 CONSTANT[0]:496 TEXTURE:0 SURFACE:0 SAMPLER:0

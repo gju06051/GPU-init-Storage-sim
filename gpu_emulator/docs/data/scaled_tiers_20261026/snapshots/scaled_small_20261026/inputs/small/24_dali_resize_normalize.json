@@ -1,0 +1,33 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "resize_normalize": {
+      "storage_bytes": {
+        "images": 245760
+      },
+      "storage_total": 245760,
+      "cache_ratio": 5.7e-05,
+      "params": {
+        "workload": "resize_normalize",
+        "n_images": 4,
+        "height": 128,
+        "width": 160,
+        "resize_h": 96,
+        "resize_w": 96,
+        "crop_h": 80,
+        "crop_w": 80,
+        "crop_y0": 8,
+        "crop_x0": 8,
+        "variant": "resize_normalize",
+        "image_bytes": 262144
+      },
+      "image_bytes": 262144,
+      "image_sha256": "4212217ea1d32924e8ab840f1f8da3ea93d7acae4e5d77e86c5289f9c97bea05"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

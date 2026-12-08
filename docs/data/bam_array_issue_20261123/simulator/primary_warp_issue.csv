@@ -1,0 +1,5 @@
+program,page_bytes,ssd,arm,retained_runs,rep_ids,primary_commands_per_run,total_primary_commands,total_unique_warp_ticket_events,total_within_warp_intervals,min_intervals_per_run,max_intervals_per_run,median_of_run_median_warp_ticket_gap_us,median_of_run_median_ticket_to_publish_us
+array,4096,1,GPU2_traced,5,2 3 4 5 6,256,1280,785,624,112,135,76.43199999999996,51.20000000000002
+array,4096,1,active_model,1,0,256,256,144,111,111,111,40.0468085106383,15.636170212765961
+array,4096,4,GPU2_traced,4,2 3 5 6,256,1024,577,444,92,128,43.495999999999995,23.064000000000004
+array,4096,4,active_model,1,0,256,256,140,103,103,103,34.07517730496454,13.506028368794318

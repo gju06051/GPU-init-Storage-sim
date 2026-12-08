@@ -1,0 +1,12 @@
+{
+  "seed": 20261001,
+  "rows": 4096,
+  "contains_pattern": "cudf",
+  "find_pattern": "::",
+  "source": "compression_text.bin lines",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

@@ -1,0 +1,58 @@
+{
+  "groups": 80,
+  "raw_sha256": "048b9bffdd02f33f035a6ae28c3a446acd11c2d7766d2acb4a32301b71d6bd98",
+  "totals": {
+    "(32, 1)": {
+      "launches": 640,
+      "warps": 47520,
+      "atomic_returns": 807840,
+      "same_addr_warp_groups": 47520,
+      "ascending_pairs": 8230464,
+      "descending_pairs": 0,
+      "ascending_groups": 47520,
+      "descending_groups": 0,
+      "mixed_direction_groups": 0,
+      "contiguous_groups": 1570,
+      "interleaved_groups": 45950
+    },
+    "(32, 2)": {
+      "launches": 640,
+      "warps": 47520,
+      "atomic_returns": 807840,
+      "same_addr_warp_groups": 76032,
+      "ascending_pairs": 4580928,
+      "descending_pairs": 0,
+      "ascending_groups": 76032,
+      "descending_groups": 0,
+      "mixed_direction_groups": 0,
+      "contiguous_groups": 2432,
+      "interleaved_groups": 73600
+    },
+    "(64, 1)": {
+      "launches": 640,
+      "warps": 47520,
+      "atomic_returns": 807840,
+      "same_addr_warp_groups": 47520,
+      "ascending_pairs": 8230464,
+      "descending_pairs": 0,
+      "ascending_groups": 47520,
+      "descending_groups": 0,
+      "mixed_direction_groups": 0,
+      "contiguous_groups": 1570,
+      "interleaved_groups": 45950
+    },
+    "(64, 2)": {
+      "launches": 640,
+      "warps": 47520,
+      "atomic_returns": 807840,
+      "same_addr_warp_groups": 76032,
+      "ascending_pairs": 4580928,
+      "descending_pairs": 0,
+      "ascending_groups": 76032,
+      "descending_groups": 0,
+      "mixed_direction_groups": 0,
+      "contiguous_groups": 2432,
+      "interleaved_groups": 73600
+    }
+  }
+}

@@ -1,0 +1,656 @@
+{
+  "date": "2026-09-27",
+  "branch": "codex/address-translation-refactor",
+  "base_commit": "f1aa46ad6f64a56f7c72f692250e97d6436c90f4",
+  "evidence_class": "SIMULATOR_SELF_CONSISTENCY_NOT_HARDWARE_ACCURACY",
+  "raw_artifacts": "validation/review/",
+  "runtime_sha256": {
+    "baseline": "f5e2bc51c2406d19dc7caf5f6ecd9ed219f7e0d0b00af83ad4477b01d6b59999",
+    "core": "7806b727a19f2486c1ba643be19e576249ad99fefaa3d676cf9dc11b6fa81418",
+    "final": "0e4654dec0fbf081aa9b0a557ea2dcf959b45691ddde0497056c239fac2bc6fb"
+  },
+  "phase_scope": {
+    "core": "All gpu_vm fixes. Built and exercised before the shader.cc .nc reply-routing fix.",
+    "final": "Includes the shader.cc .nc reply-routing fix and startup VM config stdout flush. Focused mapping/unit tests, 14 routing/general-path simulations and 4 sequential GIDS native SM load/store cases run on this binary."
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "tests": 136,
+    "phase": "final",
+    "log": "validation/review/unit-logflush-final.log",
+    "log_sha256": "7255c9ef8cd5f25b62d42d180752713434802ea71706c32ded79b7fef45301ae"
+  },
+  "suites": {
+    "sm90": {
+      "status": "PASS",
+      "runs": 123,
+      "checks": [
+        {
+          "check": "all runs complete with host-verified data",
+          "detail": "123/123",
+          "status": "PASS"
+        },
+        {
+          "check": "off == unmodified reference (cycles, insn, L2 accesses, checksum)",
+          "detail": "differs=[]",
+          "status": "PASS"
+        },
+        {
+          "check": "ideal+identity == off",
+          "detail": "differs=[]",
+          "status": "PASS"
+        },
+        {
+          "check": "one_walk_per_distinct_page (stride: 1024 data pages + index/output page)",
+          "detail": "walks=1025",
+          "status": "PASS"
+        },
+        {
+          "check": "same_page_single_walk_per_page (data, index, output)",
+          "detail": "walks=3",
+          "status": "PASS"
+        },
+        {
+          "check": "default_l2_tlb_capacity_rewalk (stride: +1 walk from one 17-page set)",
+          "detail": "walks=1026",
+          "status": "PASS"
+        },
+        {
+          "check": "same_page_unaffected_by_l2_capacity",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "same_page_mshr_merging",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "bypass_reinjected_via_icnt (gather_cg: 8192 __ldcg loads)",
+          "detail": "cg_icnt=8192 cg_l1=3072 gather_l1=11264",
+          "status": "PASS"
+        },
+        {
+          "check": "l1d_path_reinjected_via_l1",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "local_memory_translated",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "pte_traffic_is_32B_per_read",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "page_size_monotonic_on_gather (4K > 64K > 2M >= ideal)",
+          "detail": "cycles=[102927, 19658, 6938, 4488]",
+          "status": "PASS"
+        },
+        {
+          "check": "walk_depth_matches_page_size (4K <= 4 reads, 2M <= 3 reads)",
+          "detail": "hist4k=[0, 7398, 238, 0, 16] hist2m=[0, 32, 0, 1, 0]",
+          "status": "PASS"
+        },
+        {
+          "check": "ideal_l2tlb_never_walks",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "flush_every_kernel_launch (3 launches)",
+          "detail": "flushes=3",
+          "status": "PASS"
+        }
+      ],
+      "phase": "core",
+      "raw_report": "validation/review/sm90/report.json",
+      "report_sha256": "5baf55c1a8c5afd36e55276659fcecd7d1609140ec18d5c6700b3189422868bd"
+    },
+    "a100": {
+      "status": "PASS",
+      "runs": 54,
+      "checks": [
+        {
+          "check": "all runs complete with host-verified data",
+          "detail": "54/54",
+          "status": "PASS"
+        },
+        {
+          "check": "hw2m: kernel launches flush nothing (3 launches)",
+          "detail": "flushes=0",
+          "status": "PASS"
+        },
+        {
+          "check": "hw64k: kernel launches flush nothing (3 launches)",
+          "detail": "flushes=0",
+          "status": "PASS"
+        },
+        {
+          "check": "L1 TLB holds 16 pages: no steady-state misses",
+          "detail": "miss/round=0.0",
+          "status": "PASS"
+        },
+        {
+          "check": "L1 TLB (LRU): a 17th page makes every access miss",
+          "detail": "miss/round=17.0",
+          "status": "PASS"
+        },
+        {
+          "check": "L1 TLB shared by the 2 SMs of a TPC (12 + 12 pages thrash)",
+          "detail": "miss/round=24.0",
+          "status": "PASS"
+        },
+        {
+          "check": "L1 TLB private across TPCs (12 + 12 pages fit)",
+          "detail": "miss/round=0.0",
+          "status": "PASS"
+        },
+        {
+          "check": "GPC TLB set holds 8 ranges (8 ranges x 3 pages: GPC hits, no misses)",
+          "detail": "hit/round=24.0 miss/round=0.0",
+          "status": "PASS"
+        },
+        {
+          "check": "GPC TLB (8-way LRU): a 9th range in the set misses every access; the shared TLB still hits",
+          "detail": "gpc miss/round=27.0 walks/round=0.0",
+          "status": "PASS"
+        },
+        {
+          "check": "GPC TLB shared by the SMs of one GPC (5 + 5 ranges in one set thrash)",
+          "detail": "miss/round=40.0",
+          "status": "PASS"
+        },
+        {
+          "check": "GPC TLB private across GPCs (5 + 5 ranges fit)",
+          "detail": "miss/round=0.0",
+          "status": "PASS"
+        },
+        {
+          "check": "16 pages of one 1 MiB range share one GPC and one shared-TLB entry",
+          "detail": "gpc: alloc=[8, 8] sub_fill=[15, 15] l2: alloc=[2, 2] sub_fill=[15, 15]",
+          "status": "PASS"
+        },
+        {
+          "check": "one walk fills all 16 sub-entries of its range (-vm_walk_fill_range)",
+          "detail": "walks=[2, 2] range-filled=15",
+          "status": "PASS"
+        },
+        {
+          "check": "shared TLB set + victim buffer hold 16 ranges of one slice (no steady walks)",
+          "detail": "walks/round=0.0 victim hits/round=32.0",
+          "status": "PASS"
+        },
+        {
+          "check": "shared TLB: a 17th range in the set walks every access",
+          "detail": "walks/round=34.0",
+          "status": "PASS"
+        },
+        {
+          "check": "2 MiB pages: L1 TLB holds 16 pages, a 17th misses every access",
+          "detail": "miss/round=[0.0, 17.0]",
+          "status": "PASS"
+        },
+        {
+          "check": "2 MiB pages: GPC sets indexed from VA bit 25 (8 ranges fit, a 9th misses)",
+          "detail": "miss/round=[0.0, 27.0]",
+          "status": "PASS"
+        },
+        {
+          "check": "every chain ran on its requested SM",
+          "detail": "",
+          "status": "PASS"
+        },
+        {
+          "check": "per-load latency grows level by level (L1 < GPC < shared < walk)",
+          "detail": "core cycles=[54.45, 61.95, 171.475, 802.525]",
+          "status": "PASS"
+        },
+        {
+          "check": "GPC TLB hit adds its configured latency (gpc_tlb_latency, within 3 cycles)",
+          "detail": "added=7.5 configured=9.0",
+          "status": "PASS"
+        },
+        {
+          "check": "shared TLB hit adds its configured latency (l2_tlb_latency, within 3 cycles)",
+          "detail": "added=109.52499999999999 configured=110.0",
+          "status": "PASS"
+        }
+      ],
+      "phase": "core",
+      "raw_report": "validation/review/a100/report.json",
+      "report_sha256": "a67eb4270fab39a21e9c6223e287fd7c8c11ea27e3be8d29a540dd2a87ec17b9"
+    },
+    "h100": {
+      "status": "PASS",
+      "runs": 22,
+      "checks": [
+        {
+          "check": "all runs complete with host-verified data",
+          "detail": "22/22",
+          "status": "PASS"
+        },
+        {
+          "check": "hw2m: kernel launches flush nothing (3 launches)",
+          "detail": "flushes=0",
+          "status": "PASS"
+        },
+        {
+          "check": "hw64k: kernel launches flush nothing (3 launches)",
+          "detail": "flushes=0",
+          "status": "PASS"
+        }
+      ],
+      "phase": "core",
+      "raw_report": "validation/review/h100/report.json",
+      "report_sha256": "918dcf9dfc87fba974524756c5bd1002fdcb875a3a21239bc422f0e754749d61"
+    },
+    "native-sm-ldst": {
+      "status": "PASS",
+      "phase": "final",
+      "runs": 4,
+      "results": [
+        {
+          "case": "same_page_native_hit",
+          "status": "PASS",
+          "invariant_errors": [],
+          "cycles": 40875
+        },
+        {
+          "case": "one_slot_reuse",
+          "status": "PASS",
+          "invariant_errors": [],
+          "cycles": 131055
+        },
+        {
+          "case": "cold_post_fill",
+          "status": "PASS",
+          "invariant_errors": [],
+          "cycles": 56349
+        },
+        {
+          "case": "mixed_native_storage",
+          "status": "PASS",
+          "invariant_errors": [],
+          "cycles": 40272
+        }
+      ],
+      "raw_report": "validation/review/native-logflush-final/report.json"
+    },
+    "writeback": {
+      "status": "PASS",
+      "runs": 4,
+      "phase": "core",
+      "raw_report": "validation/review/writeback/report.json"
+    },
+    "ideal_queue": {
+      "status": "PASS",
+      "phase": "core",
+      "runs": 2,
+      "profiles": {
+        "paper": {
+          "exit": 0,
+          "cycles": 33242,
+          "queue_max": 1,
+          "walks": 0,
+          "errors": []
+        },
+        "h100": {
+          "exit": 0,
+          "cycles": 12161,
+          "queue_max": 1,
+          "walks": 0,
+          "errors": []
+        }
+      },
+      "raw_report": "validation/review/ideal-queue/report.json"
+    },
+    "bounded_stress": {
+      "status": "PASS",
+      "pairs": 11,
+      "errors": [],
+      "phase": "core versus baseline",
+      "runs": 22,
+      "compared_metrics": [
+        "cycles",
+        "instructions",
+        "L2 accesses",
+        "checksum",
+        "VM counters",
+        "drain"
+      ],
+      "raw_report": "validation/review/bounded-stress/report.json"
+    },
+    "nc-routing-final": {
+      "status": "PASS",
+      "phase": "final",
+      "runs": 8,
+      "results": {
+        "nc_full_skip0/gather_nc": {
+          "exit": 0,
+          "cycles": 6433,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_full_skip1/gather_nc": {
+          "exit": 0,
+          "cycles": 6348,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_ideal_l2tlb_skip0/gather_nc": {
+          "exit": 0,
+          "cycles": 4062,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_ideal_l2tlb_skip1/gather_nc": {
+          "exit": 0,
+          "cycles": 3977,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_ideal_skip0/gather_nc": {
+          "exit": 0,
+          "cycles": 3952,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_ideal_skip1/gather_nc": {
+          "exit": 0,
+          "cycles": 3867,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_off_skip0/gather_nc": {
+          "exit": 0,
+          "cycles": 3952,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "nc_off_skip1/gather_nc": {
+          "exit": 0,
+          "cycles": 3867,
+          "insn": 25,
+          "checksum": "0x3710adfc270179f6",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        }
+      },
+      "raw_report": "validation/review/nc-routing-final/report.json"
+    },
+    "nc-general-final": {
+      "status": "PASS",
+      "phase": "final",
+      "runs": 6,
+      "results": {
+        "gather_cg-skip0": {
+          "exit": 0,
+          "cycles": 10670,
+          "insn": 11776,
+          "checksum": "0x6088087860f3a77c",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "gather_cg-skip1": {
+          "exit": 0,
+          "cycles": 10575,
+          "insn": 11776,
+          "checksum": "0x6088087860f3a77c",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "scatter-skip0": {
+          "exit": 0,
+          "cycles": 7789,
+          "insn": 10752,
+          "checksum": "0x2ed8d30d18e29c96",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "scatter-skip1": {
+          "exit": 0,
+          "cycles": 7686,
+          "insn": 10752,
+          "checksum": "0x2ed8d30d18e29c96",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "atomic-skip0": {
+          "exit": 0,
+          "cycles": 10732,
+          "insn": 24576,
+          "checksum": "0x0c6f2965fa5577f0",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        },
+        "atomic-skip1": {
+          "exit": 0,
+          "cycles": 10553,
+          "insn": 24576,
+          "checksum": "0x0c6f2965fa5577f0",
+          "probe_status": "PASS",
+          "probe_errors": 0,
+          "invariant_errors": [],
+          "result_errors": []
+        }
+      },
+      "raw_report": "validation/review/nc-general-final/report.json"
+    }
+  },
+  "nc_before_reproduction": {
+    "expected_status": "FAIL",
+    "cycle_limit": 50000,
+    "result": "All four VM modes finish with skip0; skip1 reaches the cycle limit without host-verified completion.",
+    "runs": {
+      "nc_full_skip0": {
+        "cycles": 6433,
+        "exit": 0,
+        "probe_status": "PASS",
+        "result_errors": []
+      },
+      "nc_full_skip1": {
+        "cycles": 50000,
+        "exit": 1,
+        "probe_status": null,
+        "result_errors": [
+          "expected one VM_PROBE_RESULT, found 0"
+        ]
+      },
+      "nc_ideal_l2tlb_skip0": {
+        "cycles": 4062,
+        "exit": 0,
+        "probe_status": "PASS",
+        "result_errors": []
+      },
+      "nc_ideal_l2tlb_skip1": {
+        "cycles": 50000,
+        "exit": 1,
+        "probe_status": null,
+        "result_errors": [
+          "expected one VM_PROBE_RESULT, found 0"
+        ]
+      },
+      "nc_ideal_skip0": {
+        "cycles": 3952,
+        "exit": 0,
+        "probe_status": "PASS",
+        "result_errors": []
+      },
+      "nc_ideal_skip1": {
+        "cycles": 50000,
+        "exit": 1,
+        "probe_status": null,
+        "result_errors": [
+          "expected one VM_PROBE_RESULT, found 0"
+        ]
+      },
+      "nc_off_skip0": {
+        "cycles": 3952,
+        "exit": 0,
+        "probe_status": "PASS",
+        "result_errors": []
+      },
+      "nc_off_skip1": {
+        "cycles": 50000,
+        "exit": 1,
+        "probe_status": null,
+        "result_errors": [
+          "expected one VM_PROBE_RESULT, found 0"
+        ]
+      }
+    },
+    "raw_report": "validation/review/nc-routing-before-valid/report.json"
+  },
+  "existing_workload_comparison": {
+    "compared": 112,
+    "functional_differences": [],
+    "timing_differences": [
+      {
+        "tag": "flush",
+        "case": "local",
+        "before": 15328,
+        "after": 15336
+      },
+      {
+        "tag": "full4k",
+        "case": "local",
+        "before": 17343,
+        "after": 17360
+      },
+      {
+        "tag": "full4k",
+        "case": "mixed",
+        "before": 61034,
+        "after": 61044
+      },
+      {
+        "tag": "full64k",
+        "case": "local",
+        "before": 15328,
+        "after": 15336
+      },
+      {
+        "tag": "full64k_chunk",
+        "case": "local",
+        "before": 15309,
+        "after": 15327
+      },
+      {
+        "tag": "full64k_page",
+        "case": "local",
+        "before": 15290,
+        "after": 15338
+      },
+      {
+        "tag": "ideal_l2tlb",
+        "case": "gather_cg",
+        "before": 5472,
+        "after": 5469
+      },
+      {
+        "tag": "ideal_l2tlb",
+        "case": "local",
+        "before": 11724,
+        "after": 11723
+      }
+    ]
+  },
+  "limitations": [
+    "The core matrices were not repeated after the isolated shader.cc reply-routing and startup stdout-flush changes; final routing, general-path and native regressions cover those changes.",
+    "Five previously timed-out full-size minimum-capacity cases remain unverified; bounded inputs are separate evidence.",
+    "cp.async and TMA were reviewed in code but not tested by runtime probes.",
+    "Extremely high NVIDIA v3 4 KiB page-table addresses outside the fixed physical namespace are rejected; sparse page tables are not implemented.",
+    "Resident-memory model only: no OS faults, migration or reclamation; published profiles are not hardware calibration."
+  ],
+  "probe_sha256": "5f9880309543f846e8a35d3f8c170910bf1c9b5957a5819be531765a94e097c9",
+  "final_log_gate_recheck": {
+    "status": "PASS",
+    "checked": 245,
+    "gates": {
+      "AccelSim2-GIDS/gids/scripts/run_vm_translation_validation.py": "5a541e861d5f8fd743963695684f428469fd09be98cc73cd8b488ce9de3b2048",
+      "AccelSim2-GIDS/gids/scripts/vm_translation_invariants.py": "b5213475de823fa8f924d2e99d6cc848920a86fb0db217191ba9982cb85670c4"
+    },
+    "original_recheck": "validation/review/final-log-recheck.json",
+    "replacement_scope": "native-sm-ldst replaced with native-logflush-final (4 runs), nc-routing-after replaced with nc-routing-final (8), nc-general-after replaced with nc-general-final (6); all replacements run and rechecked on final runtime",
+    "superseded_failures": [
+      {
+        "errors": [
+          "missing config walk_steps"
+        ],
+        "evidence": "stdout.log:408 contains a checksum record inserted into the first GPU VM config line, followed by a PTX extraction message; line 410 resumes seed/phys_mem/pa_namespace_bit/walk_steps without the config prefix. Raw evidence is preserved.",
+        "path": "validation/review/native-sm-ldst/cold_post_fill/raw/canonical/gids_window_read_tiny/gids_lat21780_q8/stdout.log"
+      }
+    ],
+    "native_recheck": [
+      {
+        "case": "same_page_native_hit",
+        "status": "PASS",
+        "invariant_errors": [],
+        "cycles": 40875
+      },
+      {
+        "case": "one_slot_reuse",
+        "status": "PASS",
+        "invariant_errors": [],
+        "cycles": 131055
+      },
+      {
+        "case": "cold_post_fill",
+        "status": "PASS",
+        "invariant_errors": [],
+        "cycles": 56349
+      },
+      {
+        "case": "mixed_native_storage",
+        "status": "PASS",
+        "invariant_errors": [],
+        "cycles": 40272
+      }
+    ],
+    "other_log_failures": []
+  }
+}

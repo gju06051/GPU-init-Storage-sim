@@ -1,0 +1,75 @@
+{
+  "parameters": {
+    "rows": 89478144,
+    "queries": 2048,
+    "degree": 32,
+    "clusters": 64,
+    "storage_bytes": 34359607296,
+    "gpu_buffer_bytes": 22906404864,
+    "note": null,
+    "iterations_mean": 88.6,
+    "evaluations_mean": 2864.4,
+    "row_reads_a_pass": 6047771,
+    "page_reads_over_storage_pages": 0.721,
+    "distinct_page_fraction": 0.4532
+  },
+  "files": {
+    "generated/03_cuvs_cagra/vectors.npy": {
+      "bytes": 22906404992,
+      "sha256": "b657f7a9ac7865ac73322f575edec62388c877db2c48616e2e1b536cefb402a2"
+    },
+    "derived/03_cuvs_cagra/cagra_graph.npy": {
+      "bytes": 11453202560,
+      "sha256": "9d108d9d20c516db4a0a1d2caac9cb896796e7e3ad08e2e5e2ef570204e70343"
+    },
+    "generated/03_cuvs_cagra/queries.npy": {
+      "bytes": 524416,
+      "sha256": "a6e881115a60f49d7ad67267eef0aa63f0984e0d756a8b31ef6a7d9f0b9af457"
+    },
+    "derived/03_cuvs_cagra/expected_ids.npy": {
+      "bytes": 163968,
+      "sha256": "0a4c8005e3fe296c5bd591d4b690be66168d9726a9a5d4d21dee14ecb8b36bde"
+    },
+    "derived/03_cuvs_cagra/expected_distances.npy": {
+      "bytes": 82048,
+      "sha256": "cb87b37fd0412c9cf1aca06558a667952f32ea0d14730177a5d08932d4ad5ec3"
+    },
+    "derived/03_cuvs_cagra/export.lock.json": {
+      "bytes": 636,
+      "sha256": "da283cc31b02598194927bdc06065ee25862825da688c6effa94137d8dcd7c2c"
+    },
+    "config/03_cuvs_cagra.json": {
+      "bytes": 42,
+      "sha256": "dce294dbef2e337f2b5495e83a3292523de1bbbdcf63d765eb34d35681d711fe"
+    }
+  },
+  "variants": {
+    "graph_search": {
+      "storage_bytes": {
+        "vectors": 22906404864,
+        "graph": 11453202432
+      },
+      "storage_total": 34359607296,
+      "cache_ratio": 8.0,
+      "params": {
+        "workload": "graph_search",
+        "n_rows": 89478144,
+        "dim": 64,
+        "degree": 32,
+        "n_queries": 2048,
+        "k": 10,
+        "itopk": 64,
+        "n_seeds": 32,
+        "max_iterations": 256,
+        "salt": 20261001,
+        "variant": "graph_search",
+        "tier": "xlarge"
+      },
+      "image_bytes": 34359607296,
+      "image_sha256": "055869b84bd685144d324deecefdfae9ae0c712b9cf02db39161f27a526ef221",
+      "build_s": 74.23
+    }
+  },
+  "generate_s": 111.89,
+  "generate_wall_s": 200.1
+}

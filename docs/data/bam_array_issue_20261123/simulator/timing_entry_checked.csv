@@ -1,0 +1,5 @@
+profile,ssds,warps,matched,min_err_cycles,max_err_cycles,median_err_cycles,native_spread_cycles,sim_spread_cycles
+fair_timing,1,128,128,0,0,0.0,361,361
+fair_timing,4,128,128,0,0,0.0,587,587
+replay_timing,1,128,128,0,0,0.0,361,361
+replay_timing,4,128,128,0,0,0.0,587,587

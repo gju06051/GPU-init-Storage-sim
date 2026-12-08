@@ -1,0 +1,472 @@
+{
+  "case": "14_cudf_csv_decode",
+  "stage": "ubench",
+  "run_id": "20261014T060259Z_memory_resident_20261014_port_r3",
+  "status": "PASS",
+  "evidence_class": "bam_port_real_gpu_emulated_ssd",
+  "gpu_uuid": "GPU-fixture-A",
+  "build": {
+    "target": "ubench",
+    "built_at_utc": "2026-10-14T05:50:28.660337+00:00",
+    "binary_sha256": "8d3d2484a7f67a7f452c8965d348395dde6577327d452788785fe322f5dec299",
+    "sources": {
+      "bam_workloads.cuh": "bb9b66bc45933dd3cc8a35ffa582949060d1f78acdb022f425743d5e248e0cde",
+      "fma_probe.cu": "2d76a76e1cb551f0841c3dc3e65e24901affc5b4d00d997f4c14c706c3c18803",
+      "host_graph.inc": "4c6d79d8c1abf67a97fea4f55bc80a5bce65cd9ad649b4bd6cd39dd95e220090",
+      "host_media.inc": "ed334eb193bea050472d374bdea8c35fca4cfc45767a0f47b4c42a0b0d7a4a11",
+      "host_ml.inc": "90fd7a2ba12ea32a78f60b9c1f351795cbbaa739ec002a010bd4b2dd5d4dfd3e",
+      "host_probe.inc": "cf03b854e60d5a952fe03e053e3d7544c94b3e8d1aa7aadc7794ed2d8c090e89",
+      "host_table.inc": "42bfe8abf9d7461a714d241315ffabea032c12ed8a0129e6cd4e8ba543c393e9",
+      "k_graph.cuh": "415f3c1dd72340479b817648c31b5b392410b7fadf08cf74fe29a0a088a1e604",
+      "k_media.cuh": "ddb6323436522351906f2767ff80c0d0e22cc007827c27b44cecf529cd39adda",
+      "k_ml.cuh": "243169cbb05ee96c2c6445c08cf5f567033f10f2249b53a9a2e017dec81a5afa",
+      "k_probe.cuh": "d6a40758414f60e72222eebbe83b6f382b28b5c8d161a898abdc3dfbe2fdd96d",
+      "k_table.cuh": "47e8e9043df0f5a67638d2427beba2b78da3e3c6667c304bb959ebe746294512",
+      "shfl_probe.cu": "81bd77a5eb4624b5cf28172af4fce19b17d34522ef6ac7d3bb277d2d3ebac302",
+      "sim_check.cu": "fe60f0e7fa35d01fdcd65ef321a0267c174f9d24eb6e0adf6fb32f8be71bb4dd",
+      "sim_check2.cu": "a374aaae88c470f070c368bcc47af17d55b9de0a17ff385b2ecdebe186a29b42",
+      "sim_probe.cu": "e9543fafb946ebb6c6ab9acd8dc674876613271367b473de5d1fea047fc415cd",
+      "workloads.cu": "4e14e47359cc3797386038f677150d64efe8f582c6e76fe150302b1eaef2dd38"
+    },
+    "backend_tree_revision": "9629ed01e9c47861838907db48953822c733e91b",
+    "nvcc": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+    "flags": "-O3 -std=c++17 -lineinfo -ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh -gencode arch=compute_80,code=sm_80 -DBW_BACKEND_UBENCH -I/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_include -I/workspace/GPU-init-Storage-sim/gpu_emulator/include -I/workspace/GPU-init-Storage-sim/benchmarks/bam"
+  },
+  "options": {
+    "cases": [
+      "14_cudf_csv_decode"
+    ],
+    "gpu": "GPU-fixture-A",
+    "modes": "direct,bam",
+    "passes": 6,
+    "page": 4096,
+    "cache": 67108864,
+    "queues": 16,
+    "qdepth": 1024,
+    "block": 128,
+    "ssd": "optane",
+    "emu_sms": 2,
+    "emu_arg": [],
+    "grid_sms": 106,
+    "timeout": 120,
+    "label": "memory_resident_20261014_port_r3",
+    "binary": "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+    "no_current": true
+  },
+  "rows": [
+    {
+      "case": "14_cudf_csv_decode",
+      "variant": "csv_decode",
+      "mode": "direct",
+      "returncode": 0,
+      "wall_s": 0.429,
+      "evidence_class": "bam_port_real_gpu_device_memory",
+      "timing_clock": "cuda_event_workload_stream",
+      "timing_scope": "workload run: includes launch gaps and in-run resets; excludes setup/H2D and output saving",
+      "status": "PASS",
+      "verification": {
+        "checks": {
+          "pass0": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass1": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass2": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass3": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass4": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass5": {
+            "columns": true,
+            "parse_errors": true
+          }
+        }
+      },
+      "command": [
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--bundle=/workspace/GPU-init-Storage-sim/benchmarks/results/14_cudf_csv_decode/ubench/20261014T060259Z_memory_resident_20261014_port_r3/bundle_csv_decode",
+        "--out=/workspace/GPU-init-Storage-sim/benchmarks/results/14_cudf_csv_decode/ubench/20261014T060259Z_memory_resident_20261014_port_r3/csv_decode_direct",
+        "--mode=direct",
+        "--passes=6",
+        "--page=4096",
+        "--cache=67108864",
+        "--queues=16",
+        "--qdepth=1024",
+        "--block=128",
+        "--timeout=120",
+        "--grid-sms=106"
+      ],
+      "stderr_tail": "",
+      "pass_ms": [
+        0.080896,
+        0.04096,
+        0.039936,
+        0.039936,
+        0.039936,
+        0.038912
+      ],
+      "launch": {
+        "block": 128,
+        "max_blocks": 424,
+        "device_sms": 108,
+        "workload_sms": 108
+      },
+      "record": {
+        "bench": "bam_workloads",
+        "backend": "ubench",
+        "workload": "csv_decode",
+        "mode": "direct",
+        "passes": 6,
+        "page": 4096,
+        "cache": 67108864,
+        "queues": 16,
+        "qdepth": 1024,
+        "ctrls": 1,
+        "block": 128,
+        "max_blocks": 424,
+        "device_sms": 108,
+        "workload_sms": 108,
+        "grid_sms": 106,
+        "pass_ms": [
+          0.080896,
+          0.04096,
+          0.039936,
+          0.039936,
+          0.039936,
+          0.038912
+        ],
+        "outputs": [
+          "columns",
+          "parse_errors"
+        ],
+        "git": "66d8a40076d5",
+        "bam_sha256": "f69c28cdff3fb9f0",
+        "device": {
+          "name": "NVIDIA A100 80GB PCIe",
+          "cc": "8.0",
+          "sms": 108,
+          "sm_clock_khz": 1410000,
+          "mem_clock_khz": 1512000,
+          "mem_bus_bits": 5120,
+          "l2_bytes": 41943040,
+          "smem_per_sm": 167936,
+          "smem_per_block_optin": 166912,
+          "reserved_smem_per_block": 1024,
+          "max_threads_per_sm": 2048,
+          "global_mem_bytes": 84974239744,
+          "pci_bus_id": "0000:05:00.0",
+          "driver_version": 12040,
+          "runtime_version": 12030
+        }
+      }
+    },
+    {
+      "case": "14_cudf_csv_decode",
+      "variant": "csv_decode",
+      "mode": "bam",
+      "returncode": 0,
+      "wall_s": 3.162,
+      "evidence_class": "bam_port_real_gpu_emulated_ssd",
+      "timing_clock": "cuda_event_workload_stream",
+      "timing_scope": "workload run: includes launch gaps and in-run resets; excludes setup/H2D and output saving",
+      "status": "PASS",
+      "verification": {
+        "checks": {
+          "pass0": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass1": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass2": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass3": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass4": {
+            "columns": true,
+            "parse_errors": true
+          },
+          "pass5": {
+            "columns": true,
+            "parse_errors": true
+          }
+        }
+      },
+      "command": [
+        "/workspace/GPU-init-Storage-sim/benchmarks/build_memory_20261014/ubench/bam_workloads",
+        "--bundle=/workspace/GPU-init-Storage-sim/benchmarks/results/14_cudf_csv_decode/ubench/20261014T060259Z_memory_resident_20261014_port_r3/bundle_csv_decode",
+        "--out=/workspace/GPU-init-Storage-sim/benchmarks/results/14_cudf_csv_decode/ubench/20261014T060259Z_memory_resident_20261014_port_r3/csv_decode_bam",
+        "--mode=bam",
+        "--passes=6",
+        "--page=4096",
+        "--cache=67108864",
+        "--queues=16",
+        "--qdepth=1024",
+        "--block=128",
+        "--timeout=120",
+        "--grid-sms=106",
+        "--ssd=optane",
+        "--emu-sms=2"
+      ],
+      "stderr_tail": "",
+      "pass_ms": [
+        0.224256,
+        0.155648,
+        0.155648,
+        0.155648,
+        0.157696,
+        0.154624
+      ],
+      "launch": {
+        "block": 128,
+        "max_blocks": 424,
+        "device_sms": 108,
+        "workload_sms": 106
+      },
+      "emu": {
+        "profile": "optane",
+        "lat_model": "max",
+        "lat_ns": 11000,
+        "fetched": 23,
+        "completed": 23,
+        "write_commands": 0,
+        "bytes": 90624,
+        "post_lag_mean_ns": 1777.74,
+        "post_lag_max_ns": 2312,
+        "cq_full": 0,
+        "inflight_at_stop": 0,
+        "emu_ctas": 2,
+        "n_queues": 16,
+        "queues_used": 9,
+        "device_miops": 0.561523,
+        "sm_cycles_per_ns": 1.40898,
+        "image_loaded_bytes": 131072
+      },
+      "emu_raw": {
+        "profile": "optane",
+        "lat_ns": 11000,
+        "lat0_ns": 11000,
+        "lat_model": "max",
+        "latency_ns": 11000,
+        "ps_per_cmd": 196078,
+        "ps_per_byte": 163,
+        "write_latency_ns": 11000,
+        "write_ps_per_cmd": 196078,
+        "write_ps_per_byte": 163,
+        "lba_bytes": 512,
+        "mps": 4096,
+        "max_queues": 128,
+        "capacity_bytes": 1099511627776,
+        "data": "copy",
+        "doorbells": "gpu",
+        "image_regions": 1,
+        "image_bytes": 131072,
+        "image_loaded_bytes": 131072,
+        "image_scope": "per_device",
+        "image_regions_per_device": 1,
+        "backing": "gpu",
+        "n_devices": 1,
+        "n_queues": 16,
+        "emu_ctas": 2,
+        "emu_warps_per_cta": 8,
+        "emu_smem_bytes": 166912,
+        "post_batch": 32,
+        "fetch_cap": 32,
+        "pair_copy": 1,
+        "post_first": 1,
+        "idle_sleep_ns": 0,
+        "fifo_cap": 1024,
+        "fetched": 23,
+        "write_commands": 0,
+        "completed": 23,
+        "bytes": 90624,
+        "busy_visits": 20,
+        "cq_full": 0,
+        "fifo_full_polls": 0,
+        "max_inflight_per_queue": 4,
+        "inflight_at_stop": 0,
+        "post_lag_mean_ns": 1777.74,
+        "post_lag_max_ns": 2312,
+        "warp_busy_fraction": {
+          "mean": 0.00110269,
+          "max": 0.00354031,
+          "warps": 16
+        },
+        "iter_mean_ns": 561.827,
+        "iter_max_ns": 11264,
+        "sm_cycles_per_ns": 1.40898,
+        "emu_ns_per_command": {
+          "fetch_incl_payload": 1736.35,
+          "payload": 890.435,
+          "cqe": 1157.57
+        },
+        "fast_copies": 20,
+        "fast_pairs": 10,
+        "device_window_ms": 0.04096,
+        "device_miops": 0.561523,
+        "queues_used": 9,
+        "completed_per_queue": {
+          "min": 1,
+          "mean": 2.55556,
+          "max": 4
+        },
+        "inflight": {
+          "sample_us": 10,
+          "samples": 4,
+          "taken": 367,
+          "cap": 1048576,
+          "truncated": false,
+          "mean": 5.75,
+          "p10": 0,
+          "p50": 1,
+          "p90": 10,
+          "max": 12,
+          "zero_frac": 0.25
+        },
+        "smids": [
+          0,
+          2
+        ]
+      },
+      "range_counts_per_pass": [
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        },
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        },
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        },
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        },
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        },
+        {
+          "csv": {
+            "access": 0,
+            "hit": 0,
+            "miss": 0,
+            "read_io": 0
+          }
+        }
+      ],
+      "record": {
+        "bench": "bam_workloads",
+        "backend": "ubench",
+        "workload": "csv_decode",
+        "mode": "bam",
+        "passes": 6,
+        "page": 4096,
+        "cache": 67108864,
+        "queues": 16,
+        "qdepth": 1024,
+        "ctrls": 1,
+        "block": 128,
+        "max_blocks": 424,
+        "device_sms": 108,
+        "workload_sms": 106,
+        "grid_sms": 106,
+        "pass_ms": [
+          0.224256,
+          0.155648,
+          0.155648,
+          0.155648,
+          0.157696,
+          0.154624
+        ],
+        "outputs": [
+          "columns",
+          "parse_errors"
+        ],
+        "git": "66d8a40076d5",
+        "bam_sha256": "f69c28cdff3fb9f0",
+        "device": {
+          "name": "NVIDIA A100 80GB PCIe",
+          "cc": "8.0",
+          "sms": 108,
+          "sm_clock_khz": 1410000,
+          "mem_clock_khz": 1512000,
+          "mem_bus_bits": 5120,
+          "l2_bytes": 41943040,
+          "smem_per_sm": 167936,
+          "smem_per_block_optin": 166912,
+          "reserved_smem_per_block": 1024,
+          "max_threads_per_sm": 2048,
+          "global_mem_bytes": 84974239744,
+          "pci_bus_id": "0000:05:00.0",
+          "driver_version": 12040,
+          "runtime_version": 12030
+        }
+      }
+    }
+  ],
+  "bundles": {
+    "csv_decode": {
+      "params": {
+        "workload": "csv_decode",
+        "n_bytes": 89213,
+        "header_bytes": 13,
+        "n_cols": 4,
+        "max_rows": 4097,
+        "variant": "csv_decode",
+        "storage.csv.offset": 0,
+        "storage.csv.count": 11152,
+        "image_bytes": 131072
+      },
+      "layout": {
+        "csv": {
+          "offset": 0,
+          "count": 11152,
+          "dtype": "uint64",
+          "bytes": 89216
+        }
+      },
+      "image_sha256": "c4817ffa74ae836b1642e6cb54a9dd6fbdfa9a99f2c6dd4e71a8568116be6544",
+      "inputs": {}
+    }
+  }
+}

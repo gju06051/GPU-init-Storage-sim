@@ -1,0 +1,20 @@
+# future_ssd.txt rows that need more emulator lanes than 6 SMs give (one lane per queue: SMs x 8 warps
+# x 32 lanes >= SSDs x queues): 8 emulator SMs for 16 SSDs, 16 for 32. Plus the emulator-capacity
+# controls at the ceiling (16 SSDs on 8 or 16 SMs, 32 SSDs on 16 or 24 SMs).
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --label=ideal512_x16_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=raw --emu-sms=16 --data=none --verify=0 --label=ideal512_x32_raw
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --label=ideal512_x16_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=32 --path=bam --emu-sms=16 --data=none --verify=0 --label=ideal512_x32_bam
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=raw --emu-sms=16 --data=none --verify=0 --label=ideal512_x32_raw_t256k
+fut queue_bench --ssd=ideal --io=512 --threads=262144 --ctrls=32 --path=bam --emu-sms=16 --data=none --verify=0 --label=ideal512_x32_bam_t256k
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --label=fast512_x16_raw
+fut queue_bench --ssd=custom --lat-ns=2000 --miops=10 --ps-per-byte=0 --io=512 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --label=fast512_x16_bam
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --label=fast4k_x16_raw
+fut queue_bench --ssd=custom --lat-ns=5000 --miops=3 --ps-per-byte=0 --io=4096 --threads=131072 --ctrls=16 --path=bam --emu-sms=8 --data=none --verify=0 --label=fast4k_x16_bam
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queues=256 --path=bam --emu-sms=16 --data=none --verify=0 --label=ideal512_x16_bam_q256
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --ctrls=16 --queue-map=warp --path=bam --emu-sms=8 --data=none --verify=0 --label=ideal512_x16_bam_qwarp
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=pattern --verify=0 --label=ideal4k_x16_raw_payload
+fut queue_bench --ssd=ideal --io=4096 --threads=131072 --ctrls=16 --path=raw --emu-sms=8 --data=none --verify=0 --label=ideal4k_x16_raw_nopayload
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=raw --data=none --verify=0 --ctrls=16 --emu-sms=16 --label=ideal512_x16_raw_emu16
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=raw --data=none --verify=0 --ctrls=32 --emu-sms=24 --label=ideal512_x32_raw_emu24
+fut queue_bench --ssd=ideal --io=512 --threads=131072 --path=bam --data=none --verify=0 --ctrls=32 --emu-sms=24 --label=ideal512_x32_bam_emu24

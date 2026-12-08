@@ -1,0 +1,19 @@
+{
+  "envon": {
+    "physical": "7bd0b23ebf42bea1526b6054b4bd2a97d75388f9e25830f08956411b2038d65d",
+    "sim_binary": "7bd0b23ebf42bea1526b6054b4bd2a97d75388f9e25830f08956411b2038d65d"
+  },
+  "envoff": {
+    "physical": "c65821cb4446faae21fa11d3970ea868b8681889efc6c87e812d13356d5c748f",
+    "sim_binary": "c65821cb4446faae21fa11d3970ea868b8681889efc6c87e812d13356d5c748f"
+  },
+  "deepon": {
+    "physical": "9940e56ef93900636844f88c1c7c0d09bed44f2fc118d7f19d722a2a69282494",
+    "sim_binary": "9940e56ef93900636844f88c1c7c0d09bed44f2fc118d7f19d722a2a69282494"
+  },
+  "deepoff": {
+    "physical": "5c930d42ffc57bf3dd77ea3544eff633dd8d9152040f8670983a0c501bd76bc9",
+    "sim_binary": "5c930d42ffc57bf3dd77ea3544eff633dd8d9152040f8670983a0c501bd76bc9"
+  },
+  "method": "SHA-256 of ordered printed SASS mnemonic and operands in kernel_coalesce_pc; addresses and printed encoding excluded. Both builds use nvcc V12.3.107. GPU-init-Storage-sim executes embedded PTX."
+}

@@ -1,0 +1,13 @@
+# One command alone and its neighbours (2026-10-09, round 12), run on each build (default, exact-ns spin,
+# no back-off, no second read, no statistics counters): one lane (64 commands), 32 one-lane warps on
+# their own queues, one warp of 32 lanes on one queue. raw traced (phases), raw and bam untraced.
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --label=one_raw_lat0_lane1
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --trace-every=0 --emu-series-cap=0 --label=one_raw_lat0_lane1_untraced
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=bam --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --trace-every=0 --emu-series-cap=0 --label=one_bam_lat0_lane1
+one queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --label=one_raw_lat11000_lane1
+one queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --trace-every=0 --emu-series-cap=0 --label=one_raw_lat11000_lane1_untraced
+one queue_bench --ssd=custom --lat-ns=11000 --miops=0 --ps-per-byte=0 --io=4096 --path=bam --data=none --verify=0 --emu-sms=6 --threads=1 --reqs=64 --trace-every=0 --emu-series-cap=0 --label=one_bam_lat11000_lane1
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=32 --lanes=1 --queue-map=thread --label=one_raw_lat0_warps_nq32
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=raw --data=none --verify=0 --emu-sms=6 --threads=32 --label=one_raw_lat0_warp1q32
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=bam --data=none --verify=0 --emu-sms=6 --threads=32 --lanes=1 --queue-map=thread --trace-every=0 --emu-series-cap=0 --label=one_bam_lat0_warps_nq32
+one queue_bench --ssd=custom --lat-ns=0 --miops=0 --ps-per-byte=0 --io=4096 --path=bam --data=none --verify=0 --emu-sms=6 --threads=32 --trace-every=0 --emu-series-cap=0 --label=one_bam_lat0_warp1q32

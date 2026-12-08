@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "manifest_digest": "e3cd9515bcd6213443c1938ad27157169510eab0863e7bd5a0f88431fc83d19f",
+  "baseline_manifest_digest": "33531ced1611fb19b7b0f67d35cf7b5e90be46e7b6dbb3e4fada7278078042d1",
+  "research_manifest_digest": "3f1de33934bba82a35f8e80df0157891554ea53e802c38ff703b797ba0e1b94a",
+  "policy": "Changing this experiment-design digest requires regenerating and checking the Stage-1 SSD scaling plan; measured anchors and projected sensitivity points must remain distinguishable."
+}

@@ -1,0 +1,13 @@
+{
+  "seed": 20261001,
+  "points": 8192,
+  "linestrings": 64,
+  "segments_per_linestring": 8,
+  "objects": 64,
+  "points_per_object": 256,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

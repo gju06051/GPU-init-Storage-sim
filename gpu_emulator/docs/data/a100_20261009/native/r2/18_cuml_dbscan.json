@@ -1,0 +1,153 @@
+{
+  "case": "18_cuml_dbscan",
+  "stage": "native",
+  "run_id": "20261009T082025Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "cuml.cluster.DBSCAN(eps, min_samples).fit_predict",
+  "config": {
+    "seed": 20261001,
+    "n_points": 1024,
+    "n_noise": 32,
+    "centers": 4,
+    "std": 0.4,
+    "eps": 0.5,
+    "min_samples": 5,
+    "dtype": "float32",
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venvs/rapids/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "cuml-cu12": "26.8.0",
+      "libcuml-cu12": "26.8.0",
+      "cudf-polars-cu12": "26.8.1",
+      "polars": "1.42.1",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "generator": "make_points in native/run.py (numpy default_rng(seed))",
+    "center_draws": 3,
+    "centers": [
+      [
+        -2.614005715094587,
+        8.509984080058409
+      ],
+      [
+        3.914673798580086,
+        8.682057278387902
+      ],
+      [
+        9.958060185996985,
+        -0.4707353266086116
+      ],
+      [
+        2.82305427342812,
+        0.106582832979365
+      ]
+    ],
+    "points_sha256": "2ce1e5439466de419ec6ac33922ff751253f9abf6d52e4b8d5491594905a2862"
+  },
+  "oracle": {
+    "sklearn": "sklearn.cluster.DBSCAN same eps/min_samples on float64 points",
+    "clusters": 4,
+    "noise_points": 30,
+    "core_points": 1015,
+    "sklearn_clusters": 4,
+    "border_points": 11,
+    "ambiguous_border_points": 0,
+    "pairs_within_1e-6_of_eps": 0,
+    "fp32_vs_fp64_pair_mismatches": 0,
+    "min_abs_pair_distance_minus_eps": 2.4637395890092506e-06,
+    "checks": {
+      "same_partition_as_sklearn": true,
+      "same_noise_set": true,
+      "same_core_set_cuml_sklearn": true,
+      "core_set_matches_fp64_count": true,
+      "no_pair_within_1e-6_of_eps": true,
+      "fp32_pair_classification_equals_fp64": true,
+      "no_ambiguous_border_points": true
+    },
+    "failed_checks": []
+  },
+  "access": {
+    "points": 1056,
+    "point_bytes": 8448,
+    "pair_distances": 1115136
+  },
+  "phases_ms": {
+    "generate_inputs_host": 0.7365,
+    "h2d": 9.6675,
+    "first_fit_predict": 345.9164,
+    "d2h": 0.1373
+  },
+  "timing": {
+    "warmup": 3,
+    "repeats": 20,
+    "unit": "ms",
+    "clock": "host_wall_synchronized",
+    "median": 0.90665,
+    "min": 0.88993,
+    "max": 0.94333,
+    "samples": [
+      0.9348,
+      0.92958,
+      0.92476,
+      0.94333,
+      0.91079,
+      0.91031,
+      0.90601,
+      0.90491,
+      0.90729,
+      0.91069,
+      0.90745,
+      0.89656,
+      0.89603,
+      0.89528,
+      0.90309,
+      0.89156,
+      0.89583,
+      0.88993,
+      0.89627,
+      0.91043
+    ]
+  },
+  "outputs": {
+    "labels_sha256": "669b1ed84f16d80a331f0d20b2c09ea75e4d86051c8adb38491c45721ef8aca9",
+    "core_mask_sha256": "490f914aa2f0bf0902258bdb7b59ed95d07d8737149aa5760a9e9d89c21e52c4"
+  }
+}

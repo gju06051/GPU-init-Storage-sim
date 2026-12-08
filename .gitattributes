@@ -1,0 +1,8 @@
+# Preserve hash-pinned upstream calibration fixtures byte for byte, including
+# their original whitespace. Do not normalize line endings in these inputs.
+third_party/bam/asplosaoe/nvm_block_bench_1_intel.log -text -whitespace
+third_party/bam/asplosaoe/nvm_block_bench_1_sam.log -text -whitespace
+third_party/bam/asplosaoe/nvm_block_bench_2_sam.log -text -whitespace
+
+# Embed the packaged commit in source archives.
+.release-version export-subst

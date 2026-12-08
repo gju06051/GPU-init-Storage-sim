@@ -1,0 +1,210 @@
+{
+  "case": "04_cudf_filter_gather",
+  "stage": "native",
+  "run_id": "20261009T081935Z",
+  "status": "PASS",
+  "evidence_class": "native_framework_correctness_fixture",
+  "api": "pylibcudf.stream_compaction.apply_boolean_mask + pylibcudf.copying.gather; cudf.DataFrame mask",
+  "config": {
+    "seed": 20261001,
+    "rows": 65536,
+    "payload_columns": 4,
+    "predicate_modulus": 100,
+    "threshold": 10,
+    "dtype": "int64",
+    "nulls": false,
+    "stages": {
+      "native": "pass",
+      "ubench": "pass",
+      "gids": "pass"
+    },
+    "evidence_class": "fixture_correctness_three_stages"
+  },
+  "environment": {
+    "python": "3.11.5",
+    "executable": "/workspace/measurement/native/native_20261009_r2/benchmarks/.venv/bin/python",
+    "platform": "Linux-3.10.0-1160.66.1.el7.x86_64-x86_64-with-glibc2.35",
+    "gpu": {
+      "uuid": "GPU-fixture-A",
+      "name": "NVIDIA A100 80GB PCIe",
+      "driver": "550.54.14",
+      "sm_count": 108,
+      "compute_capability": "8.0",
+      "clock_rate_khz": 1410000
+    },
+    "packages": {
+      "cuvs-cu12": "26.8.1",
+      "libcuvs-cu12": "26.8.1",
+      "cudf-cu12": "26.8.1",
+      "pylibcudf-cu12": "26.8.1",
+      "libcudf-cu12": "26.8.1",
+      "cugraph-cu12": "26.8.0",
+      "pylibcugraph-cu12": "26.8.0",
+      "libcugraph-cu12": "26.8.0",
+      "nvidia-nvcomp-cu12": "5.3.0.16",
+      "nvidia-libnvcomp-cu12": "5.3.0.16",
+      "dask-cudf-cu12": "26.8.1",
+      "dask-cuda": "26.8.0",
+      "cupy-cuda12x": "14.2.0",
+      "rmm-cu12": "26.8.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3"
+    },
+    "cuda_runtime": 12090,
+    "cuda_driver_api": 12040
+  },
+  "inputs": {
+    "fact_row_ids.npy": "03420f8202741af04d5c23b6ee1de48fb6e5a94ec48a2cad692b68b161e33714",
+    "fact_predicate.npy": "1a4bbaf8cb426b8a97226468c7407cf8b929e8ee5bfb8ac0b057c8ddc30678a2",
+    "fact_payload.npy": "be9537fbec066106ca44bb44586fdab7ccb36af495c98a0a898697e88a0e99de"
+  },
+  "oracle": {
+    "selected_ids_equal": true,
+    "gather_equal": true,
+    "fused_equal": true,
+    "dataframe_equal": true
+  },
+  "access": {
+    "rows": 65536,
+    "selected_rows": 6514,
+    "selectivity": 0.0994,
+    "useful_payload_bytes": 208448,
+    "payload_bytes_total": 2097152
+  },
+  "phases_ms": {
+    "load_inputs_host": 4.8752,
+    "h2d": 4.7282,
+    "first_pipeline": 0.3475,
+    "d2h": 5.582
+  },
+  "timing": {
+    "predicate_and_filter": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.24337,
+      "min": 0.23383,
+      "max": 0.41341,
+      "samples": [
+        0.25071,
+        0.24462,
+        0.24333,
+        0.25336,
+        0.24686,
+        0.24255,
+        0.239,
+        0.25452,
+        0.24341,
+        0.23583,
+        0.24317,
+        0.24702,
+        0.23628,
+        0.23636,
+        0.23689,
+        0.25077,
+        0.41341,
+        0.23492,
+        0.23383,
+        0.25076
+      ]
+    },
+    "gather": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.10309,
+      "min": 0.10122,
+      "max": 0.11567,
+      "samples": [
+        0.1064,
+        0.11567,
+        0.109,
+        0.10596,
+        0.10437,
+        0.10364,
+        0.10284,
+        0.1024,
+        0.10151,
+        0.1034,
+        0.10335,
+        0.11449,
+        0.10354,
+        0.10278,
+        0.10122,
+        0.1028,
+        0.10156,
+        0.10197,
+        0.10142,
+        0.10278
+      ]
+    },
+    "fused_apply_boolean_mask": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 0.16161,
+      "min": 0.1582,
+      "max": 0.17722,
+      "samples": [
+        0.16421,
+        0.16198,
+        0.16635,
+        0.17722,
+        0.16319,
+        0.16125,
+        0.16515,
+        0.16571,
+        0.16054,
+        0.17677,
+        0.15981,
+        0.15841,
+        0.1627,
+        0.15835,
+        0.15894,
+        0.17486,
+        0.15973,
+        0.15921,
+        0.1582,
+        0.16005
+      ]
+    },
+    "cudf_dataframe": {
+      "warmup": 3,
+      "repeats": 20,
+      "unit": "ms",
+      "clock": "host_wall_synchronized",
+      "median": 1.78067,
+      "min": 1.73647,
+      "max": 2.03471,
+      "samples": [
+        2.03471,
+        1.93699,
+        1.87226,
+        1.8908,
+        1.94345,
+        1.80989,
+        1.79292,
+        1.7788,
+        1.78254,
+        1.75694,
+        1.75949,
+        1.75533,
+        1.77751,
+        1.7494,
+        1.78345,
+        1.88428,
+        1.74301,
+        1.74373,
+        1.73647,
+        1.74707
+      ]
+    }
+  },
+  "outputs": {
+    "selected_ids_sha256": "70ce6c88460f1a24191bcc923a8e1c3a8ad3105365af18ac920108702dfc8c2c",
+    "output_sha256": "7e53fce4341727926ac03edbcf45ec92ce6e5e7da94c95a5f8b01f63da9975a3"
+  }
+}

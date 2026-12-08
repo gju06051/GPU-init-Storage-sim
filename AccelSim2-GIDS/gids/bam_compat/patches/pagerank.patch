@@ -1,0 +1,12 @@
+Why: BaM's pagerank/main.cu names eight controllers in ctrls_paths[], and main() reads ctrls_paths[i] for every
+i < --n_ctrls. The microarchitectural campaign (AccelSim2-GIDS/gids/scripts/run_uarch_campaign.py) runs
+up to 10 SSDs, so the read went past the array (undefined behaviour: the names were stray strings).
+The patch lists ten device names; the simulated SSDs do not use the names. No other line changes.
+
+--- a/main.cu
++++ b/main.cu
+@@ -59,3 +59,3 @@
+ //const char* const ctrls_paths[] = {"/dev/libnvmpro0", "/dev/libnvmpro1", "/dev/libnvmpro2", "/dev/libnvmpro3", "/dev/libnvmpro4", "/dev/libnvmpro5", "/dev/libnvmpro6", "/dev/libnvmpro7"};
+-const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7"};
++const char* const ctrls_paths[] = {"/dev/libnvm0", "/dev/libnvm1", "/dev/libnvm2", "/dev/libnvm3", "/dev/libnvm4", "/dev/libnvm5", "/dev/libnvm6", "/dev/libnvm7", "/dev/libnvm8", "/dev/libnvm9"};
+ //const char* const ctrls_paths[] = {"/dev/libnvmpro0", "/dev/libnvmpro2", "/dev/libnvmpro3", "/dev/libnvmpro4", "/dev/libnvmpro5", "/dev/libnvmpro6", "/dev/libnvmpro7"};

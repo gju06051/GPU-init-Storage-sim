@@ -1,0 +1,6 @@
+PASS: integrated Stage 1 serialized-versus-MLP pair is clean and causal.
+  equal work: 64 registered cold accesses and completions per row
+  request-table peak: serialized=1, mlp=64
+  sim cycles: serialized=301398, mlp=6209, speedup=48.542x
+  request lifetime/access: serialized=4523.844, mlp=5161.688, ratio=1.141
+  retained warp-cycles: serialized=289526, mlp=10824

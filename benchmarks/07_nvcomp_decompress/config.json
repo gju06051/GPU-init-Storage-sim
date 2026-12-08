@@ -1,0 +1,16 @@
+{
+  "seed": 20261001,
+  "codec": "LZ4",
+  "inputs": [
+    "compression_input.bin",
+    "compression_text.bin"
+  ],
+  "input_bytes": 1048576,
+  "chunk_bytes": 65536,
+  "backend": "CUDA SM kernels",
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

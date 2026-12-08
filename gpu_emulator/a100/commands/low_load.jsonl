@@ -1,0 +1,7 @@
+# Low load: BaM's block program with one warp (32 threads) or 1,024 threads, 16 requests each, one SSD
+# (Optane or an ideal device): what one command costs on the GPU side. The simulator runs the same
+# commands (run_bam_block_future_sweep.py --low-load).
+{"name": "blk512_optane_t32_r16", "bench": "block", "ssd": "optane", "args": ["--threads=32", "--page_size=512", "--num_blks=2097152", "--num_queues=128", "--queue_depth=1024", "--random=true", "--n_ctrls=1", "--blk_size=32", "--reqs=16", "--pages=32", "--gpu=0"]}
+{"name": "blk512_optane_t1024_r16", "bench": "block", "ssd": "optane", "args": ["--threads=1024", "--page_size=512", "--num_blks=2097152", "--num_queues=128", "--queue_depth=1024", "--random=true", "--n_ctrls=1", "--blk_size=64", "--reqs=16", "--pages=1024", "--gpu=0"]}
+{"name": "blk512_ideal_t32_r16", "bench": "block", "ssd": "ideal", "args": ["--threads=32", "--page_size=512", "--num_blks=2097152", "--num_queues=128", "--queue_depth=1024", "--random=true", "--n_ctrls=1", "--blk_size=32", "--reqs=16", "--pages=32", "--gpu=0"], "env": {"GPU_UBENCH_SSD_DATA": "none"}}
+{"name": "blk512_ideal_t1024_r16", "bench": "block", "ssd": "ideal", "args": ["--threads=1024", "--page_size=512", "--num_blks=2097152", "--num_queues=128", "--queue_depth=1024", "--random=true", "--n_ctrls=1", "--blk_size=64", "--reqs=16", "--pages=1024", "--gpu=0"], "env": {"GPU_UBENCH_SSD_DATA": "none"}}

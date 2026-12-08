@@ -1,0 +1,9 @@
+name	suite	expected_class	workdir	command	main_reason
+gids_async_readwrite	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 0 0	Per-request async payload, CID generation, finite admission and write/reload
+gids_async_overlap	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 0 256	Independent arithmetic between submit and request-specific poll
+gids_async_owner	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 1	Foreign thread cannot consume another thread's token
+gids_async_pressure	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 2	Warp-partial admission with QD2 and 32 lanes must drain
+gids_async_leak	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 3	Intentional owner exit leak must be reported and safely reaped
+gids_async_cancel	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 4	Soft cancellation drains native callbacks before buffer release
+gids_async_conflict	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 5	Conflicting overlapping DMA must be rejected
+gids_async_concurrent_write	gids-micro	Streaming	.	gpu_benchmark/benchmarks/prepare/bin/gids_async_probe 6	Two CTAs write and reload independent pages under QD2 pressure

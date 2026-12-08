@@ -1,0 +1,1682 @@
+===== block_optane_ssd1_t16384 (RAN) source=block_optane_ssd1_t16384.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fe4a4810000	7fe4a4810000
+HEREN
+Cond1
+4000 8 8 800
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 3549.47	Number of Ops: 16384	Data Size (bytes): 8388608
+Ops/sec: 4.6159e+06	Effective Bandwidth(GB/S): 2.20103
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== block_samsung_ssd1_t16384 (RAN) source=block_samsung_ssd1_t16384.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f45ec810000	7f45ec810000
+HEREN
+Cond1
+4000 8 1 4000
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 20919.4	Number of Ops: 16384	Data Size (bytes): 67108864
+Ops/sec: 783196	Effective Bandwidth(GB/S): 2.98765
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== block_samsung_ssd2_t16384 (RAN) source=block_samsung_ssd2_t16384.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fcf44010000	7fcf44010000
+HEREN
+Cond1
+4000 8 1 4000
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 10654.2	Number of Ops: 16384	Data Size (bytes): 67108864
+Ops/sec: 1.5378e+06	Effective Bandwidth(GB/S): 5.86623
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+[gpu_emulator] emulator started: 256 queues on 2 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== iodepth_optane_t4096_n1 (RAN) source=iodepth_optane_t4096_n1.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7ff9e7a10000	7ff9e7a10000
+HEREN
+Cond1
+1000 8 8 200
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 1041.41	Number of Ops: 4096	Data Size (bytes): 2097152
+Ops/sec: 3.93314e+06	Effective Bandwidth(GB/S): 1.87547
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== iodepth_optane_t4096_n2 (RAN) source=iodepth_optane_t4096_n2.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fec5fa10000	7fec5fa10000
+HEREN
+Cond1
+1000 8 8 200
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 1947.65	Number of Ops: 8192	Data Size (bytes): 4194304
+Ops/sec: 4.2061e+06	Effective Bandwidth(GB/S): 2.00562
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== iodepth_optane_t4096_n3 (RAN) source=iodepth_optane_t4096_n3.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f2273a10000	7f2273a10000
+HEREN
+Cond1
+1000 8 8 200
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 2942.98	Number of Ops: 12288	Data Size (bytes): 6291456
+Ops/sec: 4.17537e+06	Effective Bandwidth(GB/S): 1.99097
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== iodepth_optane_t4096_n4 (RAN) source=iodepth_optane_t4096_n4.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f0b87a10000	7f0b87a10000
+HEREN
+Cond1
+1000 8 8 200
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 3842.05	Number of Ops: 16384	Data Size (bytes): 8388608
+Ops/sec: 4.26439e+06	Effective Bandwidth(GB/S): 2.03342
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== cache_wave1_sm22_calibrated (RAN) source=cache_wave1_sm22_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f3944810000	7f3944810000
+HEREN
+Cond1
+10000 8 1 10000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+n_elems_per_page: 200
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 1408	#Accesses:720896	#Misses:45056	Miss Rate:0.0625	#Hits: 675840	Hit Rate:0.9375	CLSize:4096
+*********************************
+Itr:0 type: 0 Elapsed Time: 1606.66	Number of Read Ops: 720896	Data Size (bytes): 5767168Read Ops/sec: 4.48693e+08	Effective Bandwidth(GB/S): 3.34303
+ID:0 	 type:0 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 448693447.788469 	 data:5767168 	 bandwidth: 3.343027 GBps 	 time: 1606.655955
+#READ IOs: 0	#Accesses:720896	#Misses:0	Miss Rate:0	#Hits: 720896	Hit Rate:1	CLSize:4096
+*********************************
+Itr:1 type: 0 Elapsed Time: 624.64	Number of Read Ops: 720896	Data Size (bytes): 5767168Read Ops/sec: 1.1541e+09	Effective Bandwidth(GB/S): 8.5987
+ID:1 	 type:0 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 1154098382.927788 	 data:5767168 	 bandwidth: 8.598703 GBps 	 time: 624.639988
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== pattern_wave1_sm22_calibrated (RAN) source=pattern_wave1_sm22_calibrated.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n1441792.dst
+Total elements: 1441792
+n_warps: 1408 	 numblocks:704
+page size: 4096, pc_entries: 65536
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f0c84010000	7f0c84010000
+HEREN
+Cond1
+10000 8 1 10000
+Finish Making Page Cache
+Page cache initialized
+val in gpu: 8286208
+#READ IOs: 1408	#Accesses:45056	#Misses:45056	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+P:0 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 684824884.155773 	 data:5767168 	 bandwidth: 5.102343 GBps 	 avgiops: inf 	 avgbandwidth: inf
+val in gpu: 10678272
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:1 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14080000355.690727 	 data:5767168 	 bandwidth: 104.904177 GBps 	 avgiops: 14080000355.690727 	 avgbandwidth: 104.904177
+val in gpu: 10006528
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:2 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14367347408.394836 	 data:5767168 	 bandwidth: 107.045080 GBps 	 avgiops: 14222222633.768559 	 avgbandwidth: 105.963816
+val in gpu: 7467008
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:3 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14367347408.394836 	 data:5767168 	 bandwidth: 107.045080 GBps 	 avgiops: 14270270700.922958 	 avgbandwidth: 106.321802
+val in gpu: 10629120
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:4 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14978722971.062588 	 data:5767168 	 bandwidth: 111.600183 GBps 	 avgiops: 14441025601.712439 	 avgbandwidth: 107.594025
+val in gpu: 9711616
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:5 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14666666147.894140 	 data:5767168 	 bandwidth: 109.275178 GBps 	 avgiops: 14485597008.696266 	 avgbandwidth: 107.926108
+val in gpu: 10629120
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:6 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 15644444207.276831 	 data:5767168 	 bandwidth: 116.560192 GBps 	 avgiops: 14666666147.894140 	 avgbandwidth: 109.275178
+val in gpu: 10678272
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:7 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14666666147.894140 	 data:5767168 	 bandwidth: 109.275178 GBps 	 avgiops: 14666667259.498781 	 avgbandwidth: 109.275187
+val in gpu: 10563584
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:8 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 16761904894.967739 	 data:5767168 	 bandwidth: 124.885923 GBps 	 avgiops: 14899471017.749102 	 avgbandwidth: 111.009710
+val in gpu: 11505664
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:9 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14666666147.894140 	 data:5767168 	 bandwidth: 109.275178 GBps 	 avgiops: 14873240117.186169 	 avgbandwidth: 110.814274
+val in gpu: 10629120
+#READ IOs: 0	#Accesses:45056	#Misses:0	Miss Rate:0	#Hits: 45056	Hit Rate:1	CLSize:4096
+*********************************
+P:10 Impl: 3 	 SSD: 1 	 n_warps:1408 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 720896 	 IOPs: 14666666147.894140 	 data:5767168 	 bandwidth: 109.275178 GBps 	 avgiops: 14852320434.747364 	 avgbandwidth: 110.658410
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== array_optane_wave1_sm22_calibrated (RAN) source=array_optane_wave1_sm22_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f4920010000	7f4920010000
+HEREN
+Cond1
+100000 8 8 20000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 704	#Accesses:45056	#Misses:22528	Miss Rate:0.5	#Hits: 22528	Hit Rate:0.5	CLSize:512
+*********************************
+Elapsed Time: 254.976	Number of Read Ops: 45056	Data Size (bytes): 360448
+Read Ops/sec: 1.76707e+08	Effective Bandwidth(GB/S): 1.31657
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== cache_wave1_sm108_calibrated (RAN) source=cache_wave1_sm108_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f451c810000	7f451c810000
+HEREN
+Cond1
+10000 8 1 10000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+n_elems_per_page: 200
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 6912	#Accesses:3538944	#Misses:221184	Miss Rate:0.0625	#Hits: 3317760	Hit Rate:0.9375	CLSize:4096
+*********************************
+Itr:0 type: 0 Elapsed Time: 15801.3	Number of Read Ops: 3538944	Data Size (bytes): 28311552Read Ops/sec: 2.23965e+08	Effective Bandwidth(GB/S): 1.66867
+ID:0 	 type:0 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 223964747.454359 	 data:28311552 	 bandwidth: 1.668667 GBps 	 time: 15801.343918
+#READ IOs: 0	#Accesses:3538944	#Misses:0	Miss Rate:0	#Hits: 3538944	Hit Rate:1	CLSize:4096
+*********************************
+Itr:1 type: 0 Elapsed Time: 11659.3	Number of Read Ops: 3538944	Data Size (bytes): 28311552Read Ops/sec: 3.03531e+08	Effective Bandwidth(GB/S): 2.26148
+ID:1 	 type:0 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 303530661.808673 	 data:28311552 	 bandwidth: 2.261480 GBps 	 time: 11659.263611
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== cache_full_sm108_calibrated (RAN) source=cache_full_sm108_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fa184810000	7fa184810000
+HEREN
+Cond1
+10000 8 1 10000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+n_elems_per_page: 200
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 32768	#Accesses:16777216	#Misses:1048576	Miss Rate:0.0625	#Hits: 15728640	Hit Rate:0.9375	CLSize:4096
+*********************************
+Itr:0 type: 0 Elapsed Time: 33699.8	Number of Read Ops: 16777216	Data Size (bytes): 134217728Read Ops/sec: 4.97843e+08	Effective Bandwidth(GB/S): 3.70922
+ID:0 	 type:0 	 n_warps:32768 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 16777216 	 IOPs: 497842592.972253 	 data:134217728 	 bandwidth: 3.709216 GBps 	 time: 33699.840546
+#READ IOs: 0	#Accesses:16777216	#Misses:0	Miss Rate:0	#Hits: 16777216	Hit Rate:1	CLSize:4096
+*********************************
+Itr:1 type: 0 Elapsed Time: 11385.9	Number of Read Ops: 16777216	Data Size (bytes): 134217728Read Ops/sec: 1.47351e+09	Effective Bandwidth(GB/S): 10.9785
+ID:1 	 type:0 	 n_warps:32768 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 16777216 	 IOPs: 1473513847.291739 	 data:134217728 	 bandwidth: 10.978534 GBps 	 time: 11385.855675
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== pattern_wave1_sm108_calibrated (RAN) source=pattern_wave1_sm108_calibrated.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n7208960.dst
+Total elements: 7208960
+n_warps: 6912 	 numblocks:3456
+page size: 4096, pc_entries: 65536
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f8d40010000	7f8d40010000
+HEREN
+Cond1
+10000 8 1 10000
+Finish Making Page Cache
+Page cache initialized
+val in gpu: 53063680
+#READ IOs: 6912	#Accesses:221184	#Misses:221184	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+P:0 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 730655366.306877 	 data:28311552 	 bandwidth: 5.443807 GBps 	 avgiops: inf 	 avgbandwidth: inf
+val in gpu: 50475008
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:1 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 27870968118.937969 	 data:28311552 	 bandwidth: 207.654894 GBps 	 avgiops: 27870968118.937969 	 avgbandwidth: 207.654894
+val in gpu: 41693184
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:2 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 25984963559.991203 	 data:28311552 	 bandwidth: 193.603065 GBps 	 avgiops: 26894943950.730495 	 avgbandwidth: 200.382948
+val in gpu: 46608384
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:3 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 23671231941.135311 	 data:28311552 	 bandwidth: 176.364421 GBps 	 avgiops: 25727048191.137211 	 avgbandwidth: 191.681446
+val in gpu: 56258560
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:4 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 25043477705.160488 	 data:28311552 	 bandwidth: 186.588449 GBps 	 avgiops: 25552680850.143459 	 avgbandwidth: 190.382308
+val in gpu: 54710272
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:5 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 27428571646.310848 	 data:28311552 	 bandwidth: 204.358784 GBps 	 avgiops: 25907047032.316380 	 avgbandwidth: 193.022542
+val in gpu: 50171904
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:6 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 25043477705.160488 	 data:28311552 	 bandwidth: 186.588449 GBps 	 avgiops: 25759006570.880283 	 avgbandwidth: 191.919555
+val in gpu: 52236288
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:7 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 25600000991.644722 	 data:28311552 	 bandwidth: 190.734871 GBps 	 avgiops: 25736173054.201851 	 avgbandwidth: 191.749432
+val in gpu: 54792192
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:8 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 27870968118.937969 	 data:28311552 	 bandwidth: 207.654894 GBps 	 avgiops: 25984963559.991203 	 avgbandwidth: 193.603065
+val in gpu: 54652928
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:9 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 25043477705.160488 	 data:28311552 	 bandwidth: 186.588449 GBps 	 avgiops: 25876871578.411892 	 avgbandwidth: 192.797717
+val in gpu: 50769920
+#READ IOs: 0	#Accesses:221184	#Misses:0	Miss Rate:0	#Hits: 221184	Hit Rate:1	CLSize:4096
+*********************************
+P:10 Impl: 3 	 SSD: 1 	 n_warps:6912 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 3538944 	 IOPs: 24863310045.691551 	 data:28311552 	 bandwidth: 185.246095 GBps 	 avgiops: 25771811605.940655 	 avgbandwidth: 192.014959
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== array_optane_wave1_sm108_calibrated (RAN) source=array_optane_wave1_sm108_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fbd26010000	7fbd26010000
+HEREN
+Cond1
+100000 8 8 20000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 3456	#Accesses:221184	#Misses:110592	Miss Rate:0.5	#Hits: 110592	Hit Rate:0.5	CLSize:512
+*********************************
+Elapsed Time: 1002.5	Number of Read Ops: 221184	Data Size (bytes): 1769472
+Read Ops/sec: 2.20633e+08	Effective Bandwidth(GB/S): 1.64385
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== array_optane_full_sm108_calibrated (RAN) source=array_optane_full_sm108_calibrated.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f1de6010000	7f1de6010000
+HEREN
+Cond1
+100000 8 8 20000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 16384	#Accesses:1048576	#Misses:524288	Miss Rate:0.5	#Hits: 524288	Hit Rate:0.5	CLSize:512
+*********************************
+Elapsed Time: 4597.76	Number of Read Ops: 1048576	Data Size (bytes): 8388608
+Read Ops/sec: 2.28062e+08	Effective Bandwidth(GB/S): 1.6992
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== bfs_ring512_impl4 (VERIFIED) source=bfs_ring512_impl4.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+Allocation finished
+page size: 4096, pc_entries: 256 tile_size:4096
+Controllers Created
+GPUID: 0000:05:00.0
+Initialization done.
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f57eba10000	7f57eba10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          0, iteration   5, time     0.266720 ms
+#READ IOs: 4	#Accesses:2022	#Misses:34	Miss Rate:0.016815	#Hits: 1988	Hit Rate:0.983185	CLSize:4096
+*********************************
+
+BFS-0 Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 4 	 SSD: 1 	 CL: 4096 	 Cache: 1048576 	 Stride: 1 	 Coarse: 1 	 AvgTime 0.266720 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== bfs_ring512_impl8 (VERIFIED) source=bfs_ring512_impl8.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+Allocation finished
+page size: 4096, pc_entries: 256 tile_size:4096
+Controllers Created
+GPUID: 0000:05:00.0
+Initialization done.
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f5183a10000	7f5183a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          0, iteration   5, time     0.548000 ms
+#READ IOs: 4	#Accesses:2022	#Misses:8	Miss Rate:0.00395648	#Hits: 2014	Hit Rate:0.996044	CLSize:4096
+*********************************
+
+BFS-0 Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 8 	 SSD: 1 	 CL: 4096 	 Cache: 1048576 	 Stride: 1 	 Coarse: 1 	 AvgTime 0.548000 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== bfs_ring512_impl9 (VERIFIED) source=bfs_ring512_impl9.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+Allocation finished
+page size: 4096, pc_entries: 256 tile_size:4096
+Controllers Created
+GPUID: 0000:05:00.0
+Initialization done.
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f2053a10000	7f2053a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          0, iteration   5, time     0.256640 ms
+#READ IOs: 4	#Accesses:2022	#Misses:34	Miss Rate:0.016815	#Hits: 1988	Hit Rate:0.983185	CLSize:4096
+*********************************
+
+BFS-0 Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 9 	 SSD: 1 	 CL: 4096 	 Cache: 1048576 	 Stride: 1 	 Coarse: 1 	 AvgTime 0.256640 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== cc_ring512_impl4 (VERIFIED) source=cc_ring512_impl4.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+Allocation finished
+page size: 4096, pc_entries: 256
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f704ba10000	7f704ba10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+total cc iterations: 4
+total components: 2
+total time: 0.169600 ms
+#READ IOs: 8	#Accesses:9357	#Misses:58	Miss Rate:0.00619857	#Hits: 9299	Hit Rate:0.993801	CLSize:4096
+*********************************
+
+CC 0 Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 4 	 SSD: 1 	 CL: 4096 	 Cache: 1048576 	 Stride: 1 	 Coarse: 1 	 TotalTime 0.169600 ms
+total cc iterations: 4
+total components: 2
+total time: 0.113280 ms
+#READ IOs: 0	#Accesses:11237	#Misses:0	Miss Rate:0	#Hits: 11237	Hit Rate:1	CLSize:4096
+*********************************
+
+CC 1 Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 4 	 SSD: 1 	 CL: 4096 	 Cache: 1048576 	 Stride: 1 	 Coarse: 1 	 TotalTime 0.113280 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== sssp_ring512_impl4 (RAN) source=sssp_ring512_impl4.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032, Weight: 4032
+total memory sizeo of current GPU is 84974239744 byte, throttling 67794370560 byte.
+Allocation finished
+page size: 4096, pc_entries: 256
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f8059a10000	7f8059a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          1, iteration  10, time     0.562944 ms
+#READ IOs: 4	#Accesses:9675	#Misses:61	Miss Rate:0.00630491	#Hits: 9614	Hit Rate:0.993695	CLSize:4096
+*********************************
+#READ IOs: 2	#Accesses:9675	#Misses:30	Miss Rate:0.00310078	#Hits: 9645	Hit Rate:0.996899	CLSize:4096
+*********************************
+
+SSSP Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 4 	 SSD: 1 	 PageSize: 4096 	 AvgTime 0.562944 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== sssp_ring512_impl5 (RAN) source=sssp_ring512_impl5.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032, Weight: 4032
+total memory sizeo of current GPU is 84974239744 byte, throttling 67794370560 byte.
+Allocation finished
+page size: 4096, pc_entries: 256
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fe9c9a10000	7fe9c9a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          1, iteration   9, time     0.722368 ms
+#READ IOs: 4	#Accesses:3534	#Misses:74	Miss Rate:0.0209394	#Hits: 3460	Hit Rate:0.979061	CLSize:4096
+*********************************
+#READ IOs: 2	#Accesses:3534	#Misses:43	Miss Rate:0.0121675	#Hits: 3491	Hit Rate:0.987832	CLSize:4096
+*********************************
+
+SSSP Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 5 	 SSD: 1 	 PageSize: 4096 	 AvgTime 0.722368 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== sssp_float_ring512_impl4 (RAN) source=sssp_float_ring512_impl4.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1_f32.bel
+Vertex: 512, Edge: 4032, Weight: 4032
+total memory sizeo of current GPU is 84974239744 byte, throttling 67794370560 byte.
+Allocation finished
+page size: 4096, pc_entries: 256
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f16c1a10000	7f16c1a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+run   0: src          1, iteration   5, time     0.615488 ms
+#READ IOs: 4	#Accesses:3859	#Misses:74	Miss Rate:0.019176	#Hits: 3785	Hit Rate:0.980824	CLSize:4096
+*********************************
+#READ IOs: 2	#Accesses:3859	#Misses:34	Miss Rate:0.00881057	#Hits: 3825	Hit Rate:0.991189	CLSize:4096
+*********************************
+
+SSSP_F Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1_f32.bel 	 Impl: 4 	 SSD: 1 	 PageSize: 4096 	 AvgTime 0.615488 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1_f32.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== pagerank_ring512_impl4 (RAN) source=pagerank_ring512_impl4.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+total memory sizeo of current GPU is 84974239744 byte, throttling 67794370560 byte.
+Allocation finished
+Controllers Created
+Initialization done
+page size: 4096, pc_entries: 256
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f9401a10000	7f9401a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+#READ IOs: 8	#Accesses:4032	#Misses:56	Miss Rate:0.0138889	#Hits: 3976	Hit Rate:0.986111	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	8
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4016	#Misses:0	Miss Rate:0	#Hits: 4016	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:3876	#Misses:0	Miss Rate:0	#Hits: 3876	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:3272	#Misses:0	Miss Rate:0	#Hits: 3272	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1652	#Misses:0	Miss Rate:0	#Hits: 1652	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:2181	#Misses:0	Miss Rate:0	#Hits: 2181	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1148	#Misses:0	Miss Rate:0	#Hits: 1148	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1032	#Misses:0	Miss Rate:0	#Hits: 1032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1375	#Misses:0	Miss Rate:0	#Hits: 1375	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1022	#Misses:0	Miss Rate:0	#Hits: 1022	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:497	#Misses:0	Miss Rate:0	#Hits: 497	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:220	#Misses:0	Miss Rate:0	#Hits: 220	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:129	#Misses:0	Miss Rate:0	#Hits: 129	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:56	#Misses:0	Miss Rate:0	#Hits: 56	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:16	#Misses:0	Miss Rate:0	#Hits: 16	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:19	#Misses:0	Miss Rate:0	#Hits: 19	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:7	#Misses:0	Miss Rate:0	#Hits: 7	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:5	#Misses:0	Miss Rate:0	#Hits: 5	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:11	#Misses:0	Miss Rate:0	#Hits: 11	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:5	#Misses:0	Miss Rate:0	#Hits: 5	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+pg iteration  50,
+PageRank Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 4 	 SSD: 1 	 PageSize: 4096 	 TotalTime 4.268032 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== pagerank_ring512_impl10 (RAN) source=pagerank_ring512_impl10.log
+/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+Vertex: 512, Edge: 4032
+total memory sizeo of current GPU is 84974239744 byte, throttling 67794370560 byte.
+Allocation finished
+Controllers Created
+Initialization done
+page size: 4096, pc_entries: 256
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f7489a10000	7f7489a10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+#READ IOs: 8	#Accesses:4032	#Misses:56	Miss Rate:0.0138889	#Hits: 3976	Hit Rate:0.986111	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	8
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4016	#Misses:0	Miss Rate:0	#Hits: 4016	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:4032	#Misses:0	Miss Rate:0	#Hits: 4032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:3876	#Misses:0	Miss Rate:0	#Hits: 3876	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:3272	#Misses:0	Miss Rate:0	#Hits: 3272	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1652	#Misses:0	Miss Rate:0	#Hits: 1652	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:2181	#Misses:0	Miss Rate:0	#Hits: 2181	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1148	#Misses:0	Miss Rate:0	#Hits: 1148	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1032	#Misses:0	Miss Rate:0	#Hits: 1032	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1375	#Misses:0	Miss Rate:0	#Hits: 1375	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:1022	#Misses:0	Miss Rate:0	#Hits: 1022	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:497	#Misses:0	Miss Rate:0	#Hits: 497	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:220	#Misses:0	Miss Rate:0	#Hits: 220	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:129	#Misses:0	Miss Rate:0	#Hits: 129	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:56	#Misses:0	Miss Rate:0	#Hits: 56	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:16	#Misses:0	Miss Rate:0	#Hits: 16	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:19	#Misses:0	Miss Rate:0	#Hits: 19	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:7	#Misses:0	Miss Rate:0	#Hits: 7	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:5	#Misses:0	Miss Rate:0	#Hits: 5	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:11	#Misses:0	Miss Rate:0	#Hits: 11	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:5	#Misses:0	Miss Rate:0	#Hits: 5	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+#READ IOs: 0	#Accesses:8	#Misses:0	Miss Rate:0	#Hits: 8	Hit Rate:1	CLSize:4096
+*********************************
+
+PageRank SSD: 1 	 PageSize: 4096 	 ItrTime 0.000000 ms
+------------------------------------
+#SSDAccesses:	0
+pg iteration  50,
+PageRank Graph:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel 	 Impl: 10 	 SSD: 1 	 PageSize: 4096 	 TotalTime 4.299776 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/ring_v512_d4_s1.bel
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== reduction_impl3 (RAN) source=reduction_impl3.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst
+Total elements: 65536
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f3943a10000	7f3943a10000
+HEREN
+Cond1
+400 8 1 400
+Finish Making Page Cache
+Page cache initialized
+launching PC: blockDim.x :32 blockDim.y :1 numthreads:64 sharedMemSize: 8192
+total in gpu: 99611648
+ #READ IOs: 128	#Accesses:65536	#Misses:4096	Miss Rate:0.0625	#Hits: 61440	Hit Rate:0.9375	CLSize:4096
+*********************************
+
+VA 0 A:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst Impl: 3 	 SSD: 1 	 CL: 4096 	 Cache: 4194304 	 TotalTime 0.356352 ms
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== scan_impl3 (RAN) source=scan_impl3.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst
+Total elements: 65536
+page size: 4096, pc_entries: 1024
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f3419a10000	7f3419a10000
+HEREN
+Cond1
+400 8 1 400
+Finish Making Page Cache
+Page cache initialized
+launching PC: blockDim.x :513 blockDim.y :1 numthreads:64
+total in gpu: 2147450880
+ #READ IOs: 128	#Accesses:32768	#Misses:4096	Miss Rate:0.125	#Hits: 28672	Hit Rate:0.875	CLSize:4096
+*********************************
+
+VA 0 A:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst Impl: 3 	 SSD: 1 	 CL: 4096 	 Cache: 4194304 	 TotalTime 0.204800 ms
+launching PC: blockDim.x :513 blockDim.y :1 numthreads:64
+total in gpu: 2147450880
+ #READ IOs: 0	#Accesses:32768	#Misses:0	Miss Rate:0	#Hits: 32768	Hit Rate:1	CLSize:4096
+*********************************
+
+VA 1 A:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst Impl: 3 	 SSD: 1 	 CL: 4096 	 Cache: 4194304 	 TotalTime 0.048128 ms
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== vectoradd_impl3 (VERIFIED) source=vectoradd_impl3.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst B: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst
+Total elements: 65536
+Allocation finished
+page size: 4096, pc_entries: 1024
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fac83a10000	7fac83a10000
+HEREN
+Cond1
+400 8 1 400
+Finish Making Page Cache
+Page cache initialized
+launching optimized: blockDim.x :64 numthreads:64
+sum: 0
+#READ IOs: 128	#Accesses:4096	#Misses:4096	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+#READ IOs: 128	#Accesses:4096	#Misses:4096	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+
+VA 0 A:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst 	 B:/workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst Impl: 3 	 SSD: 1 	 CL: 4096 	 Cache: 4194304 	 Stride: 1 	 TotalTime 1.121280 ms
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== pattern_random_warp_pc_impl7 (RAN) source=pattern_random_warp_pc_impl7.log
+A: /workspace/GPU-init-Storage-sim/gpu_emulator/inputs/seq_u64_n65536.dst
+Total elements: 65536
+n_warps: 4 	 numblocks:2
+page size: 4096, pc_entries: 256
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f7fbfa10000	7f7fbfa10000
+HEREN
+Cond1
+100 8 1 100
+Finish Making Page Cache
+Page cache initialized
+val in gpu: 847872
+#READ IOs: 4	#Accesses:128	#Misses:128	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+P:0 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 24390244.302171 	 data:16384 	 bandwidth: 0.181721 GBps 	 avgiops: inf 	 avgbandwidth: inf
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:1 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 117647056.760279 	 data:16384 	 bandwidth: 0.876539 GBps 	 avgiops: 117647056.760279 	 avgbandwidth: 0.876539
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:2 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 117647056.760279 	 data:16384 	 bandwidth: 0.876539 GBps 	 avgiops: 117647056.760279 	 avgbandwidth: 0.876539
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:3 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 125000000.315595 	 data:16384 	 bandwidth: 0.931323 GBps 	 avgiops: 119999998.665880 	 avgbandwidth: 0.894070
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:4 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 125000000.315595 	 data:16384 	 bandwidth: 0.931323 GBps 	 avgiops: 121212120.265405 	 avgbandwidth: 0.903101
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:5 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 117647056.760279 	 data:16384 	 bandwidth: 0.876539 GBps 	 avgiops: 120481934.451070 	 avgbandwidth: 0.897660
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:6 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 111111107.181016 	 data:16384 	 bandwidth: 0.827842 GBps 	 avgiops: 118811879.482048 	 avgbandwidth: 0.885217
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:7 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 111111107.181016 	 data:16384 	 bandwidth: 0.827842 GBps 	 avgiops: 117647056.760279 	 avgbandwidth: 0.876539
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:8 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 125000000.315595 	 data:16384 	 bandwidth: 0.931323 GBps 	 avgiops: 118518523.109466 	 avgbandwidth: 0.883032
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:9 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 125000000.315595 	 data:16384 	 bandwidth: 0.931323 GBps 	 avgiops: 119205296.429484 	 avgbandwidth: 0.888149
+val in gpu: 577536
+#READ IOs: 0	#Accesses:128	#Misses:0	Miss Rate:0	#Hits: 128	Hit Rate:1	CLSize:4096
+*********************************
+P:10 Impl: 7 	 SSD: 1 	 n_warps:4 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 2048 	 IOPs: 111111107.181016 	 data:16384 	 bandwidth: 0.827842 GBps 	 avgiops: 118343185.773050 	 avgbandwidth: 0.881725
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== readwrite_write (VERIFIED) source=readwrite_write.log
+File is : /workspace/GPU-init-Storage-sim/gpu_emulator/results/a100_20261009/bam_sum/rw_pattern_32k.bin
+controller created
+0000:05:00.0
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f9d44530000	7f9d44530000
+HEREN
+Cond1
+8 8 1 10
+Finish Making Page Cache
+finished creating cache
+ Total Cache size (MBs):0.03125
+n_tsteps: 1, n_telem: 4096, n_pages:8
+Writing contents from /workspace/GPU-init-Storage-sim/gpu_emulator/results/a100_20261009/bam_sum/rw_pattern_32k.bin to NVMe Device at 4096
+cstep: 0  s_offset: 0   cpysize: 32768 pcaddr:0x7f9d44530000, block size: 64, grid size: 1
+Completed:100%   Time:82.944
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== readwrite_read (VERIFIED) source=readwrite_read.log
+File is : /workspace/GPU-init-Storage-sim/gpu_emulator/results/a100_20261009/bam_sum/rw_pattern_32k.bin
+controller created
+0000:05:00.0
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f0ee4530000	7f0ee4530000
+HEREN
+Cond1
+8 8 1 10
+Finish Making Page Cache
+finished creating cache
+ Total Cache size (MBs):0.03125
+n_tsteps: 1, n_telem: 4096, n_pages:8
+Reading NVMe contents from 4096 to file
+cstep: 0  s_offset: 0   cpysize: 32768 pcaddr:0x7f0ee4530000, block size: 64, grid size: 1
+Read Completed:100%   Read Time:122.88
+Written file size: 32768
+
+--- stderr ---
+[gpu_emulator] emulator started: 4 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== artifact_block_1_intel (RAN) source=artifact_block_1_intel.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f23ada10000	7f23ada10000
+HEREN
+Cond1
+40000 8 8 8000
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 53259.9	Number of Ops: 262144	Data Size (bytes): 134217728
+Ops/sec: 4.92197e+06	Effective Bandwidth(GB/S): 2.34698
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_block_1_sam (RAN) source=artifact_block_1_sam.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f1136010000	7f1136010000
+HEREN
+Cond1
+40000 8 1 40000
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 329465	Number of Ops: 262144	Data Size (bytes): 1073741824
+Ops/sec: 795667	Effective Bandwidth(GB/S): 3.03523
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_block_2_sam (RAN) source=artifact_block_2_sam.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f33e8010000	7f33e8010000
+HEREN
+Cond1
+40000 8 1 40000
+Finish Making Page Cache
+finished creating cache
+0000:05:00.0
+atlaunch kernel
+Elapsed Time: 165126	Number of Ops: 262144	Data Size (bytes): 1073741824
+Ops/sec: 1.58754e+06	Effective Bandwidth(GB/S): 6.056
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+[gpu_emulator] emulator started: 256 queues on 2 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_array_1_intel (RAN) source=artifact_array_1_intel.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f67bc010000	7f67bc010000
+HEREN
+Cond1
+100000 8 8 20000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 16384	#Accesses:1048576	#Misses:524288	Miss Rate:0.5	#Hits: 524288	Hit Rate:0.5	CLSize:512
+*********************************
+Elapsed Time: 4733.95	Number of Read Ops: 1048576	Data Size (bytes): 8388608
+Read Ops/sec: 2.21501e+08	Effective Bandwidth(GB/S): 1.65031
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_array_1_sam (RAN) source=artifact_array_1_sam.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7fb5bc010000	7fb5bc010000
+HEREN
+Cond1
+100000 8 1 100000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 262144	#Accesses:134217728	#Misses:8388608	Miss Rate:0.0625	#Hits: 125829120	Hit Rate:0.9375	CLSize:4096
+*********************************
+Elapsed Time: 537392	Number of Read Ops: 134217728	Data Size (bytes): 1073741824
+Read Ops/sec: 2.49758e+08	Effective Bandwidth(GB/S): 1.86084
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_array_2_sam (RAN) source=artifact_array_2_sam.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f3c7a010000	7f3c7a010000
+HEREN
+Cond1
+100000 8 1 100000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 262144	#Accesses:134217728	#Misses:8388608	Miss Rate:0.0625	#Hits: 125829120	Hit Rate:0.9375	CLSize:4096
+*********************************
+Elapsed Time: 389270	Number of Read Ops: 134217728	Data Size (bytes): 1073741824
+Read Ops/sec: 3.44794e+08	Effective Bandwidth(GB/S): 2.56891
+
+--- stderr ---
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+[gpu_emulator] emulator started: 256 queues on 2 device(s), profile=samsung980 lat_model=sum latency_ns=70000 ps_per_cmd=1250000 ps_per_byte=305 lba=512 mps=4096 write_latency_ns=70000 write_ps_per_cmd=1250000 write_ps_per_byte=305 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_cache (RAN) source=artifact_cache.log
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f61d2010000	7f61d2010000
+HEREN
+Cond1
+200000 8 1 200000
+Finish Making Page Cache
+finished creating cache
+finished creating range
+n_elems_per_page: 200
+atlaunch kernel
+0000:05:00.0
+#READ IOs: 32768	#Accesses:1048576	#Misses:1048576	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+Itr:0 type: 0 Elapsed Time: 22659.1	Number of Read Ops: 16777216	Data Size (bytes): 134217728Read Ops/sec: 7.40419e+08	Effective Bandwidth(GB/S): 5.51655
+ID:0 	 type:0 	 n_warps:32768 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 16777216 	 IOPs: 740419349.539558 	 data:134217728 	 bandwidth: 5.516554 GBps 	 time: 22659.072876
+#READ IOs: 0	#Accesses:1048576	#Misses:0	Miss Rate:0	#Hits: 1048576	Hit Rate:1	CLSize:4096
+*********************************
+Itr:1 type: 0 Elapsed Time: 737.28	Number of Read Ops: 16777216	Data Size (bytes): 134217728Read Ops/sec: 2.27556e+10	Effective Bandwidth(GB/S): 169.542
+ID:1 	 type:0 	 n_warps:32768 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 16777216 	 IOPs: 22755555210.584480 	 data:134217728 	 bandwidth: 169.542098 GBps 	 time: 737.280011
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_pattern (RAN) source=artifact_pattern.log
+A: /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/GAP-kron/GAP-kron.bel.dst
+Total elements: 137438953472
+n_warps: 131072 	 numblocks:65536
+page size: 4096, pc_entries: 2097152
+Allocation finished
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f7a2a010000	7f7a2a010000
+HEREN
+Cond1
+200000 8 1 200000
+Finish Making Page Cache
+Page cache initialized
+val in gpu: 1072721920
+#READ IOs: 131072	#Accesses:4194304	#Misses:4194304	Miss Rate:1	#Hits: 0	Hit Rate:0	CLSize:4096
+*********************************
+P:0 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 763742732.404690 	 data:536870912 	 bandwidth: 5.690327 GBps 	 avgiops: inf 	 avgbandwidth: inf
+val in gpu: 1073442816
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:1 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36653243968.381653 	 data:536870912 	 bandwidth: 273.087948 GBps 	 avgiops: 36653243968.381653 	 avgbandwidth: 273.087948
+val in gpu: 1073491968
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:2 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36653243968.381653 	 data:536870912 	 bandwidth: 273.087948 GBps 	 avgiops: 36653243968.381653 	 avgbandwidth: 273.087948
+val in gpu: 1030172672
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:3 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 37025989255.412323 	 data:536870912 	 bandwidth: 275.865117 GBps 	 avgiops: 36776654104.960365 	 avgbandwidth: 274.007425
+val in gpu: 1071337472
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:4 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36797303702.354332 	 data:536870912 	 bandwidth: 274.161277 GBps 	 avgiops: 36781815532.878807 	 avgbandwidth: 274.045881
+val in gpu: 1068675072
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:5 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 37005082269.763031 	 data:536870912 	 bandwidth: 275.709348 GBps 	 avgiops: 36826252126.778351 	 avgbandwidth: 274.376960
+val in gpu: 1069723648
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:6 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36921689900.627357 	 data:536870912 	 bandwidth: 275.088026 GBps 	 avgiops: 36842122537.146080 	 avgbandwidth: 274.495203
+val in gpu: 1072050176
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:7 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36673755173.385017 	 data:536870912 	 bandwidth: 273.240769 GBps 	 avgiops: 36817974093.755005 	 avgbandwidth: 274.315283
+val in gpu: 1067495424
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:8 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 37025989255.412323 	 data:536870912 	 bandwidth: 275.865117 GBps 	 avgiops: 36843848982.637283 	 avgbandwidth: 274.508066
+val in gpu: 1065070592
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:9 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 36776656507.522736 	 data:536870912 	 bandwidth: 274.007443 GBps 	 avgiops: 36836372904.479179 	 avgbandwidth: 274.452365
+val in gpu: 1068314624
+#READ IOs: 0	#Accesses:4194304	#Misses:0	Miss Rate:0	#Hits: 4194304	Hit Rate:1	CLSize:4096
+*********************************
+P:10 Impl: 3 	 SSD: 1 	 n_warps:131072 	 n_pages_per_warp: 1 	 n_elems_per_page:512 	 ios: 67108864 	 IOPs: 37172999795.716011 	 data:536870912 	 bandwidth: 276.960431 GBps 	 avgiops: 36869762680.482201 	 avgbandwidth: 274.701138
+
+--- stderr ---
+[gpu_emulator] emulator started: 135 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=pattern doorbells=gpu
+
+===== artifact_bfs_1_intel (VERIFIED) source=artifact_bfs_1_intel.log
+/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/MOLIERE_2016/MOLIERE_2016.bel
+Vertex: 30239687, Edge: 6677301366
+Allocation finished
+page size: 4096, pc_entries: 2097152 tile_size:4096
+Controllers Created
+GPUID: 0000:05:00.0
+Initialization done.
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f165c010000	7f165c010000
+HEREN
+Cond1
+200000 8 1 200000
+Finish Making Page Cache
+Page cache initialized
+run   0: src   13229860, iteration  15, time 21994.111328 ms
+#READ IOs: 16252520	#Accesses:621583402	#Misses:277749200	Miss Rate:0.446841	#Hits: 343834202	Hit Rate:0.553159	CLSize:4096
+*********************************
+
+BFS-0 Graph:/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/MOLIERE_2016/MOLIERE_2016.bel 	 Impl: 20 	 SSD: 1 	 CL: 4096 	 Cache: 8589934592 	 Stride: 1 	 Coarse: 8 	 AvgTime 21994.111328 ms
+Race loading page
+run   1: src   13229860, iteration  15, time 23644.958984 ms
+#READ IOs: 16251660	#Accesses:621583402	#Misses:278123699	Miss Rate:0.447444	#Hits: 343459703	Hit Rate:0.552556	CLSize:4096
+*********************************
+
+BFS-1 Graph:/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/MOLIERE_2016/MOLIERE_2016.bel 	 Impl: 20 	 SSD: 1 	 CL: 4096 	 Cache: 8589934592 	 Stride: 1 	 Coarse: 8 	 AvgTime 23644.958984 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/MOLIERE_2016/MOLIERE_2016.bel
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu
+
+===== artifact_cc_1_intel (VERIFIED) source=artifact_cc_1_intel.log
+/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/GAP-kron/GAP-kron.bel
+Vertex: 134217726, Edge: 4223264644
+Allocation finished
+page size: 4096, pc_entries: 2097152
+Controllers Created
+Initialization done
+n_ranges_bits: 6
+n_ranges_mask: 63
+pages_dma: 0x7f66ba010000	7f66ba010000
+HEREN
+Cond1
+200000 8 1 200000
+Finish Making Page Cache
+Page cache initialized
+Race loading page
+total cc iterations: 4
+total components: 71164263
+total time: 21285.367188 ms
+#READ IOs: 16524773	#Accesses:1270205188	#Misses:344477948	Miss Rate:0.271199	#Hits: 925727240	Hit Rate:0.728801	CLSize:4096
+*********************************
+
+CC 0 Graph:/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/GAP-kron/GAP-kron.bel 	 Impl: 20 	 SSD: 1 	 CL: 4096 	 Cache: 8589934592 	 Stride: 128 	 Coarse: 8 	 TotalTime 21285.367188 ms
+total cc iterations: 4
+total components: 71164263
+total time: 22486.367188 ms
+#READ IOs: 16502841	#Accesses:1270205286	#Misses:343830493	Miss Rate:0.270689	#Hits: 926374793	Hit Rate:0.729311	CLSize:4096
+*********************************
+
+CC 1 Graph:/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/GAP-kron/GAP-kron.bel 	 Impl: 20 	 SSD: 1 	 CL: 4096 	 Cache: 8589934592 	 Stride: 128 	 Coarse: 8 	 TotalTime 22486.367188 ms
+
+--- stderr ---
+File /workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gpu_benchmark/generated_inputs/bam_public_graphs_20260921/GAP-kron/GAP-kron.bel
+[gpu_emulator] emulator started: 128 queues on 1 device(s), profile=optane lat_model=sum latency_ns=11000 ps_per_cmd=196078 ps_per_byte=163 lba=512 mps=4096 write_latency_ns=11000 write_ps_per_cmd=196078 write_ps_per_byte=163 queues=1024 data=copy doorbells=gpu

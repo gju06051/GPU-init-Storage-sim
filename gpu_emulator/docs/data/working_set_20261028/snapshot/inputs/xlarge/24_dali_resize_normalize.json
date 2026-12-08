@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "images": 427197,
+    "storage_bytes": 26246983680,
+    "note": "capped at 24.4 GiB of storage by GPU memory (target 32 GiB)"
+  },
+  "files": {
+    "derived/24_dali_resize_normalize/expected_normalized.npy": {
+      "bytes": 32808729728,
+      "sha256": "7ec59d2e68b980c9924ba8b738cba7ea77d11bc40d7a9e1afc88f6cc83ff2e2e"
+    },
+    "derived/24_dali_resize_normalize/expected_resized.npy": {
+      "bytes": 11811142784,
+      "sha256": "4786c421fe50741517a81891d0c7e15cca0b65cf27df3dbd63a5eb1e56444b6c"
+    },
+    "derived/24_dali_resize_normalize/images.npy": {
+      "bytes": 26246983808,
+      "sha256": "71bbb2634847c820df601819f69f02bd6919cd794ed3c162aa5da7857b38550c"
+    },
+    "derived/24_dali_resize_normalize/export.lock.json": {
+      "bytes": 434,
+      "sha256": "63fec557dc583dd72b771152126d1343fa9244699d4b225d510edcd86796eaf6"
+    }
+  },
+  "variants": {
+    "resize_normalize": {
+      "storage_bytes": {
+        "images": 26246983680
+      },
+      "storage_total": 26246983680,
+      "cache_ratio": 6.1111,
+      "params": {
+        "workload": "resize_normalize",
+        "n_images": 427197,
+        "height": 128,
+        "width": 160,
+        "resize_h": 96,
+        "resize_w": 96,
+        "crop_h": 80,
+        "crop_w": 80,
+        "crop_y0": 8,
+        "crop_x0": 8,
+        "variant": "resize_normalize",
+        "tier": "xlarge"
+      },
+      "image_bytes": 26247036928,
+      "image_sha256": "205fca435a3b92e1a2776066529bbbc46a9fade5732c316b3e12f5d9e739f21d",
+      "build_s": 54.29
+    }
+  },
+  "generate_s": 155.45,
+  "generate_wall_s": 222.1
+}

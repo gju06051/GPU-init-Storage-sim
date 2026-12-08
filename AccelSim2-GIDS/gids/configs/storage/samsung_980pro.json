@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "profile_id": "samsung_980pro",
+  "product": "Samsung 980 PRO NVMe SSD",
+  "media_family": "nand_flash",
+  "transport": "nvme_pcie",
+  "scope": "homogeneous_read_only_effective_envelope",
+  "interface": {"pcie_generation": 4, "lanes": 4, "capacity_gb": null},
+  "controller": {"count": 1, "queue_depth": 1024, "basis": "experiment_setting_not_hardware_maximum"},
+  "latency": {
+    "effective_read_ns": 324000,
+    "semantics": "loaded_mean_effective_anchor",
+    "source": "bam_paper",
+    "unloaded_read_ns": null,
+    "write_ns": null,
+    "distribution": null
+  },
+  "read_points": {
+    "512": {"miops": 0.8, "basis": "paper_range_upper_envelope_not_raw_observation", "reported_range_miops": [0.7, 0.8], "source": "bam_paper"},
+    "4096": {"miops": 0.8, "basis": "paper_range_upper_envelope_not_raw_observation", "reported_range_miops": [0.7, 0.8], "source": "bam_paper"}
+  },
+  "write_reference_points": {
+    "512": {"miops": 0.172, "source": "bam_paper"},
+    "4096": {"miops": 0.172, "source": "bam_paper"}
+  },
+  "bandwidth": {
+    "read_gbps": null, "write_gbps": null, "shared_gbps": null,
+    "basis": "unbounded_no_independent_same_device_measurement"
+  },
+  "observations": [
+    {"source": "bam_one_samsung", "ssd_count": 1, "request_bytes": 4096, "requests": 262144, "elapsed_us": 328288, "reported_miops": 0.798519},
+    {"source": "bam_two_samsung", "ssd_count": 2, "request_bytes": 4096, "requests": 262144, "elapsed_us": 172061, "reported_miops": 1.52355}
+  ],
+  "sources": {
+    "bam_paper": {"url": "https://arxiv.org/pdf/2203.04910v3", "location": "Section 2.2 and Table 2"},
+    "bam_one_samsung": {
+      "url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_1_sam.log",
+      "local_path": "third_party/bam/asplosaoe/nvm_block_bench_1_sam.log",
+      "sha256": "7a443ece99345b9b68f3807fac6516a7f7b51725ede1047f1f04585d570c168c"
+    },
+    "bam_two_samsung": {
+      "url": "https://github.com/ZaidQureshi/bam/blob/asplos/asplosaoe/nvm_block_bench_2_sam.log",
+      "local_path": "third_party/bam/asplosaoe/nvm_block_bench_2_sam.log",
+      "sha256": "e5654f8e6856bd62c38f4b001afc6ad5523320622bd0885061cb74923d6dba7e"
+    }
+  },
+  "limitations": [
+    "This is the consumer 980 PRO, not Samsung PM1735 or the separate PM1763 SCADA/Gen6 exploration profile.",
+    "The loaded average is an effective latency input, not a separately measured unloaded NAND latency; additional modeled queueing can double-count parts of the observed latency.",
+    "0.8 MIOPS is an envelope choice from the published range. Two-device 1.6 MIOPS is a linear envelope, not the artifact's measured 1.52355 MIOPS.",
+    "The raw artifact commands use 4096-byte requests; 512-byte throughput uses Table 2, not those raw logs.",
+    "Write throughput is reference metadata only: direction-specific write latency, TurboWrite state, and steady-state write behavior are not calibrated; this profile rejects writes.",
+    "No measured latency CDF, capacity-specific independent bandwidth cap, NAND channels/dies, FTL, garbage collection or endurance model is claimed."
+  ]
+}

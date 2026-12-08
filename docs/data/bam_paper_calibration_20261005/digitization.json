@@ -1,0 +1,138 @@
+{
+  "source_url": "https://arxiv.org/pdf/2203.04910v3",
+  "pdf_sha256": "1a7b12045b44869b2aa2b38cad32b29a3102925a9c46b3b006864e9c9b7ed63e",
+  "source_version": "arXiv v3, 2023-02-06",
+  "evidence": "fig",
+  "coordinate_system": "PDF points, top-left origin",
+  "axes": [
+    {
+      "figure": 4,
+      "page": 8,
+      "bounds_pdf": [
+        364.2312927246094,
+        192.08163452148438,
+        533.74365234375,
+        263.8687744140625
+      ],
+      "min": 0,
+      "max": 50,
+      "metric": "random_read_throughput",
+      "unit": "MIOPS",
+      "reporting_step": 0.1
+    },
+    {
+      "figure": 4,
+      "page": 8,
+      "bounds_pdf": [
+        364.67608642578125,
+        310.3968505859375,
+        533.4574584960938,
+        381.688720703125
+      ],
+      "min": 0,
+      "max": 12,
+      "metric": "random_write_throughput",
+      "unit": "MIOPS",
+      "reporting_step": 0.02
+    },
+    {
+      "figure": 5,
+      "page": 9,
+      "bounds_pdf": [
+        93.9019775390625,
+        90.66136169433594,
+        286.6236877441406,
+        157.21852111816406
+      ],
+      "min": 0,
+      "max": 120,
+      "metric": "peak_pcie_bandwidth_fraction",
+      "unit": "percent",
+      "reporting_step": 1
+    },
+    {
+      "figure": 6,
+      "page": 9,
+      "bounds_pdf": [
+        84.44805145263672,
+        277.5909729003906,
+        265.5868835449219,
+        337.33941650390625
+      ],
+      "min": 0,
+      "max": 500,
+      "metric": "hot_effective_bandwidth",
+      "unit": "GBps_paper",
+      "reporting_step": 1
+    },
+    {
+      "figure": 6,
+      "page": 9,
+      "bounds_pdf": [
+        84.44805145263672,
+        277.5909729003906,
+        265.5868835449219,
+        337.33941650390625
+      ],
+      "min": 0,
+      "max": 25,
+      "metric": "cold_effective_bandwidth",
+      "unit": "GBps_paper",
+      "reporting_step": 0.1
+    },
+    {
+      "figure": 10,
+      "page": 11,
+      "bounds_pdf": [
+        84.8598403930664,
+        103.56305694580078,
+        254.49362182617188,
+        161.57867431640625
+      ],
+      "min": 0,
+      "max": 1.2,
+      "metric": "slowdown_vs_8GB",
+      "unit": "ratio",
+      "reporting_step": 0.01
+    },
+    {
+      "figure": 10,
+      "page": 11,
+      "bounds_pdf": [
+        84.8598403930664,
+        103.56305694580078,
+        254.49362182617188,
+        161.57867431640625
+      ],
+      "min": 0,
+      "max": 100,
+      "metric": "cache_hit_rate",
+      "unit": "percent",
+      "reporting_step": 1
+    },
+    {
+      "figure": 11,
+      "page": 11,
+      "bounds_pdf": [
+        85.12891387939453,
+        251.82652282714844,
+        288.560302734375,
+        290.360107421875
+      ],
+      "min": 0.5,
+      "max": 2,
+      "metric": "slowdown_vs_128QP",
+      "unit": "ratio",
+      "reporting_step": 0.01
+    }
+  ],
+  "row_count": 400,
+  "method": "Polyline vertices and bar tops mapped through visually verified linear axes. Series assignments were checked against legends. Values rounded to reporting_step.",
+  "limitations": [
+    "Vector coordinates do not recover raw measurements or run variance.",
+    "reporting_step is not a confidence interval.",
+    "Figure 6 hot and cold bars use different scales.",
+    "Paper GB/KB labels retained; binary/decimal conventions are not silently inferred.",
+    "Figure 4 includes 9/10 SSDs for research; the README remains limited to 8."
+  ]
+}

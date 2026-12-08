@@ -1,0 +1,106 @@
+--- a/src/cuda-sim/cuda-sim.cc
++++ b/src/cuda-sim/cuda-sim.cc
+@@ -423,58 +423,80 @@
+ #endif
+ }
+ 
++// Preserve the 80-SM address window and heap addresses of existing profiles.
++// PTX64 on larger devices needs additional functional generic-pointer space.
++// Timing translation still consumes a thread-relative offset for local/shared.
++namespace {
++constexpr addr_t tag_mask = 0xf000000000000000ULL;
++constexpr addr_t extended_local = 0x1000000000000000ULL;
++constexpr addr_t extended_shared = 0x2000000000000000ULL;
++static_assert(sizeof(addr_t) == 8, "64-bit generic pointer required");
++static_assert(uint64_t(UINT32_MAX) * TOTAL_LOCAL_MEM_PER_SM < extended_local,
++              "tag must cover every SM ID");
++
++addr_t generic_shared_base(unsigned smid) {
++  if (smid < MAX_STREAMING_MULTIPROCESSORS)
++    return SHARED_GENERIC_START + smid * SHARED_MEM_SIZE_MAX;
++  return extended_shared +
++         (smid - MAX_STREAMING_MULTIPROCESSORS) * SHARED_MEM_SIZE_MAX;
++}
++
++addr_t generic_local_base(unsigned smid, unsigned hwtid) {
++  assert(hwtid < MAX_THREAD_PER_SM);
++  const addr_t thread_offset = hwtid * LOCAL_MEM_SIZE_MAX;
++  if (smid < MAX_STREAMING_MULTIPROCESSORS)
++    return LOCAL_GENERIC_START + smid * TOTAL_LOCAL_MEM_PER_SM + thread_offset;
++  return extended_local +
++         (smid - MAX_STREAMING_MULTIPROCESSORS) * TOTAL_LOCAL_MEM_PER_SM +
++         thread_offset;
++}
++}  // namespace
++
+ addr_t shared_to_generic(unsigned smid, addr_t addr) {
+   assert(addr < SHARED_MEM_SIZE_MAX);
+-  return SHARED_GENERIC_START + smid * SHARED_MEM_SIZE_MAX + addr;
++  return generic_shared_base(smid) + addr;
+ }
+ 
+ addr_t global_to_generic(addr_t addr) { return addr; }
+ 
+ bool isspace_shared(unsigned smid, addr_t addr) {
+-  addr_t start = SHARED_GENERIC_START + smid * SHARED_MEM_SIZE_MAX;
+-  addr_t end = SHARED_GENERIC_START + (smid + 1) * SHARED_MEM_SIZE_MAX;
+-  if ((addr >= end) || (addr < start)) return false;
+-  return true;
++  const addr_t base = generic_shared_base(smid);
++  return addr >= base && addr - base < SHARED_MEM_SIZE_MAX;
+ }
+ 
+ bool isspace_global(addr_t addr) {
+-  return (addr >= GLOBAL_HEAP_START) || (addr < STATIC_ALLOC_LIMIT);
++  const addr_t tag = addr & tag_mask;
++  return tag != extended_local && tag != extended_shared &&
++         ((addr >= GLOBAL_HEAP_START) || (addr < STATIC_ALLOC_LIMIT));
+ }
+ 
+ memory_space_t whichspace(addr_t addr) {
+-  if ((addr >= GLOBAL_HEAP_START) || (addr < STATIC_ALLOC_LIMIT)) {
++  const addr_t tag = addr & tag_mask;
++  if (tag == extended_local) return local_space;
++  if (tag == extended_shared) return shared_space;
++  if ((addr >= GLOBAL_HEAP_START) || (addr < STATIC_ALLOC_LIMIT))
+     return global_space;
+-  } else if (addr >= SHARED_GENERIC_START) {
+-    return shared_space;
+-  } else {
+-    return local_space;
+-  }
++  return addr >= SHARED_GENERIC_START ? shared_space : local_space;
+ }
+ 
+ addr_t generic_to_shared(unsigned smid, addr_t addr) {
+   assert(isspace_shared(smid, addr));
+-  return addr - (SHARED_GENERIC_START + smid * SHARED_MEM_SIZE_MAX);
++  return addr - generic_shared_base(smid);
+ }
+ 
+ addr_t local_to_generic(unsigned smid, unsigned hwtid, addr_t addr) {
+   assert(addr < LOCAL_MEM_SIZE_MAX);
+-  return LOCAL_GENERIC_START + (TOTAL_LOCAL_MEM_PER_SM * smid) +
+-         (LOCAL_MEM_SIZE_MAX * hwtid) + addr;
++  return generic_local_base(smid, hwtid) + addr;
+ }
+ 
+ bool isspace_local(unsigned smid, unsigned hwtid, addr_t addr) {
+-  addr_t start = LOCAL_GENERIC_START + (TOTAL_LOCAL_MEM_PER_SM * smid) +
+-                 (LOCAL_MEM_SIZE_MAX * hwtid);
+-  addr_t end = LOCAL_GENERIC_START + (TOTAL_LOCAL_MEM_PER_SM * smid) +
+-               (LOCAL_MEM_SIZE_MAX * (hwtid + 1));
+-  if ((addr >= end) || (addr < start)) return false;
+-  return true;
++  const addr_t base = generic_local_base(smid, hwtid);
++  return addr >= base && addr - base < LOCAL_MEM_SIZE_MAX;
+ }
+ 
+ addr_t generic_to_local(unsigned smid, unsigned hwtid, addr_t addr) {
+   assert(isspace_local(smid, hwtid, addr));
+-  return addr - (LOCAL_GENERIC_START + (TOTAL_LOCAL_MEM_PER_SM * smid) +
+-                 (LOCAL_MEM_SIZE_MAX * hwtid));
++  return addr - generic_local_base(smid, hwtid);
+ }
+ 
+ addr_t generic_to_global(addr_t addr) { return addr; }

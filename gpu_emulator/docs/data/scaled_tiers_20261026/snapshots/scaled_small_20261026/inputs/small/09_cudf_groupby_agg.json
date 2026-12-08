@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "groupby": {
+      "storage_bytes": {
+        "keys": 524288,
+        "values": 524288
+      },
+      "storage_total": 1048576,
+      "cache_ratio": 0.000244,
+      "params": {
+        "workload": "groupby",
+        "n_rows": 65536,
+        "variant": "groupby",
+        "image_bytes": 1048576
+      },
+      "image_bytes": 1048576,
+      "image_sha256": "3641a4b79a676da1dd93bedf53ac6f6da126a093ff4c4c0f9c6bfdfc27a7e9cc"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

@@ -1,0 +1,168 @@
+--- a/include/emu_ssd.cuh
++++ b/include/emu_ssd.cuh
+@@ -1104,6 +1104,30 @@
+         qstats_.resize(n_queues_);
+         check(cudaMemcpy(qstats_.data(), d_qstats_, n_queues_ * sizeof(QueueStats), cudaMemcpyDeviceToHost),
+               "copy qstats");
++        const char* ring_path = std::getenv("GDIO_RING");
++        if (ring_path && std::any_of(qstats_.begin(), qstats_.end(), [](const QueueStats& s) { return s.fetched != 0; })) {
++            auto* f = std::fopen(ring_path, "w");
++            if (!f) throw std::runtime_error("ring output open failed");
++            std::vector<QueueDesc> descs(n_queues_);
++            check(cudaMemcpy(descs.data(), d_queues_, n_queues_ * sizeof(QueueDesc), cudaMemcpyDeviceToHost), "read queue descriptors");
++            std::fprintf(f, "dev,qid,sq_db,ticket,opcode,cid,cq_cid,slba,nlb,fetch_lo,post_lo,phase\n");
++            for (unsigned q=0; q<n_queues_; ++q) {
++                const auto& d = descs[q];
++                unsigned n = qstats_[q].fetched;
++                if (!n) continue;
++                if (n > d.sq_mask+1 || n > d.cq_mask+1 || n!=qstats_[q].completed) throw std::runtime_error("ring is incomplete");
++                std::vector<uint32_t> sq(n*16), cq(n*4);
++                check(cudaMemcpy(sq.data(), d.sq, sq.size()*4, cudaMemcpyDeviceToHost), "read SQ");
++                check(cudaMemcpy(cq.data(), d.cq, cq.size()*4, cudaMemcpyDeviceToHost), "read CQ");
++                for (unsigned k=0; k<n; ++k) {
++                    auto* s=&sq[k*16]; auto* c=&cq[k*4];
++                    std::fprintf(f,"%u,%u,%llu,%u,%u,%u,%u,%llu,%u,%u,%u,%u\n",d.dev,d.qid,
++                                 (unsigned long long)d.sq_db,k,s[0]&255,s[0]>>16,c[3]&65535,
++                                 ((unsigned long long)s[11]<<32)|s[10],(s[12]&65535)+1,c[0],c[1],c[3]>>16);
++                }
++            }
++            std::fclose(f);
++        }
+         smids_.resize(opt_.n_ctas);
+         check(cudaMemcpy(smids_.data(), d_cta_smid_, opt_.n_ctas * sizeof(uint32_t), cudaMemcpyDeviceToHost),
+               "copy smids");
+--- a/headers/nvm_parallel_queue.h
++++ b/headers/nvm_parallel_queue.h
+@@ -25,6 +25,40 @@
+ #define LOCKED   1
+ #define UNLOCKED 0
+ 
++#if defined(GDIO_FULL_ISSUE)
++struct GDTrace { unsigned long long t,db; unsigned a,b,cta,tid,sm; };
++static constexpr unsigned gdio_blocks=1024, gdio_events=128;
++__device__ static GDTrace gdtrace[2][gdio_blocks][gdio_events];
++__device__ static unsigned gdcount[2][gdio_blocks];
++__device__ __forceinline__ unsigned long long gdnow(){unsigned long long t;asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(t) :: "memory");return t;}
++__device__ __forceinline__ void gdrecord(unsigned kind,unsigned long long t,unsigned long long db,unsigned a,unsigned b) {
++    const unsigned cta=blockIdx.x;
++    if(cta>=gdio_blocks) return;
++    const unsigned id=atomicAdd(&gdcount[kind][cta],1u);
++    if(id>=gdio_events) return;
++    unsigned sm;asm volatile("mov.u32 %0, %%smid;" : "=r"(sm));
++    gdtrace[kind][cta][id]={t,db,a,b,cta,threadIdx.x,sm};
++}
++static void gdio_dump(){
++    auto path=std::getenv("GDIO_ISSUE");
++    if(!path)return;
++    const size_t maxrows=2*gdio_blocks*gdio_events;
++    GDTrace* rows=new GDTrace[maxrows];
++    unsigned counts[2][gdio_blocks];
++    if(cudaMemcpyFromSymbol(rows,gdtrace,sizeof(GDTrace)*maxrows)!=cudaSuccess ||
++       cudaMemcpyFromSymbol(counts,gdcount,sizeof(counts))!=cudaSuccess)std::abort();
++    FILE* f=std::fopen(path,"w"); if(!f)std::abort();
++    std::fprintf(f,"kind,t_ns,sq_db,a,b,block,thread,sm\n");
++    for(unsigned k=0;k<2;++k)for(unsigned c=0;c<gdio_blocks;++c){
++      if(counts[k][c]>gdio_events)std::abort();
++      for(unsigned e=0;e<counts[k][c];++e){
++        const auto& r=rows[(k*gdio_blocks+c)*gdio_events+e];
++        std::fprintf(f,"%u,%llu,%llu,%u,%u,%u,%u,%u\n",k,r.t,r.db,r.a,r.b,r.cta,r.tid,r.sm);
++      }
++    }
++    std::fclose(f);delete[] rows;
++}
++#endif
+ __forceinline__ __device__ uint64_t get_id(uint64_t x, uint64_t y) {
+     //return (x >> y);
+     return (x >> y) * 2;  // (x/2^y) *2
+@@ -172,6 +206,9 @@
+     //uint32_t leader = __ffs(mask) - 1;
+     //uint32_t lane = lane_id();
+     uint32_t ticket;
++#ifdef GDIO_FULL_ISSUE
++    const auto gd_start=gdnow();
++#endif
+     ticket = sq->in_ticket.fetch_add(1, simt::memory_order_relaxed);
+     /* if (lane == leader) { */
+     /*     ticket = sq->in_ticket.fetch_add(active_count, simt::memory_order_acquire); */
+@@ -302,6 +339,9 @@
+ //                    *(sq->db) = new_db;
+ 		    asm volatile ("st.mmio.relaxed.sys.global.u32 [%0], %1;" :: "l"(sq->db),"r"(new_db) : "memory");
+ 
++#ifdef GDIO_FULL_ISSUE
++                    gdrecord(1, gdnow(), (unsigned long long)sq->db, cur_tail, new_tail);
++#endif
+                     //sq->tail_copy.store(new_tail, simt::memory_order_release);
+ //	            printf("wrote SQ_db: %llu\tcur_tail: %llu\tmove_count: %llu\tsq_tail: %llu\tsq_head: %llu\n", (unsigned long long) new_db, (unsigned long long) cur_tail, (unsigned long long) tail_move_count, (unsigned long long) (new_tail),  (unsigned long long)(sq->head.load(simt::memory_order_acquire)));
+                     sq->tail.store(new_tail, simt::memory_order_release);
+@@ -325,6 +365,9 @@
+ 
+ 
+     sq->tickets[pos].val.fetch_add(1, simt::memory_order_acq_rel);
++#ifdef GDIO_FULL_ISSUE
++    gdrecord(0, gd_start, (unsigned long long)sq->db, ticket, __activemask());
++#endif
+     return pos;
+ 
+ }
+--- a/headers/page_cache.h
++++ b/headers/page_cache.h
+@@ -2049,7 +2049,9 @@
+ 
+ 
+     //enqueue_second(page_cache_d_t* pc, QueuePair* qp, const uint64_t starting_lba, nvm_cmd_t* cmd, const uint16_t cid, const uint64_t pc_pos, const uint64_t pc_prev_head)
++#ifndef GDIO_NO_SECOND
+     enqueue_second(pc, qp, starting_lba, &cmd, cid, pc_pos, pc_prev_head);
++#endif
+ 
+ 
+ 
+--- a/src/array/main.cu
++++ b/src/array/main.cu
+@@ -158,6 +158,10 @@
+                 assignment[i] = rand() % (n_elems);
+ 
+ 
++            if (const char* path = std::getenv("GDIO_ASSIGNMENT")) {
++                FILE* f=std::fopen(path,"wb");
++                if (!f || std::fwrite(assignment,sizeof(*assignment),n_threads,f)!=n_threads || std::fclose(f)!=0) std::abort();
++            }
+             cuda_err_chk(cudaMalloc(&d_assignment, n_threads*sizeof(uint64_t)));
+             cuda_err_chk(cudaMemcpy(d_assignment, assignment,  n_threads*sizeof(uint64_t), cudaMemcpyHostToDevice));
+         }
+@@ -190,6 +194,10 @@
+         //ofile.write((char*)ret_array, data);
+         //ofile.close();
+ 
++        
++#ifdef GDIO_FULL_ISSUE
++        gdio_dump();
++#endif
+         for (size_t i = 0 ; i < settings.n_ctrls; i++)
+             delete ctrls[i];
+         //hexdump(ret_array, n_pages*page_size);
+--- a/src/scan/main.cu
++++ b/src/scan/main.cu
+@@ -491,6 +491,10 @@
+             cuda_err_chk(cudaFree(result_d));
+         }
+             
++        
++#ifdef GDIO_FULL_ISSUE
++        gdio_dump();
++#endif
+         for (size_t i = 0 ; i < settings.n_ctrls; i++)
+              delete ctrls[i];
+ 
+--- a/src/reduction/main.cu
++++ b/src/reduction/main.cu
+@@ -557,6 +557,10 @@
+             cuda_err_chk(cudaFree(result_d));
+         }
+             
++        
++#ifdef GDIO_FULL_ISSUE
++        gdio_dump();
++#endif
+         for (size_t i = 0 ; i < settings.n_ctrls; i++)
+              delete ctrls[i];
+ 

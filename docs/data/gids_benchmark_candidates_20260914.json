@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "reviewed_date": "2026-09-14",
+  "simulator_commit": "e9b1ab284975e1931a42fb130e70dd76be76fe8b",
+  "status": "RESEARCH_ONLY_NOT_IMPORTED",
+  "priority_basis": "Project-specific research judgment, not upstream benchmark ranking",
+  "attachment_sha256": "7c8f61ae758d80daef8f5eed3a85d31195c566d66479a35cf384c0c9787f1607",
+  "attachment_role": "Research leads only; operational commands and recommendations were not treated as authorization",
+  "benchmark_payloads_downloaded": false,
+  "experiment_launched": false,
+  "simulator_modified": false,
+  "hardware_mse": null,
+  "runner_consumable": false,
+  "automatic_acquisition_allowed": false,
+  "candidate_count": 30,
+  "analytics_supplement": "docs/data_analytics_cudf_survey.md",
+  "source_selection_note": "Pinned source links are inspection snapshots, not dependencies selected for implementation; source_revision remains null until intake",
+  "candidates": [
+    {
+      "id": "gids_igb",
+      "name": "Original GIDS with IGB/IGBH",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/jeongminpark417/GIDS",
+        "https://github.com/IllinoisGraphBenchmark/IGB-Datasets"
+      ],
+      "material_to_reuse": [
+        "sampled feature IDs and heterogeneous offsets",
+        "feature layout and batch reuse",
+        "CPU/reference gather outputs"
+      ],
+      "proposed_placement_or_origin": "storage: immutable feature rows; native: IDs, sampler/aggregation state, model/output and cache",
+      "implementation_gap": "Migrate legacy gather to explicit API; sampler feedback, CPU-buffer path and full training are not represented by a fixed gather trace",
+      "license_intake_note": "Inspect GIDS/BaM code terms separately; IGB data terms and selected version require intake review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "graphalytics",
+      "name": "LDBC Graphalytics",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://ldbcouncil.org/benchmarks/graphalytics/algorithms/",
+        "https://ldbcouncil.org/benchmarks/graphalytics/datasets/",
+        "https://ldbcouncil.org/ldbc_graphalytics_docs/graphalytics_spec.pdf"
+      ],
+      "material_to_reuse": [
+        "individual graphs and matching reference outputs",
+        "distinct BFS/PR/WCC/LCC/SSSP/CDLP algorithm definitions",
+        "precision and validation rules"
+      ],
+      "proposed_placement_or_origin": "storage: immutable neighbors/weights; native: frontier, offsets, visited/rank/distance, output",
+      "implementation_gap": "Dataset conversion and distinct GPU algorithms needed; current BFS/CC full-pull proxy is not official Graphalytics",
+      "license_intake_note": "Driver/spec/data terms are separate; pin corrected dataset and reference versions",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "graph500",
+      "name": "Graph500 generator and validators",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://graph500.org/?page_id=12",
+        "https://github.com/graph500/graph500"
+      ],
+      "material_to_reuse": [
+        "seeded scalable graph generator",
+        "tree and shortest-path validation",
+        "per-root traversal measurement"
+      ],
+      "proposed_placement_or_origin": "storage: immutable neighbors/weights; native: frontier, offsets, parent/distance and output",
+      "implementation_gap": "MPI reference is not GPU code; reduced root set must be labeled a derived subset",
+      "license_intake_note": "Preserve selected revision and generator notices; no new source imported",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "diskann",
+      "name": "DiskANN static SSD search",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/microsoft/DiskANN",
+        "https://github.com/microsoft/DiskANN/blob/cpp_main/workflows/SSD_index.md"
+      ],
+      "material_to_reuse": [
+        "vector/query/truth formats",
+        "exact ground-truth generation",
+        "recall, beamwidth/search-effort and per-query IO metrics"
+      ],
+      "proposed_placement_or_origin": "storage: immutable graph and full vectors; native: queries, PQ/codebooks as budgeted, candidate/visited state, top-k and cache",
+      "implementation_gap": "Implement GPU query-driven search; distinguish DiskANN3 main from legacy C++ cpp_main; CPU QPS is not GIDS calibration",
+      "license_intake_note": "MIT repository noted; dataset/index/dependency terms remain a separate review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "gustann_bam",
+      "name": "GustANN BaM-ANN variant",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/thustorage/GustANN",
+        "https://github.com/thustorage/GustANN/blob/main/bam.md",
+        "https://minhui-xie.github.io/papers/sigmod26-GustANN.pdf"
+      ],
+      "material_to_reuse": [
+        "actual BaM adapter design",
+        "matched storage/memory search variants",
+        "whole-page versus selective-transfer and SSD/PCIe sensitivity"
+      ],
+      "proposed_placement_or_origin": "storage: immutable index/vector records; native: query, pivot/PQ/search state, output and cache",
+      "implementation_gap": "Default CPU-assisted GustANN is not BaM-ANN; raw-device setup is not authorized; simulator adapter and quality gates required",
+      "license_intake_note": "No top-level license declaration established in inspected root; implementation reuse blocked pending review/clarification",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "rocksdb",
+      "name": "RocksDB db_bench, MixGraph and tracers",
+      "priority": "P1",
+      "role": "external_contender",
+      "source_urls": [
+        "https://github.com/facebook/rocksdb/wiki/RocksDB-Trace%2C-Replay%2C-Analyzer%2C-and-Workload-Generation",
+        "https://github.com/facebook/rocksdb/wiki/IO-Tracer-and-Parser",
+        "https://github.com/facebook/rocksdb/wiki/Block-cache-analysis-and-simulation-tools",
+        "https://github.com/facebook/rocksdb/wiki/IO"
+      ],
+      "material_to_reuse": [
+        "logical locality/value/scan/arrival distributions",
+        "cache and filesystem-call traces",
+        "flush/compaction interference and throttling policy"
+      ],
+      "proposed_placement_or_origin": "external producer outside GPU; only declared device/controller/link resources shared",
+      "implementation_gap": "Need explicit trace-boundary translation, origin correlation, completion ownership and mixed-RW calibration; no fake GPU control events",
+      "license_intake_note": "Inspect selected code and trace redistribution terms before collection",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "snb",
+      "name": "LDBC SNB Interactive/BI selected reads",
+      "priority": "P1",
+      "role": "derived_gpu_operator",
+      "source_urls": [
+        "https://ldbcouncil.org/benchmarks/snb/interactive/",
+        "https://ldbcouncil.org/benchmarks/snb/bi/",
+        "https://github.com/ldbc/ldbc_snb_bi"
+      ],
+      "material_to_reuse": [
+        "correlated social graph and parameters",
+        "multi-hop/filter/join/aggregation operators",
+        "database-reference query outputs"
+      ],
+      "proposed_placement_or_origin": "storage: immutable adjacency/properties; native: descriptors/indexes/intermediates/output",
+      "implementation_gap": "Snapshot read-only extraction omits updates/isolation/maintenance and is not an official SNB score",
+      "license_intake_note": "Pin benchmark version; generator, data and database implementation terms separately",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "taobench",
+      "name": "TAOBench transactional/application distributions",
+      "priority": "P1",
+      "role": "access_distribution",
+      "source_urls": [
+        "https://github.com/audreyccheng/taobench",
+        "https://taobench.org/docs/overview/taobench_architecture",
+        "https://github.com/audreyccheng/taobench/blob/main/USAGE.md"
+      ],
+      "material_to_reuse": [
+        "fanout, payload and operation mixtures",
+        "tenant/sharding relationships",
+        "arrival and latency measurement discipline"
+      ],
+      "proposed_placement_or_origin": "derived immutable payload/edge snapshots in storage; native query descriptors/index/output",
+      "implementation_gap": "Host database driver, not SSD trace; distinct from DCPerf tao_bench; transactional throughput cannot be used as IOPS",
+      "license_intake_note": "CC0 repository noted; adapter and database dependencies require separate review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "linkbench",
+      "name": "Archived LinkBench",
+      "priority": "P2",
+      "role": "access_distribution",
+      "source_urls": [
+        "https://github.com/facebookarchive/linkbench",
+        "https://engineering.fb.com/2013/04/01/core-infra/linkbench-a-database-benchmark-for-the-social-graph/"
+      ],
+      "material_to_reuse": [
+        "degree and access-frequency correlation",
+        "hot/cold and range-length distributions"
+      ],
+      "proposed_placement_or_origin": "derived immutable edge/object payload in storage; native descriptors/index/output",
+      "implementation_gap": "Host graph-serving benchmark; source traffic is downstream of application caches; not a ready GPU graph analytics kernel",
+      "license_intake_note": "Archived Apache-2.0 code; data and dependency terms still require intake review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "clickbench",
+      "name": "ClickBench selected read operators",
+      "priority": "P1",
+      "role": "streaming_control",
+      "source_urls": [
+        "https://github.com/ClickHouse/ClickBench",
+        "https://docs.nvidia.com/cudf/latest/cudf/io/io/",
+        "https://github.com/rapidsai/kvikio"
+      ],
+      "material_to_reuse": [
+        "production-derived data distributions",
+        "scan/filter/aggregation query semantics",
+        "explicit cold-cache methodology"
+      ],
+      "proposed_placement_or_origin": "storage: immutable columns; native: predicates/selection vectors/hash or aggregate state/output",
+      "implementation_gap": "Needs GPU operator and layout/decoder; host-issued cuFile/GDS comparison is a different request-generation path",
+      "license_intake_note": "Check benchmark, data and execution-library terms independently",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "tpcds",
+      "name": "TPC-DS selected analytics operators",
+      "priority": "P2",
+      "role": "derived_gpu_operator",
+      "source_urls": [
+        "https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-ds_v2.9.0.pdf"
+      ],
+      "material_to_reuse": [
+        "data generator/specification",
+        "join/scan/aggregation semantics and query references"
+      ],
+      "proposed_placement_or_origin": "storage: immutable fact/property columns; native: dimension/hash/intermediate/output state",
+      "implementation_gap": "Not full SQL/Spark execution; spill, maintenance, decoding and persistence require additional modeling",
+      "license_intake_note": "Specification/tool redistribution and official-result rules require review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "ycsb",
+      "name": "YCSB core workload distributions",
+      "priority": "P2",
+      "role": "access_distribution",
+      "source_urls": [
+        "https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads"
+      ],
+      "material_to_reuse": [
+        "read-only C-like control",
+        "skew, latest and scan distributions"
+      ],
+      "proposed_placement_or_origin": "read-only derived payload table in storage; native key/query/output state",
+      "implementation_gap": "Logical record operations are not physical IO; modified GPU gather must be labeled YCSB-inspired",
+      "license_intake_note": "Inspect code/binding/data terms before use",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "mlperf_training",
+      "name": "MLPerf Storage training",
+      "priority": "P1",
+      "role": "measurement_methodology",
+      "source_urls": [
+        "https://mlcommons.org/benchmarks/storage/",
+        "https://github.com/mlcommons/storage"
+      ],
+      "material_to_reuse": [
+        "sample and batch load patterns",
+        "consumption-rate and cache-avoidance discipline"
+      ],
+      "proposed_placement_or_origin": "potential derived immutable sample payload with native minibatch consumer",
+      "implementation_gap": "Compute is emulated in original benchmark; not GPU-issued demand IO or a fixed HBM-sizing prescription",
+      "license_intake_note": "Apache-2.0 repository noted; selected dataset and official submission rules separately",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "mlperf_vectordb",
+      "name": "MLPerf Storage VectorDB",
+      "priority": "P1",
+      "role": "measurement_methodology",
+      "source_urls": [
+        "https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/",
+        "https://github.com/mlcommons/storage/blob/main/vdb_benchmark/README.md"
+      ],
+      "material_to_reuse": [
+        "query/data generation",
+        "exact quality-reference and load/latency checks"
+      ],
+      "proposed_placement_or_origin": "methodology for future static ANN candidate; not a Milvus/RPC runtime port",
+      "implementation_gap": "Official v3.0 result category exists; code commit/rules must be pinned separately; query mode and recall changes not interchangeable",
+      "license_intake_note": "Review code, data and rule version; no official-score claim for simulator adaptation",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "mlperf_kv",
+      "name": "MLPerf Storage KV Cache",
+      "priority": "P3",
+      "role": "deferred_write_workload",
+      "source_urls": [
+        "https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/",
+        "https://github.com/mlcommons/storage/blob/main/kv_cache_benchmark/README.md",
+        "https://github.com/mlcommons/storage/blob/main/kv_cache_benchmark/DESIGN.md",
+        "https://github.com/mlcommons/storage/blob/main/Rules.md#64-kvcache-access-via-posix-api-options"
+      ],
+      "material_to_reuse": [
+        "arrivals and context-length distributions",
+        "reuse, object lifetime and write/read phase patterns"
+      ],
+      "proposed_placement_or_origin": "future storage KV objects with native active-context state; read-only restore slice must be separate",
+      "implementation_gap": "Typed API lacks spill/write completion and visibility semantics; persistence policy must be stated. Current benchmark uses host-issued POSIX .npy IO, not GPU-initiated IO or real GPU token generation; its file-boundary latency is not SSD service time",
+      "license_intake_note": "Review request-trace licensing/privacy independently; no conversation payload downloaded",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "mlperf_checkpoint",
+      "name": "MLPerf Storage checkpointing",
+      "priority": "P3",
+      "role": "deferred_write_workload",
+      "source_urls": [
+        "https://github.com/mlcommons/storage/blob/main/checkpointing/README.md"
+      ],
+      "material_to_reuse": [
+        "burst-write and restore patterns",
+        "durable completion and recovery metrics"
+      ],
+      "proposed_placement_or_origin": "future native model state and external or GPU checkpoint storage path",
+      "implementation_gap": "Read-only restore is not full checkpoint; durability and producer origin are missing",
+      "license_intake_note": "Review selected rule/code/data terms",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "iceberg",
+      "name": "Iceberg file rewrite/compaction",
+      "priority": "P3",
+      "role": "external_contender",
+      "source_urls": [
+        "https://iceberg.apache.org/docs/latest/maintenance/",
+        "https://iceberg.apache.org/docs/latest/spark-procedures/"
+      ],
+      "material_to_reuse": [
+        "read-rewrite phase shapes",
+        "bin-packing/sort and file-size relationships"
+      ],
+      "proposed_placement_or_origin": "external engine contender first; possible future GPU transform separately",
+      "implementation_gap": "Operational procedure, not fixed benchmark; needs engine, formats, commits and writes",
+      "license_intake_note": "Review engine/table/data licenses and storage ownership before any run",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "kafka",
+      "name": "Kafka log cleaner and streaming",
+      "priority": "P3",
+      "role": "external_contender",
+      "source_urls": [
+        "https://kafka.apache.org/41/design/design/"
+      ],
+      "material_to_reuse": [
+        "append and segment rewrite contention",
+        "background IO throttling"
+      ],
+      "proposed_placement_or_origin": "external broker/client origins, no fabricated GPU warps",
+      "implementation_gap": "Network, OS caching, replication and durability affect IO; need capture boundary",
+      "license_intake_note": "Review tool/config/data terms and dedicated test resources",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "ceph",
+      "name": "Ceph scrub/recovery and mClock",
+      "priority": "P3",
+      "role": "qos_reference",
+      "source_urls": [
+        "https://docs.ceph.com/en/latest/rados/configuration/mclock-config-ref/",
+        "https://docs.ceph.com/en/latest/rados/configuration/osd-config-ref/"
+      ],
+      "material_to_reuse": [
+        "reservations/weights/limits",
+        "maintenance versus foreground scheduling"
+      ],
+      "proposed_placement_or_origin": "external maintenance reference; physical resource sharing must be specified",
+      "implementation_gap": "Distributed storage semantics absent; no unconditional whole-device workload assumption",
+      "license_intake_note": "Operational tools require separately scoped storage resources; not authorized here",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "warp",
+      "name": "MinIO Warp",
+      "priority": "P3",
+      "role": "external_contender",
+      "source_urls": [
+        "https://github.com/minio/warp"
+      ],
+      "material_to_reuse": [
+        "object size, range-read and concurrency mixes",
+        "client operation latency"
+      ],
+      "proposed_placement_or_origin": "external S3 producer; collect lower-layer traffic before SSD adaptation",
+      "implementation_gap": "S3 request is not NVMe command; benchmark bucket cleanup is destructive",
+      "license_intake_note": "No benchmark execution authorized; separately review code terms and bucket ownership",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch Benchmark",
+      "priority": "P3",
+      "role": "deferred_system",
+      "source_urls": [
+        "https://docs.opensearch.org/latest/benchmark/workload-types/"
+      ],
+      "material_to_reuse": [
+        "posting-list and aggregation workloads",
+        "ingestion/index-merge workload families"
+      ],
+      "proposed_placement_or_origin": "future immutable postings with native query state or measured external contender",
+      "implementation_gap": "Need index/layout/compression, query dependencies and merge/write model",
+      "license_intake_note": "Review workload-specific dataset licenses and engine terms",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "tpcc",
+      "name": "TPC-C / transactional database class",
+      "priority": "P3",
+      "role": "deferred_system",
+      "source_urls": [
+        "https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-c_v5.9.0.pdf"
+      ],
+      "material_to_reuse": [
+        "transaction, contention and persistence requirements"
+      ],
+      "proposed_placement_or_origin": "no direct typed read-only mapping claimed",
+      "implementation_gap": "WAL/updates/isolation/durability not implemented by typed storage reads",
+      "license_intake_note": "TPC tools/specification/result rules need separate intake review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "libcudf_operators",
+      "name": "libcudf gather, mask, join and groupby benchmarks",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/copying/gather.cpp",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/stream_compaction/apply_mask.cpp",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/join/join_common.hpp",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/groupby/group_sum.cpp",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/common/generate_input.hpp",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/include/cudf_test/table_utilities.hpp"
+      ],
+      "material_to_reuse": [
+        "selectivity, row locality, column width and cardinality generators",
+        "null-aware output and join multiplicity cases",
+        "separate join indices from payload materialization"
+      ],
+      "proposed_placement_or_origin": "storage: immutable raw columns; native: selected IDs, hash/group state, temporary arrays and output",
+      "implementation_gap": "Existing inputs are resident GPU columns; typed read-side adaptation and independent CPU oracles needed. Declared byte counts and post-input allocation peaks are not physical traffic or total HBM",
+      "license_intake_note": "Apache-2.0 inspected source; dependency/toolchain compatibility and notices require intake review",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "libcudf_ndsh",
+      "name": "libcudf NDS-H query subset",
+      "priority": "P1",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/cpp/benchmarks/ndsh/README.md"
+      ],
+      "material_to_reuse": [
+        "C++ Q1/Q5/Q6/Q9/Q10 query shapes",
+        "Q6 scan/filter/reduction and Q1 grouped aggregation"
+      ],
+      "proposed_placement_or_origin": "storage: immutable fact columns; native: selected IDs, bounded dimension/state/output",
+      "implementation_gap": "TPC-H-derived and not official TPC-H; unmodified libcudf compatibility and GIDS routing unverified. Pin dataset/schema/ROI and compare values",
+      "license_intake_note": "Apache-2.0 code; generator/data and TPC-derived result rules separately reviewed",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "cudf_pdsh",
+      "name": "cuDF pandas and Polars-streaming PDS-H",
+      "priority": "P0",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf/cudf/pandas/_benchmarks/pdsh.py",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf_polars/cudf_polars/streaming/benchmarks/pdsh.py",
+        "https://docs.rapids.ai/api/cudf/stable/cudf_polars/benchmarks/"
+      ],
+      "material_to_reuse": [
+        "Q6/Q1/Q3 semantics and DuckDB counterparts",
+        "decimal/float/date validation rules",
+        "per-query execution metadata and streaming comparison"
+      ],
+      "proposed_placement_or_origin": "storage: immutable fact payload/keys as selected; native: budgeted dimensions, selection/hash/group/output",
+      "implementation_gap": "Experimental/unofficial source; local simplified Q1/Q3/Q6/Q10 scripts have no full-value oracle. Streaming harness defaults KvikIO compatibility ON; GPU execution does not establish GPU-initiated IO",
+      "license_intake_note": "Apache-2.0 source; pin generator, query substitutions and data terms; no official TPC-H claim",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "cudf_pdsds",
+      "name": "cuDF-Polars PDS-DS star-query slices",
+      "priority": "P1",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf_polars/cudf_polars/streaming/benchmarks/pdsds.py",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf_polars/cudf_polars/streaming/benchmarks/pdsds_queries/q3.py",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf_polars/cudf_polars/streaming/benchmarks/pdsds_queries/q42.py",
+        "https://github.com/NVIDIA/cudf/blob/4868806bb4b4490f8a7ffa70b39410805fd28b45/python/cudf_polars/cudf_polars/streaming/benchmarks/pdsds_parameters/README.md"
+      ],
+      "material_to_reuse": [
+        "paired DuckDB and Polars Q3/Q42",
+        "scale-specific and qualification query parameters",
+        "fact/dimension joins followed by grouped aggregates"
+      ],
+      "proposed_placement_or_origin": "storage: store_sales fact columns; native: budgeted date_dim/item, hash/group state and output",
+      "implementation_gap": "Implement narrow GPU operator pipeline; preserve parameter-selected measures, nulls and semantics. Pin dsqgen-derived parameters separately from older TPC-DS specification references; not full-engine or official-score validation",
+      "license_intake_note": "Apache-2.0 query sources; generator/data licensing and parameter provenance separately required",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "db_benchmark_analytics",
+      "name": "DuckDBLabs / H2O-derived db-benchmark",
+      "priority": "P1",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/duckdblabs/db-benchmark",
+        "https://github.com/duckdblabs/db-benchmark/blob/main/_data/groupby-datagen.R",
+        "https://github.com/duckdblabs/db-benchmark/blob/main/_data/join-datagen.R",
+        "https://docs.rapids.ai/api/cudf/latest/cudf_pandas/benchmarks/"
+      ],
+      "material_to_reuse": [
+        "groupby and join distributions",
+        "row count, cardinality, nullness and sortedness controls",
+        "CPU reference computations"
+      ],
+      "proposed_placement_or_origin": "storage: immutable input/probe columns; native: bounded build/group state and output",
+      "implementation_gap": "Distribution-derived array operators need explicit storage adaptation; historical scoreboard timing is not SSD calibration. No execution of upstream raw-disk or swap setup",
+      "license_intake_note": "MPL-2.0 repository; inspect copied-file/dependency terms before intake",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "crystal_ssb",
+      "name": "Crystal CUDA Star Schema Benchmark",
+      "priority": "P1",
+      "role": "gpu_foreground",
+      "source_urls": [
+        "https://github.com/anilshanbhag/crystal",
+        "https://github.com/anilshanbhag/crystal/blob/master/src/ssb/q11.cu",
+        "https://github.com/anilshanbhag/crystal/blob/master/src/ssb/q21.cu",
+        "https://github.com/anilshanbhag/crystal/blob/master/Makefile",
+        "https://github.com/anilshanbhag/crystal/blob/master/test/ssb/dbgen/README"
+      ],
+      "material_to_reuse": [
+        "compact CUDA SSB scan/join/reduction structure",
+        "block-wide query primitives",
+        "eager-load physical-plan control"
+      ],
+      "proposed_placement_or_origin": "storage: immutable lineorder columns; native: budgeted dimensions/hash state and output",
+      "implementation_gap": "Q11/Q21 preload native columns with eager loads; demand payload access is a new physical-plan variant. Old sm_52/C++11/CUB 1.6.4 build is not drop-in compatible",
+      "license_intake_note": "MIT root does not settle bundled TPC-H-derived dbgen or dependency terms",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "libcudf_columnar_io",
+      "name": "libcudf Parquet/ORC datasource and KvikIO measurement",
+      "priority": "P1",
+      "role": "host_io_control",
+      "source_urls": [
+        "https://docs.rapids.ai/api/libcudf/stable/classcudf_1_1io_1_1datasource",
+        "https://docs.rapids.ai/api/libcudf/stable/classcudf_1_1io_1_1chunked__parquet__reader",
+        "https://docs.rapids.ai/api/libcudf/stable/classcudf_1_1io_1_1chunked__orc__reader",
+        "https://docs.nvidia.com/kvikio/latest/runtime_settings/index.html",
+        "https://docs.nvidia.com/kvikio/latest/statistics/index.html"
+      ],
+      "material_to_reuse": [
+        "file-range and completion instrumentation seam",
+        "encoded/output/workspace accounting",
+        "logical-call versus task-transfer and fallback measurements"
+      ],
+      "proposed_placement_or_origin": "host-issued file reads into native encoded/decode/output buffers; separate from GPU scalar demand access",
+      "implementation_gap": "Datasource future/lifetime contract, compression/layout, decode costs and real cuFile path must be established; chunk limits are not total HBM caps. KvikIO PHYSICAL observations are not NVMe commands",
+      "license_intake_note": "Review pinned cuDF/KvikIO and cuFile/decode dependency terms; no host cache clearing or device operations authorized",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    },
+    {
+      "id": "rapids_gqe",
+      "name": "RAPIDS GQE analytics engine design reference",
+      "priority": "P2",
+      "role": "deferred_system",
+      "source_urls": [
+        "https://github.com/rapidsai/gqe",
+        "https://github.com/rapidsai/gqe/blob/main/docs/customized_parquet_reader/README.md",
+        "https://github.com/rapidsai/gqe/blob/main/LICENSE"
+      ],
+      "material_to_reuse": [
+        "resident versus external Parquet tables",
+        "reference-result checks and query plans",
+        "partitioning and host-IO/H2D pipelining"
+      ],
+      "proposed_placement_or_origin": "future comparison of resident/external tables; no GIDS engine integration claimed",
+      "implementation_gap": "Large runtime/planner/dependency stack; optional customized reader is a limited host-IO prototype with pinned bounce buffers, not GPU-generated NVMe",
+      "license_intake_note": "Apache-2.0 repository with separately listed CUPTI/nvCOMP/NVSHMEM and other dependency terms",
+      "intake_status": "RESEARCH_ONLY_NOT_IMPORTED",
+      "source_revision": null,
+      "dataset_sha256": null,
+      "ready_to_run_in_gids": false,
+      "matched_hardware_observation": null
+    }
+  ],
+  "shared_intake_requirements": [
+    "Pin source/rule/result-round versions independently and review code/data/trace permissions",
+    "Record compressed/unpacked/converted/index/temporary-build sizes and source hashes",
+    "Fix actual HBM/cache budget; include native state, metadata, queues and reserve; grow real dataset",
+    "Record immutable storage versus native arrays; no duplicate modeled HBM backing for storage",
+    "Bind correctness/quality oracle and query/input identity before performance comparisons",
+    "Preserve compute-dependent future IO; label fixed-arrival trace studies as open-loop where applicable",
+    "Keep logical operations, file IO, block IO and NVMe trace levels distinct",
+    "Record effective host-issued GDS/POSIX/GPU-initiated path; no comparator renaming",
+    "Separate external producer/tenant from GPU control/replay/DMA/device-control roles",
+    "Treat recorded completion latency as observation, not additional simulated service delay",
+    "Approve bounded pilot, host cost/output budgets and exact-work/drain gates before expansion",
+    "Do not import system QPS/speedup/TEPS as SSD parameters or unmatched hardware MSE"
+  ],
+  "proposed_metric_families": [
+    "functional_oracle_and_recall",
+    "query_batch_iteration_latency_and_tails",
+    "dependency_depth_and_active_frontier",
+    "unique_reused_pages_and_busy_coalescing",
+    "useful_vs_ssd_vs_gpu_replay_bytes",
+    "per_origin_device_admission_occupancy",
+    "pcie_hbm_control_traffic",
+    "background_progress_fairness",
+    "failures_censoring_clean_drain"
+  ],
+  "current_limits": [
+    "Typed storage API read-only; functional upload is not persistent write",
+    "Lower-level backend has RW service parameters and legacy writeback but no full typed application durability",
+    "Global physical HBM residency unenforced; frontend guard is requested-byte lower bound",
+    "Existing 70 graph rows cache-fitting; no new true-out-of-core evidence",
+    "Current metadata/control sidecar is not full BaM instruction replay",
+    "Host OS, network, full DB stacks and managed/peer memory comparators are not supplied by this catalog"
+  ],
+  "proposed_analytics_intake_order": [
+    "libcudf_operators",
+    "cudf_pdsh",
+    "libcudf_ndsh",
+    "db_benchmark_analytics",
+    "crystal_ssb",
+    "cudf_pdsds",
+    "libcudf_columnar_io",
+    "rapids_gqe"
+  ],
+  "proposed_next_intake_order": [
+    "gids_igb",
+    "graphalytics",
+    "graph500",
+    "diskann",
+    "gustann_bam",
+    "rocksdb",
+    "clickbench"
+  ]
+}

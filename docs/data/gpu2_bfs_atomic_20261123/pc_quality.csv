@@ -1,0 +1,17 @@
+run,stats,period,total_context_samples,dropped,pcs,remaining
+pclowoff_1,off,256,20953,0,893,0
+pclowoff_2,off,256,29009,0,889,0
+pclowoff_3,off,256,28030,0,891,0
+pclowon_1,on,256,30647,0,892,0
+pclowon_2,on,256,24543,0,921,0
+pclowon_3,on,256,22659,0,912,0
+pcoff_1,off,32,175377,5969,1675,0
+pcoff_2,off,32,170463,6401,1666,0
+pcoff_3,off,32,288377,24033,1584,0
+pcoff_4,off,32,263687,18914,1692,0
+pcoff_5,off,32,236987,7059,1648,0
+pcon_1,on,32,222011,6696,1717,0
+pcon_2,on,32,177957,8026,1760,0
+pcon_3,on,32,260410,25847,1636,0
+pcon_4,on,32,177039,7401,1700,0
+pcon_5,on,32,243085,37520,1522,0

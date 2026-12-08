@@ -1,0 +1,128 @@
+{
+  "parameters": {
+    "graph": {
+      "vertices": 16777216,
+      "mean_degree": 32,
+      "gamma": 2.5,
+      "cap": 2048,
+      "intra": 0.9,
+      "community_sizes": [
+        1024,
+        32768
+      ],
+      "communities": 4415,
+      "entries": 535397064,
+      "storage_bytes": 4283176512,
+      "entries_generated": 557829356,
+      "duplicates_dropped": 22432292,
+      "max_degree": 1893,
+      "min_degree": 4,
+      "buckets": 5,
+      "generate_s": 25.0,
+      "sort_s": 23.3
+    },
+    "seeds": 16384,
+    "fanout": [
+      10,
+      5
+    ],
+    "edges": 979632,
+    "nodes": 880158,
+    "feature_pages_touched": 0.4713,
+    "index_pages_touched": 0.1768,
+    "storage_bytes": 8578143808,
+    "note": null
+  },
+  "files": {
+    "derived/06_cugraph_sample_gather/csr_offsets.npy": {
+      "bytes": 134217864,
+      "sha256": "809f5d554fc0f9fb6a9a14b8a6639e87a8ef750e41cb08cf4aaa5bcef83f3578"
+    },
+    "derived/06_cugraph_sample_gather/csr_indices.npy": {
+      "bytes": 4283176640,
+      "sha256": "ce0120a74e6a91ae009c9a3da732e597ddb7f02b97b75b5fc8f96acf7121df0d"
+    },
+    "generated/06_cugraph_sample_gather/node_features.npy": {
+      "bytes": 4294967424,
+      "sha256": "dee080049da952101d635e08d5e56e4e0cd8b4347c9020457c4e1190b767c167"
+    },
+    "derived/06_cugraph_sample_gather/seed_nodes.npy": {
+      "bytes": 131200,
+      "sha256": "7205f1d8d05926608ea65615de9568e90e45009fcc64f1e339ef4430adff399b"
+    },
+    "config/06_cugraph_sample_gather.json": {
+      "bytes": 36,
+      "sha256": "ef2e8217fa31ae8fab13b4579dd1b17419d51e197b81486f1e96f42108c8e801"
+    },
+    "derived/06_cugraph_sample_gather/expected_edges.npy": {
+      "bytes": 23511296,
+      "sha256": "c8bbc36cac97f0f185106e9fb02009dd104486869c82c0aef4ffd5b3b10ba90b"
+    },
+    "derived/06_cugraph_sample_gather/expected_nodes.npy": {
+      "bytes": 7041392,
+      "sha256": "1bcdae160bf0c4d1ac9eddcc4123f793d1201926f5a99dcbce9d8a1607a694a1"
+    },
+    "derived/06_cugraph_sample_gather/expected_features.npy": {
+      "bytes": 225320576,
+      "sha256": "e0b1024099866bc729037050ad2b8a565179179c97108b3903f26e8aa85a587d"
+    },
+    "derived/06_cugraph_sample_gather/export.lock.json": {
+      "bytes": 440,
+      "sha256": "69291add888e0a2dd9dea99adf7703222a1534469ab817dc5aa99303ac94e1c6"
+    }
+  },
+  "variants": {
+    "online": {
+      "storage_bytes": {
+        "indices": 4283176512,
+        "features": 4294967296
+      },
+      "storage_total": 8578143808,
+      "cache_ratio": 1.9973,
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 16777216,
+        "n_edges": 535397064,
+        "feat_dim": 64,
+        "n_seeds": 16384,
+        "fanouts": "10,5",
+        "salt": 20261001,
+        "sample_mode": "online",
+        "max_nodes": 880158,
+        "variant": "online",
+        "tier": "large"
+      },
+      "image_bytes": 8578203648,
+      "image_sha256": "22fc805492f2144bf26388bf110d9b4f59ebb1e9f69af3641bbe3e9102cf2966",
+      "build_s": 14.98
+    },
+    "replay": {
+      "storage_bytes": {
+        "indices": 4283176512,
+        "features": 4294967296
+      },
+      "storage_total": 8578143808,
+      "cache_ratio": 1.9973,
+      "params": {
+        "workload": "sample_gather",
+        "n_vertices": 16777216,
+        "n_edges": 535397064,
+        "feat_dim": 64,
+        "n_seeds": 16384,
+        "fanouts": "10,5",
+        "salt": 20261001,
+        "sample_mode": "replay",
+        "max_nodes": 880158,
+        "n_replay": 880158,
+        "variant": "replay",
+        "tier": "large"
+      },
+      "image_bytes": 8578203648,
+      "image_sha256": "22fc805492f2144bf26388bf110d9b4f59ebb1e9f69af3641bbe3e9102cf2966",
+      "image_linked_to": "online",
+      "build_s": 16.83
+    }
+  },
+  "generate_s": 83.5,
+  "generate_wall_s": 123.1
+}

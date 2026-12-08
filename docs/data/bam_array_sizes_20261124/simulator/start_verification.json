@@ -1,0 +1,100 @@
+{
+  "snapshot_unix": 1795486587.114272,
+  "cells": [
+    {
+      "scale": 4,
+      "ssds": 1,
+      "state": "running",
+      "cpu": 36,
+      "actual_affinity": "36",
+      "nice": 19,
+      "pid": 1017,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 131072,
+      "gpu_sim_cycle": 204500
+    },
+    {
+      "scale": 4,
+      "ssds": 4,
+      "state": "running",
+      "cpu": 42,
+      "actual_affinity": "42",
+      "nice": 19,
+      "pid": 1018,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 131072,
+      "gpu_sim_cycle": 186000
+    },
+    {
+      "scale": 8,
+      "ssds": 1,
+      "state": "running",
+      "cpu": 18,
+      "actual_affinity": "18",
+      "nice": 19,
+      "pid": 1019,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 262144,
+      "gpu_sim_cycle": 147000
+    },
+    {
+      "scale": 8,
+      "ssds": 4,
+      "state": "running",
+      "cpu": 21,
+      "actual_affinity": "21",
+      "nice": 19,
+      "pid": 1020,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 262144,
+      "gpu_sim_cycle": 141500
+    },
+    {
+      "scale": 12,
+      "ssds": 1,
+      "state": "running",
+      "cpu": 29,
+      "actual_affinity": "29",
+      "nice": 19,
+      "pid": 1015,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 393216,
+      "gpu_sim_cycle": 46500
+    },
+    {
+      "scale": 12,
+      "ssds": 4,
+      "state": "running",
+      "cpu": 30,
+      "actual_affinity": "30",
+      "nice": 19,
+      "pid": 1016,
+      "assignment_match": true,
+      "config_sha_match": true,
+      "actual_H2D_bytes": 393216,
+      "gpu_sim_cycle": 41500
+    }
+  ],
+  "verified_old_log_regression": [
+    {
+      "ssds": 1,
+      "primary": 256,
+      "aux": 17,
+      "cycles": 958087,
+      "partial_csv_rows": 1
+    },
+    {
+      "ssds": 4,
+      "primary": 256,
+      "aux": 19,
+      "cycles": 777403,
+      "partial_csv_rows": 2
+    }
+  ],
+  "scope": "Launch-time evidence. Results CSV contains only separately verified completed cells."
+}

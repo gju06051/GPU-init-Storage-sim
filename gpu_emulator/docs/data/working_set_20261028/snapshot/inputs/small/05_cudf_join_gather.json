@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "join_gather": {
+      "storage_bytes": {
+        "fact_keys": 524288,
+        "payload": 2097152
+      },
+      "storage_total": 2621440,
+      "cache_ratio": 0.00061,
+      "params": {
+        "workload": "join_gather",
+        "n_fact": 65536,
+        "n_dim": 4096,
+        "n_cols": 4,
+        "variant": "join_gather",
+        "image_bytes": 2621440
+      },
+      "image_bytes": 2621440,
+      "image_sha256": "0db9c13cb378138274884efc00199d6397e3fbbce6d44d69306e381c339adc09"
+    }
+  },
+  "generate_s": 0.01,
+  "generate_wall_s": 0.01
+}

@@ -1,0 +1,286 @@
+--- a/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/abstract_hardware_model.h
++++ b/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/abstract_hardware_model.h
+@@ -865,6 +865,7 @@
+     address_type forced_pc;    // let through a sync wait at this PC
+     bool yield_pending;        // took a yielding back edge: yields after
+                                // its next load or branch
++    unsigned long long since = 0;  // experiment: runnable and waiting since
+   };
+   struct barrier_t {
+     address_type pc;
+@@ -898,6 +899,7 @@
+   unsigned m_next_bar_id;
+   simt_mask_t m_alive;
+   unsigned long long m_pending_wake;
++  unsigned m_ptr = 0;  // experiment (GDIO_ITS_LANE_RR): the lane granted last
+   simt_mask_t m_empty_mask;
+ };
+ 
+@@ -1462,6 +1464,7 @@
+     atomic_or_b32 = false;
+     its_yield = false;
+     its_yield_load = false;
++    its_yield_head = false;
+     its_sync = 0;
+     its_rpc = (address_type)-1;
+     its_loop_lo = its_loop_hi = (address_type)-1;
+@@ -1628,6 +1631,9 @@
+   // puts the loop's YIELD right after that load, not at the loop's top
+   // (-gpgpu_its_yield_load)
+   bool its_yield_load;
++  // experiment (GDIO_ITS_HEAD_YIELD): the first instruction of a loop that can spin,
++  // where ptxas places YIELD; its_yield_load on it: the loop's first access is a load
++  bool its_yield_head;
+   unsigned char its_sync;
+   // A divergent branch inside a loop whose paths meet again only after the
+   // loop (one of them breaks out): ptxas reconverges them at the join inside
+--- a/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/its_simt_stack.cc
++++ b/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/its_simt_stack.cc
+@@ -31,6 +31,35 @@
+ 
+ its_simt_stack::stats_t its_simt_stack::g_stats;
+ 
++// Experiment, off unless GDIO_ITS_HEAD_YIELD is set: a group yields when it arrives at
++// the first instruction of a loop that can spin (ptxas's YIELD at the loop top: on
++// first entry and on every iteration), and no longer at the loop's back edge.
++// 1: before the loop's first instruction; 2: as 1, but a loop whose first access is
++// a load yields right after issuing that load (ptxas hoists it above YIELD).
++// Experiment: GDIO_ITS_LANE_RR=1 grants the warp to the next ready lane after the one
++// granted last (in lane order) and runs every ready thread at that lane's PC, so a
++// group of n lanes is granted n times a rotation; GDIO_ITS_YIELD_CAP=C lets a group
++// that has been runnable for C cycles go first.
++static int its_env(const char *name) {
++  const char *e = getenv(name);
++  return e ? atoi(e) : 0;
++}
++static bool its_lane_rr() {
++  static const bool v = its_env("GDIO_ITS_LANE_RR") != 0;
++  return v;
++}
++static unsigned long long its_yield_cap() {
++  static const unsigned long long v = (unsigned long long)its_env("GDIO_ITS_YIELD_CAP");
++  return v;
++}
++static int its_head_mode() {
++  static const int m = [] {
++    const char *e = getenv("GDIO_ITS_HEAD_YIELD");
++    return e ? atoi(e) : 0;
++  }();
++  return m;
++}
++
+ its_simt_stack::its_simt_stack(unsigned wid, unsigned warp_size,
+                                gpgpu_sim *gpu, core_t *core, bool taken_first,
+                                bool yield_after_load, bool loop_joins)
+@@ -50,6 +79,7 @@
+   m_cur_id = 0;
+   m_alive.reset();
+   m_pending_wake = 0;
++  m_ptr = 0;
+ }
+ 
+ void its_simt_stack::launch(address_type start_pc,
+@@ -178,6 +208,7 @@
+   r.mask = mask;
+   r.bars = outer;
+   r.state = RUNNABLE;
++  r.since = now();
+   r.forced_pc = (address_type)-1;
+   if (has_cur) m_cur_id = r.id;
+   arrive(r.id);  // an outer barrier at the same PC
+@@ -348,8 +379,10 @@
+   }
+   const unsigned long long t = now();
+   for (unsigned i = 0; i < m_groups.size(); i++)
+-    if (m_groups[i].state == SLEEPING && m_groups[i].wake <= t)
++    if (m_groups[i].state == SLEEPING && m_groups[i].wake <= t) {
+       m_groups[i].state = RUNNABLE;
++      m_groups[i].since = m_groups[i].wake ? m_groups[i].wake : t;
++    }
+   merge_runnable();
+   const unsigned prev = m_cur_id;
+   for (unsigned guard = 0; guard < 4 * m_warp_size + 8; guard++) {
+@@ -366,6 +399,39 @@
+     const unsigned n = m_groups.size();
+     const unsigned start = ci >= 0 ? (unsigned)ci + 1 : 0;
+     bool picked = false;
++    if (its_lane_rr()) {
++      if (its_yield_cap()) {  // the group that has waited longest, past the cap
++        int old = -1;
++        for (unsigned i = 0; i < m_groups.size(); i++)
++          if (m_groups[i].state == RUNNABLE && m_groups[i].id != prev &&
++              m_groups[i].since && t >= m_groups[i].since + its_yield_cap() &&
++              (old < 0 || m_groups[i].since < m_groups[old].since))
++            old = (int)i;
++        if (old >= 0) {
++          unsigned l = 0;
++          while (l < m_warp_size && !m_groups[old].mask.test(l)) l++;
++          const unsigned gid = m_groups[old].id;
++          if (check_sync(gid)) {
++            picked = true;
++            m_ptr = l;
++          }
++        }
++      }
++      for (unsigned k = 1; k <= m_warp_size && !picked; k++) {
++        const unsigned l = (m_ptr + k) % m_warp_size;
++        for (unsigned i = 0; i < m_groups.size(); i++) {
++          if (!m_groups[i].mask.test(l)) continue;
++          if (m_groups[i].state == RUNNABLE || m_groups[i].state == WAIT_SYNC) {
++            const unsigned gid = m_groups[i].id;
++            if (check_sync(gid)) {
++              picked = true;
++              m_ptr = l;
++            }
++          }
++          break;
++        }
++      }
++    }
+     for (unsigned k = 0; k < n && !picked; k++) {
+       const unsigned i = (start + k) % n;
+       if (i >= m_groups.size()) break;
+@@ -378,6 +444,8 @@
+     }
+     if (picked) {
+       if (m_cur_id != prev) g_stats.switches++;
++      const int pi = index_of(m_cur_id);
++      if (pi >= 0) m_groups[pi].since = 0;
+       return;
+     }
+     // nothing can issue: wait for the first sleeper
+@@ -428,7 +496,13 @@
+   assert(ci >= 0);
+   assert(m_groups[ci].pc == next_inst_pc);
+   const bool sleep = next_inst_op == NANOSLEEP_OP;
+-  const bool yield_branch = inst && inst->its_yield && !sleep;
++  const int head_mode = its_head_mode();
++  const bool yield_branch = !head_mode && inst && inst->its_yield && !sleep;
++  auto loop_head = [&](address_type pc) -> const warp_inst_t * {
++    if (!head_mode || pc == (address_type)-1) return NULL;
++    const warp_inst_t *ni = m_gpu->gpgpu_ctx->ptx_fetch_inst(pc);
++    return ni && ni->its_yield_head ? ni : NULL;
++  };
+   // a fence that holds only its group (shader.cc, -gpgpu_its_group_fence)
+   const unsigned long long fence_wake = sleep ? 0 : m_pending_wake;
+   if (fence_wake > now()) g_stats.fence_holds++;
+@@ -450,7 +524,7 @@
+           break;
+         }
+       }
+-      if (one && !(yield_branch && npc < next_inst_pc)) {
++      if (one && !(yield_branch && npc < next_inst_pc) && !loop_head(npc)) {
+         c.pc = npc;
+         c.state = RUNNABLE;
+         m_pending_wake = 0;
+@@ -531,6 +605,7 @@
+       x.pc = order[k].first;
+       x.mask = order[k].second;
+       x.state = RUNNABLE;
++      if (k) x.since = now();
+       x.forced_pc = (address_type)-1;
+       if (outer) x.bars.push_back(outer);
+       if (bid) x.bars.push_back(bid);
+@@ -559,7 +634,13 @@
+       if (i >= 0) m_groups[i].yield_pending = true;
+       continue;
+     }
+-    const bool y = sleep || back || due;
++    const warp_inst_t *head = sleep ? NULL : loop_head(made[k].pc);
++    if (head && head_mode == 2 && head->its_yield_load && !due) {
++      const int i = index_of(made[k].id);
++      if (i >= 0) m_groups[i].yield_pending = true;
++      continue;
++    }
++    const bool y = sleep || back || due || head;
+     if (!y) continue;
+     {
+       const int i = index_of(made[k].id);
+@@ -567,6 +648,10 @@
+     }
+     yielded = true;
+     g_stats.yields++;
++    {
++      const int i = index_of(made[k].id);
++      if (i >= 0) m_groups[i].since = now();
++    }
+     leave_barriers(made[k].mask);
+     const int i = index_of(made[k].id);
+     if (sleep && i >= 0) {
+--- a/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/cuda-sim/ptx_ir.cc
++++ b/AccelSim2-GIDS/gpu-simulator/gpgpu-sim/src/cuda-sim/ptx_ir.cc
+@@ -964,6 +964,74 @@
+   if (yields)
+     printf("GPGPU-Sim PTX: %u yielding loop back edges in \'%s\'\n", yields,
+            m_name.c_str());
++  // Experiment (GDIO_ITS_HEAD_YIELD, its_simt_stack.cc): the headers of the
++  // natural loops that can spin, where ptxas places YIELD (the block a loop
++  // is entered through, which dominates its back edges; a loop PTX has
++  // rotated is entered in its middle, so the lowest PC is not the header).
++  {
++    unsigned heads = 0;
++    for (unsigned b = 0; b < m_basic_blocks.size(); b++) {
++      basic_block_t *B = m_basic_blocks[b];
++      for (std::set<int>::const_iterator s = B->successor_ids.begin();
++           s != B->successor_ids.end(); ++s) {
++        basic_block_t *S = m_basic_blocks[*s];
++        if (!S->ptx_begin || !S->ptx_end || !S->dom(B)) continue;  // back edge?
++        std::set<int> body;
++        std::vector<int> work;
++        body.insert(*s);
++        if (body.insert((int)b).second) work.push_back((int)b);
++        while (!work.empty()) {
++          const int x = work.back();
++          work.pop_back();
++          const basic_block_t *X = m_basic_blocks[x];
++          for (std::set<int>::const_iterator q = X->predecessor_ids.begin();
++               q != X->predecessor_ids.end(); ++q)
++            if (body.insert(*q).second) work.push_back(*q);
++        }
++        bool spin = false;
++        for (unsigned ii = 0; ii < m_n && !spin;
++             ii += m_instr_mem[ii]->inst_size()) {
++          const ptx_instruction *pI = m_instr_mem[ii];
++          const int op = pI->get_opcode();
++          const bool sp =
++              op == ATOM_OP || op == NANOSLEEP_PTX_OP ||
++              (op == LD_OP && (pI->mem_order == MO_VOLATILE ||
++                               pI->mem_order == MO_RELAXED ||
++                               pI->mem_order == MO_ACQUIRE ||
++                               pI->cache_op == CACHE_VOLATILE));
++          if (!sp) continue;
++          for (std::set<int>::const_iterator x = body.begin();
++               x != body.end() && !spin; ++x) {
++            const basic_block_t *X = m_basic_blocks[*x];
++            spin = X->ptx_begin && X->ptx_end &&
++                   pI->get_PC() >= X->ptx_begin->get_PC() &&
++                   pI->get_PC() <= X->ptx_end->get_PC();
++          }
++        }
++        if (!spin) continue;
++        if (!S->ptx_begin->its_yield_head) heads++;
++        S->ptx_begin->its_yield_head = true;
++        // a header that begins with a load: ptxas hoists it above YIELD
++        for (unsigned ii = 0; ii < m_n; ii += m_instr_mem[ii]->inst_size()) {
++          const ptx_instruction *pI = m_instr_mem[ii];
++          if (pI->get_PC() < S->ptx_begin->get_PC() ||
++              pI->get_PC() > S->ptx_end->get_PC())
++            continue;
++          const int op = pI->get_opcode();
++          if (op == LD_OP || op == LDU_OP) {
++            S->ptx_begin->its_yield_load = true;
++            break;
++          }
++          if (op == ATOM_OP || op == RED_OP || op == ST_OP || op == MEMBAR_OP ||
++              op == NANOSLEEP_PTX_OP)
++            break;
++        }
++      }
++    }
++    if (heads)
++      printf("GPGPU-Sim PTX: %u spinning loop headers in \'%s\'\n", heads,
++             m_name.c_str());
++  }
+   find_its_loop_joins();
+ }
+ 

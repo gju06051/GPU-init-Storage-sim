@@ -1,0 +1,20 @@
+--- a/include/emu_ssd.cuh
++++ b/include/emu_ssd.cuh
+@@ -1115,12 +1115,13 @@
+                 const auto& d = descs[q];
+                 unsigned n = qstats_[q].fetched;
+                 if (!n) continue;
+-                if (n > d.sq_mask+1 || n > d.cq_mask+1 || n!=qstats_[q].completed) throw std::runtime_error("ring is incomplete");
+-                std::vector<uint32_t> sq(n*16), cq(n*4);
++                if (n!=qstats_[q].completed) throw std::runtime_error("ring not drained");
++                const unsigned ns = std::min(n, d.sq_mask + 1u), nc = std::min(n, d.cq_mask + 1u);
++                std::vector<uint32_t> sq(ns*16), cq(nc*4);
+                 check(cudaMemcpy(sq.data(), d.sq, sq.size()*4, cudaMemcpyDeviceToHost), "read SQ");
+                 check(cudaMemcpy(cq.data(), d.cq, cq.size()*4, cudaMemcpyDeviceToHost), "read CQ");
+-                for (unsigned k=0; k<n; ++k) {
+-                    auto* s=&sq[k*16]; auto* c=&cq[k*4];
++                for (unsigned k=n-std::min(ns,nc); k<n; ++k) {
++                    auto* s=&sq[(k & d.sq_mask)*16]; auto* c=&cq[(k & d.cq_mask)*4];
+                     std::fprintf(f,"%u,%u,%llu,%u,%u,%u,%u,%llu,%u,%u,%u,%u\n",d.dev,d.qid,
+                                  (unsigned long long)d.sq_db,k,s[0]&255,s[0]>>16,c[3]&65535,
+                                  ((unsigned long long)s[11]<<32)|s[10],(s[12]&65535)+1,c[0],c[1],c[3]>>16);

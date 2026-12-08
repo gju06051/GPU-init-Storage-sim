@@ -1,0 +1,5 @@
+Summary check: AccelSim2-GIDS/gids/results/stage1_graph_workloads/summary.csv
+  rows: 2  gids_rows: 2  bounded_rows: 2
+  status: OK=2
+  backend: gids=2
+  issues: none

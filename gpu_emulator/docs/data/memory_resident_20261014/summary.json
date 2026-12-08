@@ -1,0 +1,14 @@
+{
+  "cases": 31,
+  "port_variants": 47,
+  "native_timings_including_cpu_reference": 71,
+  "native_gpu_api_timings": 70,
+  "native_gpu_resident_input_timings": 64,
+  "repeats": 3,
+  "port_warm_bam_over_direct_median": 1.8837209302325582,
+  "port_warm_bam_over_direct_min": 0.9902999650186566,
+  "port_warm_bam_over_direct_max": 145.63237404336735,
+  "port_cold_bam_over_direct_median": 5.625,
+  "direct_warm_run_spread_median": 1.032467591292453,
+  "native_run_spread_median": 1.163943661971831
+}

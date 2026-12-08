@@ -1,0 +1,345 @@
+{
+  "schema": 2,
+  "run_id": "20261009_125234_da2e",
+  "start": "2026-10-09T12:52:35",
+  "host": "measurement-host",
+  "script": "run_bam_suite.py",
+  "argv": [
+    "scripts/run_bam_suite.py",
+    "--gpu",
+    "GPU-fixture-A",
+    "--out",
+    "results/a100_20261009/bam"
+  ],
+  "options": {
+    "gpu": "GPU-fixture-A",
+    "out": "results/a100_20261009/bam",
+    "append": false,
+    "label": null,
+    "dry_run": false,
+    "timeout": 1800,
+    "force": false,
+    "repeat": 1,
+    "emu_sms": 2,
+    "lock_clocks": null,
+    "require_lock": false,
+    "inherit_env": false,
+    "only": null,
+    "rows": null,
+    "list": false,
+    "backing": "gpu",
+    "lat_model": null,
+    "build": "build",
+    "binary": []
+  },
+  "gpu": {
+    "index": 2,
+    "uuid": "GPU-fixture-A",
+    "bus_id": "00000000:05:00.0",
+    "name": "NVIDIA A100 80GB PCIe",
+    "memory_total_mib": 81920,
+    "driver_version": "550.54.14",
+    "resolved": true
+  },
+  "gpu_state": {
+    "time": "2026-10-09T12:52:35.188",
+    "sm_mhz": 1410,
+    "mem_mhz": 1512,
+    "throttle": "0x0000000000000000",
+    "power_w": 66.09,
+    "temp_c": 41,
+    "pstate": "P0"
+  },
+  "mig_mode": "Disabled",
+  "driver_version": "550.54.14",
+  "cuda_driver_version": "12.4",
+  "nvcc": {
+    "path": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+    "version": "Cuda compilation tools, release 12.3, V12.3.107 Build cuda_12.3.r12.3/compiler.33567101_0"
+  },
+  "nvidia_smi_q": "nvidia_smi_20261009_125234_da2e.txt",
+  "nvidia_smi_topo": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tSYS\tSYS\tSYS\t0-31\t0\t\tN/A\nGPU1\tSYS\t X \tSYS\tSYS\t0-31\t0\t\tN/A\nGPU2\tSYS\tSYS\t X \tSYS\t32-63\t1\t\tN/A\nGPU3\tSYS\tSYS\tSYS\t X \t32-63\t1\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n",
+  "git": {
+    "head": "927ddf523bb9f55c546dfa36c77cfdaa0470bab8",
+    "branch": "main",
+    "dirty": true,
+    "source_rev": "18198d5c08f1",
+    "modified_sources": [],
+    "untracked_sources": []
+  },
+  "binaries": {
+    "build/bam/array": "019a7553b7093b556522ee0cdb8e82c3caddd1df68f19240166a4acb1f4c1b65",
+    "build/bam/bfs": "7454392919ea0420428a98d01b1c59b41b1b70cab90a87d6329894e1ce32af66",
+    "build/bam/block": "525f333f0727e34890eb6286e62b258b8c51cdb24d0e8e7854fa0354385a5731",
+    "build/bam/cache": "42eda20ccda36ec2213190d765171c547a94c5be50dc5ff2919beef0584c5cf7",
+    "build/bam/cc": "fd9a600d7420b4349a10e525d86d832adb5cd96487c01c831a8f554156fcad86",
+    "build/bam/iodepth-block": "e5f3d8fb81c1bbc3ea23c7a0c6b092d1b8edb70b863a1dad8aca286fd107727b",
+    "build/bam/pagerank": "3d5df7b23f32e9eb06b6da7915840ae3ab966d03a1d7c2810bbc6c31bfa1bfd6",
+    "build/bam/pattern": "616d33ea7c28e12f7277b34299f7834c087466b23003b539543fb9724753ec13",
+    "build/bam/readwrite": "4efab76d6de1df77f0bc2ec7a84452d8a0e4193500ba3241ede27871ac0c9ad5",
+    "build/bam/reduction": "c8fa1d3b7627f9419875323ba59c3dab28a2cc925858e179b69ce62d15ef8e1b",
+    "build/bam/scan": "c90e05e440ab8a6effbe8a4bb44e0d92c27e029aec5133684f409cb6c4e98a4f",
+    "build/bam/sssp": "e5650aa3443b3f1a6b43b72208ec7239dfcc02759d16ac733875b7546ead6ded",
+    "build/bam/sssp_float": "960ea2abe60433e0fcfb8b0c93b45587ffe3dd6fe9da3a51e554e9fe62994edf",
+    "build/bam/vectoradd": "fbcbd724c63e6eb29ae5f02d94916dde1d55fcdd0f820fdbd26654ce57e4903c"
+  },
+  "build": "build",
+  "binary_builds": {
+    "build/bam/array": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/bfs": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/block": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/cache": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/cc": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/iodepth-block": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/pagerank": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/pattern": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/readwrite": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/reduction": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/scan": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/sssp": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/sssp_float": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    },
+    "build/bam/vectoradd": {
+      "schema": 1,
+      "settings": {
+        "ARCHS": "80",
+        "BAM_BENCH_ROOT": "../SwarmIO/bam/include/../benchmarks",
+        "BAM_INC": "../SwarmIO/bam/include",
+        "BAM_PATCHES": "bam_emu/patches/bam_ptr_page_state_index.patch bam_emu/patches/cq_poll_null_outputs.patch bam_emu/patches/flush_skip_unused_slots.patch",
+        "BAM_PATCH_DIR": "../AccelSim2-GIDS/gids/bam_compat/patches",
+        "BAM_WRAP": "-Xlinker --wrap=cudaFree -Xlinker --wrap=cudaFreeHost -Xlinker --wrap=cudaDeviceSynchronize -Xlinker --wrap=cudaDeviceReset",
+        "CCBIN": "-ccbin /workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "GENCODE": "-gencode arch=compute_80,code=sm_80",
+        "HOST_CXX": "/workspace/GPU-init-Storage-sim/gpu_emulator/a100/hostcxx.sh",
+        "NVCC": "/workspace/measurement/opt/envs/cuda1232/bin/nvcc",
+        "NVCCFLAGS": "-O3 -std=c++17 -lineinfo"
+      }
+    }
+  },
+  "bam_stage": {
+    "BAM_SHA256": "9e07342e3e9fb8cf049c556dc313912eb2d5722658c2478b2a8bd363f5525924  page_cache.h\n578d4be21a59a96850475cd4f251a568de4bf211466ce92a9ecd1a390da00a68  nvm_parallel_queue.h\n47a69fd7b6922c9934dedaf065994f8152fad6267c675b6edaf49163e5162f72  nvm_types.h\n5eb71caa8f78d10a0b7746717b4376d54c343d20782cabcfaa33ddec27449c42  nvm_util.h\n627360ab2b01ad678e4ee3ebba164e9a0427cbed5eb70556a2307110767d9bcf  nvm_cmd.h\nb59dbee4bc17cdd9a04d6d23044652ad234f117e49b4f33ad7e0d7dbc932b0f4  util.h\nc849bc07c8ec386a9df9868411e49259919ba34d3dadd17cbe060f45109d72cf  host_util.h\ncdbfac5375a313731b0804b5efe846d13a5d1e8b356c9f462ca84dd58c39083c  event.h\n865a05df6907ab3999e443468b4be55e03326e92263355f047403c4fe3b80e55  nvm_admin.h\n3da41747bf2bf9d18ca49836e68bd73a621176c3ce2ddc66e370e2f016ffab7b  nvm_ctrl.h\ncb3012069150a526a2a0e3a73019a40f7b4f400c0afb9bd19f04156f727bf1dc  nvm_error.h\n902a615e0fac4b27dd633c5a37980df26320f5cea137b910d333308e603b0fa9  nvm_io.h\n6dbea35484326d7d6c83a7842844cf1e64b4c15f9f97aace0a42eb91e6b3ed1d  nvm_queue.h\nf597377b38f5928de0dcff450d72b10948f8645e44919af2fc08e2b19bdbbcea  nvm_aq.h\n670ffdec485c763e344a2f4aedf6558b28004baaa27969655dfad47e060e5a52  nvm_dma.h\n56578a26608fbbaf5145ee9e202e957af6c54b3df560f7a563c1b58c3f602225  nvm_rpc.h\n519ad8cd37223b648e801a2ffaa9cb2fcb2d38369a7a898bded54e630c49d9d7  bafs_ptr.h\n",
+    "BAM_PATCHES_SHA256": "f0196be711c203d68198c9d7ebe7385015f1554a6edf5d1120536b7aaafb9a9b  bam_emu/patches/bam_ptr_page_state_index.patch\n8e3f5dde7b056af889cd9cbf63968b04850689863020aadb604ba73816d380d9  bam_emu/patches/cq_poll_null_outputs.patch\n4fce9f9ffec3c58e846cb6a4794ef74e11a8db466477d6a6482899d6c4100028  bam_emu/patches/flush_skip_unused_slots.patch\n"
+  },
+  "inherited_env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUDA_VISIBLE_DEVICES": "GPU-fixture-A"
+  },
+  "inherit_env": false,
+  "warnings": [],
+  "backing": "gpu",
+  "lat_model": null,
+  "bam_binaries": {
+    "array": "build/bam/array",
+    "bfs": "build/bam/bfs",
+    "block": "build/bam/block",
+    "cache": "build/bam/cache",
+    "cc": "build/bam/cc",
+    "iodepth-block": "build/bam/iodepth-block",
+    "pagerank": "build/bam/pagerank",
+    "pattern": "build/bam/pattern",
+    "readwrite": "build/bam/readwrite",
+    "reduction": "build/bam/reduction",
+    "scan": "build/bam/scan",
+    "sssp": "build/bam/sssp",
+    "sssp_float": "build/bam/sssp_float",
+    "vectoradd": "build/bam/vectoradd"
+  },
+  "end": "2026-10-09T12:56:00",
+  "commands": 40,
+  "failures": 0,
+  "forced": []
+}

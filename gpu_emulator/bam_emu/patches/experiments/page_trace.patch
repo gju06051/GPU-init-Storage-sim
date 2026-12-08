@@ -1,0 +1,35 @@
+Experiment, not a fix: a page-reference trace hook in BaM's coalesce_page (bam/working_set_20261026.md).
+
+With -DBW_PAGE_TRACE, the master lane of every coalesced cache access calls bw_page_trace(range_id, page)
+just before acquire_page: exactly the requests the cache gets, after BaM's own warp coalescing, with no
+added divergence before it. range_id is the cache-wide range number (get_global_address), not the
+array-local index r. The including program defines bw_page_trace (benchmarks/bam/bam_workloads.cuh).
+Applies on top of the default patches and experiments/no_stats.patch; only the trace build stages it.
+
+--- a/page_cache.h
++++ b/page_cache.h
+@@ -22,6 +22,14 @@
+ #include "nvm_parallel_queue.h"
+ #include "nvm_cmd.h"
+ 
++#ifdef BW_PAGE_TRACE
++// Page-reference trace (benchmarks/bam/working_set_20261026.md): called by the master lane of every
++// coalesced cache access with the cache's key (range_id, page within the range); defined by the
++// including program.
++__device__ void bw_page_trace(uint64_t range, uint64_t page);
++#define BW_PAGE_TRACE_HOOK 1
++#endif
++
+ #define FREE 2
+ // enum locality {HIGH_SPATIAL, LOW_SPATIAL, MEDIUM_SPATIAL};
+ // template <typname T>
+@@ -1361,6 +1369,9 @@
+         count = __popc(eq_mask);
+         if (master == lane) {
+             //std::pair<uint64_t, bool> base_memcpyflag;
++#ifdef BW_PAGE_TRACE
++            bw_page_trace(r_->range_id, page);
++#endif
+             base = r_->acquire_page(page, count, dirty, ctrl, queue);
+             base_master = base;
+ //                //printf("++tid: %llu\tbase: %p  page:%llu\n", (unsigned long long) threadIdx.x, base_master, (unsigned long long) page);

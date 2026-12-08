@@ -1,0 +1,12 @@
+{
+  "seed": 20261001,
+  "n_lists": 64,
+  "metric": "sqeuclidean",
+  "kmeans_n_iters": 20,
+  "kmeans_trainset_fraction": 1.0,
+  "stages": {
+    "native": "pass",
+    "ubench": "pass"
+  },
+  "evidence_class": "fixture_correctness_native_emulator"
+}

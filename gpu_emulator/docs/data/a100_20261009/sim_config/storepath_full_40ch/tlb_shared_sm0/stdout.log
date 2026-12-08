@@ -1,0 +1,4 @@
+gpu_tot_sim_cycle = 64289
+gpu_vm_l1_miss_latency_avg = 802.723
+gpu_vm_walk_service_latency_avg = 938.700
+VM_PROBE_CHASE chain=0 sm=0 placed=0 accesses=27 rounds=6 last_round_cycles=34612 per_access=1281.9

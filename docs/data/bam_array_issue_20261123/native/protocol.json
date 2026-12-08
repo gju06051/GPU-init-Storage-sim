@@ -1,0 +1,128 @@
+{
+  "device": "measurement-host, only physical A100 80GB PCIe GPU 2, UUID GPU-fixture-A, PCI 0000:05:00.0. Persistent GPU-resident SSD emulator; counters disabled.",
+  "raw_root": "/workspace/GPU-init-Storage-sim/AccelSim2-GIDS/gids/results/bam_array_issue_20261123/hw",
+  "variants": {
+    "ring": "Production kernel and resident SSD kernel, SASS compared with prior native executables. After the emulator stops, host copies all nonempty SQ & CQ device rings. No queue wrapped. For array measured runs, additional 4-byte counter readbacks before and after the application kernel (cudaMemcpy D2H).",
+    "traced": "Additionally record entry to sq_enqueue before ticket acquisition, one timestamp just after doorbell MMIO per publication, emitting executing CTA/warp/lane and physical SM via per-CTA counters. Attribution checked against SQ ticket range including batched doorbells. Array register count 62→68; compare its application time separately from production.",
+    "nosecond": "Array only, remove enqueue_second call in read_data, equivalent to the existing emulation-only no_second_read patch. Random kernel registers/thread 62→56, so its timing also includes the changed generated kernel. No change in shipped workload.",
+    "capacity256": "Array only, same ring executable; change --pages from 64 to 256. Input addresses, logical pages and page size unchanged.",
+    "ring_postonly": "64-page stock kernel: same SASS. Read page_ticket only after the kernel, initial zero proved separately by createBuffer memset and before/after cohort.",
+    "capacity256_postonly": "256-page stock kernel: same SASS and 1 or 4 SSD. Identical post-only host read. Three measured repeats after an excluded fresh scratch run.",
+    "placement": "Array only, 64-page configuration. One store per warp from lane zero at first kernel instructions captures %globaltimer/%smid/%warpid in an independent global slot. Register allocation 62 per thread, same as production."
+  },
+  "procedure": "Fresh process per run; GPU2-only host.sh guard and repeated process exclusivity checks. Fresh fixture per invocation. CUDA_MODULE_LOADING=EAGER; rep0 no scratch and rep1 50ms scratch excluded; rep2–6 scratch measured. Placement rep2–4. Post-only rep3 scratch throwaway, rep4–6 scratch measured; post-only arms interleaved with their corresponding bidirectional-readback arms. Each pair of array 64-page production/no-second alternates order. Primary coordinator replaced only between apps (in nvidia-smi preflight) to interleave capacity and placement; rep2 SSD1 ring and no-second therefore separated in time; pair start differences are explicit.",
+  "filters": "For each workload/SSD/arm independently flag outside [Q1−1.5 IQR, Q3+1.5 IQR] using linear quantiles on fresh kernel time, retaining boundary and zero-IQR. native_warm_summary gives median of per-run statistics among retained reps. paired_effects flags pairs meeting both marginal filters. IQR filtering does not remove commands inside an accepted trace.",
+  "clock": "Existing emulator CQE dword0 records visit time vnow used by fetch (can be earlier than MMIO). Dword1 records post stamp preceding CQE payload fence/status publication. Both %globaltimer lower 32 bits. The reducer reconstructs a common modulo-2^32 epoch for every queue using native queue stats first_fetch and last_post. Excludes setup-only sessions. issue_ns,publish_after_mmio_ns,fetch_ns,post_ns columns all refer to first native fetch. Negative publish→fetch samples are retained in distributions; empty intervals are excluded from time unions.",
+  "validation": "Every run verifies PCI/UUID, all NVMe reads completed, zero residual inflight, intermediate controller registration sessions zero commands, dword CID/phase and per-queue ticket/byte counts. Array has no exported arithmetic result; logical reads 4096, exactly 256 unique 4KiB page reads and full address set checked. All issuing lanes in traced build match same host assignment page. Reduction 1 output and scan 2 outputs exactly 2147450880 each.",
+  "inputs": {
+    "array": "4096 x uint64 native rand() indices, every run SHA256 da4a3c6131e03aab816f96d6e3724839a843652f718866b1acefeb2b40ebe578, 131072 uint64s, 64 CTAs x 64 threads, 16 queues/device, QD 1024.",
+    "reduction_scan": "Same 65536 uint64 values as previous warm-calibration campaign; sum 2147450880."
+  },
+  "metrics": {
+    "primary_inwarp_issue_gap_ns": "Gap between successive primary SQ function entries from the same CTA and warp in one application. Ties include multiple issuing lanes in an issue episode; primary_inwarp_distinct_issue_gap_ns is the gap between distinct timestamps within each warp. n counts such gaps. No observations for non-issuing warps.",
+    "window_us": "Across all devices, first command fetch to last completion post, excludes pre-first/post-last application time.",
+    "fetched_inflight_us": "Time union of half-open [fetch,post) intervals over all controllers; zero_inflight_us = window minus this union. Includes emulator service-model waiting and posting delay.",
+    "sq_entered_unpublished_us": "Only for traced arm. Within zero-inflight time, at least one command entered SQ but its doorbell not yet published; downstream published-unfetched intervals have priority.",
+    "published_unfetched_us": "Only for traced arm, within zero-inflight time, at least one already-published command not fetched.",
+    "no_sq_entry_yet_us": "Remaining zero-inflight time where none of the observed commands is between SQ entry and controller fetch. May include cache slot allocation, completion handling, or other application code; causality cannot be recovered from these intervals alone.",
+    "slot_attempts": "Existing uint32 page_ticket atomic (find_slot) difference, 4-byte host readbacks before/after kernel, no new in-kernel instructions; slot_extra_attempts = attempts − primary fills.",
+    "kernel_us": "Union of CUPTI application kernel timestamps (excludes resident emulator, stops and warmup)."
+  },
+  "repetitions": 110,
+  "groups": {
+    "('array', '1', 'capacity256')": 7,
+    "('array', '1', 'capacity256_postonly')": 4,
+    "('array', '1', 'nosecond')": 7,
+    "('array', '1', 'placement')": 5,
+    "('array', '1', 'ring')": 7,
+    "('array', '1', 'ring_postonly')": 4,
+    "('array', '1', 'traced')": 7,
+    "('array', '4', 'capacity256')": 7,
+    "('array', '4', 'capacity256_postonly')": 4,
+    "('array', '4', 'nosecond')": 7,
+    "('array', '4', 'placement')": 5,
+    "('array', '4', 'ring')": 7,
+    "('array', '4', 'ring_postonly')": 4,
+    "('array', '4', 'traced')": 7,
+    "('reduction', '4', 'ring')": 7,
+    "('reduction', '4', 'traced')": 7,
+    "('scan', '4', 'ring')": 7,
+    "('scan', '4', 'traced')": 7
+  },
+  "per_case_sass": {
+    "array": {
+      "kernel_count": 6,
+      "changed": []
+    },
+    "reduction": {
+      "kernel_count": 9,
+      "changed": []
+    },
+    "scan": {
+      "kernel_count": 10,
+      "changed": []
+    }
+  },
+  "rerun": "Apply instrumentation.patch to the captured native fixture sources listed by the prior warm campaign; for placement/counter, copy patched src/array to src/placement or src/counter and apply the corresponding diff. Build initial ring, nosecond(-DGDIO_NO_SECOND) and traced(-DGDIO_FULL_ISSUE) natively using the CUDA 12.3 original flags. Replace array.ring with the host-counter version for measured reps. Detailed compile and run recipes in raw_root/build.sh, build_place.sh, build_counter.sh, build_post.sh and combined2.py. Point GDIO_NATIVE_RESULTS at raw_root and run analyze.py to recreate summaries.",
+  "retention": {
+    "measured": 78,
+    "kept": 71,
+    "warmup": 32
+  },
+  "retained_detailed_trace_checks": {
+    "runs": 18,
+    "commands_with_verified_qid": 3641,
+    "primary": 3456,
+    "auxiliary": 185,
+    "publish_after_fetch_timestamps": 0
+  },
+  "application_registers": {
+    "array.nosecond": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": 56,
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": 56
+    },
+    "array.ring": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": 62,
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": 56
+    },
+    "array.traced": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": 68,
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": 64
+    },
+    "placement.placement": {
+      "_Z20random_access_kernelP9array_d_tImEmPyPmm": 62,
+      "_Z24sequential_access_kernelP9array_d_tImEmPym": 56
+    },
+    "reduction.ring": {
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": 4,
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm": 74,
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm": 70,
+      "_Z23kernel_reduce_optimizedPmS_mmm": 29,
+      "_Z22kernel_reduce_baselinePmS_m": 12
+    },
+    "reduction.traced": {
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": 4,
+      "_Z30kernel_reduce_optimized_ptr_pcP9array_d_tImEPmmmm": 81,
+      "_Z29kernel_reduce_baseline_ptr_pcP9array_d_tImEPmm": 78,
+      "_Z23kernel_reduce_optimizedPmS_mmm": 29,
+      "_Z22kernel_reduce_baselinePmS_m": 12
+    },
+    "scan.ring": {
+      "_ZN3cub17CUB_200200_800_NS16DeviceScanKernelINS0_16DeviceScanPolicyImN4cuda3std3__44plusIvEEE9Policy900EPmSA_NS0_13ScanTileStateImLb1EEES7_NS0_8NullTypeEimEEvT0_T1_T2_iT3_T4_T5_": 66,
+      "_ZN3cub17CUB_200200_800_NS20DeviceScanInitKernelINS0_13ScanTileStateImLb1EEEEEvT_i": 12,
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": 4,
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m": 70,
+      "_Z20kernel_scan_baselinePmS_S_m": 22,
+      "_Z8finalsumPmS_m": 16
+    },
+    "scan.traced": {
+      "_ZN3cub17CUB_200200_800_NS16DeviceScanKernelINS0_16DeviceScanPolicyImN4cuda3std3__44plusIvEEE9Policy900EPmSA_NS0_13ScanTileStateImLb1EEES7_NS0_8NullTypeEimEEvT0_T1_T2_iT3_T4_T5_": 66,
+      "_ZN3cub17CUB_200200_800_NS20DeviceScanInitKernelINS0_13ScanTileStateImLb1EEEEEvT_i": 12,
+      "_ZN3cub17CUB_200200_800_NS11EmptyKernelIvEEvv": 4,
+      "_Z27kernel_scan_baseline_ptr_pcP9array_d_tImEPmS2_S2_m": 76,
+      "_Z20kernel_scan_baselinePmS_S_m": 22,
+      "_Z8finalsumPmS_m": 16
+    }
+  },
+  "pair_overlap": "page_repeats.csv counts identical device/queue or issuing warp among the same 256 or 128 logical 4KiB pages across pairs of retained warm runs. Replicated range addresses select controllers at runtime. Matching only a numeric queue within different device indices is distinct from matching a physical (device,queue). Primary queue profiles include every unused queue with zero commands."
+}

@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "note": null,
+    "fixture": true
+  },
+  "variants": {
+    "nearest_linestring": {
+      "storage_bytes": {
+        "points_x": 65536,
+        "points_y": 65536
+      },
+      "storage_total": 131072,
+      "cache_ratio": 3.1e-05,
+      "params": {
+        "workload": "nearest_linestring",
+        "n_points": 8192,
+        "n_linestrings": 64,
+        "n_ls_vertices": 576,
+        "variant": "nearest_linestring",
+        "image_bytes": 131072
+      },
+      "image_bytes": 131072,
+      "image_sha256": "7268edb85320a09775c9bfac728c6c41fda7b0fddf3cd93584c17e6879eb6e33"
+    },
+    "trajectory": {
+      "storage_bytes": {
+        "object_ids": 131072,
+        "timestamps": 131072,
+        "xs": 131072,
+        "ys": 131072
+      },
+      "storage_total": 524288,
+      "cache_ratio": 0.000122,
+      "params": {
+        "workload": "trajectory",
+        "n_points": 16384,
+        "n_objects": 64,
+        "t_min": 1790814008389,
+        "key_bits": 38,
+        "variant": "trajectory",
+        "image_bytes": 524288
+      },
+      "image_bytes": 524288,
+      "image_sha256": "c2d4ce413e147f6ba94b257d7fd3cf7589038bc0f24d9d36b239ce67c98755da"
+    }
+  },
+  "generate_s": 0.17,
+  "generate_wall_s": 0.17
+}

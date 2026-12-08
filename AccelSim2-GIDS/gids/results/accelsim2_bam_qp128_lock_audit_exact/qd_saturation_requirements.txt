@@ -1,0 +1,4 @@
+PASS: QD saturation requirements were met.
+
+Row diagnostics:
+- su16/scale1/async1/cmds1/res256: scale=artifact_qp128_qd1024, qd=single_batch_qd_window_complete, reference=bam_asplos23_exact_shape, poll_async_stage_drain=yes, budget=producer_budget_complete, gap=0, effective=0.831806, dominant=cid, diagnosis=SQ/CID imbalance 0.665/0.832 effective 0.832 via cid; native control rejection partitions 40 balance 1.101; top scoreboard SQ_COMMIT:6120797389; top scoreboard edge MMIO_DOORBELL->SQ_COMMIT:6120797389

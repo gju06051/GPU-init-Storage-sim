@@ -1,0 +1,657 @@
+[
+  {
+    "tier": "middle",
+    "case": "29_cuml_onehot_tfidf",
+    "variant": "onehot",
+    "mode": "bam",
+    "factor": 1,
+    "rep": 1,
+    "name": "middle_29_cuml_onehot_tfidf_onehot_bam_x1_r1",
+    "command": [
+      "/workspace/measurement/wss/tree/benchmarks/build_trace4_20261028/ubench/bam_workloads",
+      "--bundle=/workspace/measurement/scaled/wss4_20261028/bundles/middle/29_cuml_onehot_tfidf/onehot",
+      "--out=/workspace/measurement/scaled/wss4_20261028/outputs/middle_29_cuml_onehot_tfidf_onehot_bam_x1_r1",
+      "--mode=bam",
+      "--passes=3",
+      "--page=4096",
+      "--cache=4294967296",
+      "--queues=16",
+      "--qdepth=1024",
+      "--block=128",
+      "--grid-sms=106",
+      "--timeout=3600",
+      "--save-passes=0,2",
+      "--ssd=optane",
+      "--emu-sms=2",
+      "--miops=5.1",
+      "--ps-per-byte=163",
+      "--trace-bits=0,0,0",
+      "--trace-unit=0,4,9",
+      "--trace-cap=1073741824"
+    ],
+    "returncode": 0,
+    "wall_s": 4.07,
+    "waited_s": 0.1,
+    "gpu_peak_mib": 17255,
+    "gpu_samples_failed": 0,
+    "before": {
+      "utc": "2026-10-28T00:49:26.760438+00:00",
+      "compute_apps": "",
+      "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-B, NVIDIA A100 80GB PCIe, 550.54.14, 3 MiB, P0, 1410 MHz, 1512 MHz, 46, 71.83 W"
+    },
+    "interruptions": [],
+    "saved_passes": [
+      0,
+      2
+    ],
+    "trace_plan": {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "cap": 1073741824,
+      "refs": null,
+      "pages": 524286,
+      "source": "unknown: every reference"
+    },
+    "envelope": {
+      "profile": "optane",
+      "nominal_factor": 1,
+      "miops_option": 5.1,
+      "ps_per_cmd": 196078,
+      "ps_per_byte": 163,
+      "latency_ns": 11000,
+      "lat_model": "max",
+      "actual_iops_factor": 1.0,
+      "actual_bandwidth_factor": 1.0,
+      "bandwidth_GBps": 6.134969325153374,
+      "miops_4k": 1.497795245398773
+    },
+    "status": "PASS",
+    "verify_s": 2.7,
+    "verification": {
+      "checks": {
+        "pass0": {
+          "columns": true
+        },
+        "pass2": {
+          "columns": true
+        }
+      }
+    },
+    "pass_ms": [
+      486.006,
+      32.6431,
+      32.514
+    ],
+    "record": {
+      "bench": "bam_workloads",
+      "backend": "ubench",
+      "workload": "onehot",
+      "mode": "bam",
+      "passes": 3,
+      "page": 4096,
+      "cache": 4294967296,
+      "queues": 16,
+      "qdepth": 1024,
+      "ctrls": 1,
+      "block": 128,
+      "max_blocks": 424,
+      "save_passes": "0,2",
+      "device_sms": 108,
+      "workload_sms": 106,
+      "grid_sms": 106,
+      "pass_ms": [
+        486.006,
+        32.6431,
+        32.514
+      ],
+      "outputs": [
+        "columns",
+        "trace"
+      ],
+      "git": "609e0871962a",
+      "bam_sha256": "f61ec13dacc197d5",
+      "device": {
+        "name": "NVIDIA A100 80GB PCIe",
+        "cc": "8.0",
+        "sms": 108,
+        "sm_clock_khz": 1410000,
+        "mem_clock_khz": 1512000,
+        "mem_bus_bits": 5120,
+        "l2_bytes": 41943040,
+        "smem_per_sm": 167936,
+        "smem_per_block_optin": 166912,
+        "reserved_smem_per_block": 1024,
+        "max_threads_per_sm": 2048,
+        "global_mem_bytes": 84974239744,
+        "pci_bus_id": "0000:01:00.0",
+        "driver_version": 12040,
+        "runtime_version": 12030
+      },
+      "env": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_MODULE_LOADING": "EAGER",
+        "CUDA_VISIBLE_DEVICES": "GPU-fixture-B"
+      },
+      "emu": {
+        "profile": "optane+",
+        "lat_ns": 11000,
+        "lat0_ns": 11000,
+        "lat_model": "max",
+        "latency_ns": 11000,
+        "ps_per_cmd": 196078,
+        "ps_per_byte": 163,
+        "write_latency_ns": 11000,
+        "write_ps_per_cmd": 196078,
+        "write_ps_per_byte": 163,
+        "lba_bytes": 512,
+        "mps": 4096,
+        "max_queues": 128,
+        "capacity_bytes": 1099511627776,
+        "data": "copy",
+        "doorbells": "gpu",
+        "image_regions": 1,
+        "image_bytes": 2147483648,
+        "image_loaded_bytes": 2147483648,
+        "image_scope": "per_device",
+        "image_regions_per_device": 1,
+        "backing": "gpu",
+        "n_devices": 1,
+        "n_queues": 16,
+        "emu_ctas": 2,
+        "emu_warps_per_cta": 8,
+        "emu_smem_bytes": 166912,
+        "post_batch": 32,
+        "fetch_cap": 32,
+        "pair_copy": 1,
+        "post_first": 1,
+        "idle_sleep_ns": 0,
+        "fifo_cap": 1024,
+        "fetched": 535987,
+        "write_commands": 0,
+        "completed": 535987,
+        "bytes": 2153466368,
+        "busy_visits": 291826,
+        "cq_full": 0,
+        "fifo_full_polls": 0,
+        "max_inflight_per_queue": 18,
+        "inflight_at_stop": 0,
+        "post_lag_mean_ns": 1925.17,
+        "post_lag_max_ns": 191752,
+        "warp_busy_fraction": {
+          "mean": 0.028212,
+          "max": 0.0350618,
+          "warps": 16
+        },
+        "iter_mean_ns": 591.713,
+        "iter_max_ns": 250880,
+        "sm_cycles_per_ns": 1.39918,
+        "emu_ns_per_command": {
+          "fetch_incl_payload": 1454.96,
+          "payload": 997.391,
+          "cqe": 966.72
+        },
+        "fast_copies": 452320,
+        "fast_pairs": 226160,
+        "device_window_ms": 485.962,
+        "device_miops": 1.10294,
+        "queues_used": 16,
+        "completed_per_queue": {
+          "min": 16930,
+          "mean": 33499.2,
+          "max": 46497
+        },
+        "inflight": {
+          "sample_us": 10,
+          "samples": 44932,
+          "taken": 275229,
+          "cap": 1048576,
+          "truncated": false,
+          "mean": 21.1624,
+          "p10": 0,
+          "p50": 16,
+          "p90": 52,
+          "max": 87,
+          "zero_frac": 0.110055
+        },
+        "smids": [
+          0,
+          2
+        ]
+      },
+      "trace": {
+        "bits": 0,
+        "unit_shift": 0,
+        "samples": [
+          {
+            "bits": 0,
+            "unit_shift": 0,
+            "salt": 4058174405
+          },
+          {
+            "bits": 0,
+            "unit_shift": 4,
+            "salt": 4105545367
+          },
+          {
+            "bits": 0,
+            "unit_shift": 9,
+            "salt": 4152916329
+          }
+        ],
+        "cap": 1073741824,
+        "id": "range << 26 | page",
+        "hash": "fmix32((id >> unit_shift) ^ salt) & (2^bits - 1) == 0",
+        "time": "globaltimer >> 10, low 32 bits",
+        "ranges": {
+          "values": [
+            0,
+            0,
+            524286
+          ]
+        },
+        "counts": [
+          8388576,
+          8388576,
+          8388576
+        ],
+        "refs": [
+          8388576,
+          8388576,
+          8388576
+        ],
+        "refs_by_range": [
+          [
+            8388576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8388576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8388576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "trace_dir": "traces/middle/29_cuml_onehot_tfidf/onehot_x1_r1"
+  },
+  {
+    "tier": "middle",
+    "case": "29_cuml_onehot_tfidf",
+    "variant": "tfidf",
+    "mode": "bam",
+    "factor": 1,
+    "rep": 1,
+    "name": "middle_29_cuml_onehot_tfidf_tfidf_bam_x1_r1",
+    "command": [
+      "/workspace/measurement/wss/tree/benchmarks/build_trace4_20261028/ubench/bam_workloads",
+      "--bundle=/workspace/measurement/scaled/wss4_20261028/bundles/middle/29_cuml_onehot_tfidf/tfidf",
+      "--out=/workspace/measurement/scaled/wss4_20261028/outputs/middle_29_cuml_onehot_tfidf_tfidf_bam_x1_r1",
+      "--mode=bam",
+      "--passes=3",
+      "--page=4096",
+      "--cache=4294967296",
+      "--queues=16",
+      "--qdepth=1024",
+      "--block=128",
+      "--grid-sms=106",
+      "--timeout=3600",
+      "--save-passes=0,2",
+      "--ssd=optane",
+      "--emu-sms=2",
+      "--miops=5.1",
+      "--ps-per-byte=163",
+      "--trace-bits=0,0,0",
+      "--trace-unit=0,4,9",
+      "--trace-cap=1073741824"
+    ],
+    "returncode": 0,
+    "wall_s": 32.48,
+    "waited_s": 0.1,
+    "gpu_peak_mib": 31147,
+    "gpu_samples_failed": 0,
+    "before": {
+      "utc": "2026-10-28T00:49:34.729318+00:00",
+      "compute_apps": "",
+      "gpu": "uuid, name, driver_version, memory.used [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\nGPU-fixture-B, NVIDIA A100 80GB PCIe, 550.54.14, 3 MiB, P0, 225 MHz, 1512 MHz, 46, 48.76 W"
+    },
+    "interruptions": [],
+    "saved_passes": [
+      0,
+      2
+    ],
+    "trace_plan": {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "cap": 1073741824,
+      "refs": null,
+      "pages": 524248,
+      "source": "unknown: every reference"
+    },
+    "envelope": {
+      "profile": "optane",
+      "nominal_factor": 1,
+      "miops_option": 5.1,
+      "ps_per_cmd": 196078,
+      "ps_per_byte": 163,
+      "latency_ns": 11000,
+      "lat_model": "max",
+      "actual_iops_factor": 1.0,
+      "actual_bandwidth_factor": 1.0,
+      "bandwidth_GBps": 6.134969325153374,
+      "miops_4k": 1.497795245398773
+    },
+    "status": "PASS",
+    "verify_s": 5.3,
+    "verification": {
+      "checks": {
+        "pass0": {
+          "indptr": true,
+          "indices": true,
+          "counts": true,
+          "data": true
+        },
+        "pass2": {
+          "indptr": true,
+          "indices": true,
+          "counts": true,
+          "data": true
+        }
+      }
+    },
+    "pass_ms": [
+      6955.08,
+      6662.04,
+      6659.32
+    ],
+    "record": {
+      "bench": "bam_workloads",
+      "backend": "ubench",
+      "workload": "tfidf",
+      "mode": "bam",
+      "passes": 3,
+      "page": 4096,
+      "cache": 4294967296,
+      "queues": 16,
+      "qdepth": 1024,
+      "ctrls": 1,
+      "block": 128,
+      "max_blocks": 424,
+      "save_passes": "0,2",
+      "device_sms": 108,
+      "workload_sms": 106,
+      "grid_sms": 106,
+      "pass_ms": [
+        6955.08,
+        6662.04,
+        6659.32
+      ],
+      "outputs": [
+        "indptr",
+        "indices",
+        "counts",
+        "data",
+        "trace"
+      ],
+      "git": "609e0871962a",
+      "bam_sha256": "f61ec13dacc197d5",
+      "device": {
+        "name": "NVIDIA A100 80GB PCIe",
+        "cc": "8.0",
+        "sms": 108,
+        "sm_clock_khz": 1410000,
+        "mem_clock_khz": 1512000,
+        "mem_bus_bits": 5120,
+        "l2_bytes": 41943040,
+        "smem_per_sm": 167936,
+        "smem_per_block_optin": 166912,
+        "reserved_smem_per_block": 1024,
+        "max_threads_per_sm": 2048,
+        "global_mem_bytes": 84974239744,
+        "pci_bus_id": "0000:01:00.0",
+        "driver_version": 12040,
+        "runtime_version": 12030
+      },
+      "env": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_MODULE_LOADING": "EAGER",
+        "CUDA_VISIBLE_DEVICES": "GPU-fixture-B"
+      },
+      "emu": {
+        "profile": "optane+",
+        "lat_ns": 11000,
+        "lat0_ns": 11000,
+        "lat_model": "max",
+        "latency_ns": 11000,
+        "ps_per_cmd": 196078,
+        "ps_per_byte": 163,
+        "write_latency_ns": 11000,
+        "write_ps_per_cmd": 196078,
+        "write_ps_per_byte": 163,
+        "lba_bytes": 512,
+        "mps": 4096,
+        "max_queues": 128,
+        "capacity_bytes": 1099511627776,
+        "data": "copy",
+        "doorbells": "gpu",
+        "image_regions": 1,
+        "image_bytes": 2147352576,
+        "image_loaded_bytes": 2147352576,
+        "image_scope": "per_device",
+        "image_regions_per_device": 1,
+        "backing": "gpu",
+        "n_devices": 1,
+        "n_queues": 16,
+        "emu_ctas": 2,
+        "emu_warps_per_cta": 8,
+        "emu_smem_bytes": 166912,
+        "post_batch": 32,
+        "fetch_cap": 32,
+        "pair_copy": 1,
+        "post_first": 1,
+        "idle_sleep_ns": 0,
+        "fifo_cap": 1024,
+        "fetched": 527145,
+        "write_commands": 0,
+        "completed": 527145,
+        "bytes": 2148806656,
+        "busy_visits": 263899,
+        "cq_full": 0,
+        "fifo_full_polls": 0,
+        "max_inflight_per_queue": 56,
+        "inflight_at_stop": 0,
+        "post_lag_mean_ns": 2543.04,
+        "post_lag_max_ns": 151059,
+        "warp_busy_fraction": {
+          "mean": 0.00265472,
+          "max": 0.00296729,
+          "warps": 16
+        },
+        "iter_mean_ns": 562.878,
+        "iter_max_ns": 202752,
+        "sm_cycles_per_ns": 1.39877,
+        "emu_ns_per_command": {
+          "fetch_incl_payload": 1408.25,
+          "payload": 976.398,
+          "cqe": 989.265
+        },
+        "fast_copies": 437914,
+        "fast_pairs": 218957,
+        "device_window_ms": 357.558,
+        "device_miops": 1.47429,
+        "queues_used": 16,
+        "completed_per_queue": {
+          "min": 29098,
+          "mean": 32946.6,
+          "max": 36469
+        },
+        "inflight": {
+          "sample_us": 10,
+          "samples": 32224,
+          "taken": 2897907,
+          "cap": 1048576,
+          "truncated": true,
+          "mean": 175.071,
+          "p10": 118,
+          "p50": 182,
+          "p90": 233,
+          "max": 422,
+          "zero_frac": 0.0138096
+        },
+        "smids": [
+          0,
+          2
+        ]
+      },
+      "trace": {
+        "bits": 0,
+        "unit_shift": 0,
+        "samples": [
+          {
+            "bits": 0,
+            "unit_shift": 0,
+            "salt": 4058174405
+          },
+          {
+            "bits": 0,
+            "unit_shift": 4,
+            "salt": 4105545367
+          },
+          {
+            "bits": 0,
+            "unit_shift": 9,
+            "salt": 4152916329
+          }
+        ],
+        "cap": 1073741824,
+        "id": "range << 26 | page",
+        "hash": "fmix32((id >> unit_shift) ^ salt) & (2^bits - 1) == 0",
+        "time": "globaltimer >> 10, low 32 bits",
+        "ranges": {
+          "chars": [
+            0,
+            0,
+            524249
+          ]
+        },
+        "counts": [
+          313707719,
+          313850828,
+          313850828
+        ],
+        "refs": [
+          313707719,
+          313850828,
+          313850828
+        ],
+        "refs_by_range": [
+          [
+            313707719,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            313850828,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            313850828,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "trace_dir": "traces/middle/29_cuml_onehot_tfidf/tfidf_x1_r1"
+  }
+]

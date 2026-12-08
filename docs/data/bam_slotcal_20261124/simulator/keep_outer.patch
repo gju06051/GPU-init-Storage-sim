@@ -1,0 +1,24 @@
+--- a/src/its_simt_stack.cc
++++ b/src/its_simt_stack.cc
+@@ -567,7 +567,20 @@
+     }
+     yielded = true;
+     g_stats.yields++;
+-    leave_barriers(made[k].mask);
++    // Only the innermost convergence wait is released on an implicit
++    // YIELD. Exiting threads still leave all barriers. This is an isolated
++    // sensitivity to the scope of a scheduler yield, not an ISA guarantee.
++    const int group_index = index_of(made[k].id);
++    if (group_index >= 0 && !m_groups[group_index].bars.empty()) {
++      const unsigned bid = m_groups[group_index].bars.back();
++      m_groups[group_index].bars.pop_back();
++      auto b = m_bars.find(bid);
++      if (b != m_bars.end()) {
++        b->second.members &= ~made[k].mask;
++        b->second.arrived &= ~made[k].mask;
++        check_release(bid);
++      }
++    }
+     const int i = index_of(made[k].id);
+     if (sleep && i >= 0) {
+       m_groups[i].state = m_pending_wake > now() ? SLEEPING : RUNNABLE;
